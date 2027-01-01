@@ -23,14 +23,6 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
         });
       });
 
-  void _openChallengesPicker(BuildContext context, WidgetRef ref) =>
-      _openCirclePicker(context, ref, (circleId, circleName) {
-        Navigator.pushNamed(context, Routes.groupChallenges, arguments: {
-          'circleId': circleId,
-          'circleName': circleName,
-        });
-      });
-
   /// Shared "which circle?" sheet behind the chat and circle-
   /// challenges hub tiles; [onPicked] receives the chosen circle.
   void _openCirclePicker(
