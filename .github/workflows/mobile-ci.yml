@@ -63,8 +63,20 @@ jobs:
           SUPABASE_WEB_CLIENT_ID=placeholder-web-client-id
           EOF
 
-      - name: Analyze
-        run: flutter analyze --fatal-infos
+      # TEMP-DIAG: surface analyze issues as workflow annotations
+      # (sandbox cannot fetch job logs). Remove once green.
+      - name: Analyze (TEMP-DIAG)
+        continue-on-error: true
+        id: analyze_diag
+        run: |
+          flutter analyze --fatal-infos 2>&1 | tee /tmp/analyze.txt
+          code=${PIPESTATUS[0]}
+          echo "analyze_exit=$code" >> "$GITHUB_OUTPUT"
+          grep -E "(error|warning|info) •" /tmp/analyze.txt | head -100 | sed 's/^/::error::/'
+
+      - name: Fail if analyze failed (TEMP-DIAG)
+        if: steps.analyze_diag.outputs.analyze_exit != '0'
+        run: exit 1
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
