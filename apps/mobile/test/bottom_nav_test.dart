@@ -112,6 +112,8 @@ void main() {
     ),
   );
 
+  // The bar scales the active tab's artwork to 1.12 (see _switchTab's
+  // per-tab animation controllers); inactive tabs sit at 1.0.
   double tabScale(WidgetTester tester, String asset) {
     final transform = tester.widget<Transform>(
       find.ancestor(of: tabImage(asset), matching: find.byType(Transform)).first,
