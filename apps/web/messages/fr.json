@@ -373,7 +373,6 @@
     "errorTitle": "Une erreur est survenue",
     "errorMessage": "Impossible de charger votre tableau de bord. Veuillez réessayer.",
     "retry": "Réessayer",
-    "placeholderNote": "Voici votre espace web Takwa. Vos prières synchronisées, votre checklist quotidienne et vos séries spirituelles s'afficheront ici.",
     "signOut": "Se Déconnecter",
     "stats": {
       "currentStreak": "Série Actuelle",
@@ -384,7 +383,6 @@
     "today": {
       "title": "Résumé du Jour",
       "empty": "Aucune donnée enregistrée aujourd'hui depuis l'application.",
-      "prayers": "Prières",
       "quranPages": "Pages du Coran Aujourd'hui",
       "morningAdhkar": "Adhkar du Matin",
       "eveningAdhkar": "Adhkar du Soir",
@@ -426,19 +424,6 @@
       "empty": "Aucune réalisation obtenue pour le moment.",
       "pointsSuffix": "pts"
     },
-    "statsTeaserTitle": "Votre Compagnon Spirituel",
-    "statsTeaserSubtitle": "Synchronisez vos prières et votre liste de dévotion quotidienne en toute fluidité sur tous vos appareils.",
-    "syncActive": "Synchronisation Cloud Active",
-    "lastSync": "Connecté au Cloud Takwa",
-    "earlyBadge": "Version Avant-Première",
-    "verifiedSafe": "100% Vérifié & Sécurisé • Distribution Directe via Supabase Storage",
-    "systemRequirements": "Prérequis : Android 8.0 (Oreo) ou ultérieur",
-    "copySha": "Copier l'Empreinte",
-    "copiedSha": "Empreinte copiée dans le presse-papier !",
-    "installGuideTitle": "Comment installer ce fichier APK sur votre appareil",
-    "step1": "Téléchargez directement le fichier APK via le bouton ci-dessus.",
-    "step2": "Ouvrez le fichier téléchargé et activez \"Autoriser cette source\" si votre téléphone vous le demande.",
-    "step3": "Appuyez sur Installer, puis ouvrez Takwa et configurez votre localisation.",
     "getApp": {
       "badge": "Avant-Première",
       "title": "Obtenez l'Application Takwa",

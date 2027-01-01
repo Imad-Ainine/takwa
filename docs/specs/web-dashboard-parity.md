@@ -1,14 +1,20 @@
 # Spec: Web Dashboard Parity
 
 ## Status
-**Not implemented.** The dashboard page exists as a placeholder but does not yet read any
-user data.
+**Implemented.** The dashboard reads `profiles`, `daily_records`, and `achievements`
+server-side via `apps/web/src/lib/dashboard.ts` and renders the streak/points summary,
+today's checklist, a 14-day history table, and the achievements grid (see
+`apps/web/src/app/[locale]/dashboard/page.tsx`). Fetch errors throw to the route's
+`error.tsx` boundary (R6); the queries are scoped by the signed-in user's id on top of
+RLS. "Today" is the server's UTC date, as anticipated below.
 
-`apps/web/src/app/[locale]/dashboard/page.tsx` currently renders only a welcome card with
-`t('placeholderNote')` and an APK download card. It shows **zero** of the user's actual
-worship data despite the mobile app syncing a rich dataset to the same Supabase project.
+Deviations from the original plan:
+- The APK/iOS download UI moved to its own `/download` page; the dashboard keeps a
+  compact "Get the app" card linking there instead of embedding the download card.
+- The `placeholderNote` string (and other unused `Dashboard` keys) were removed from all
+  three locale files once the real summary replaced the placeholder.
 
-This spec documents the intended implementation for reference and tracking.
+The rest of this document is kept as the record of the intended design.
 
 ### Implementation notes (for when built)
 - "Today" will be keyed off the server's UTC date (no timezone column on `daily_records.date`).

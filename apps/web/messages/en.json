@@ -299,7 +299,6 @@
     "errorTitle": "Something went wrong",
     "errorMessage": "We couldn't load your dashboard. Please try again.",
     "retry": "Try again",
-    "placeholderNote": "This is your personal Takwa web hub. Your synced prayers, daily checklist, and spiritual streaks will be visualized here.",
     "signOut": "Sign Out",
     "stats": {
       "currentStreak": "Current Streak",
@@ -310,7 +309,6 @@
     "today": {
       "title": "Today's Summary",
       "empty": "No data logged today yet from the app.",
-      "prayers": "Prayers",
       "quranPages": "Quran Pages Today",
       "morningAdhkar": "Morning Adhkar",
       "eveningAdhkar": "Evening Adhkar",
@@ -352,19 +350,6 @@
       "empty": "No achievements earned yet.",
       "pointsSuffix": "pts"
     },
-    "statsTeaserTitle": "Your Spiritual Companion",
-    "statsTeaserSubtitle": "Sync your prayers and daily checklist across all your devices seamlessly.",
-    "syncActive": "Cloud Sync Active",
-    "lastSync": "Connected to Takwa Cloud",
-    "earlyBadge": "Early Access Release",
-    "verifiedSafe": "100% Verified Safe • Direct Supabase Storage Delivery",
-    "systemRequirements": "Requirements: Android 8.0 (Oreo) or later",
-    "copySha": "Copy Checksum",
-    "copiedSha": "Checksum copied to clipboard!",
-    "installGuideTitle": "How to install this APK on your device",
-    "step1": "Download the APK file directly using the button above.",
-    "step2": "Tap the downloaded file and choose \"Allow from this source\" when prompted.",
-    "step3": "Tap Install and launch Takwa to begin your journey.",
     "getApp": {
       "badge": "Early Access",
       "title": "Get the Takwa App",
