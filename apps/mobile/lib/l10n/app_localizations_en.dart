@@ -175,6 +175,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get advancedQuranTitle => 'Advanced Qur\'an';
 
   @override
+  String get quranMemorizationTitle => 'Quran Memorization';
+
+  @override
+  String get quranMemorizationSubtitle => 'Hifz, recitation, tajweed and verse practice';
+
+  @override
+  String get quranMemorizationHifzSubtitle => 'Daily targets and progress';
+
+  @override
+  String get quranMemorizationAudioSubtitle => 'Compare your recitation with a Qari';
+
+  @override
+  String get quranMemorizationTajweedSubtitle => 'Rules with audio examples';
+
+  @override
+  String get quranMemorizationVerseSubtitle => 'Memorize one verse at a time';
+
+  @override
+  String get quranScreenMemorizationGridSubtitle => 'Hifz, recitation and tajweed';
+
+  @override
+  String get drawerNavQuranMemorization => 'Quran Memorization';
+
+  @override
   String get askScholarAnswered => 'Answered';
 
   @override

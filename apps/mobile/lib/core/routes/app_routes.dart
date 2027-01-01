@@ -88,6 +88,7 @@ import 'package:takwa/features/parenting_children/presentation/screens/story_rea
 import 'package:takwa/features/parenting_children/presentation/screens/islamic_game_screen.dart';
 import 'package:takwa/features/parenting_children/presentation/screens/namaz_teaching_screen.dart';
 import 'package:takwa/features/parenting_children/presentation/screens/family_prayer_screen.dart';
+import 'package:takwa/features/quran_memorization/presentation/screens/quran_memorization_hub_screen.dart';
 
 /// Defines all the route names used in the application.
 class Routes {
@@ -166,6 +167,7 @@ class Routes {
   static const String askScholar = '/islamic-education/ask-scholar';
 
   // Quran memorization (values mirror AppRouteNames)
+  static const String quranMemorization = '/quran/memorization';
   static const String hifzTracker = '/quran/hifz';
   static const String audioComparison = '/quran/audio-comparison';
   static const String tajweedLearning = '/quran/tajweed';
@@ -573,6 +575,11 @@ class AppRoutes {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const AskScholarScreen(),
+        );
+      case Routes.quranMemorization:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const QuranMemorizationHubScreen(),
         );
       case Routes.hifzTracker:
         return MaterialPageRoute(

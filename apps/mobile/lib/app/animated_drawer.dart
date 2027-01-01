@@ -692,22 +692,28 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
       10,
     ),
     _NavItem(
+      Icons.auto_stories_rounded,
+      l.drawerNavQuranMemorization,
+      '/quran/memorization',
+      11,
+    ),
+    _NavItem(
       Icons.mosque_rounded,
       l.drawerNavMosqueCommunity,
       '/mosque-community',
-      11,
+      12,
     ),
     _NavItem(
       Icons.groups_rounded,
       l.drawerNavFamilyAccountability,
       '/family-accountability',
-      12,
+      13,
     ),
     _NavItem(
       Icons.child_care,
       l.drawerNavKidsMode,
       '/kids',
-      13,
+      14,
     ),
   ];
 
