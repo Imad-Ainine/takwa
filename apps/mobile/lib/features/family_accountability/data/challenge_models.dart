@@ -35,7 +35,7 @@ class ChallengeCatalogItem {
 
   /// Number of daily check-ins needed to complete the challenge.
   final int durationDays;
-  final IconData icon;
+  final String icon;
 
   String title(bool isArabic) => isArabic ? titleAr : titleEn;
   String description(bool isArabic) =>
