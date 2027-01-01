@@ -70,7 +70,7 @@ WordByWordWord _w(String arabic, String translit, String en, String ar) =>
       meaningAr: ar,
     );
 
-const kWordByWordSurahs = <WordByWordSurah>[
+final kWordByWordSurahs = <WordByWordSurah>[
   WordByWordSurah(
     number: 1,
     nameEn: 'Al-Fatiha',
