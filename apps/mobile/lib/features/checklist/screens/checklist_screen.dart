@@ -17,6 +17,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/checklist/widgets/custom_ibadah_group.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 const _kArabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
@@ -1971,7 +1972,7 @@ class _DayNoteFieldState extends ConsumerState<_DayNoteField> {
     if (saved && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
+          content: EmojiText(
             AppLocalizations.of(context)!.checklistNoteSaved,
             style: context.typography.bodySmall.copyWith(fontSize: 13),
           ),

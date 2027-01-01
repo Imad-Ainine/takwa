@@ -9,6 +9,7 @@ import '../../../../core/providers/database_providers.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AsmaScreen extends ConsumerStatefulWidget {
   const AsmaScreen({super.key});
@@ -300,7 +301,7 @@ class _AsmaCard extends StatelessWidget {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
+                          content: EmojiText(
                             l10n.favoriteAdhkarCopiedToast,
                             style: const TextStyle(
                               fontFamily: 'NotoNaskhArabic',

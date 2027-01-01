@@ -9,6 +9,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/duas/data/duas_data.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class FavoriteDuasScreen extends ConsumerWidget {
   const FavoriteDuasScreen({super.key});
@@ -109,7 +110,7 @@ class _EmptyFavs extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             l10n.favoriteDuasEmptySubtitle,
             style: context.typography.caption.copyWith(
               color: colors.textSecondary,
@@ -237,7 +238,7 @@ class _FavDuaCardState extends ConsumerState<_FavDuaCard> {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
+                          content: EmojiText(
                             l10n.favoriteAdhkarCopiedToast,
                             style: const TextStyle(
                               fontFamily: 'NotoNaskhArabic',

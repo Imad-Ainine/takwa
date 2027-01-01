@@ -10,6 +10,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AchievementsScreen extends ConsumerStatefulWidget {
   const AchievementsScreen({super.key});
@@ -414,7 +415,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen>
                   borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(color: colors.gold.withValues(alpha: 0.2)),
                 ),
-                child: Text(
+                child: EmojiText(
                   l10n.achievementsEncourageMessage,
                   textAlign: TextAlign.center,
                   style: context.typography.labelMedium.copyWith(
