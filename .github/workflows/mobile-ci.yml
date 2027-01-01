@@ -63,8 +63,13 @@ jobs:
           SUPABASE_WEB_CLIENT_ID=placeholder-web-client-id
           EOF
 
-      - name: Analyze
-        run: flutter analyze --fatal-infos
+      - name: Analyze (TEMP-DIAG)
+        id: analyze
+        run: |
+          set +e
+          flutter analyze --fatal-infos 2>&1 | tee analyze.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          set -e
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
@@ -76,7 +81,39 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        id: tests
+        run: |
+          set +e
+          flutter test --reporter expanded 2>&1 | tee test.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: Post diagnostics to PR (TEMP-DIAG)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "TEMP-DIAG run ${{ github.run_id }} head ${{ github.sha }}"
+            echo "analyze exit: ${{ steps.analyze.outputs.exit_code }}"
+            echo "test exit: ${{ steps.tests.outputs.exit_code }}"
+            echo '--- analyze log (tail 200) ---'
+            tail -200 analyze.log || true
+            echo '--- test failures (grep) ---'
+            grep -n "\[E\]\|Some tests failed" test.log | tail -80 || true
+            echo '--- test log (tail 80) ---'
+            tail -80 test.log || true
+          } > diag.txt
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" -F body=@diag.txt > /dev/null
+          echo "posted TEMP-DIAG comment"
+
+      - name: Gate on analyze (TEMP-DIAG)
+        if: steps.analyze.outputs.exit_code != '0'
+        run: exit 1
+
+      - name: Gate on tests (TEMP-DIAG)
+        if: steps.tests.outputs.exit_code != '0'
+        run: exit 1
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
