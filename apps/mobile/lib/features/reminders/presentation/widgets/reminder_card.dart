@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class ReminderCard extends StatelessWidget {
   final String title;
@@ -20,7 +21,7 @@ class ReminderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = kReminderIcons[iconKey] ?? Icons.notifications_rounded;
+    final icon = kReminderIcons[iconKey] ?? 'prayer-notification';
 
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 200),
@@ -48,11 +49,7 @@ class ReminderCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadius.lg),
               ),
               child: Center(
-                child: Icon(
-                  icon,
-                  color: isEnabled ? Colors.white : context.colors.textDim,
-                  size: 24,
-                ),
+                child: Salah3DIcon(icon, size: 24),
               ),
             ),
             const SizedBox(width: AppSpacing.lg),
