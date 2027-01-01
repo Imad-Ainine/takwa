@@ -226,6 +226,90 @@ abstract class SupabaseService {
     required String body,
   });
 
+  // ─────────────── ASK A SCHOLAR ───────────────
+  // Backed by public.scholars / public.scholar_questions (migration
+  // 20261001120000_add_scholars_and_scholar_questions.sql). Askers read
+  // and delete their own questions; the linked scholar panel reads the
+  // queue and answers (RLS via is_scholar()).
+
+  /// Active panel entries, for the Ask-a-Scholar roster.
+  Future<List<Map<String, dynamic>>> getScholars();
+
+  /// The signed-in user's own questions, newest first — including
+  /// answers once a scholar has replied.
+  Future<List<Map<String, dynamic>>> getMyScholarQuestions();
+
+  /// Asks a question as the signed-in user; returns the server id.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<String> submitScholarQuestion({
+    required String question,
+    String? name,
+    required String categoryId,
+  });
+
+  /// Deletes one of the caller's own questions.
+  Future<void> deleteScholarQuestion(String questionId);
+
+  // ─────────────── MOSQUE COMMUNITY ───────────────
+  // Backed by public.mosque_reviews / public.volunteer_applications
+  // (migration 20261001120500_add_mosque_reviews_volunteers_and_admins.sql).
+  // Reviews are readable by every signed-in user; applications are
+  // the applicant's own (plus mosque admins', server-side).
+
+  /// Reviews for one curated mosque, newest first.
+  Future<List<Map<String, dynamic>>> getMosqueReviews(String mosqueId);
+
+  /// Adds a review as the signed-in user and returns the inserted row
+  /// (server id + created_at). Throws [NotAuthenticatedException]
+  /// when signed out.
+  Future<Map<String, dynamic>> addMosqueReview({
+    required String mosqueId,
+    required String authorName,
+    required int rating,
+    required String textEn,
+    required String textAr,
+  });
+
+  /// The caller's own volunteer applications.
+  Future<List<Map<String, dynamic>>> getMyVolunteerApplications();
+
+  /// Applies as the signed-in user to one volunteer need.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<void> applyToVolunteer({
+    required String needId,
+    required String mosqueId,
+  });
+
+  /// Withdraws the caller's application to [needId].
+  Future<void> cancelVolunteerApplication(String needId);
+
+  // ─────────────── CIRCLE CHALLENGES ───────────────
+  // Backed by public.circle_challenge_participations (migration
+  // 20261001121000_add_circle_challenge_participations.sql). Rows are
+  // visible to circle members only; each member writes only their own.
+
+  /// Upserts the caller's progress row for one circle challenge.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<void> upsertCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+    required int durationDays,
+    required String joinedAt,
+    required List<String> checkInDays,
+  });
+
+  /// Every circle member's progress row for one challenge.
+  Future<List<Map<String, dynamic>>> getCircleChallengeParticipations({
+    required String circleId,
+    required String challengeId,
+  });
+
+  /// Removes the caller's progress row (leaving the challenge).
+  Future<void> deleteCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+  });
+
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────
 
   /// Rename a circle the caller owns. Throws [CircleOperationException] if

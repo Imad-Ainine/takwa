@@ -136,6 +136,7 @@ class _MosqueDetailScreenState extends ConsumerState<MosqueDetailScreen> {
     if (!mounted) return;
     if (added == true) {
       setState(() => _reviews = reviewsService.reviewsFor(widget.mosqueId));
+      unawaited(_refreshRemote());
     }
   }
 
