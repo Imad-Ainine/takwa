@@ -1,7 +1,5 @@
-# TamCon 3D Icons (clay style)
+# TamCon 3D Icons
 
-Files here are from the `tamcon-3d-icons` npm package (v0.2.1) by TamCon.
-Artwork: Creative Commons Attribution 4.0 International (CC BY 4.0).
-Project: https://hancontam.qd.je/
+The settings gear (`settings.webp`) is from TamCon 3D Icons (https://hancontam.qd.je/), CC BY 4.0. Code MIT. Licence text in LICENSE-ICONS.
 
-Suggested credit: "TamCon 3D Icons" by TamCon (https://hancontam.qd.je/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+All other icons in the app come from SalahIcons 3D (`assets/salah3d/`).

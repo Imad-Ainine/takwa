@@ -223,16 +223,16 @@ class _StatsRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          _StatChip(label: book.categoryLabel, icon: Icons.category_outlined),
+          _StatChip(label: book.categoryLabel, glyph: '📂'),
           const SizedBox(width: AppSpacing.sm),
           _StatChip(
             label: l10n.booksChapterPagesCount(book.totalPages),
-            icon: Icons.menu_book_rounded,
+            glyph: '📖',
           ),
           const SizedBox(width: AppSpacing.sm),
           _StatChip(
             label: l10n.booksChapterMinutesAbbrev(book.estimatedReadingMinutes),
-            icon: Icons.schedule_rounded,
+            glyph: '⏰',
           ),
         ],
       ),
@@ -295,8 +295,8 @@ class _AboutBook extends StatelessWidget {
 
 class _StatChip extends StatelessWidget {
   final String label;
-  final IconData icon;
-  const _StatChip({required this.label, required this.icon});
+  final String glyph;
+  const _StatChip({required this.label, required this.glyph});
 
   @override
   Widget build(BuildContext context) {
@@ -323,7 +323,7 @@ class _StatChip extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          Icon(icon, color: Colors.white70, size: 14),
+          IslamicGlyph(glyph, size: 14),
         ],
       ),
     );

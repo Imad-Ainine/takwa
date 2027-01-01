@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'takwa_loading_indicator.dart';
 import 'custom_pattern_background.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
@@ -11,6 +12,9 @@ class PrimaryButton extends StatefulWidget {
   final String label;
   final FutureOr<void> Function()? onTap;
   final IconData? icon;
+  /// A 3D glyph (an emoji key from the islamic glyph catalogue) shown in place
+  /// of [icon]. Takes precedence when both are set.
+  final String? iconGlyph;
   final Color? baseColor;
   final Widget? customContent;
   final bool isOutline;
@@ -22,6 +26,7 @@ class PrimaryButton extends StatefulWidget {
     required this.label,
     required this.onTap,
     this.icon,
+    this.iconGlyph,
     this.baseColor,
     this.customContent,
     this.isOutline = false,
@@ -182,12 +187,15 @@ class _PrimaryButtonState extends State<PrimaryButton>
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                if (widget.icon != null) ...[
-                                  Icon(
-                                    widget.icon,
-                                    size: 18,
-                                    color: contentColor,
-                                  ),
+                                if (widget.iconGlyph != null || widget.icon != null) ...[
+                                  if (widget.iconGlyph != null)
+                                    IslamicGlyph(widget.iconGlyph!, size: 18)
+                                  else
+                                    Icon(
+                                      widget.icon,
+                                      size: 18,
+                                      color: contentColor,
+                                    ),
                                   const SizedBox(width: AppSpacing.sm),
                                 ],
                                 Flexible(

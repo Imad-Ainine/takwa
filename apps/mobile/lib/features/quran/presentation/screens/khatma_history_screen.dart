@@ -11,6 +11,7 @@ import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 
 // Styles are managed via AdaptiveStyle
 
@@ -692,12 +693,12 @@ class _KhatmaCard extends StatelessWidget {
             children: [
               _buildInfo(
                 style,
-                Icons.timer_rounded,
+                '⏱',
                 l10n.khatmaHistoryDaysLabel(localizedNumeral(context, days)),
               ),
               _buildInfo(
                 style,
-                Icons.auto_stories_rounded,
+                '📚',
                 l10n.khatmaHistoryPagesProgress(
                   localizedNumeral(context, session.pagesRead),
                   localizedNumeral(context, KhatmaSessionEx.totalPages),
@@ -705,7 +706,7 @@ class _KhatmaCard extends StatelessWidget {
               ),
               _buildInfo(
                 style,
-                Icons.calendar_today_rounded,
+                '📅',
                 fmt.format(session.startDate),
               ),
             ],
@@ -734,10 +735,10 @@ class _KhatmaCard extends StatelessWidget {
     );
   }
 
-  Widget _buildInfo(AdaptiveStyle style, IconData icon, String text) => Row(
+  Widget _buildInfo(AdaptiveStyle style, String glyph, String text) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 12, color: style.textDim),
+      IslamicGlyph(glyph, size: 12),
       const SizedBox(width: AppSpacing.xs),
       Text(text, style: style.naskh(11, color: style.textSec)),
     ],

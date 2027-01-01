@@ -26,9 +26,9 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
     >
       {theme === 'dark' ? (
-        <Icon3D name="sun" style={{ width: 20, height: 20, verticalAlign: 'middle' }} />
+        <Icon3D name="sunrise" style={{ width: 20, height: 20, verticalAlign: 'middle' }} />
       ) : (
-        <Icon3D name="moon" style={{ width: 20, height: 20, verticalAlign: 'middle' }} />
+        <Icon3D name="crescent" style={{ width: 20, height: 20, verticalAlign: 'middle' }} />
       )}
     </button>
   );

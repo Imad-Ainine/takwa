@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/features/checklist/screens/checklist_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -22,6 +21,7 @@ import '../features/auth/presentation/pages/auth_choice_screen.dart';
 import '../core/widgets/custom_pattern_background.dart';
 import '../core/notifications/overlay_background_service.dart';
 import '../features/quran/presentation/widgets/quran_now_playing_bar.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 
 // ─────────────────────────────────────────
 //  CURRENT TAB PROVIDER
@@ -49,49 +49,16 @@ class _MainShellState extends ConsumerState<MainShell>
   // drawer (_DrawerNav in animated_drawer.dart) — a reference/browse screen
   // fits better as an occasional lookup than a persistent bottom-nav slot,
   // unlike Qiyam which is a daily-tracked habit like the other four.
-  // Emoji → real icons (audit §H2): emoji can't be tinted
-  // (`Text('🌙', style: TextStyle(color: ...))` was a no-op — see the old
-  // shadow-only "selected" hack this replaced) and render differently per
-  // platform/OS version. Outlined for unselected, filled for selected —
-  // the standard Material way to show selection without relying on color
-  // in the (rare but real) case an icon renders in grayscale.
-  // Home/Qiyam/Muhasaba take that same outline→solid convention from
-  // flutter_islamic_icons: a mosque for the prayer-times dashboard and a
-  // crescent for night prayer say what the tab is, where Material's
-  // home/nightlight were generic. The package has no chart or gear glyph, so
-  // Statistics and Settings stay Material rather than stretch a religious
-  // icon over a utility screen.
+  // Every tab uses the SalahIcons 3D artwork, the same icon set as the rest of
+  // the app. Settings has no SalahIcons counterpart, so it uses the matching
+  // TamCon 3D gear. The selected tab is scaled up instead of swapping to a
+  // solid variant, because 3D artwork has no outline/solid pair.
   static List<_TabInfo> _getTabs(AppLocalizations l10n) => [
-    _TabInfo(
-      FlutterIslamicIcons.mosque,
-      FlutterIslamicIcons.solidMosque,
-      l10n.bottomNavHome,
-      0,
-    ),
-    _TabInfo(
-      FlutterIslamicIcons.crescentMoon,
-      FlutterIslamicIcons.solidCrescentMoon,
-      l10n.bottomNavQiyam,
-      1,
-    ),
-    _TabInfo(
-      FlutterIslamicIcons.prayer,
-      FlutterIslamicIcons.solidPrayer,
-      l10n.bottomNavMuhasaba,
-      2,
-    ),
-    _TabInfo(
-      Icons.bar_chart_outlined,
-      Icons.bar_chart_rounded,
-      l10n.bottomNavStatistics,
-      3,
-    ),
-    _TabInfo(
-      Icons.settings_outlined,
-      Icons.settings_rounded,
-      l10n.bottomNavSettings,
-      4,
-    ),
+    _TabInfo('assets/salah3d/mosque.png', l10n.bottomNavHome, 0),
+    _TabInfo('assets/salah3d/qiyam.png', l10n.bottomNavQiyam, 1),
+    _TabInfo('assets/salah3d/dua.png', l10n.bottomNavMuhasaba, 2),
+    _TabInfo('assets/salah3d/prayer-tracker.png', l10n.bottomNavStatistics, 3),
+    _TabInfo('assets/tamcon3d/settings.webp', l10n.bottomNavSettings, 4),
   ];
 
   @override
@@ -390,13 +357,7 @@ class _BottomNav extends StatelessWidget {
                                   children: [
                                     Transform.scale(
                                       scale: isActive ? 1.0 + 0.12 * t : 1.0,
-                                      child: Icon(
-                                        isActive
-                                            ? tab.activeIcon
-                                            : tab.icon,
-                                        size: 22,
-                                        color: foreground,
-                                      ),
+                                      child: IslamicGlyph(tab.glyph, size: 30),
                                     ),
                                     const SizedBox(height: AppSpacing.xxs),
                                     AnimatedDefaultTextStyle(
@@ -539,9 +500,9 @@ class _SplashScreenState extends State<_SplashScreen>
 //  DATA CLASSES
 // ─────────────────────────────────────────
 class _TabInfo {
-  final IconData icon;
-  final IconData activeIcon;
+  /// Asset path of the tab's 3D icon (see [IslamicGlyph]).
+  final String glyph;
   final String label;
   final int index;
-  const _TabInfo(this.icon, this.activeIcon, this.label, this.index);
+  const _TabInfo(this.glyph, this.label, this.index);
 }

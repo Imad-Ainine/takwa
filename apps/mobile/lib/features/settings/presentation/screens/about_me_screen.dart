@@ -357,6 +357,21 @@ class AboutMeScreen extends StatelessWidget {
               ),
             ],
           ),
+          // Opens the credits for the 3D icon artwork (SalahIcons, TamCon,
+          // Fluent Emoji). Label comes from Material's own localizations.
+          TextButton(
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: 'Takwa',
+            ),
+            child: Text(
+              MaterialLocalizations.of(context).viewLicensesButtonLabel,
+              style: context.typography.caption.copyWith(
+                fontSize: 11,
+                color: context.colors.gold,
+              ),
+            ),
+          ),
         ],
       ),
     );

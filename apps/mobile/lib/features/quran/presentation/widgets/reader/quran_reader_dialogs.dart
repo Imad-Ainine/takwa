@@ -143,7 +143,7 @@ class _GuideItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
+              EmojiText(
                 text,
                 style: const TextStyle(
                   fontFamily: 'NotoNaskhArabic',
@@ -156,7 +156,7 @@ class _GuideItem extends StatelessWidget {
                 ...subItems!.map(
                   (s) => Padding(
                     padding: const EdgeInsetsDirectional.only(top: 3, end: 8),
-                    child: Text(
+                    child: EmojiText(
                       s,
                       style: const TextStyle(
                         fontFamily: 'NotoNaskhArabic',

@@ -19,6 +19,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/ramadan/data/ramadan_duas_data.dart';
 import 'package:takwa/features/ramadan/providers/ramadan_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Ramadan-specific tracker: Suhoor/Iftar countdown, the day's curated dua,
 /// a Qiyam al-layl toggle, today's fasting status (logged from the existing
@@ -265,7 +266,7 @@ class _CountdownItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
+        EmojiText(
           label,
           textAlign: TextAlign.center,
           style: context.typography.bodyMedium.copyWith(
@@ -528,7 +529,7 @@ class _FastingChip extends ConsumerWidget {
             ),
           ),
           child: Center(
-            child: Text(
+            child: EmojiText(
               label,
               textAlign: TextAlign.center,
               style: context.typography.caption.copyWith(
