@@ -145,6 +145,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get advancedQuranTitle => 'القرآن المتقدم';
 
   @override
+  String get quranMemorizationTitle => 'حفظ القرآن';
+
+  @override
+  String get quranMemorizationSubtitle => 'الحفظ والتلاوة والتجويد ومراجعة الآيات';
+
+  @override
+  String get quranMemorizationHifzSubtitle => 'أهداف يومية وتقدم الحفظ';
+
+  @override
+  String get quranMemorizationAudioSubtitle => 'قارن تلاوتك بتلاوة القارئ';
+
+  @override
+  String get quranMemorizationTajweedSubtitle => 'أحكام مع أمثلة صوتية';
+
+  @override
+  String get quranMemorizationVerseSubtitle => 'احفظ آية واحدة في كل مرة';
+
+  @override
+  String get quranScreenMemorizationGridSubtitle => 'حفظ وتلاوة وتجويد';
+
+  @override
+  String get drawerNavQuranMemorization => 'حفظ القرآن';
+
+  @override
   String get askScholarAnswered => 'تمت الإجابة';
 
   @override
