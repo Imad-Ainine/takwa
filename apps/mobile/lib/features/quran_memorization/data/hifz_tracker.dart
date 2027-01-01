@@ -2,7 +2,6 @@
 //
 // Data structures for Quran memorization tracking.
 
-import 'package:flutter/foundation.dart';
 
 /// Represents a Hifz (memorization) session.
 class HifzSession {
@@ -73,8 +72,14 @@ class HifzGoal {
     
     final now = DateTime.now();
     if (now.isAfter(targetEndDate)) return targetPages;
-    
-    final daysRemaining = targetEndDate.difference(now).inDays;
+
+    final today = DateTime(now.year, now.month, now.day);
+    final endDay = DateTime(
+      targetEndDate!.year,
+      targetEndDate.month,
+      targetEndDate.day,
+    );
+    final daysRemaining = endDay.difference(today).inDays;
     if (daysRemaining <= 0) return targetPages;
     
     return (targetPages / daysRemaining).ceil();

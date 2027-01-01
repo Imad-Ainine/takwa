@@ -3,7 +3,6 @@
 // Service for interactive Tajweed learning with rules and examples.
 
 import 'package:flutter/foundation.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for managing Tajweed learning content.
 class TajweedLearningService {
@@ -11,7 +10,7 @@ class TajweedLearningService {
   static final Map<String, List<TajweedRule>> _rulesByCategory = {};
 
   /// Quiz questions.
-  static final List<TajweedQuizQuestion> _quizQuestions = [];
+  static List<TajweedQuizQuestion> _quizQuestions = [];
 
   /// Initialize the service.
   static void initialize() {
@@ -31,10 +30,10 @@ class TajweedLearningService {
         title: 'Articulation Points of Letters',
         description: 'Every letter has a specific point of exit from the vocal tract.',
         details: '''
-الثنايا: تلع garage الحروف من أعلى اللسان
-الطائف: تلع garage الحروف من منتصف اللسان
-الموالِق: تلع garage الحروف من غير اللسان (من الحلق أو الشفتين)
-القدم: تلع garage الحروف من أقدم اللسان
+الثنايا: تخرج الحروف من أقصى اللسان
+الوسط: تخرج الحروف من وسط اللسان
+أخرى: تخرج الحروف من غير اللسان (من الحلق أو الشفتين)
+الأمام: تخرج الحروف من مقدمة اللسان
         '''.trim(),
         examples: [
           TajweedExample(
@@ -344,8 +343,9 @@ class TajweedLearningService {
   /// Get a specific rule by ID.
   static TajweedRule? getRule(String id) {
     for (final rules in _rulesByCategory.values) {
-      final rule = rules.where((r) => r.id == id).firstOrNull;
-      if (rule != null) return rule;
+      for (final rule in rules) {
+        if (rule.id == id) return rule;
+      }
     }
     return null;
   }
@@ -364,7 +364,13 @@ class TajweedLearningService {
 
   /// Check quiz answer.
   static bool checkAnswer(String questionId, int selectedIndex) {
-    final question = _quizQuestions.where((q) => q.id == questionId).firstOrNull;
+    TajweedQuizQuestion? question;
+    for (final q in _quizQuestions) {
+      if (q.id == questionId) {
+        question = q;
+        break;
+      }
+    }
     if (question == null) return false;
     return question.correctIndex == selectedIndex;
   }

@@ -6157,4 +6157,175 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memorizationTip2 => 'Understand the meaning to help memorization';
   @override
   String get memorizationTip3 => 'Break long verses into smaller parts';
+
+  @override
+  String get adhanModeSilentLabel => 'Silent mode';
+
+  @override
+  String get adhanModeVibrateLabel => 'Vibrate only';
+
+  @override
+  String get adhkarRemindersTitle => 'Adhkar Reminders';
+
+  @override
+  String get audioFocusDescription => 'Pause other audio when the adhan or a reminder plays';
+
+  @override
+  String get audioFocusLabel => 'Audio Focus';
+
+  @override
+  String get commonMinutes => 'minutes';
+
+  @override
+  String get dailyDuaReminderSubtitle => 'Gentle reminders from the Prophetic duas';
+
+  @override
+  String get dailyDuaReminderTitle => 'Daily Duas';
+
+  @override
+  String get deleteGoal => 'Delete Goal';
+
+  @override
+  String get editGoal => 'Edit Goal';
+
+  @override
+  String get eveningAdhkarReminderSubtitle => 'Reminder at the set time or after Asr';
+
+  @override
+  String get eveningAdhkarReminderTitle => 'Evening Adhkar';
+
+  @override
+  String get fajrNotificationSubtitle => 'Reminder before Fajr prayer';
+
+  @override
+  String get fajrNotificationTitle => 'Fajr Prayer Notification';
+
+  @override
+  String get fastingRemindersTitle => 'Fasting reminders';
+
+  @override
+  String get fridayKahfReminderSubtitle => 'Read Surah Al-Kahf on Friday';
+
+  @override
+  String get fridayKahfReminderTitle => 'Friday Kahf Reminder';
+
+  @override
+  String get fridayRemindersTitle => 'Friday Reminders';
+
+  @override
+  String get fridaySalawatReminderSubtitle => 'Send blessings upon the Prophet ﷺ on Friday';
+
+  @override
+  String get fridaySalawatReminderTitle => 'Friday Salawat Reminder';
+
+  @override
+  String get goalAdded => 'Goal added successfully';
+
+  @override
+  String get iftarReminderSubtitle => 'Reminder at Maghrib time';
+
+  @override
+  String get iftarReminderTitle => 'Iftar Reminder';
+
+  @override
+  String get iqamaNotificationSubtitle => 'Reminder at iqama time';
+
+  @override
+  String get iqamaNotificationTitle => 'Iqama Notification';
+
+  @override
+  String get mondayFastingReminderSubtitle => 'Reminder on Sunday evening';
+
+  @override
+  String get mondayFastingReminderTitle => 'Monday Fasting Reminder';
+
+  @override
+  String get morningAdhkarReminderSubtitle => 'Reminder at the set time or after Fajr';
+
+  @override
+  String get morningAdhkarReminderTitle => 'Morning Adhkar';
+
+  @override
+  String get muhasabaReminderSubtitle => 'Daily reminder for self-accountability';
+
+  @override
+  String get muhasabaReminderTitle => 'Evening self-accountability';
+
+  @override
+  String get notificationDisabled => 'Notification disabled';
+
+  @override
+  String get notificationEnabled => 'Notification enabled';
+
+  @override
+  String get notificationStatusError => 'Failed to load notification status';
+
+  @override
+  String get notificationStatusTitle => 'Notification Status';
+
+  @override
+  String get otherRemindersTitle => 'Other Reminders';
+
+  @override
+  String get prayerRemindersTitle => 'Prayer Reminders';
+
+  @override
+  String get preAdhanNotificationSubtitle => 'Reminder before adhan time';
+
+  @override
+  String get preAdhanNotificationTitle => 'Pre-Adhan Notification';
+
+  @override
+  String get ramadanInfoSectionTitle => 'Ramadan Info';
+
+  @override
+  String get ramadanInfoSubtitle => 'Special features and reminders during Ramadan';
+
+  @override
+  String get ramadanInfoTitle => 'Ramadan Mode';
+
+  @override
+  String get ramadanModeDisabled => 'Ramadan mode disabled';
+
+  @override
+  String get ramadanModeEnabled => 'Ramadan mode enabled';
+
+  @override
+  String get ramadanNotificationSettingsTitle => 'Ramadan Notifications';
+
+  @override
+  String get ramadanNotificationsEnabledSubtitle => 'Enable Ramadan-related notifications';
+
+  @override
+  String get ramadanNotificationsEnabledTitle => 'Ramadan Notifications';
+
+  @override
+  String get ramadanNotificationsInfoSubtitle => 'Suhoor and iftar reminders follow your prayer times';
+
+  @override
+  String get ramadanNotificationsInfoTitle => 'Notification Times';
+
+  @override
+  String get ramadanNotificationsSectionTitle => 'Ramadan Notifications';
+
+  @override
+  String get settingsError => 'An error occurred while saving settings';
+
+  @override
+  String get settingsSaved => 'Settings saved';
+
+  @override
+  String get suhoorReminderSubtitle => 'Wake-up time for suhoor';
+
+  @override
+  String get suhoorReminderTitle => 'Suhoor Reminder';
+
+  @override
+  String get thursdayFastingReminderSubtitle => 'Reminder on Wednesday evening';
+
+  @override
+  String get thursdayFastingReminderTitle => 'Thursday Fasting Reminder';
+
+  @override
+  String get tips => 'Tips';
 }

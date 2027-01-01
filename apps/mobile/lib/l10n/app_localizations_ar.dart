@@ -5861,4 +5861,165 @@ class AppLocalizationsAr extends AppLocalizations {
   String get memorizationTip7 => 'راجع ما حفظته بانتظام';
   String get memorizationTip8 => 'كن متسقاً - احفظ قليلاً كل يوم';
 
+  @override
+  String get adhanModeSilentLabel => 'الوضع الصامت';
+
+  @override
+  String get adhanModeVibrateLabel => 'الاهتزاز فقط';
+
+  @override
+  String get adhkarRemindersTitle => 'تذكيرات الأذكار';
+
+  @override
+  String get audioFocusDescription => 'إيقاف الأصوات الأخرى مؤقتًا عند تشغيل الأذان أو التذكير';
+
+  @override
+  String get audioFocusLabel => 'تركيز الصوت';
+
+  @override
+  String get commonMinutes => 'دقيقة';
+
+  @override
+  String get dailyDuaReminderSubtitle => 'نفحات من الأدعية النبوية';
+
+  @override
+  String get dailyDuaReminderTitle => 'الأدعية اليومية';
+
+  @override
+  String get eveningAdhkarReminderSubtitle => 'تذكير في الوقت المحدد أو بعد العصر';
+
+  @override
+  String get eveningAdhkarReminderTitle => 'أذكار المساء';
+
+  @override
+  String get fajrNotificationSubtitle => 'تذكير قبل صلاة الفجر';
+
+  @override
+  String get fajrNotificationTitle => 'تنبيه صلاة الفجر';
+
+  @override
+  String get fastingRemindersTitle => 'تنبيهات الصيام';
+
+  @override
+  String get fridayKahfReminderSubtitle => 'قراءة سورة الكهف يوم الجمعة';
+
+  @override
+  String get fridayKahfReminderTitle => 'تذكير الكهف يوم الجمعة';
+
+  @override
+  String get fridayRemindersTitle => 'تذكيرات الجمعة';
+
+  @override
+  String get fridaySalawatReminderSubtitle => 'الصلاة على النبي ﷺ يوم الجمعة';
+
+  @override
+  String get fridaySalawatReminderTitle => 'تذكير الصلاة على النبي يوم الجمعة';
+
+  @override
+  String get iftarReminderSubtitle => 'تذكير عند وقت المغرب';
+
+  @override
+  String get iftarReminderTitle => 'تذكير الإفطار';
+
+  @override
+  String get iqamaNotificationSubtitle => 'تذكير عند وقت الإقامة';
+
+  @override
+  String get iqamaNotificationTitle => 'تنبيه الإقامة';
+
+  @override
+  String get mondayFastingReminderSubtitle => 'تذكير مساء الأحد';
+
+  @override
+  String get mondayFastingReminderTitle => 'تذكير بصيام الاثنين';
+
+  @override
+  String get morningAdhkarReminderSubtitle => 'تذكير في الوقت المحدد أو بعد الفجر';
+
+  @override
+  String get morningAdhkarReminderTitle => 'أذكار الصباح';
+
+  @override
+  String get muhasabaReminderSubtitle => 'تذكير يومي للمحاسبة';
+
+  @override
+  String get muhasabaReminderTitle => 'محاسبة مسائية';
+
+  @override
+  String get notificationDisabled => 'تم إيقاف الإشعارات';
+
+  @override
+  String get notificationEnabled => 'تم تفعيل الإشعارات';
+
+  @override
+  String get notificationStatusError => 'تعذّر تحميل حالة الإشعارات';
+
+  @override
+  String get notificationStatusTitle => 'حالة الإشعارات';
+
+  @override
+  String get otherRemindersTitle => 'تذكيرات أخرى';
+
+  @override
+  String get prayerRemindersTitle => 'تذكيرات الصلاة';
+
+  @override
+  String get preAdhanNotificationSubtitle => 'تذكير قبل وقت الأذان';
+
+  @override
+  String get preAdhanNotificationTitle => 'تنبيه قبل الأذان';
+
+  @override
+  String get ramadanInfoSectionTitle => 'معلومات رمضان';
+
+  @override
+  String get ramadanInfoSubtitle => 'ميزات وتذكيرات خاصة خلال رمضان';
+
+  @override
+  String get ramadanInfoTitle => 'وضع رمضان';
+
+  @override
+  String get ramadanModeDisabled => 'تم إيقاف وضع رمضان';
+
+  @override
+  String get ramadanModeEnabled => 'تم تفعيل وضع رمضان';
+
+  @override
+  String get ramadanNotificationSettingsTitle => 'إشعارات رمضان';
+
+  @override
+  String get ramadanNotificationsEnabledSubtitle => 'تفعيل إشعارات رمضان';
+
+  @override
+  String get ramadanNotificationsEnabledTitle => 'إشعارات رمضان';
+
+  @override
+  String get ramadanNotificationsInfoSubtitle => 'يُحدَّد تذكيرا السحور والإفطار من مواقيت صلاتك';
+
+  @override
+  String get ramadanNotificationsInfoTitle => 'أوقات الإشعارات';
+
+  @override
+  String get ramadanNotificationsSectionTitle => 'إشعارات رمضان';
+
+  @override
+  String get settingsError => 'حدث خطأ أثناء حفظ الإعدادات';
+
+  @override
+  String get settingsSaved => 'تم حفظ الإعدادات';
+
+  @override
+  String get suhoorReminderSubtitle => 'وقت الاستيقاظ للسحور';
+
+  @override
+  String get suhoorReminderTitle => 'تذكير السحور';
+
+  @override
+  String get thursdayFastingReminderSubtitle => 'تذكير مساء الأربعاء';
+
+  @override
+  String get thursdayFastingReminderTitle => 'تذكير بصيام الخميس';
+
+  @override
+  String get tips => 'نصائح';
 }

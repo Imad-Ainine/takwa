@@ -87,7 +87,7 @@ class _AdhanSoundSettingsScreenState
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.adhanSoundSectionTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           // Preview play/stop button
           IconButton(
@@ -138,13 +138,13 @@ class _AdhanSoundSettingsScreenState
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isSelected
-                    ? AppTheme.dark(context).colorScheme.primary.withOpacity(0.2)
+                    ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.2)
                     : Colors.transparent,
               ),
               child: IconButton(
                 icon: Icon(isSelected ? Icons.check_circle : Icons.check_circle_outline),
                 color: isSelected
-                    ? AppTheme.dark(context).colorScheme.primary
+                    ? Theme.of(context).colorScheme.primary
                     : Colors.grey,
                 iconSize: 24,
                 onPressed: () async {
@@ -164,7 +164,7 @@ class _AdhanSoundSettingsScreenState
             ),
             title: Text(_getSoundDisplayName(sound)),
             trailing: isSelected
-                ? Icon(Icons.check, color: AppTheme.dark(context).colorScheme.primary)
+                ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary)
                 : null,
             onTap: () async {
               await _stopPreview();
@@ -456,8 +456,8 @@ class _OptionTile extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: value
-              ? theme.colorScheme.primary.withOpacity(0.2)
-              : theme.colorScheme.surface.withOpacity(0.8),
+              ? theme.colorScheme.primary.withValues(alpha: 0.2)
+              : theme.colorScheme.surface.withValues(alpha: 0.8),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -496,7 +496,7 @@ class _TestSoundCard extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.colorScheme.primary.withOpacity(0.2),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
                   child: Icon(Icons.notifications, size: 20),
@@ -516,7 +516,7 @@ class _TestSoundCard extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.colorScheme.tertiary.withOpacity(0.2),
+                  color: theme.colorScheme.tertiary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
                   child: Icon(Icons.music_note, size: 20),

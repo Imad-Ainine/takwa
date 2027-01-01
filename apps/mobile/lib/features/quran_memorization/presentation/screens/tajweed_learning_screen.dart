@@ -38,7 +38,7 @@ class _TajweedLearningScreenState extends State<TajweedLearningScreen> {
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.tajweedLearningTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           IconButton(
             icon: const Icon(Icons.quiz),
@@ -92,7 +92,7 @@ class _TajweedLearningScreenState extends State<TajweedLearningScreen> {
         // Category description
         if (TajweedLearningService.categoryDescriptions[_selectedCategory] != null)
           _CategoryDescription(
-            title: _selectedCategory,
+            title: _selectedCategory!,
             description: TajweedLearningService.categoryDescriptions[_selectedCategory]!,
           ),
         const SizedBox(height: 16),
@@ -223,7 +223,7 @@ class _CategoryDescription extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.3),
+      color: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -276,7 +276,7 @@ class _TajweedRuleCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: rule.isImportant
-                      ? theme.colorScheme.primary.withOpacity(0.2)
+                      ? theme.colorScheme.primary.withValues(alpha: 0.2)
                       : theme.colorScheme.surfaceContainerHighest,
                 ),
                 child: rule.isImportant
@@ -299,7 +299,7 @@ class _TajweedRuleCard extends StatelessWidget {
                     Text(
                       rule.description,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withOpacity(0.7),
+                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -420,7 +420,7 @@ class _RuleDetailSheet extends StatelessWidget {
                               height: 40,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: theme.colorScheme.primary.withOpacity(0.2),
+                                color: theme.colorScheme.primary.withValues(alpha: 0.2),
                               ),
                               child: Center(
                                 child: Text(
@@ -439,7 +439,7 @@ class _RuleDetailSheet extends StatelessWidget {
                           ),
                         )),
                   ],
-                ),
+                ],
               ),
             ),
           ),
@@ -509,17 +509,18 @@ class _QuizSheetState extends State<_QuizSheet> {
                 const SizedBox(height: 16),
 
                 // Options
-                ...question.options.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final option = entry.value;
-                  final isSelected = _selectedOption == index;
+                RadioGroup<int>(
+                  groupValue: _selectedOption,
+                  onChanged: (v) => setState(() => _selectedOption = v),
+                  child: Column(
+                    children: [
+                      ...question.options.asMap().entries.map((entry) {
+                        final index = entry.key;
+                        final option = entry.value;
+                        final isSelected = _selectedOption == index;
 
-                  return ListTile(
-                    leading: Radio<int>(
-                      value: index,
-                      groupValue: _selectedOption,
-                      onChanged: (v) => setState(() => _selectedOption = v),
-                    ),
+                        return ListTile(
+                          leading: Radio<int>(value: index),
                     title: Text(option),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -528,9 +529,12 @@ class _QuizSheetState extends State<_QuizSheet> {
                             ? Theme.of(context).colorScheme.primary
                             : Colors.grey,
                       ),
-                    ),
-                  );
-                }),
+                          ),
+                        );
+                      }),
+                    ],
+                  ),
+                ),
 
                 const SizedBox(height: 16),
 

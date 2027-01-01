@@ -40,7 +40,7 @@ class _SmartNotificationsSettingsScreenState
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.smartNotificationsTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: prefsAsync.when(
         loading: () => const TakwaLoadingIndicator(),
@@ -243,7 +243,7 @@ class _SmartNotificationsSettingsScreenState
       initialTime: prefs.digestTime,
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: AppTheme.dark(context).colorScheme,
+          colorScheme: Theme.of(context).colorScheme,
         ),
         child: child!,
       ),
@@ -407,7 +407,7 @@ class _TimeSettingTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -415,7 +415,7 @@ class _TimeSettingTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
+            color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: InkWell(
         onTap: onTap,
@@ -461,7 +461,7 @@ class _SwitchSettingTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -469,7 +469,7 @@ class _SwitchSettingTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
+            color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       value: value,
       onChanged: onChanged,
@@ -501,7 +501,7 @@ class _DropdownSettingTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Icon(Icons.percent, size: 20, color: colorScheme.primary),
@@ -509,7 +509,7 @@ class _DropdownSettingTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
+            color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: DropdownButton<int>(
         value: value,
@@ -549,7 +549,7 @@ class _InfoTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.tertiary.withOpacity(0.2),
+          color: colorScheme.tertiary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -559,7 +559,7 @@ class _InfoTile extends StatelessWidget {
       subtitle: Text(
         subtitle,
         style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurface.withOpacity(0.7),
+          color: colorScheme.onSurface.withValues(alpha: 0.7),
         ),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
@@ -588,7 +588,7 @@ class _SummaryListTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -600,8 +600,8 @@ class _SummaryListTile extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: status == 'Enabled'
-              ? colorScheme.primary.withOpacity(0.2)
-              : colorScheme.surface.withOpacity(0.8),
+              ? colorScheme.primary.withValues(alpha: 0.2)
+              : colorScheme.surface.withValues(alpha: 0.8),
         ),
         child: Text(
           status,

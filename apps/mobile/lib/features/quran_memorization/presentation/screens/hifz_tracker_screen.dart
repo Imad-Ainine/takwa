@@ -8,7 +8,6 @@ import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/quran_memorization/data/hifz_tracker.dart';
 import 'package:takwa/features/quran_memorization/services/hifz_tracker_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
-import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 
 /// Main screen for Hifz (memorization) tracking.
 class HifzTrackerScreen extends ConsumerStatefulWidget {
@@ -34,7 +33,7 @@ class _HifzTrackerScreenState extends ConsumerState<HifzTrackerScreen> {
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.hifzTrackerTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -110,8 +109,9 @@ class _HifzTrackerScreenState extends ConsumerState<HifzTrackerScreen> {
             endPage: endPage,
             type: type,
           );
+          final messenger = ScaffoldMessenger.of(context);
           Navigator.pop(context);
-          ScaffoldMessenger.of(context).showSnackBar(
+          messenger.showSnackBar(
             SnackBar(content: Text(l10n.sectionAdded)),
           );
         },
@@ -148,8 +148,9 @@ class _HifzTrackerScreenState extends ConsumerState<HifzTrackerScreen> {
             dailyTarget: daily,
             dailyTargetPages: dailyPages,
           );
+          final messenger = ScaffoldMessenger.of(context);
           Navigator.pop(context);
-          ScaffoldMessenger.of(context).showSnackBar(
+          messenger.showSnackBar(
             SnackBar(content: Text(l10n.goalAdded)),
           );
         },
@@ -315,7 +316,7 @@ class _SectionsList extends StatelessWidget {
       children: sections.map((section) {
         return ListTile(
           leading: CircleAvatar(
-            backgroundColor: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+            backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
             child: Text('${section.progress.memorizedPages}/${section.progress.totalPages}'),
           ),
           title: Text(section.name),
@@ -445,8 +446,6 @@ class _SectionDetailSheetState extends State<_SectionDetailSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
     return Container(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -525,6 +524,15 @@ class _AddSectionFormState extends State<_AddSectionForm> {
   final _startPageController = TextEditingController();
   final _endPageController = TextEditingController();
   String _type = 'surah';
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _surahController.dispose();
+    _startPageController.dispose();
+    _endPageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -632,6 +640,13 @@ class _AddGoalFormState extends State<_AddGoalForm> {
   int? _dailyPages;
 
   @override
+  void dispose() {
+    _nameController.dispose();
+    _pagesController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
@@ -668,6 +683,7 @@ class _AddGoalFormState extends State<_AddGoalForm> {
                     firstDate: DateTime(2020),
                     lastDate: DateTime(2030),
                   );
+                  if (!mounted) return;
                   if (date != null) {
                     setState(() => _startDate = date);
                   }
@@ -797,7 +813,7 @@ class _GoalDetailSheet extends StatelessWidget {
                   onPressed: onDelete,
                   child: Text(
                     l10n.deleteGoal,
-                    style: TextStyle(color: Colors.red),
+                    style: const TextStyle(color: Colors.red),
                   ),
                 ),
               ],

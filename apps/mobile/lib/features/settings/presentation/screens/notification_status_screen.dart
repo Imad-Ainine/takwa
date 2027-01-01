@@ -37,7 +37,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.notificationStatusTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: prefsAsync.when(
         loading: () => const TakwaLoadingIndicator(),
@@ -366,8 +366,8 @@ class _NotificationStatusTile extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: enabled
-              ? colorScheme.primary.withOpacity(0.2)
-              : colorScheme.surface.withOpacity(0.2),
+              ? colorScheme.primary.withValues(alpha: 0.2)
+              : colorScheme.surface.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -376,13 +376,13 @@ class _NotificationStatusTile extends StatelessWidget {
       title: Text(
         title,
         style: theme.textTheme.bodyLarge?.copyWith(
-          color: enabled ? colorScheme.onSurface : colorScheme.onSurface.withOpacity(0.6),
+          color: enabled ? colorScheme.onSurface : colorScheme.onSurface.withValues(alpha: 0.6),
         ),
       ),
       subtitle: Text(
         subtitle,
         style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurface.withOpacity(0.7),
+          color: colorScheme.onSurface.withValues(alpha: 0.7),
         ),
       ),
       trailing: Row(
@@ -393,7 +393,7 @@ class _NotificationStatusTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: colorScheme.surface.withOpacity(0.9),
+                color: colorScheme.surface.withValues(alpha: 0.9),
               ),
               child: Text(
                 '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',

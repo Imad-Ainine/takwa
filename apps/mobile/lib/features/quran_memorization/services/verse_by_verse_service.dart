@@ -5,7 +5,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for helping users memorize Quran verse by verse.
 class VerseByVerseService {
@@ -89,8 +88,8 @@ class VerseByVerseService {
       // Stop after the verse plays
       final duration = await player.getDuration();
       if (duration != null) {
-        player.setAudioPosition(Duration.zero);
-        player.play();
+        await player.seek(Duration.zero);
+        await player.play();
         // In production, would track playback position
       }
 
@@ -240,7 +239,8 @@ class VerseByVerseService {
 
   /// Get recommended surahs for current level.
   static List<String> getRecommendedSurahs(String levelId) {
-    final level = levels.where((l) => l.id == levelId).firstOrNull;
+    final matching = levels.where((l) => l.id == levelId);
+    final level = matching.isEmpty ? null : matching.first;
     if (level == null) return [];
 
     if (level.recommendedSurahs.contains('All')) {
@@ -360,6 +360,36 @@ class MemorizationState {
     this.reviewList,
     this.notes,
   });
+
+  MemorizationState copyWith({
+    String? id,
+    String? surahName,
+    int? surahNumber,
+    int? currentVerse,
+    int? endVerse,
+    String? qariName,
+    MemorizationStatus? status,
+    DateTime? startedAt,
+    DateTime? completedAt,
+    List<VerseMemorizationSessionItem>? sessions,
+    List<int>? reviewList,
+    String? notes,
+  }) {
+    return MemorizationState(
+      id: id ?? this.id,
+      surahName: surahName ?? this.surahName,
+      surahNumber: surahNumber ?? this.surahNumber,
+      currentVerse: currentVerse ?? this.currentVerse,
+      endVerse: endVerse ?? this.endVerse,
+      qariName: qariName ?? this.qariName,
+      status: status ?? this.status,
+      startedAt: startedAt ?? this.startedAt,
+      completedAt: completedAt ?? this.completedAt,
+      sessions: sessions ?? this.sessions,
+      reviewList: reviewList ?? this.reviewList,
+      notes: notes ?? this.notes,
+    );
+  }
 }
 
 /// Status of memorization.

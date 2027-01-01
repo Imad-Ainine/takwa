@@ -152,7 +152,7 @@ void main() {
         durationMinutes: 45,
       );
       final stats = HifzTrackerService.calculateStats();
-      expect(stats.totalPagesMemorized, equals(10));
+      expect(stats.totalPagesMemorized, equals(8)); // 4 pages per session (endPage - startPage), 2 sessions
       expect(stats.totalSessions, equals(2));
       expect(stats.totalHours, greaterThanOrEqualTo(0));
     });

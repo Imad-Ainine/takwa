@@ -43,7 +43,7 @@ class _AdvancedSoundSettingsScreenState
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.advancedSoundSettingsTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),

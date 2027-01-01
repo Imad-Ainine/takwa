@@ -27,7 +27,7 @@ void main() {
     test('Get rules by category returns rules', () {
       final makharijRules = TajweedLearningService.getRulesByCategory('makharij');
       expect(makharijRules, isNotEmpty);
-      expect(makharijRules.first.title, isNotEmpty);
+      expect(makharijRules!.first.title, isNotEmpty);
     });
 
     test('Get rule by ID returns correct rule', () {

@@ -2,6 +2,8 @@
 //
 // Screen for recording recitation and comparing with Qari audio.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/quran_memorization/services/audio_comparison_service.dart';
@@ -22,11 +24,12 @@ class _AudioComparisonScreenState extends State<AudioComparisonScreen> {
   @override
   void initState() {
     super.initState();
-    _initialize();
+    unawaited(_initialize());
   }
 
   Future<void> _initialize() async {
     await AudioComparisonService.initialize();
+    if (!mounted) return;
     setState(() => _isInitialized = true);
   }
 
@@ -38,7 +41,7 @@ class _AudioComparisonScreenState extends State<AudioComparisonScreen> {
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.audioComparisonTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: _isInitialized
           ? _buildContent(context, l10n)
@@ -75,6 +78,7 @@ class _AudioComparisonScreenState extends State<AudioComparisonScreen> {
           isRecording: AudioComparisonService.isRecording,
           onStart: () async {
             final path = await AudioComparisonService.startRecording();
+            if (!context.mounted) return;
             if (path != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(l10n.recordingStarted)),
@@ -83,6 +87,7 @@ class _AudioComparisonScreenState extends State<AudioComparisonScreen> {
           },
           onStop: () async {
             final path = await AudioComparisonService.stopRecording();
+            if (!context.mounted) return;
             if (path != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(l10n.recordingSaved)),
@@ -91,6 +96,7 @@ class _AudioComparisonScreenState extends State<AudioComparisonScreen> {
           },
           onCancel: () async {
             await AudioComparisonService.cancelRecording();
+            if (!context.mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(l10n.recordingCancelled)),
             );
@@ -109,8 +115,8 @@ class _AudioComparisonScreenState extends State<AudioComparisonScreen> {
             // Play recording
           },
           onStopAll: () {
-            AudioComparisonService.stopQariAudio();
-            AudioComparisonService.stopRecordingPlayback();
+            unawaited(AudioComparisonService.stopQariAudio());
+            unawaited(AudioComparisonService.stopRecordingPlayback());
           },
         ),
         const Divider(height: 32),
@@ -231,7 +237,7 @@ class _RecordButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       color: isRecording
-          ? Theme.of(context).colorScheme.error.withOpacity(0.2)
+          ? Theme.of(context).colorScheme.error.withValues(alpha: 0.2)
           : Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -268,7 +274,6 @@ class _RecordButton extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
           ],
         ),
       ),

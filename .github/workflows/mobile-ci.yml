@@ -15,6 +15,9 @@ on:
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     defaults:
       run:
         working-directory: apps/mobile
@@ -63,10 +66,35 @@ jobs:
           SUPABASE_WEB_CLIENT_ID=placeholder-web-client-id
           EOF
 
+      # TEMP diagnostic: mirrors the analyze output into a PR comment so it
+      # can be read via the GitHub API (raw job logs are not reachable from
+      # every environment). Removed once CI is green again.
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        id: analyze
+        run: |
+          flutter analyze --fatal-infos 2>&1 | tee analyze.log; code=${PIPESTATUS[0]}; echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Post analyze output to PR
+        if: github.event_name == 'pull_request' && steps.analyze.outputs.exit_code != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = fs.readFileSync('analyze.log', 'utf8');
+            if (log.length > 60000) log = log.slice(-60000);
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '### Flutter analyze output (commit ' + context.sha + ')\n\n```\n' + log + '\n```',
+            });
+
+      - name: Fail if analyze failed
+        if: steps.analyze.outputs.exit_code != '0'
+        run: exit 1
 
       - name: Run tests
+        if: steps.analyze.outputs.exit_code == '0'
         # --reporter expanded prints one line per test unconditionally.
         # The default "compact" reporter redraws its progress line with
         # carriage returns, which is fine in an interactive terminal but

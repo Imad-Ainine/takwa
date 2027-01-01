@@ -4,7 +4,6 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:takwa/features/quran_memorization/data/hifz_tracker.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for managing Quran memorization (Hifz) tracking.
 class HifzTrackerService {
@@ -108,13 +107,13 @@ class HifzTrackerService {
     final section = _sections[sectionId];
     if (section == null) return;
 
-    final newProgress = section.progress.copyWith(
+    var newProgress = section.progress.copyWith(
       memorizedPages: memorizedPages,
       lastReviewed: DateTime.now(),
     );
 
     if (memorizedPages >= section.progress.totalPages && !section.progress.isComplete) {
-      newProgress.completedDate = DateTime.now();
+      newProgress = newProgress.copyWith(completedDate: DateTime.now());
     }
 
     _sections[sectionId] = section.copyWith(progress: newProgress);

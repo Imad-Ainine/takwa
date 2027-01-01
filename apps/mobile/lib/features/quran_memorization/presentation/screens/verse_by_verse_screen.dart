@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/quran_memorization/services/verse_by_verse_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
-import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 
 /// Screen for verse-by-verse Quran memorization.
 class VerseByVerseScreen extends StatefulWidget {
@@ -30,7 +29,7 @@ class _VerseByVerseScreenState extends State<VerseByVerseScreen> {
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.verseByVerseTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           // Level selector
           PopupMenuButton<int>(
@@ -67,6 +66,7 @@ class _VerseByVerseScreenState extends State<VerseByVerseScreen> {
           surahs: VerseByVerseService.getRecommendedSurahs(
             VerseByVerseService.levels[_level].id,
           ),
+          selectedSurah: _currentSurah,
           onSurahSelected: (surah) {
             setState(() => _currentSurah = surah);
           },
@@ -251,10 +251,12 @@ class _SectionTitle extends StatelessWidget {
 
 class _SurahSelection extends StatelessWidget {
   final List<String> surahs;
+  final String? selectedSurah;
   final ValueChanged<String> onSurahSelected;
 
   const _SurahSelection({
     required this.surahs,
+    required this.selectedSurah,
     required this.onSurahSelected,
   });
 
@@ -268,7 +270,7 @@ class _SurahSelection extends StatelessWidget {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final surah = surahs[index];
-          final isSelected = surah == _currentSurah;
+          final isSelected = surah == selectedSurah;
 
           return ListTile(
             leading: isSelected
