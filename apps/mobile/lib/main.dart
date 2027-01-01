@@ -72,6 +72,12 @@ void notificationTapBackground(NotificationResponse response) {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   AppLogger.init();
+  LicenseRegistry.addLicense(() async* {
+    yield const LicenseEntryWithLineBreaks(
+      ['SalahIcons 3D'],
+      'Icons by SalahIcons.com \u2014 CC BY 4.0. https://salahicons.com/3d',
+    );
+  });
 
   try {
     await dotenv.load(fileName: ".env");

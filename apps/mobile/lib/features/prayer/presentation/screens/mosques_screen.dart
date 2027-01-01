@@ -19,6 +19,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class MosquesScreen extends ConsumerStatefulWidget {
   const MosquesScreen({super.key});
@@ -199,8 +200,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                                 Routes.mosqueCommunity,
                               ),
                               tooltip: l10n.mosqueCommunityTitle,
-                              icon: Icon(
-                                Icons.mosque_rounded,
+                              icon: Salah3DIcon('mosque',
                                 color: headerFg,
                               ),
                             ),

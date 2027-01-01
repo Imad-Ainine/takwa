@@ -9,6 +9,7 @@ import '../../data/quran_models.dart';
 import '../../providers/quran_providers.dart';
 import '../../utils/quran_helpers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 // Styles are managed via AdaptiveStyle for consistent theming (including Ramadan mode).
 
@@ -431,8 +432,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      Icons.auto_stories_rounded,
+                    Salah3DIcon('mushaf',
                       color: style.gold,
                       size: 18,
                     ),

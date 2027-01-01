@@ -7,6 +7,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/mosque_models.dart';
 import '../../services/mosque_community_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Community events calendar: every upcoming event across the featured
 /// mosques, filterable by type (lecture, iftaar, class, youth…).
@@ -234,8 +235,7 @@ class _CommunityEventsScreenState extends State<CommunityEventsScreen> {
                                               ),
                                               Row(
                                                 children: [
-                                                  Icon(
-                                                    Icons.mosque_rounded,
+                                                  Salah3DIcon('mosque',
                                                     size: 16,
                                                     color: context
                                                         .colors

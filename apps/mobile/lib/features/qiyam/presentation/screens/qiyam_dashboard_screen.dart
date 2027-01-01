@@ -14,6 +14,7 @@ import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/widgets/takwa_tappable.dart';
 import '../widgets/qiyam_onboarding_overlay.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QiyamDashboardScreen extends ConsumerStatefulWidget {
   const QiyamDashboardScreen({super.key});
@@ -178,7 +179,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
           IconButton(
             onPressed: () =>
                 Navigator.pushNamed(context, Routes.qiyamCalculator),
-            icon: Icon(Icons.calculate_outlined, color: context.colors.gold),
+            icon: Salah3DIcon('arabic-numerals', color: context.colors.gold),
           ),
         ],
       ),
