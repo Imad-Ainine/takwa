@@ -3132,9 +3132,8 @@
   "bootAutostartRearmedToast": "Background auto-start re-armed",
   "@bootAutostartRearmedToast": {
     "description": "SnackBar shown after the user taps the auto-start row to re-arm the background service"
-  }
+  },
 
-  // Quran Memorization Features
   "hifzTrackerTitle": "Hifz Tracker",
   "myMemorizationProgress": "My Memorization Progress",
   "myGoals": "My Goals",
@@ -3162,7 +3161,6 @@
   "startDate": "Start Date",
   "targetDate": "Target Date",
 
-  // Audio Comparison
   "audioComparisonTitle": "Audio Comparison",
   "selectQari": "Select Qari",
   "selectSurah": "Select Surah",
@@ -3175,7 +3173,6 @@
   "playYourRecording": "Play Your Recording",
   "stopAll": "Stop All",
 
-  // Tajweed Learning
   "tajweedLearningTitle": "Tajweed Learning",
   "takeQuiz": "Take Quiz",
   "categoryDescription": "Learn {category}",
@@ -3187,7 +3184,6 @@
   "markImportant": "Mark Important",
   "markNotImportant": "Mark Not Important",
 
-  // Verse by Verse
   "verseByVerseTitle": "Verse by Verse Memorization",
   "selectLevel": "Select Level",
   "beginnerLevel": "Beginner",
@@ -3204,7 +3200,6 @@
   "pause": "Pause",
   "resume": "Resume",
 
-  // Memorization Tips Text
   "memorizationTip1": "Listen to the verse multiple times before memorizing",
   "memorizationTip2": "Understand the meaning to help memorization",
   "memorizationTip3": "Break long verses into smaller parts",
