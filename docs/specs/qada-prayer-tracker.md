@@ -47,7 +47,13 @@ typically call a "missed prayers counter." This is a distinct, unimplemented fea
 
 ## Data model
 
-New local-only Drift table `QadaCounters`: `prayerName` (primary key, one of the five
-prayer names), `owedCount`, `completedCount`, `updatedAt`. No Supabase sync in v1 — kept
-local like most personal-utility state in this app; add a sync path later only if users
-ask for cross-device continuity here specifically.
+Drift table `QadaCounters`: `prayerName` (primary key, one of the five
+prayer names), `owedCount`, `completedCount`, `updatedAt`.
+
+**Sync (added 2027-01-01):** shipped local-only in v1; the deferred sync path now exists.
+The tracker screen pushes a prayer's row after every mutation
+(`SyncManager.syncQadaCounter`, retry-queued in `SyncOutbox` on failure), and
+`fullSync()` pulls the remote `qada_counters` table (migration
+`20261002120000_add_qada_counters.sql`) and merges per prayer by last-write-wins on the
+row's own `updated_at` — counters are absolute values, so no delta reconciliation is
+needed. Tests: `apps/mobile/test/core/supabase/qada_sync_test.dart`.

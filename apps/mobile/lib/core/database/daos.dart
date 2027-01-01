@@ -2209,6 +2209,40 @@ class QadaDao extends DatabaseAccessor<AppDatabase> with _$QadaDaoMixin {
     return select(qadaCounters).watch();
   }
 
+  /// The row for one prayer, or null if it has never been configured.
+  Future<QadaCounter?> getByPrayer(String prayerName) {
+    return (select(qadaCounters)
+          ..where((t) => t.prayerName.equals(prayerName)))
+        .getSingleOrNull();
+  }
+
+  /// Applies a remote `qada_counters` row (snake_case map from Supabase).
+  ///
+  /// `SyncManager._syncQadaCounters` compares `updated_at` first
+  /// (last-write-wins) and only calls this for rows that win; the local
+  /// row is stamped with the *remote* timestamp, mirroring
+  /// `DailyRecordDao.upsertFromRemote`, so the next comparison reflects
+  /// when the data actually last changed, not when it was pulled.
+  Future<void> applyRemote(Map<String, dynamic> row) async {
+    final prayerName = row['prayer_name'] as String?;
+    if (prayerName == null || !prayerNames.contains(prayerName)) return;
+
+    int asInt(dynamic v) =>
+        v is num ? v.toInt() : int.tryParse(v?.toString() ?? '') ?? 0;
+
+    await into(qadaCounters).insertOnConflictUpdate(
+      QadaCountersCompanion(
+        prayerName: Value(prayerName),
+        owedCount: Value(asInt(row['owed_count'])),
+        completedCount: Value(asInt(row['completed_count'])),
+        updatedAt: Value(
+          DateTime.tryParse(row['updated_at']?.toString() ?? '') ??
+              DateTime.now(),
+        ),
+      ),
+    );
+  }
+
   Future<void> setOwed(String prayerName, int owed) {
     return into(qadaCounters).insertOnConflictUpdate(
       QadaCountersCompanion(

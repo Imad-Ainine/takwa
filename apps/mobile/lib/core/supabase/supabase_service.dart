@@ -35,6 +35,10 @@ abstract class SupabaseService {
   // ─────────────── DATA ───────────────
   Future<void> upsertDailyRecord(Map<String, dynamic> record);
 
+  Future<void> upsertQadaCounter(Map<String, dynamic> counter);
+
+  Future<List<Map<String, dynamic>>> getQadaCounters();
+
   Future<List<Map<String, dynamic>>> getRecordsRange({
     required DateTime from,
     required DateTime to,
@@ -591,6 +595,34 @@ class SupabaseClientService implements SupabaseService {
         'updated_at': DateTime.now().toIso8601String(),
       }, onConflict: 'user_id,date'),
     );
+  }
+
+  @override
+  Future<void> upsertQadaCounter(Map<String, dynamic> counter) async {
+    final uid = _requireUid;
+
+    // NOTE: unlike upsertDailyRecord, `updated_at` is NOT stamped here —
+    // the caller passes the local row's own mutation timestamp so the
+    // cross-device last-write-wins merge in SyncManager compares mutation
+    // times, not push (or retry) times.
+    await _safeRequest(
+      () => _db.from('qada_counters').upsert(
+        {...counter, 'user_id': uid},
+        onConflict: 'user_id,prayer_name',
+      ),
+    );
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getQadaCounters() async {
+    final uid = _uid;
+    if (uid == null) return [];
+
+    final data = await _db
+        .from('qada_counters')
+        .select()
+        .eq('user_id', uid);
+    return List<Map<String, dynamic>>.from(data);
   }
 
   @override

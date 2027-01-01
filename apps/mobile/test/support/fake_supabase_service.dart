@@ -44,6 +44,15 @@ class FakeSupabaseService implements SupabaseService {
   /// exactly the moment the outbox entry must NOT be cleared.
   bool signedOutDuringPush = false;
 
+  /// Remote `qada_counters` rows keyed by prayer_name, mirroring how
+  /// [dailyRecordsByDate] stores daily records. Tests seed this directly
+  /// to simulate another device's counters.
+  final Map<String, Map<String, dynamic>> qadaCountersByPrayer = {};
+
+  /// When true, `upsertQadaCounter` throws (simulated failing backend) so
+  /// the SyncOutbox pending/retry path can be exercised.
+  bool failQadaPushes = false;
+
   void _maybeFailQuranPush() {
     if (failQuranPushes) throw Exception('fake offline');
   }
@@ -85,6 +94,22 @@ class FakeSupabaseService implements SupabaseService {
     if (signedOutDuringPush) throw const NotAuthenticatedException();
     callLog.add('upsertDailyRecord:${record['date']}');
     dailyRecordsByDate[record['date'] as String] = Map.of(record);
+  }
+
+  @override
+  Future<void> upsertQadaCounter(Map<String, dynamic> counter) async {
+    if (failQadaPushes) {
+      throw Exception('fake qada push failure');
+    }
+    callLog.add('upsertQadaCounter:${counter['prayer_name']}');
+    qadaCountersByPrayer[counter['prayer_name'] as String] = Map.of(counter);
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getQadaCounters() async {
+    return qadaCountersByPrayer.values
+        .map((row) => Map<String, dynamic>.of(row))
+        .toList();
   }
 
   @override

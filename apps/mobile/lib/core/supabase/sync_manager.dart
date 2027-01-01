@@ -112,6 +112,7 @@ class SyncManager {
         await _runStep('userAdhkar', _syncUserAdhkar, stepErrors);
         await _runStep('userDuas', _syncUserDuas, stepErrors);
         await _runStep('quran', _syncQuran, stepErrors);
+        await _runStep('qadaCounters', _syncQadaCounters, stepErrors);
       } finally {
         _ref.read(isSyncingProvider.notifier).state = false;
         _ref.read(lastSyncErrorProvider.notifier).state = stepErrors.isEmpty
@@ -152,7 +153,7 @@ class SyncManager {
   /// where account A signed out with unsynced rows and B then signed in, A's
   /// checklist rows would be pushed into B's Supabase rows. `_syncQuran` has
   /// always guarded its own tables with the same data-owner marker; this
-  /// covers the four it doesn't.
+  /// covers the rest.
   ///
   /// Only the queued pushes are dropped, never the local rows — the previous
   /// account's data stays on the device exactly as it was, and anything
@@ -171,6 +172,7 @@ class SyncManager {
       'prohibitions_log',
       'custom_ibadah_log',
       'achievements',
+      'qada_counters',
     ]) {
       await outbox.clearPendingTable(table);
     }
@@ -228,6 +230,52 @@ class SyncManager {
         await dao.upsertFromRemote(record);
       }
     });
+  }
+
+  /// Qada' counters step: retry pending pushes, then pull + merge.
+  ///
+  /// Counters are absolute values, so the merge is last-write-wins per
+  /// prayer on the row's own `updated_at` (carried unchanged through
+  /// pushes — see `SupabaseService.upsertQadaCounter`). A local row with
+  /// a newer timestamp (or no remote counterpart — e.g. created while
+  /// signed out) is pushed up; a newer remote row overwrites locally.
+  Future<void> _syncQadaCounters() async {
+    final dao = _ref.read(qadaDaoProvider);
+    final outbox = _ref.read(syncOutboxDaoProvider);
+
+    // 0. Retry any previously-failed pushes first.
+    final pendingPrayers = await outbox.getPendingKeys('qada_counters');
+    for (final prayerName in pendingPrayers) {
+      await syncQadaCounter(prayerName);
+    }
+
+    // 1. Pull and merge per prayer.
+    final remoteRows = await _service.getQadaCounters();
+    final seenRemote = <String>{};
+    for (final row in remoteRows) {
+      final prayerName = row['prayer_name'] as String?;
+      if (prayerName == null) continue;
+      seenRemote.add(prayerName);
+
+      final local = await dao.getByPrayer(prayerName);
+      final remoteAt = DateTime.tryParse(row['updated_at']?.toString() ?? '');
+      if (local == null ||
+          (remoteAt != null && remoteAt.isAfter(local.updatedAt))) {
+        await dao.applyRemote(row);
+      } else if (remoteAt == null ||
+          local.updatedAt.isAfter(remoteAt)) {
+        await syncQadaCounter(prayerName);
+      }
+    }
+
+    // 2. Push local rows the pull has no counterpart for (created while
+    // signed out / offline before this step existed).
+    final localRows = await dao.watchAll().first;
+    for (final local in localRows) {
+      if (!seenRemote.contains(local.prayerName)) {
+        await syncQadaCounter(local.prayerName);
+      }
+    }
   }
 
   Future<void> _syncProhibitions() async {
@@ -448,6 +496,37 @@ class SyncManager {
       await _ref
           .read(syncOutboxDaoProvider)
           .markPending('daily_records', _dateKey(record.date), e.toString());
+    }
+  }
+
+  /// Push one prayer's local Qada counter (call after a local mutation).
+  ///
+  /// The row's own `updatedAt` travels with the payload so cross-device
+  /// last-write-wins compares mutation times. Failures land in the
+  /// SyncOutbox under the prayer name and are retried by
+  /// `_syncQadaCounters` on the next `fullSync()`.
+  Future<void> syncQadaCounter(String prayerName) async {
+    final isOnline = await _hasConnection;
+    final isAuth = _ref.read(currentUserProvider) != null;
+    if (!isOnline || !isAuth) return;
+
+    try {
+      final row = await _ref.read(qadaDaoProvider).getByPrayer(prayerName);
+      if (row == null) return;
+      await _service.upsertQadaCounter({
+        'prayer_name': row.prayerName,
+        'owed_count': row.owedCount,
+        'completed_count': row.completedCount,
+        'updated_at': row.updatedAt.toIso8601String(),
+      });
+      await _ref
+          .read(syncOutboxDaoProvider)
+          .clearPending('qada_counters', prayerName);
+    } catch (e) {
+      developer.log('syncQadaCounter exception: $e', name: 'SyncManager');
+      await _ref
+          .read(syncOutboxDaoProvider)
+          .markPending('qada_counters', prayerName, e.toString());
     }
   }
 
