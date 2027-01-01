@@ -2083,9 +2083,6 @@ class NotificationsManager {
       fridayKahfTime: prefs.fridayKahfReminderTime,
       fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
-  }
-
-  Future<void> reschedule([    );
     await rescheduleCustomReminders();
   }
 
@@ -2317,10 +2314,6 @@ class NotificationsManager {
       fridayKahfTime: prefs.fridayKahfReminderTime,
       fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
-  }
-}
-
-// Helper extension    );
     await rescheduleCustomReminders();
   }
 }
