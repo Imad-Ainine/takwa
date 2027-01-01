@@ -109,6 +109,22 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.visibility_outlined: 'assets/icons3d/visibility_outlined.png',
   Icons.wb_sunny_rounded: 'assets/icons3d/wb_sunny_rounded.png',
   Icons.zoom_in_rounded: 'assets/icons3d/zoom_in_rounded.png',
+  // Reuse existing artwork where the Material glyph variant has no dedicated asset.
+  Icons.check_circle: 'assets/icons3d/check_circle_outline.png',
+  Icons.refresh: 'assets/icons3d/refresh_rounded.png',
+  Icons.play_arrow: 'assets/icons3d/play_arrow_rounded.png',
+  Icons.delete: 'assets/icons3d/delete_outline_rounded.png',
+  Icons.arrow_forward: 'assets/icons3d/arrow_forward_ios_rounded.png',
+  Icons.stop: 'assets/icons3d/stop_rounded.png',
+  Icons.notifications: 'assets/icons3d/notifications_rounded.png',
+  Icons.delete_outline: 'assets/icons3d/delete_outline_rounded.png',
+  Icons.arrow_back: 'assets/icons3d/arrow_back_rounded.png',
+  Icons.settings: 'assets/icons3d/settings_rounded.png',
+  Icons.pause: 'assets/icons3d/pause_rounded.png',
+  Icons.error_outline: 'assets/icons3d/error_outline_rounded.png',
+  Icons.edit: 'assets/icons3d/edit_rounded.png',
+  Icons.calendar_today: 'assets/icons3d/calendar_today_outlined.png',
+  Icons.menu_book: 'assets/icons3d/menu_book_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:
