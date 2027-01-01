@@ -125,6 +125,7 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.edit: 'assets/icons3d/edit_rounded.png',
   Icons.calendar_today: 'assets/icons3d/calendar_today_outlined.png',
   Icons.menu_book: 'assets/icons3d/menu_book_rounded.png',
+  Icons.favorite_rounded: 'assets/icons3d/favorite_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:

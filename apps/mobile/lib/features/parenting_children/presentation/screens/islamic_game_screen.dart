@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/quiz_questions.dart';
@@ -168,8 +169,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
                             ),
                       ),
                     ),
-                    const Icon(
-                      Icons.play_arrow_rounded,
+                    const Icon3D(Icons.play_arrow_rounded,
                       size: 36,
                       color: Colors.white,
                     ),
@@ -219,8 +219,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.star_rounded,
+                    const Icon3D(Icons.star_rounded,
                       size: 20,
                       color: context.colors.goldText,
                     ),
@@ -336,8 +335,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.star_rounded,
+                  const Icon3D(Icons.star_rounded,
                     color: context.colors.goldText,
                     size: 28,
                   ),
