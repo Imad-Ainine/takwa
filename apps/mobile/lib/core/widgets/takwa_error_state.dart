@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
 /// Shared "this section failed to load" state, with a retry action.
@@ -44,10 +45,9 @@ class TakwaErrorState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
+              Icon3D(
                 Icons.cloud_off_rounded,
-                size: compact ? 28 : 40,
-                color: colors.textDim,
+                size: compact ? 32 : 44,
               ),
               SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md),
               Text(
@@ -60,7 +60,7 @@ class TakwaErrorState extends StatelessWidget {
               SizedBox(height: compact ? AppSpacing.sm : AppSpacing.lg),
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded, size: 16),
+                icon: const Icon3D(Icons.refresh_rounded, size: 20),
                 label: Text(l10n.retryButtonLabel),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: colors.goldText,
@@ -97,10 +97,9 @@ class TakwaInlineError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final icon = Icon(
+    final icon = const Icon3D(
       Icons.error_outline_rounded,
-      size: 16,
-      color: context.colors.textDim,
+      size: 20,
     );
 
     final content = SizedBox(

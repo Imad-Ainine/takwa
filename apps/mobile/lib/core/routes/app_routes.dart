@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/books/presentation/screens/books_library_screen.dart';
@@ -719,11 +720,7 @@ class _RouteNotFoundScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.explore_off_rounded,
-                  size: 48,
-                  color: colors.textDim,
-                ),
+                const Icon3D(Icons.explore_off_rounded, size: 56),
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   l10n.routeNotFoundTitle,

@@ -14,6 +14,7 @@ import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../core/supabase/supabase_config.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
 
@@ -236,11 +237,7 @@ class ProfileScreen extends ConsumerWidget {
           onTap: () => Navigator.pushNamed(context, '/checklist'),
         ),
         _MenuTile(
-          icon: Icon(
-            Icons.settings_outlined,
-            color: context.colors.gold,
-            size: 22,
-          ),
+          icon: const Icon3D(Icons.settings_outlined, size: 22),
           title: l10n.profileAccountSettingsMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/account-settings'),
         ),
@@ -354,11 +351,7 @@ class _MenuTile extends StatelessWidget {
           dense: true,
           leading: icon,
           title: EmojiText(title, style: context.typography.labelLarge),
-          trailing: Icon(
-            Icons.arrow_forward_ios_rounded,
-            size: 14,
-            color: context.colors.textDim,
-          ),
+          trailing: const Icon3D(Icons.arrow_forward_ios_rounded, size: 16),
         ),
       ),
     );
