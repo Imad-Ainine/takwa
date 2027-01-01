@@ -15,7 +15,8 @@ import '../widgets/feature_header.dart';
 
 /// Ritual Guides hub: Hajj, Umrah, Wudu, Salah and Janaza
 /// walkthroughs plus the Qur'an word-by-word study — each card shows
-/// the user's local progress through that guide.
+/// the user's local progress through that guide. Returning from a
+/// guide reloads progress so the hub badges stay current.
 class RitualGuidesHubScreen extends StatefulWidget {
   const RitualGuidesHubScreen({super.key});
 
