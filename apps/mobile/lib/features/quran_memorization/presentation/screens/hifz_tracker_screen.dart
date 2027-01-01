@@ -726,25 +726,6 @@ class _AddGoalFormState extends State<_AddGoalForm> {
   }
 }
 
-                          _pagesController.text,
-                        );
-                        if (pages != null) {
-                          onUpdateProgress(pages);
-                        }
-                      },
-                      child: const Text('Update'),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _GoalDetailSheet extends StatelessWidget {
   final HifzGoal goal;
   final ValueChanged<HifzGoal> onUpdate;
