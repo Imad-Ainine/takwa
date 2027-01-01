@@ -57,6 +57,12 @@ export default function Footer() {
 			<div className='footer-bottom'>
 				<div className='container'>
 					<p>&copy; {currentYear} Takwa App. All rights reserved.</p>
+					<p className='footer-credits'>
+						3D icons:{' '}
+						<a href='https://salahicons.com/3d' target='_blank' rel='noopener noreferrer'>SalahIcons</a> (CC BY 4.0),{' '}
+						<a href='https://hancontam.qd.je/' target='_blank' rel='noopener noreferrer'>TamCon 3D Icons</a> (CC BY 4.0),{' '}
+						<a href='https://github.com/microsoft/fluentui-emoji' target='_blank' rel='noopener noreferrer'>Fluent Emoji</a> by Microsoft (MIT)
+					</p>
 				</div>
 			</div>
 		</footer>
