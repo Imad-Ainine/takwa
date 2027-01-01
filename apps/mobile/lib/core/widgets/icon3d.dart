@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 /// Add an entry here when an icon gets generated art. An icon with no entry
 /// falls back to the plain Material [Icon], so a missing entry is never a
 /// blank space.
-const Map<IconData, String> kIcon3dAssets = {
+// Not const: IconData overrides ==/hashCode, so it can't key a const map
+// (const_map_key_not_primitive_equality).
+final Map<IconData, String> kIcon3dAssets = {
   Icons.arrow_forward_ios_rounded: 'assets/icons3d/arrow_forward_ios_rounded.png',
   Icons.delete_outline_rounded: 'assets/icons3d/delete_outline_rounded.png',
   Icons.info_outline_rounded: 'assets/icons3d/info_outline_rounded.png',
