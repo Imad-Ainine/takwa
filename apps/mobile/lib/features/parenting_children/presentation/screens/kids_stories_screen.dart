@@ -9,6 +9,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/kids_stories.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Story shelf: pick a story to read page by page. Finished stories
 /// get a check, and the first finish earns stars.
@@ -100,9 +101,8 @@ class _KidsStoriesScreenState extends State<KidsStoriesScreen> {
                                     color: story.color,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(
+                                  child: Salah3DIcon(
                                     story.icon,
-                                    color: Colors.white,
                                     size: 30,
                                   ),
                                 ),

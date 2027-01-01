@@ -8,6 +8,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/kids_stories.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Reads one story page by page: a big picture area, short text,
 /// page dots and Back/Next controls. Finishing the last page awards
@@ -90,10 +91,9 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(
+                                      Salah3DIcon(
                                         story.pages[_pageIndex].icon,
                                         size: 130,
-                                        color: Colors.white,
                                       ),
                                       const SizedBox(height: AppSpacing.xl),
                                       Padding(

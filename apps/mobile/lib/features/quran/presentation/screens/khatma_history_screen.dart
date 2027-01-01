@@ -10,6 +10,7 @@ import '../../utils/quran_helpers.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 // Styles are managed via AdaptiveStyle
 
@@ -262,7 +263,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         if (list.isEmpty) {
           return _buildEmpty(
             style: style,
-            icon: Icons.history_rounded,
+            icon: 'khatm',
             title: l10n.khatmaHistoryEmptyCompletedTitle,
             subtitle: l10n.khatmaHistoryEmptyCompletedSubtitle,
           );
@@ -300,7 +301,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         if (list.isEmpty) {
           return _buildEmpty(
             style: style,
-            icon: Icons.archive_outlined,
+            icon: 'resume-reading',
             title: l10n.khatmaHistoryEmptyCancelledTitle,
             subtitle: l10n.khatmaHistoryEmptyCancelledSubtitle,
           );
@@ -326,7 +327,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
 
   Widget _buildEmpty({
     required AdaptiveStyle style,
-    required IconData icon,
+    required String icon,
     required String title,
     required String subtitle,
   }) {
@@ -334,7 +335,10 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 72, color: style.textDim.withValues(alpha: 0.15)),
+          Opacity(
+            opacity: 0.15,
+            child: Salah3DIcon(icon, size: 72),
+          ),
           const SizedBox(height: AppSpacing.xl),
           Text(
             title,

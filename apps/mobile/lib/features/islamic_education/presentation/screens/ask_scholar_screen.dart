@@ -14,6 +14,7 @@ import '../../data/ask_scholar_models.dart';
 import '../../data/scholars.dart';
 import '../../services/ask_scholar_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Ask a Scholar: verified panel, a validated ask form, the user's own
 /// questions with their status/answers, and a pre-answered FAQ.
@@ -377,8 +378,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.record_voice_over_rounded,
+              Salah3DIcon('tajweed',
                 size: 48,
                 color: context.colors.goldText,
               ),

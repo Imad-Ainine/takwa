@@ -17,6 +17,7 @@ import '../../services/mosque_reviews_service.dart';
 import '../../services/volunteer_service.dart';
 import '../widgets/feature_header.dart';
 import '../widgets/mosque_stars.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Rich profile for one featured mosque: about + donation info,
 /// upcoming events, weekly classes, volunteer needs (apply inline)
@@ -456,9 +457,8 @@ class _ClassRow extends StatelessWidget {
               color: context.colors.goldDim,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.school_rounded,
-              color: context.colors.goldText,
+            child: Salah3DIcon(
+              'learning-together',
               size: 22,
             ),
           ),

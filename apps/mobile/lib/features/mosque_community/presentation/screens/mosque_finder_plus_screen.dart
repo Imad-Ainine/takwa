@@ -13,6 +13,7 @@ import '../../services/mosque_community_service.dart';
 import '../../services/mosque_reviews_service.dart';
 import '../widgets/feature_header.dart';
 import '../widgets/mosque_stars.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Mosque Finder Plus: search the featured mosques and open a rich
 /// profile (events, classes, donations, volunteers, reviews) for each.
@@ -208,8 +209,7 @@ class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen>
                                               color: context.colors.goldDim,
                                               shape: BoxShape.circle,
                                             ),
-                                            child: Icon(
-                                              Icons.mosque_rounded,
+                                            child: Salah3DIcon('mosque',
                                               color: context.colors.goldText,
                                             ),
                                           ),
