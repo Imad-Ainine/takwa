@@ -586,21 +586,21 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamWirdTitle,
-              icon: Icons.auto_awesome,
+              icon: 'daily-reading-goal',
               color: context.colors.gold,
               onTap: () => Navigator.pushNamed(context, Routes.qiyamWird),
             ),
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardVirtuesTool,
-              icon: Icons.star_rounded,
+              icon: 'qiyam',
               color: context.colors.teal,
               onTap: () => Navigator.pushNamed(context, Routes.qiyamVirtues),
             ),
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardSleepCalcTool,
-              icon: Icons.bedtime_outlined,
+              icon: 'last-third-of-night',
               color: Colors.indigoAccent,
               onTap: () =>
                   Navigator.pushNamed(context, Routes.qiyamSleepCalculator),
@@ -608,7 +608,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardSunnahTool,
-              icon: Icons.history_edu,
+              icon: 'sunnah-tracker',
               color: Colors.brown[400]!,
               onTap: () =>
                   Navigator.pushNamed(context, Routes.qiyamSunnahGuide),
@@ -616,7 +616,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardBeginnerGuideTool,
-              icon: Icons.lightbulb_outline,
+              icon: 'new-muslim-guide',
               color: context.colors.success,
               onTap: () =>
                   Navigator.pushNamed(context, Routes.qiyamBeginnerGuide),
@@ -624,7 +624,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardHourCalcTool,
-              icon: Icons.timer_outlined,
+              icon: 'tahajjud',
               color: context.colors.goldDark,
               onTap: () => Navigator.pushNamed(context, Routes.qiyamCalculator),
             ),
@@ -637,7 +637,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
   Widget _buildToolCard(
     BuildContext context, {
     required String title,
-    required IconData icon,
+    required String icon,
     required Color color,
     required VoidCallback onTap,
   }) {
@@ -663,7 +663,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(icon, color: color, size: 28),
+                    Salah3DIcon(icon, size: 28),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
                       title,
