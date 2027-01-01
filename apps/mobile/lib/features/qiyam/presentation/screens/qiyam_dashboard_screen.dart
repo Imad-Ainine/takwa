@@ -513,7 +513,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                           color: context.colors.gold.withValues(alpha: 0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: Salah3DIcon(
+                        child: const Salah3DIcon(
                           'mushaf',
                           size: 24,
                         ),
