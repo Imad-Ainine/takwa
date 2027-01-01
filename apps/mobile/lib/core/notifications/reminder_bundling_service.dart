@@ -21,6 +21,17 @@ class ReminderBundlingService {
   /// Pending bundled notifications.
   static final Map<int, List<PendingReminder>> _pendingBundles = {};
 
+  /// Snapshot of the active reminder groups.
+  static Map<String, List<int>> get groups => Map.unmodifiable(_groups);
+
+  /// Snapshot of the pending bundled notifications.
+  static Map<int, List<PendingReminder>> get pendingBundles =>
+      Map.unmodifiable(_pendingBundles);
+
+  /// Generate a stable notification ID for a bundled reminder window.
+  static int generateBundleId(String windowKey) =>
+      _generateBundleId(windowKey);
+
   /// Add a reminder to be bundled.
   ///
   /// If other reminders are scheduled within [bundlingWindow],

@@ -14,8 +14,14 @@ class ContextualRemindersService {
   /// The location service instance.
   static LocationService? _locationService;
 
+  /// The location service, if initialized.
+  static LocationService? get locationService => _locationService;
+
   /// Set of pending location-based reminders.
   static final Set<int> _pendingReminders = {};
+
+  /// Snapshot of pending location-based reminder IDs.
+  static Set<int> get pendingReminders => Set.unmodifiable(_pendingReminders);
 
   /// Initialize the contextual reminders service.
   static void initialize(LocationService locationService) {

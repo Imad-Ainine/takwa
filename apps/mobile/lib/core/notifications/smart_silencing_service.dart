@@ -13,6 +13,9 @@ class SmartSilencingService {
   static bool get isSilenced => _isSilenced;
   static bool _isSilenced = false;
 
+  /// Whether smart silencing is enabled.
+  static bool get isEnabled => _enabled;
+
   /// The current prayer being waited for.
   static PrayerType? get currentPrayer => _currentPrayer;
   static PrayerType? _currentPrayer;

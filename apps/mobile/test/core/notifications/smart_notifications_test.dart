@@ -8,6 +8,7 @@ import 'package:takwa/core/notifications/notification_digest_service.dart';
 import 'package:takwa/core/notifications/smart_silencing_service.dart';
 import 'package:takwa/core/notifications/reminder_bundling_service.dart';
 import 'package:takwa/core/notifications/contextual_reminders_service.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa_core/takwa_core.dart';
 
 void main() {
@@ -37,33 +38,33 @@ void main() {
   group('Smart Silencing Service', () {
     test('Smart silencing can be enabled', () {
       SmartSilencingService.enable();
-      expect(SmartSilencingService._enabled, isTrue);
+      expect(SmartSilencingService.isEnabled, isTrue);
     });
 
     test('Smart silencing can be disabled', () {
       SmartSilencingService.enable();
       SmartSilencingService.disable();
-      expect(SmartSilencingService._enabled, isFalse);
+      expect(SmartSilencingService.isEnabled, isFalse);
       expect(SmartSilencingService.isSilenced, isFalse);
     });
 
     test('Smart silencing toggle works correctly', () {
       // Start disabled
       SmartSilencingService.disable();
-      expect(SmartSilencingService._enabled, isFalse);
+      expect(SmartSilencingService.isEnabled, isFalse);
 
       // Toggle on
       SmartSilencingService.toggle();
-      expect(SmartSilencingService._enabled, isTrue);
+      expect(SmartSilencingService.isEnabled, isTrue);
 
       // Toggle off
       SmartSilencingService.toggle();
-      expect(SmartSilencingService._enabled, isFalse);
+      expect(SmartSilencingService.isEnabled, isFalse);
     });
 
     test('Smart silencing initial state is disabled', () {
       SmartSilencingService.disable();
-      expect(SmartSilencingService._enabled, isFalse);
+      expect(SmartSilencingService.isEnabled, isFalse);
       expect(SmartSilencingService.isSilenced, isFalse);
       expect(SmartSilencingService.currentPrayer, isNull);
     });
@@ -77,8 +78,8 @@ void main() {
     test('Bundling group map is initially empty', () {
       // Reset the service state
       ReminderBundlingService.clearAll();
-      expect(ReminderBundlingService._groups, isEmpty);
-      expect(ReminderBundlingService._pendingBundles, isEmpty);
+      expect(ReminderBundlingService.groups, isEmpty);
+      expect(ReminderBundlingService.pendingBundles, isEmpty);
     });
 
     test('Adding a reminder creates a group entry', () {
@@ -99,20 +100,20 @@ void main() {
 
     test('Clearing all clears groups and bundles', () {
       ReminderBundlingService.clearAll();
-      expect(ReminderBundlingService._groups.length, equals(0));
-      expect(ReminderBundlingService._pendingBundles.length, equals(0));
+      expect(ReminderBundlingService.groups.length, equals(0));
+      expect(ReminderBundlingService.pendingBundles.length, equals(0));
     });
 
     test('Bundle ID generation produces valid IDs', () {
       const key = '2026-1-1 10:00';
-      final id = ReminderBundlingService._generateBundleId(key);
+      final id = ReminderBundlingService.generateBundleId(key);
       expect(id, isPositive);
       expect(id, lessThan(200000));
     });
 
     test('Multiple bundle ID generations produce different IDs for different keys', () {
-      final id1 = ReminderBundlingService._generateBundleId('2026-1-1 10:00');
-      final id2 = ReminderBundlingService._generateBundleId('2026-1-1 11:00');
+      final id1 = ReminderBundlingService.generateBundleId('2026-1-1 10:00');
+      final id2 = ReminderBundlingService.generateBundleId('2026-1-1 11:00');
       // They could theoretically be the same due to hash collision, but unlikely
       expect(id1, isNot(equals(id2)));
     });
@@ -128,7 +129,7 @@ void main() {
     test('Location reminder addition requires location service', () {
       // Without initialization, adding reminders should fail gracefully
       // The service checks for null location service
-      expect(ContextualRemindersService._locationService, isNull);
+      expect(ContextualRemindersService.locationService, isNull);
     });
 
     test('Current location returns null when not initialized', () {
@@ -192,9 +193,9 @@ void main() {
           .removeLocationReminder(999, 'Test Location');
 
       // All services should work independently
-      expect(SmartSilencingService._enabled, isFalse);
-      expect(ReminderBundlingService._groups.isEmpty, isTrue);
-      expect(ContextualRemindersService._pendingReminders.isEmpty, isTrue);
+      expect(SmartSilencingService.isEnabled, isFalse);
+      expect(ReminderBundlingService.groups.isEmpty, isTrue);
+      expect(ContextualRemindersService.pendingReminders.isEmpty, isTrue);
     });
   });
 }
