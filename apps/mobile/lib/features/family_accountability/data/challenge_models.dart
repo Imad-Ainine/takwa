@@ -43,21 +43,29 @@ class ChallengeCatalogItem {
 }
 
 /// The user's participation in one challenge: when they joined and on
-/// which days (yyyy-MM-dd) they checked in. Stored locally first
-/// (ChallengesService) with a JSON shape ready for a future
-/// `challenge_participants` sync table.
+/// which days (yyyy-MM-dd) they checked in.
+///
+/// Stored locally first (ChallengesService outbox). When [circleId]
+/// is set, the challenge was joined *for that circle* and progress
+/// also syncs to `circle_challenge_participations`, where every
+/// circle member can see it (see [CircleChallengeProgress]).
 class ChallengeParticipation {
   const ChallengeParticipation({
     required this.challengeId,
     required this.durationDays,
     required this.joinedAt,
     required this.checkInDays,
+    this.circleId,
   });
 
   final String challengeId;
   final int durationDays;
   final String joinedAt;
   final List<String> checkInDays;
+
+  /// The circle this participation is shared with, or null for a
+  /// personal participation that never leaves the device.
+  final String? circleId;
 
   int get completedDays => checkInDays.toSet().length;
 

@@ -109,8 +109,26 @@ class ScholarQuestion {
           ? ScholarQuestionStatus.answered
           : ScholarQuestionStatus.pending,
       answer: json['answer'] as String?,
+      scholarId: json['scholarId'] as String?,
     );
   }
+
+  /// Maps a `scholar_questions` server row (snake_case columns).
+  factory ScholarQuestion.fromServerRow(Map<String, dynamic> row) =>
+      ScholarQuestion(
+        id: row['id'] as String? ?? '',
+        question: row['question'] as String? ?? '',
+        name: row['name'] as String?,
+        categoryId: row['category_id'] as String? ?? 'other',
+        createdAt:
+            DateTime.tryParse(row['created_at'] as String? ?? '') ??
+            DateTime.now(),
+        status: row['status'] == 'answered'
+            ? ScholarQuestionStatus.answered
+            : ScholarQuestionStatus.pending,
+        answer: row['answer'] as String?,
+        scholarId: row['scholar_id'] as String?,
+      );
 
   static List<ScholarQuestion> decodeList(String? raw) {
     if (raw == null || raw.isEmpty) return const [];
