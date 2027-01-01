@@ -16,3 +16,7 @@ Files are named by Unicode code point. The full license texts are in LICENSE-FLU
 | 1f4c2.webp | 📂 |
 | 1f50b.webp | 🔋 |
 | 1fa9f.webp | 🪟 |
+| 2705.webp | ✅ |
+| 23f3.webp | ⏳ |
+| 1f465.webp | 👥 |
+| 1f4cb.webp | 📋 |

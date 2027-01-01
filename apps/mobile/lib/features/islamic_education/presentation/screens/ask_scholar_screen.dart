@@ -10,6 +10,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/ask_scholar_models.dart';
 import '../../services/ask_scholar_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Ask a Scholar: verified panel, a validated ask form, the user's own
@@ -243,11 +244,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                           ),
                         ),
                         if (scholar.verified)
-                          Icon(
-                            Icons.verified_rounded,
-                            size: 18,
-                            color: context.colors.goldText,
-                          ),
+                          const IslamicGlyph('✅', size: 18),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.sm),
@@ -409,9 +406,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   _StatusChip(
-                    icon: answered
-                        ? Icons.check_circle_rounded
-                        : Icons.hourglass_top_rounded,
+                    glyph: answered ? '✅' : '⏳',
                     label: answered
                         ? l10n.askScholarAnswered
                         : l10n.askScholarPending,
@@ -497,9 +492,9 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
 }
 
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.icon, required this.label});
+  const _StatusChip({required this.glyph, required this.label});
 
-  final IconData icon;
+  final String glyph;
   final String label;
 
   @override
@@ -516,7 +511,7 @@ class _StatusChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: context.colors.goldText),
+          IslamicGlyph(glyph, size: 14),
           const SizedBox(width: AppSpacing.xxs),
           Text(
             label,
