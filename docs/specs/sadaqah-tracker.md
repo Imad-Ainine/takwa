@@ -1,12 +1,20 @@
 # Spec: Sadaqah (Charity) Tracker
 
 ## Status
-Implemented. Amount entry lives in the daily checklist (`_SadaqahAmountField` in
-`checklist_screen.dart`) and the read-only tracker at
-`lib/features/sadaqah/presentation/screens/sadaqah_tracker_screen.dart` (week/month/all-time
-totals + history, plus a manual log sheet for back-dating an entry).
+**Not implemented — roadmap spec.** The database column exists and syncs, but no UI lets
+users enter or view amounts.
 
-Deviations from the draft, both deliberate:
+### What exists today
+- `DailyRecords.sadaqah` (bool) — toggle in checklist, fully functional
+- `DailyRecords.sadaqahAmount` (real) — column exists in schema and syncs to Supabase,
+  but **nothing in the app writes to it or displays it**
+
+### What's missing (this spec's goals)
+- Amount entry UI when toggling Sadaqah on
+- Tracker screen showing totals and history
+- Any display of amount values anywhere in the app
+
+Deviations from the draft, both deliberate (apply once implemented):
 - `DailyRecords.sadaqahAmount` stays `NOT NULL DEFAULT 0`. SQLite can only drop a NOT NULL
   by rebuilding the table, and `daily_records` is under FKs; "logged with no amount" is a
   display state (`sadaqahLoggedNoAmount`) rather than a schema one.
