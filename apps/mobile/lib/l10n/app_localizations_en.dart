@@ -6868,4 +6868,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get challengeCircleProgressEmpty => 'No circle members have joined this challenge yet.';
+
+  @override
+  String get drawerNavRitualGuides => 'Ritual Guides';
+
+  @override
+  String get ritualGuidesTitle => 'Ritual Guides';
+
+  @override
+  String get ritualGuidesSubtitle => 'Hajj, Umrah, Wudu, Salah and Janaza — step by step';
+
+  @override
+  String get wordByWordTitle => 'Word-by-Word Qur\'an';
+
+  @override
+  String get wordByWordSubtitle => 'Explore short surahs word by word, with reflections';
+
+  @override
+  String get wbwAyahsLabel => 'ayahs';
+
+  @override
+  String get tadabburLabel => 'Tadabbur (Reflection)';
+
+  @override
+  String get guideStepsLabel => 'steps';
+
+  @override
+  String get guideResetLabel => 'Reset';
+
+  @override
+  String get guideDuaLabel => 'Du\'a';
+
+  @override
+  String get guideObligatoryLabel => 'Obligatory (Fard)';
+
+  @override
+  String get guideMarkDoneLabel => 'Mark as done';
+
+  @override
+  String get guideCompletedLabel => 'Done';
+
+  @override
+  String get ritualGuidesDisclaimer => 'A learning aid presenting the well-known rulings. For your specific situation, follow your local scholar and your Hajj/Umrah organizer\'s guidance.';
 }

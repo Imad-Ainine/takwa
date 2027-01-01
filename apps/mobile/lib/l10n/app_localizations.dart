@@ -10742,6 +10742,76 @@ abstract class AppLocalizations {
   String get tips;
   /// In en_US, this message translates to:
   ///
+  /// **'Ritual Guides'**
+  String get drawerNavRitualGuides;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Ritual Guides'**
+  String get ritualGuidesTitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Hajj, Umrah, Wudu, Salah and Janaza — step by step'**
+  String get ritualGuidesSubtitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Word-by-Word Qur\'an'**
+  String get wordByWordTitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Explore short surahs word by word, with reflections'**
+  String get wordByWordSubtitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'ayahs'**
+  String get wbwAyahsLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Tadabbur (Reflection)'**
+  String get tadabburLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'steps'**
+  String get guideStepsLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Reset'**
+  String get guideResetLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Du\'a'**
+  String get guideDuaLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Obligatory (Fard)'**
+  String get guideObligatoryLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Mark as done'**
+  String get guideMarkDoneLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Done'**
+  String get guideCompletedLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'A learning aid presenting the well-known rulings. For your specific situation, follow your local scholar and your Hajj/Umrah organizer\'s guidance.'**
+  String get ritualGuidesDisclaimer;
+
+  /// In en_US, this message translates to:
+  ///
   /// **'Circle Challenges'**
   String get circleChallengesTitle;
 

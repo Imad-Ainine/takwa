@@ -3890,5 +3890,19 @@
   "circleChallengesTitle": "تحديات الدائرة",
   "circleChallengesSubtitle": "انضم إلى تحدٍّ مع دائرتك وتابعوا التقدّم معًا",
   "challengeCircleProgressLabel": "تقدّم الدائرة",
-  "challengeCircleProgressEmpty": "لم ينضم أي عضو في الدائرة إلى هذا التحدي بعد."
+  "challengeCircleProgressEmpty": "لم ينضم أي عضو في الدائرة إلى هذا التحدي بعد.",
+  "drawerNavRitualGuides": "أدلة العبادات",
+  "ritualGuidesTitle": "أدلة العبادات",
+  "ritualGuidesSubtitle": "الحج والعمرة والوضوء والصلاة والجنازة — خطوة بخطوة",
+  "wordByWordTitle": "القرآن كلمة كلمة",
+  "wordByWordSubtitle": "استكشف سورًا قصيرة كلمة كلمة مع التدبر",
+  "wbwAyahsLabel": "آيات",
+  "tadabburLabel": "تدبر",
+  "guideStepsLabel": "خطوات",
+  "guideResetLabel": "إعادة ضبط",
+  "guideDuaLabel": "الدعاء",
+  "guideObligatoryLabel": "فرض",
+  "guideMarkDoneLabel": "تحديد كمكتمل",
+  "guideCompletedLabel": "تم",
+  "ritualGuidesDisclaimer": "وسيلة تعليمية تعرض الأحكام المشهورة. ولحالتك الخاصة، اتبع توجيهات علمائك المحليين ومنظمي حجك وعمرتك."
 }

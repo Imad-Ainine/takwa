@@ -6562,4 +6562,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get challengeCircleProgressEmpty => 'لم ينضم أي عضو في الدائرة إلى هذا التحدي بعد.';
+
+  @override
+  String get drawerNavRitualGuides => 'أدلة العبادات';
+
+  @override
+  String get ritualGuidesTitle => 'أدلة العبادات';
+
+  @override
+  String get ritualGuidesSubtitle => 'الحج والعمرة والوضوء والصلاة والجنازة — خطوة بخطوة';
+
+  @override
+  String get wordByWordTitle => 'القرآن كلمة كلمة';
+
+  @override
+  String get wordByWordSubtitle => 'استكشف سورًا قصيرة كلمة كلمة مع التدبر';
+
+  @override
+  String get wbwAyahsLabel => 'آيات';
+
+  @override
+  String get tadabburLabel => 'تدبر';
+
+  @override
+  String get guideStepsLabel => 'خطوات';
+
+  @override
+  String get guideResetLabel => 'إعادة ضبط';
+
+  @override
+  String get guideDuaLabel => 'الدعاء';
+
+  @override
+  String get guideObligatoryLabel => 'فرض';
+
+  @override
+  String get guideMarkDoneLabel => 'تحديد كمكتمل';
+
+  @override
+  String get guideCompletedLabel => 'تم';
+
+  @override
+  String get ritualGuidesDisclaimer => 'وسيلة تعليمية تعرض الأحكام المشهورة. ولحالتك الخاصة، اتبع توجيهات علمائك المحليين ومنظمي حجك وعمرتك.';
 }
