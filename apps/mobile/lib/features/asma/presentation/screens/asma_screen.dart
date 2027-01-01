@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/asma/data/asma_data.dart';
 
@@ -157,8 +158,7 @@ class _AsmaTopBar extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: l10n.asmaSearchHint,
                   hintStyle: s.naskh(12, color: s.textSec),
-                  prefixIcon: Icon(
-                    Icons.search_rounded,
+                  prefixIcon: const Icon3D(Icons.search_rounded,
                     color: s.textSec,
                     size: 20,
                   ),
@@ -317,7 +317,7 @@ class _AsmaCard extends StatelessWidget {
                         ),
                       );
                     },
-                    child: Icon(Icons.copy_rounded, size: 16, color: s.textSec),
+                    child: const Icon3D(Icons.copy_rounded, size: 18),
                   ),
                 ],
               ),
@@ -404,8 +404,7 @@ class _AsmaCard extends StatelessWidget {
                 child: AnimatedRotation(
                   turns: isExpanded ? 0.5 : 0,
                   duration: const Duration(milliseconds: 250),
-                  child: Icon(
-                    Icons.keyboard_arrow_down_rounded,
+                  child: const Icon3D(Icons.keyboard_arrow_down_rounded,
                     size: 18,
                     color: s.textSec,
                   ),
