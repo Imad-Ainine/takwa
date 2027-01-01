@@ -59,6 +59,20 @@ import 'package:takwa/features/circles/presentation/screens/circles_list_screen.
 import 'package:takwa/features/qada/presentation/screens/qada_tracker_screen.dart';
 import 'package:takwa/features/sadaqah/presentation/screens/sadaqah_tracker_screen.dart';
 import 'package:takwa/features/occasions/presentation/screens/islamic_occasions_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/advanced_quran_hub_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/quran_search_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/quran_themes_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/quran_reflections_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/numerical_facts_screen.dart';
+import 'package:takwa/features/islamic_education/presentation/screens/islamic_education_hub_screen.dart';
+import 'package:takwa/features/islamic_education/presentation/screens/seerah_timeline_screen.dart';
+import 'package:takwa/features/islamic_education/presentation/screens/islamic_history_screen.dart';
+import 'package:takwa/features/islamic_education/presentation/screens/fiqh_encyclopedia_screen.dart';
+import 'package:takwa/features/islamic_education/presentation/screens/ask_scholar_screen.dart';
+import 'package:takwa/features/quran_memorization/presentation/screens/hifz_tracker_screen.dart';
+import 'package:takwa/features/quran_memorization/presentation/screens/audio_comparison_screen.dart';
+import 'package:takwa/features/quran_memorization/presentation/screens/tajweed_learning_screen.dart';
+import 'package:takwa/features/quran_memorization/presentation/screens/verse_by_verse_screen.dart';
 
 /// Defines all the route names used in the application.
 class Routes {
@@ -121,6 +135,26 @@ class Routes {
   static const String qadaTracker = '/qada-tracker';
   static const String sadaqahTracker = '/sadaqah-tracker';
   static const String islamicOccasions = '/islamic-occasions';
+
+  // Advanced Quran
+  static const String advancedQuran = '/advanced-quran';
+  static const String quranSearch = '/advanced-quran/search';
+  static const String quranThemes = '/advanced-quran/themes';
+  static const String quranReflections = '/advanced-quran/reflections';
+  static const String numericalFacts = '/advanced-quran/numerical-facts';
+
+  // Islamic Education
+  static const String islamicEducation = '/islamic-education';
+  static const String seerahTimeline = '/islamic-education/seerah';
+  static const String islamicHistory = '/islamic-education/history';
+  static const String fiqhEncyclopedia = '/islamic-education/fiqh';
+  static const String askScholar = '/islamic-education/ask-scholar';
+
+  // Quran memorization (values mirror AppRouteNames)
+  static const String hifzTracker = '/quran/hifz';
+  static const String audioComparison = '/quran/audio-comparison';
+  static const String tajweedLearning = '/quran/tajweed';
+  static const String verseByVerse = '/quran/verse-by-verse';
 }
 
 /// Centralized route generation and management.
@@ -453,6 +487,76 @@ class AppRoutes {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const IslamicOccasionsScreen(),
+        );
+      case Routes.advancedQuran:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const AdvancedQuranHubScreen(),
+        );
+      case Routes.quranSearch:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const QuranSearchScreen(),
+        );
+      case Routes.quranThemes:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const QuranThemesScreen(),
+        );
+      case Routes.quranReflections:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const QuranReflectionsScreen(),
+        );
+      case Routes.numericalFacts:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const NumericalFactsScreen(),
+        );
+      case Routes.islamicEducation:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const IslamicEducationHubScreen(),
+        );
+      case Routes.seerahTimeline:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const SeerahTimelineScreen(),
+        );
+      case Routes.islamicHistory:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const IslamicHistoryScreen(),
+        );
+      case Routes.fiqhEncyclopedia:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const FiqhEncyclopediaScreen(),
+        );
+      case Routes.askScholar:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const AskScholarScreen(),
+        );
+      case Routes.hifzTracker:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const HifzTrackerScreen(),
+        );
+      case Routes.audioComparison:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const AudioComparisonScreen(),
+        );
+      case Routes.tajweedLearning:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const TajweedLearningScreen(),
+        );
+      case Routes.verseByVerse:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const VerseByVerseScreen(),
         );
       default:
         return MaterialPageRoute(

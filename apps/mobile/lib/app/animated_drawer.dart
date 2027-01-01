@@ -679,6 +679,18 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
     ),
     _NavItem(Icons.person_rounded, l.drawerNavProfile, '/profile', 7),
     _NavItem(Icons.settings_rounded, l.drawerNavSettings, '/settings', 8),
+    _NavItem(
+      Icons.menu_book_rounded,
+      l.drawerNavAdvancedQuran,
+      '/advanced-quran',
+      9,
+    ),
+    _NavItem(
+      Icons.school_rounded,
+      l.drawerNavIslamicEducation,
+      '/islamic-education',
+      10,
+    ),
   ];
 
   @override

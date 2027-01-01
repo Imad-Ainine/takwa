@@ -127,6 +127,123 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achievementPoints1000Desc => 'بلغت 1000 نقطة في مسيرتك';
 
   @override
+  String get advancedQuranFactsSubtitle => 'أعداد وأنماط مدهشة';
+
+  @override
+  String get advancedQuranReflectionsSubtitle => 'تأملات وتفسير يومي';
+
+  @override
+  String get advancedQuranSearchSubtitle => 'بالكلمة أو السورة أو الموضوع';
+
+  @override
+  String get advancedQuranSubtitle => 'بحث ومواضيع وتأملات وحقائق';
+
+  @override
+  String get advancedQuranThemesSubtitle => 'الصبر والشكر والرحمة…';
+
+  @override
+  String get advancedQuranTitle => 'القرآن المتقدم';
+
+  @override
+  String get askScholarAnswered => 'تمت الإجابة';
+
+  @override
+  String get askScholarCategoryLabel => 'التصنيف';
+
+  @override
+  String get askScholarDelete => 'حذف';
+
+  @override
+  String get askScholarEmptyMine => 'لم تطرح أي سؤال بعد.';
+
+  @override
+  String get askScholarNameLabel => 'الاسم (اختياري)';
+
+  @override
+  String get askScholarPanelTitle => 'علماء موثوقون';
+
+  @override
+  String get askScholarPending => 'بانتظار الإجابة';
+
+  @override
+  String get askScholarQuestionHint => 'اكتب سؤالك بوضوح…';
+
+  @override
+  String get askScholarQuestionLabel => 'سؤالك';
+
+  @override
+  String get askScholarSent => 'تم إرسال السؤال. جزاك الله خيرًا.';
+
+  @override
+  String get askScholarSubmit => 'إرسال السؤال';
+
+  @override
+  String get askScholarSubtitle => 'يجيب العلماء عادة خلال أيام.';
+
+  @override
+  String get askScholarTabAsk => 'اسأل';
+
+  @override
+  String get askScholarTabFaq => 'أسئلة شائعة';
+
+  @override
+  String get askScholarTabMine => 'أسئلتي';
+
+  @override
+  String get askScholarTitle => 'اسأل عالمًا';
+
+  @override
+  String get askScholarTooShort => 'يرجى كتابة 10 أحرف على الأقل.';
+
+  @override
+  String get drawerNavAdvancedQuran => 'القرآن المتقدم';
+
+  @override
+  String get drawerNavIslamicEducation => 'التعليم الإسلامي';
+
+  @override
+  String get fiqhDisclaimer => 'ملخص تعليمي فقط. ولحالتك الشخصية، استشر عالمًا مؤهلًا.';
+
+  @override
+  String get fiqhEncyclopediaSubtitle => 'أحكام مبسطة حسب الموضوع';
+
+  @override
+  String get fiqhEncyclopediaTitle => 'موسوعة الفقه';
+
+  @override
+  String get fiqhKeyRulingsLabel => 'أحكام أساسية';
+
+  @override
+  String get fiqhNoResults => 'لا توجد مواضيع مطابقة لبحثك.';
+
+  @override
+  String get fiqhNoteLabel => 'ملاحظة مهمة';
+
+  @override
+  String get fiqhSearchHint => 'ابحث في مواضيع الفقه…';
+
+  @override
+  String get islamicEducationSubtitle => 'السيرة والتاريخ والفقه وأسئلة العلماء';
+
+  @override
+  String get islamicEducationTitle => 'التعليم الإسلامي';
+
+  @override
+  String get islamicHistorySubtitle => 'محطات في الحضارة الإسلامية';
+
+  @override
+  String get islamicHistoryTitle => 'التاريخ الإسلامي';
+
+  @override
+  String get numericalFactsAllLabel => 'الكل';
+
+  @override
+  String get numericalFactsSubtitle => 'أعداد وأنماط في القرآن';
+
+  @override
+  String get numericalFactsTitle => 'حقائق عددية';
+
+  @override
   String get prayerFajr => 'الفجر';
 
   @override
@@ -348,6 +465,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checklistQuranPageSuffix => '/صفحة';
+
+  @override
+  String get quranReflectionsTitle => 'تأملات يومية';
+
+  @override
+  String get quranScreenReflectionsGridSubtitle => 'تأمل كل يوم';
+
+  @override
+  String get quranScreenSearchGridSubtitle => 'كلمة أو سورة أو موضوع';
+
+  @override
+  String get quranScreenThemesGridSubtitle => 'آيات حسب الموضوع';
+
+  @override
+  String get quranSearchEmpty => 'اكتب أعلاه للبحث في النص أو اسم السورة أو الموضوع.';
+
+  @override
+  String get quranSearchHint => 'كلمة مفتاحية أو اسم سورة أو موضوع أو 2:255…';
+
+  @override
+  String get quranSearchLoading => 'جاري تجهيز نص القرآن…';
+
+  @override
+  String get quranSearchModeSurahs => 'سور';
+
+  @override
+  String get quranSearchModeThemes => 'مواضيع';
+
+  @override
+  String get quranSearchModeVerses => 'آيات';
+
+  @override
+  String get quranSearchNoResults => 'لا توجد نتائج. جرّب كلمة أخرى.';
+
+  @override
+  String get quranSearchResultsLabel => 'النتائج';
+
+  @override
+  String get quranSearchTitle => 'البحث في القرآن';
+
+  @override
+  String get quranThemesNoResults => 'لا توجد مواضيع مطابقة لبحثك.';
+
+  @override
+  String get quranThemesSearchHint => 'ابحث في المواضيع…';
+
+  @override
+  String get quranThemesSubtitle => 'تصفح الآيات حسب الموضوع';
+
+  @override
+  String get quranThemesTitle => 'القرآن بالمواضيع';
+
+  @override
+  String get readInQuranButton => 'اقرأ في المصحف';
+
+  @override
+  String get reflectionActionLabel => 'عمل صغير اليوم';
+
+  @override
+  String get reflectionBrowseTitle => 'تصفح التأملات';
+
+  @override
+  String get reflectionOfTheDay => 'تأمل اليوم';
+
+  @override
+  String get seerahTimelineSubtitle => 'حياة النبي محمد ﷺ';
+
+  @override
+  String get seerahTimelineTitle => 'خط زمني للسيرة النبوية';
 
   @override
   String get semanticsSeparator => '، ';
@@ -1459,6 +1645,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get khatmaDaySat => 'السبت';
+
+  @override
+  String get timelineAllErasLabel => 'كل العصور';
 
   @override
   String get weekdayFullSunday => 'الأحد';
