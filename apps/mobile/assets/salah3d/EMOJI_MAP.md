@@ -51,7 +51,7 @@ All rows are SalahIcons 3D except the settings gear, which uses TamCon because S
 | 🎧 | `listen-quran.png` |
 | 🌿 | `istighfar.png` |
 | 🌱 | `new-muslim-guide.png` |
-| ☀ | `waking-up-dua.png` |
+| ☀ | `dhuhr.png` |
 | ⚙ | `assets/tamcon3d/settings.webp` (not SalahIcons) |
 | 🔍 | `search-ayah.png` |
 | 🌃 | `isha.png` |

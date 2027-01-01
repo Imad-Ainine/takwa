@@ -6,6 +6,7 @@ import '../../../data/quran_models.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QuranReaderAyahOptionsSheet extends StatelessWidget {
   final int surahNum, ayahNum;
@@ -46,7 +47,7 @@ class QuranReaderAyahOptionsSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Text(
+          EmojiText(
             l10n.quranReaderAyahRefLabel(
               localizedNumeral(context, ayahNum),
               surahName,
@@ -120,7 +121,7 @@ class _OptionRow extends StatelessWidget {
               size: 18,
             ),
             const Spacer(),
-            Text(
+            EmojiText(
               label,
               style: const TextStyle(
                 fontFamily: 'NotoNaskhArabic',
@@ -176,7 +177,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(
+          EmojiText(
             l10n.quranReaderSettingsTitle,
             style: const TextStyle(
               fontFamily: 'Amiri',
@@ -190,7 +191,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
           // ── Theme Selection ───────────────────────────
           Align(
             alignment: Alignment.centerRight,
-            child: Text(
+            child: EmojiText(
               l10n.quranReaderBackgroundStyleLabel,
               style: const TextStyle(
                 fontFamily: 'NotoNaskhArabic',
@@ -226,7 +227,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                       ),
                     ),
                     child: Center(
-                      child: Text(
+                      child: EmojiText(
                         labels[t.name] ?? t.name,
                         style: TextStyle(
                           fontFamily: 'Amiri',
@@ -261,7 +262,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                     color: Colors.white10,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text(
+                  child: const EmojiText(
                     'إعادة ضبط',
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -271,7 +272,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              Text(
+              EmojiText(
                 'حجم الخط والصفحة (${(currentScale * 100).round()}%)',
                 style: const TextStyle(
                   fontFamily: 'NotoNaskhArabic',
@@ -324,7 +325,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                 children: [
                   Icon(Icons.chevron_left, color: Colors.white38),
                   Spacer(),
-                  Text(
+                  EmojiText(
                     'تغيير القارئ الصوتي',
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -364,7 +365,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
           border: Border.all(color: Colors.white24),
         ),
         child: Center(
-          child: Text(
+          child: EmojiText(
             label,
             style: const TextStyle(
               color: Colors.white,

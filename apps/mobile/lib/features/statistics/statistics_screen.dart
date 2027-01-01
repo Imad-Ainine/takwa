@@ -328,7 +328,7 @@ class _StatsTopBar extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              Text(
+              EmojiText(
                 '${hijri.hDay} ${_month(context, hijri.hMonth)} ${hijri.hYear}',
                 style: context.typography.bodySmall.copyWith(
                   color: context.colors.textSecondary,
@@ -371,7 +371,7 @@ class _RamadanProgress extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
+        EmojiText(
           AppLocalizations.of(context)!.statsRamadanDayOf30(day),
           style: context.typography.caption.copyWith(
             color: context.colors.textSecondary,
@@ -389,7 +389,7 @@ class _RamadanProgress extends StatelessWidget {
               tealColor: context.colors.teal,
             ),
             child: Center(
-              child: Text(
+              child: EmojiText(
                 '${(pct * 100).round()}%',
                 style: context.typography.labelLarge.copyWith(
                   color: context.colors.gold,
@@ -512,7 +512,7 @@ class _TaqwaHeroCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(
+                EmojiText(
                   l10n.statsPointsThisMonth(stats.totalPoints),
                   style: context.typography.bodySmall.copyWith(
                     color: context.colors.textSecondary,
@@ -597,8 +597,8 @@ class _TaqwaScoreRingState extends State<_TaqwaScoreRing>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(widget.levelEmoji, style: const TextStyle(fontSize: 20)),
-              Text(
+              EmojiText(widget.levelEmoji, style: const TextStyle(fontSize: 20)),
+              EmojiText(
                 '${_countAnim.value}',
                 style: context.typography.labelLarge.copyWith(
                   fontWeight: FontWeight.w700,
@@ -606,7 +606,7 @@ class _TaqwaScoreRingState extends State<_TaqwaScoreRing>
                   height: 1,
                 ),
               ),
-              Text(
+              EmojiText(
                 AppLocalizations.of(context)!.labelPoints,
                 style: context.typography.caption.copyWith(
                   color: context.colors.textSecondary,
@@ -736,7 +736,7 @@ class _LevelProgressBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
+            EmojiText(
               l10n.statsNextLevelLabel,
               style: context.typography.caption.copyWith(
                 color: context.colors.textDim,
@@ -795,7 +795,7 @@ class _StreakBadgeLarge extends StatelessWidget {
       children: [
         const IslamicGlyph('🔥', size: 14),
         const SizedBox(width: 6),
-        Text(
+        EmojiText(
           AppLocalizations.of(context)!.homeStreakDaysLabel(days),
           style: context.typography.bodySmall.copyWith(
             color: context.colors.success,
@@ -859,7 +859,7 @@ class _WeeklyChartState extends State<_WeeklyChart>
         children: [
           Row(
             children: [
-              Text(
+              EmojiText(
                 AppLocalizations.of(context)!.statsPerformanceTitle,
                 style: context.typography.headingMedium.copyWith(
                   color: context.colors.textPrimary,
@@ -867,7 +867,7 @@ class _WeeklyChartState extends State<_WeeklyChart>
                 ),
               ),
               const Spacer(),
-              Text(
+              EmojiText(
                 widget.periodLabel,
                 style: context.typography.caption.copyWith(
                   color: context.colors.textDim,
@@ -929,7 +929,7 @@ class _WeeklyChartState extends State<_WeeklyChart>
                                       color: context.colors.border,
                                     ),
                                   ),
-                                  child: Text(
+                                  child: EmojiText(
                                     '${pt.points}',
                                     style: context.typography.caption.copyWith(
                                       color: context.colors.goldText,
@@ -988,7 +988,7 @@ class _WeeklyChartState extends State<_WeeklyChart>
                               ),
 
                               const SizedBox(height: 6),
-                              Text(
+                              EmojiText(
                                 dayName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -1051,7 +1051,7 @@ class _ChartLegend extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 5),
-      Text(
+      EmojiText(
         label,
         style: context.typography.caption.copyWith(
           color: context.colors.textSecondary,
@@ -1180,14 +1180,14 @@ class _StatCardState extends State<_StatCard>
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   widget.data.value,
                   style: context.typography.headingMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     color: widget.data.color,
                   ),
                 ),
-                Text(
+                EmojiText(
                   widget.data.label,
                   style: context.typography.caption.copyWith(
                     color: context.colors.textSecondary,
@@ -1216,7 +1216,7 @@ class _PrayerAttendanceCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          EmojiText(
             AppLocalizations.of(context)!.statsPrayerAttendanceLabel,
             style: context.typography.headingMedium.copyWith(
               color: context.colors.textPrimary,
@@ -1309,7 +1309,7 @@ class _PrayerRateRowState extends State<_PrayerRateRow>
           const SizedBox(width: AppSpacing.sm),
           SizedBox(
             width: 44,
-            child: Text(
+            child: EmojiText(
               widget.name,
               style: context.typography.bodySmall.copyWith(
                 color: context.colors.textSecondary,
@@ -1356,7 +1356,7 @@ class _PrayerRateRowState extends State<_PrayerRateRow>
             width: 34,
             child: AnimatedBuilder(
               animation: _anim,
-              builder: (_, _) => Text(
+              builder: (_, _) => EmojiText(
                 '${(_anim.value * 100).round()}%',
                 style: context.typography.bodySmall.copyWith(
                   color: _color(context),
@@ -1386,7 +1386,7 @@ class _AchievementsSection extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text(
+              EmojiText(
                 l10n.statsAchievementsSectionTitle,
                 style: context.typography.headingMedium.copyWith(
                   color: context.colors.textPrimary,
@@ -1400,7 +1400,7 @@ class _AchievementsSection extends ConsumerWidget {
               allAsync.when(
                 loading: () => const SizedBox(),
                 error: (_, _) => const SizedBox(),
-                data: (list) => Text(
+                data: (list) => EmojiText(
                   l10n.statsAchievementsCount(list.length),
                   style: context.typography.bodySmall.copyWith(
                     color: context.colors.textDim,
@@ -1474,14 +1474,14 @@ class _AchievementBadge extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                EmojiText(
                   achievement.titleAr,
                   style: context.typography.bodySmall.copyWith(
                     color: context.colors.gold,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Text(
+                EmojiText(
                   AppLocalizations.of(
                     context,
                   )!.statsPointsRewardShort(achievement.pointsReward),
@@ -1532,7 +1532,7 @@ class _AchievementDialog extends StatelessWidget {
           children: [
             IslamicGlyph(achievement.emoji, size: 48),
             const SizedBox(height: AppSpacing.md),
-            Text(
+            EmojiText(
               achievement.titleAr,
               style: context.typography.headingMedium.copyWith(
                 fontSize: 20,
@@ -1541,7 +1541,7 @@ class _AchievementDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Text(
+            EmojiText(
               achievement.descAr,
               textAlign: TextAlign.center,
               style: context.typography.bodyMedium.copyWith(
@@ -1592,14 +1592,14 @@ class _EmptyAchievements extends StatelessWidget {
       children: [
         const IslamicGlyph('🏆', size: 32),
         const SizedBox(height: AppSpacing.sm),
-        Text(
+        EmojiText(
           AppLocalizations.of(context)!.statsNoAchievementsYet,
           style: context.typography.bodyMedium.copyWith(
             color: context.colors.textDim,
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           AppLocalizations.of(context)!.statsNoAchievementsHint,
           style: context.typography.caption.copyWith(
             color: context.colors.textDim,
@@ -1686,13 +1686,13 @@ class _LockedAchievementsRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
+                        EmojiText(
                           title,
                           style: context.typography.bodySmall.copyWith(
                             color: context.colors.textSecondary,
                           ),
                         ),
-                        Text(
+                        EmojiText(
                           desc,
                           style: context.typography.caption.copyWith(
                             color: context.colors.textDim,
@@ -1808,7 +1808,7 @@ class _AchievementToastState extends ConsumerState<_AchievementToast>
                           color: context.colors.textSecondary,
                         ),
                       ),
-                      Text(
+                      EmojiText(
                         widget.achievement.titleAr,
                         style: context.typography.headingMedium.copyWith(
                           color: context
@@ -1817,7 +1817,7 @@ class _AchievementToastState extends ConsumerState<_AchievementToast>
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      Text(
+                      EmojiText(
                         widget.achievement.descAr,
                         style: context.typography.bodyMedium.copyWith(
                           fontWeight: FontWeight.w800,
@@ -1838,7 +1838,7 @@ class _AchievementToastState extends ConsumerState<_AchievementToast>
                     color: context.colors.goldDim,
                     borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
-                  child: Text(
+                  child: EmojiText(
                     '+${widget.achievement.pointsReward}',
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',

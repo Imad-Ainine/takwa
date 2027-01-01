@@ -336,7 +336,7 @@ const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
   '🎧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/listen-quran.png', fallbackEmoji: '🎧', followsTextSize: true)),
   '🌿': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/istighfar.png', fallbackEmoji: '🌿', followsTextSize: true)),
   '🌱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/new-muslim-guide.png', fallbackEmoji: '🌱', followsTextSize: true)),
-  '☀': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/waking-up-dua.png', fallbackEmoji: '☀', followsTextSize: true)),
+  '☀': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dhuhr.png', fallbackEmoji: '☀', followsTextSize: true)),
   '⚙': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/settings.webp', fallbackEmoji: '⚙', followsTextSize: true)),
   '🔍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/search-ayah.png', fallbackEmoji: '🔍', followsTextSize: true)),
   '🌃': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/isha.png', fallbackEmoji: '🌃', followsTextSize: true)),

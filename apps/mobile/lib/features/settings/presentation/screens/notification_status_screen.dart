@@ -12,6 +12,7 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Screen showing all scheduled notifications and their status.
 class NotificationStatusScreen extends ConsumerStatefulWidget {
@@ -36,7 +37,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: AppBar(
-        title: Text(l10n.notificationStatusTitle),
+        title: EmojiText(l10n.notificationStatusTitle),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: prefsAsync.when(
@@ -167,7 +168,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -185,7 +186,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -203,7 +204,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -221,7 +222,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -239,7 +240,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -257,7 +258,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -275,7 +276,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -293,7 +294,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -311,7 +312,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
+        SnackBar(content: EmojiText(newValue ? l10n.notificationEnabled : l10n.notificationDisabled)),
       );
     }
   }
@@ -326,7 +327,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Text(
+      child: EmojiText(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
               color: Theme.of(context).colorScheme.secondary,
@@ -369,16 +370,16 @@ class _NotificationStatusTile extends StatelessWidget {
               : colorScheme.surface.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(
+      title: EmojiText(
         title,
         style: theme.textTheme.bodyLarge?.copyWith(
           color: enabled ? colorScheme.onSurface : colorScheme.onSurface.withValues(alpha: 0.6),
         ),
       ),
-      subtitle: Text(
+      subtitle: EmojiText(
         subtitle,
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurface.withValues(alpha: 0.7),
@@ -394,7 +395,7 @@ class _NotificationStatusTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 color: colorScheme.surface.withValues(alpha: 0.9),
               ),
-              child: Text(
+              child: EmojiText(
                 '${time!.hour.toString().padLeft(2, '0')}:${time!.minute.toString().padLeft(2, '0')}',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface,

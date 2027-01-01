@@ -11,6 +11,7 @@ import 'package:takwa/features/books/providers/books_reading_provider.dart';
 import 'package:takwa/features/books/presentation/screens/book_reader_screen.dart';
 import 'package:takwa/features/books/presentation/screens/book_pdf_reader_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Book detail: header, description, the entry point into the reader, and the
 /// table of contents.
@@ -63,7 +64,7 @@ class BooksChapterScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(
+                        EmojiText(
                           book.titleAr,
                           style: const TextStyle(
                             fontFamily: 'Amiri',
@@ -84,7 +85,7 @@ class BooksChapterScreen extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: AppSpacing.xs),
-                        Text(
+                        EmojiText(
                           book.authorAr,
                           style: TextStyle(
                             fontFamily: 'Amiri',
@@ -154,13 +155,13 @@ class BooksChapterScreen extends ConsumerWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    EmojiText(
                       l10n.booksChapterChaptersCount(book.chapters.length),
                       style: typography.caption.copyWith(
                         color: colors.textDim,
                       ),
                     ),
-                    Text(
+                    EmojiText(
                       l10n.booksChapterTocTitle,
                       style: typography.labelLarge.copyWith(
                         fontWeight: FontWeight.bold,
@@ -256,7 +257,7 @@ class _AboutBook extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(
+            EmojiText(
               l10n.booksChapterAboutTitle,
               style: TextStyle(
                 color: accentColor,
@@ -277,7 +278,7 @@ class _AboutBook extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        Text(
+        EmojiText(
           book.descriptionAr,
           style: TextStyle(
             fontFamily: 'Amiri',
@@ -313,7 +314,7 @@ class _StatChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          EmojiText(
             label,
             style: const TextStyle(
               color: Colors.white,
@@ -366,7 +367,7 @@ class _PrimaryActionButton extends StatelessWidget {
             Icon(Icons.info_outline_rounded, color: colors.textDim, size: 22),
             const SizedBox(width: AppSpacing.md),
             Expanded(
-              child: Text(
+              child: EmojiText(
                 l10n.bookReaderContentUnavailable,
                 style: TextStyle(
                   fontFamily: 'Amiri',
@@ -509,7 +510,7 @@ class _ActionBtn extends StatelessWidget {
             children: [
               if (subtitle != null) ...[
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     subtitle!,
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -524,7 +525,7 @@ class _ActionBtn extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.md),
               ],
-              Text(
+              EmojiText(
                 label,
                 style: TextStyle(
                   color: filled ? Colors.white : color,
@@ -606,7 +607,7 @@ class _ChapterItem extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
+                    EmojiText(
                       chapter.titleAr,
                       style: typography.labelLarge.copyWith(
                         fontSize: 17,
@@ -620,19 +621,19 @@ class _ChapterItem extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Text(
+                        EmojiText(
                           l10n.booksChapterPagesCount(pageCount),
                           style: typography.caption,
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Text(
+                        EmojiText(
                           '•',
                           style: typography.caption.copyWith(
                             color: colors.textDim,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Text(
+                        EmojiText(
                           '~${l10n.homeMinutesLabel(chapter.estimatedMinutes)}',
                           style: typography.caption,
                         ),
@@ -665,7 +666,7 @@ class _ChapterItem extends StatelessWidget {
                   color: isCurrent ? accentColor : colors.card2,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Text(
+                child: EmojiText(
                   '${index + 1}',
                   style: TextStyle(
                     color: isCurrent ? Colors.white : colors.textDim,
@@ -708,7 +709,7 @@ class _ReadingProgressBar extends StatelessWidget {
             Semantics(
               liveRegion: true,
               label: '${book.titleAr}: $percentage%',
-              child: Text(
+              child: EmojiText(
                 '$percentage%',
                 style: const TextStyle(
                   color: Colors.white,
@@ -717,7 +718,7 @@ class _ReadingProgressBar extends StatelessWidget {
                 ),
               ),
             ),
-            Text(
+            EmojiText(
               l10n.booksChapterReadingProgressLabel,
               style: const TextStyle(
                 color: Colors.white70,

@@ -376,7 +376,7 @@ class _DrawerHeader extends ConsumerWidget {
                         ],
                       ),
                       child: Center(
-                        child: Text(
+                        child: EmojiText(
                           avatar,
                           style: const TextStyle(fontSize: 24),
                         ),
@@ -391,7 +391,7 @@ class _DrawerHeader extends ConsumerWidget {
                           Row(
                             children: [
                               Flexible(
-                                child: Text(
+                                child: EmojiText(
                                   username,
                                   style: context.typography.headingLarge
                                       .copyWith(
@@ -420,7 +420,7 @@ class _DrawerHeader extends ConsumerWidget {
                                       ),
                                     ),
                                   ),
-                                  child: Text(
+                                  child: EmojiText(
                                     profile!['gender'] == 'male'
                                         ? l.drawerGenderMale
                                         : l.drawerGenderFemale,
@@ -438,7 +438,7 @@ class _DrawerHeader extends ConsumerWidget {
                               AuthStatus.authenticated)
                             Row(
                               children: [
-                                Text(
+                                EmojiText(
                                   l.drawerViewProfile,
                                   style: context.typography.caption.copyWith(
                                     fontSize: 11,
@@ -492,7 +492,7 @@ class _DrawerHeader extends ConsumerWidget {
               children: [
                 const IslamicGlyph('📅', size: 14),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
+                EmojiText(
                   '${hijri.hDay} ${_hijriMonth(l10n, hijri.hMonth)} ${hijri.hYear}',
                   style: context.typography.headingMedium.copyWith(
                     fontSize: 14,
@@ -564,7 +564,7 @@ class _DrawerHeader extends ConsumerWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(
+                    EmojiText(
                       '${s.totalPoints} / 600',
                       style: context.typography.caption.copyWith(
                         fontSize: 9,
@@ -622,7 +622,7 @@ class _MiniStatCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            EmojiText(
               value,
               style: context.typography.bodyLarge.copyWith(
                 fontSize: 14,
@@ -630,7 +630,7 @@ class _MiniStatCard extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            Text(
+            EmojiText(
               label,
               style: context.typography.caption.copyWith(
                 fontSize: 9,
@@ -914,7 +914,7 @@ class _NavRowState extends State<_NavRow> with SingleTickerProviderStateMixin {
                 Salah3DIcon(widget.item.icon, size: 20),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     widget.item.label,
                     style: context.typography.bodyMedium.copyWith(
                       fontSize: 14,
@@ -954,13 +954,13 @@ class _DrawerFooter extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           Row(
             children: [
-              Text(
+              EmojiText(
                 '❁',
                 style: TextStyle(color: context.colors.gold, fontSize: 12),
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   AppLocalizations.of(context)!.drawerFooterQuote,
                   style: context.typography.bodySmall.copyWith(
                     fontSize: 11,
@@ -970,14 +970,14 @@ class _DrawerFooter extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(
+              EmojiText(
                 '❁',
                 style: TextStyle(color: context.colors.gold, fontSize: 12),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             appInfo.formattedVersion,
             style: context.typography.caption.copyWith(
               fontSize: 10,
@@ -1153,7 +1153,7 @@ class _ConnectivityStatusRow extends ConsumerWidget {
         children: [
           Icon(icon, size: 13, color: color),
           const SizedBox(width: AppSpacing.xs),
-          Text(
+          EmojiText(
             label,
             style: context.typography.caption.copyWith(
               color: color,
@@ -1193,7 +1193,7 @@ class _LogoutButton extends ConsumerWidget {
             children: [
               const IslamicGlyph('🚪', size: 18),
               const SizedBox(width: AppSpacing.md),
-              Text(
+              EmojiText(
                 AppLocalizations.of(context)!.drawerLogoutButton,
                 style: context.typography.bodyMedium.copyWith(
                   fontSize: 13,
@@ -1221,14 +1221,14 @@ class _LogoutButton extends ConsumerWidget {
           borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: dCtx.colors.border),
         ),
-        title: Text(
+        title: EmojiText(
           AppLocalizations.of(dCtx)!.drawerLogoutDialogTitle,
           style: dCtx.typography.headingMedium.copyWith(
             fontSize: 18,
             color: dCtx.colors.danger,
           ),
         ),
-        content: Text(
+        content: EmojiText(
           AppLocalizations.of(dCtx)!.drawerLogoutDialogBody,
           style: dCtx.typography.bodyMedium.copyWith(
             fontSize: 13,
@@ -1238,7 +1238,7 @@ class _LogoutButton extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dCtx, false),
-            child: Text(
+            child: EmojiText(
               AppLocalizations.of(dCtx)!.drawerLogoutDialogCancel,
               style: dCtx.typography.labelMedium.copyWith(
                 fontSize: 13,
@@ -1248,7 +1248,7 @@ class _LogoutButton extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dCtx, true),
-            child: Text(
+            child: EmojiText(
               AppLocalizations.of(dCtx)!.drawerLogoutDialogConfirm,
               style: dCtx.typography.labelMedium.copyWith(
                 fontSize: 13,

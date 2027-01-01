@@ -141,7 +141,7 @@ class OnboardingScreen extends ConsumerWidget {
                 final l10n = AppLocalizations.of(context)!;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
+                    content: EmojiText(
                       l10n.onboardingGpsDisabledMessage,
                       style: const TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -175,7 +175,7 @@ class OnboardingScreen extends ConsumerWidget {
                 final l10n = AppLocalizations.of(context)!;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
+                    content: EmojiText(
                       l10n.onboardingLocationPermissionDeniedMessage,
                       style: const TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -594,7 +594,7 @@ class _GenderStep extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
+                EmojiText(
                   l10n.onboardingGenderTitle,
                   style: TextStyle(
                     fontFamily: 'Amiri',
@@ -643,10 +643,10 @@ class _GenderStep extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const Text('ℹ️', style: TextStyle(fontSize: 14)),
+                        const EmojiText('ℹ️', style: TextStyle(fontSize: 14)),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: Text(
+                          child: EmojiText(
                             l10n.onboardingGenderInfoHint,
                             style: TextStyle(
                               fontFamily: 'NotoNaskhArabic',
@@ -789,7 +789,7 @@ class _GenderCardState extends State<_GenderCard>
                 child: Center(child: IslamicGlyph(widget.emoji, size: 36)),
               ),
               const SizedBox(height: AppSpacing.md),
-              Text(
+              EmojiText(
                 widget.label,
                 style: TextStyle(
                   fontFamily: 'Amiri',
@@ -933,7 +933,7 @@ class _AuthStepState extends State<_AuthStep>
               1,
               Column(
                 children: [
-                  Text(
+                  EmojiText(
                     l10n.appName,
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -943,7 +943,7 @@ class _AuthStepState extends State<_AuthStep>
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(
+                  EmojiText(
                     l10n.onboardingSignInSubtitle,
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -985,7 +985,7 @@ class _AuthStepState extends State<_AuthStep>
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
                 child: GestureDetector(
                   onTap: widget.onSkip,
-                  child: Text(
+                  child: EmojiText(
                     l10n.onboardingContinueWithoutAccount,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -1012,7 +1012,7 @@ class _BenefitRow extends StatelessWidget {
     children: [
       IslamicGlyph(icon, size: 16),
       const SizedBox(width: 10),
-      Text(
+      EmojiText(
         label,
         style: TextStyle(
           fontFamily: 'NotoNaskhArabic',
@@ -1087,7 +1087,7 @@ class _PlanStepState extends State<_PlanStep>
               ),
               child: Column(
                 children: [
-                  Text(
+                  EmojiText(
                     l10n.onboardingChoosePlanTitle,
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -1097,7 +1097,7 @@ class _PlanStepState extends State<_PlanStep>
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
+                  EmojiText(
                     l10n.onboardingChoosePlanSubtitle,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -1287,7 +1287,7 @@ class _PlanCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    child: Text(
+                    child: EmojiText(
                       badge!,
                       style: TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -1299,7 +1299,7 @@ class _PlanCard extends StatelessWidget {
                   ),
                 if (price != null) ...[
                   const SizedBox(width: 6),
-                  Text(
+                  EmojiText(
                     price!,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -1312,7 +1312,7 @@ class _PlanCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            Text(
+            EmojiText(
               desc,
               style: TextStyle(
                 fontFamily: 'NotoNaskhArabic',
@@ -1389,7 +1389,7 @@ class _InfoCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text(
+          EmojiText(
             subtitle,
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -1401,7 +1401,7 @@ class _InfoCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             hint,
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -1420,7 +1420,7 @@ class _InfoCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             GestureDetector(
               onTap: onSkip,
-              child: Text(
+              child: EmojiText(
                 skipLabel!,
                 style: TextStyle(
                   fontFamily: 'NotoNaskhArabic',
@@ -1463,7 +1463,7 @@ class _BottomActions extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           GestureDetector(
             onTap: onSkip,
-            child: Text(
+            child: EmojiText(
               skipLabel!,
               style: TextStyle(
                 fontFamily: 'NotoNaskhArabic',

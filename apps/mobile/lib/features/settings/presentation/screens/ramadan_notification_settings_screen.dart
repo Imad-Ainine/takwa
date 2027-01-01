@@ -11,6 +11,7 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Screen for configuring Ramadan notification settings.
 class RamadanNotificationSettingsScreen extends ConsumerStatefulWidget {
@@ -36,7 +37,7 @@ class _RamadanNotificationSettingsScreenState
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: AppBar(
-        title: Text(l10n.ramadanNotificationSettingsTitle),
+        title: EmojiText(l10n.ramadanNotificationSettingsTitle),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: prefsAsync.when(
@@ -147,7 +148,7 @@ class _RamadanNotificationSettingsScreenState
       // Store iftar time in a new preference (would need to add to UserPreferences)
       // For now, using a placeholder
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.settingsSaved)),
+        SnackBar(content: EmojiText(l10n.settingsSaved)),
       );
     }
   }
@@ -166,7 +167,7 @@ class _RamadanNotificationSettingsScreenState
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
+          content: EmojiText(
             value ? l10n.ramadanModeEnabled : l10n.ramadanModeDisabled,
           ),
         ),
@@ -188,7 +189,7 @@ class _SettingsSection extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Text(
+          child: EmojiText(
             title,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   color: Theme.of(context).colorScheme.secondary,
@@ -230,11 +231,11 @@ class _TimeSettingTile extends StatelessWidget {
           color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(subtitle, style: theme.textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: InkWell(
@@ -246,7 +247,7 @@ class _TimeSettingTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: colorScheme.outline),
           ),
-          child: Text(
+          child: EmojiText(
             '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',
             style: theme.textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurface,
@@ -287,11 +288,11 @@ class _SwitchSettingTile extends StatelessWidget {
           color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(subtitle, style: theme.textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       value: value,
@@ -326,11 +327,11 @@ class _InfoTile extends StatelessWidget {
           color: colorScheme.tertiary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(
         subtitle,
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurface.withValues(alpha: 0.7),

@@ -9,6 +9,7 @@ import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 final activePositiveIbadahProvider = StreamProvider(
   (ref) => ref.watch(customIbadahDaoProvider).watchActiveIbadat(true),
@@ -54,7 +55,7 @@ class CustomIbadahGroup extends ConsumerWidget {
             child: TextButton.icon(
               onPressed: () => _manageCustomIbadah(context),
               icon: const Icon(Icons.add_circle_outline, size: 20),
-              label: Text(
+              label: EmojiText(
                 l10n.customIbadahAddButton,
                 style: const TextStyle(
                   fontFamily: 'Tajawal',
@@ -84,7 +85,7 @@ class CustomIbadahGroup extends ConsumerWidget {
         if (positiveIbadat.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsetsDirectional.only(bottom: 8.0, start: 4),
-            child: Text(
+            child: EmojiText(
               l10n.customIbadahPositiveHeader,
               style: context.typography.caption.copyWith(
                 fontWeight: FontWeight.bold,
@@ -107,7 +108,7 @@ class CustomIbadahGroup extends ConsumerWidget {
           const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsetsDirectional.only(bottom: 8.0, start: 4),
-            child: Text(
+            child: EmojiText(
               l10n.customIbadahNegativeHeader,
               style: context.typography.caption.copyWith(
                 fontWeight: FontWeight.bold,
@@ -162,7 +163,7 @@ class CustomIbadahGroup extends ConsumerWidget {
               IslamicGlyph(icon, size: 18),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   title,
                   style: context.typography.headingMedium.copyWith(
                     fontSize: 15,
@@ -317,7 +318,7 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
               ),
               child: _committed
                   ? Center(
-                      child: Text(
+                      child: EmojiText(
                         isPos ? '✓' : '✗',
                         style: const TextStyle(
                           color: Colors.white,
@@ -335,7 +336,7 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   widget.ibadah.nameAr,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
@@ -369,7 +370,7 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
                       Icon(Icons.add, size: 10, color: color),
                       const SizedBox(width: AppSpacing.xs),
                     ],
-                    Text(
+                    EmojiText(
                       '$_count',
                       style: TextStyle(
                         fontFamily: 'Inter',
