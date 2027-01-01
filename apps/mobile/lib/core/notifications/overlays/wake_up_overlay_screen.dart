@@ -13,6 +13,7 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ─── Palette ─────────────────────────────────────────────────────────────────
 
@@ -369,7 +370,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                                     size: 30,
                                   ),
                                   const SizedBox(height: 4),
-                                  Text(
+                                  EmojiText(
                                     _formattedTime(l10n),
                                     style: TextStyle(
                                       fontFamily: 'NotoNaskhArabic',
@@ -410,7 +411,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                                 palette.accentSoft,
                               ],
                       ).createShader(bounds),
-                      child: Text(
+                      child: EmojiText(
                         l10n.wakeUpOverlayTitle,
                         style: TextStyle(
                           fontFamily: 'Amiri',
@@ -436,7 +437,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                     controller: _entryCtrl,
                     intervalStart: 0.4,
                     intervalEnd: 1.0,
-                    child: Text(
+                    child: EmojiText(
                       hijriStr,
                       style: TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -473,7 +474,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                               children: [
                                 const IslamicGlyph('🌅', size: 14),
                                 const SizedBox(width: 6),
-                                Text(
+                                EmojiText(
                                   l10n.adhanOverlayDuaSectionLabel,
                                   style: TextStyle(
                                     fontFamily: 'NotoNaskhArabic',
@@ -485,7 +486,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                               ],
                             ),
                             const SizedBox(height: AppSpacing.sm),
-                            Text(
+                            EmojiText(
                               'الصلاة خير من النوم',
                               style: TextStyle(
                                 fontFamily: 'Amiri',

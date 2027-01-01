@@ -39,7 +39,7 @@ class QuranReaderGuideDialog extends StatelessWidget {
                 children: [
                   const IslamicGlyph('📖', size: 20),
                   const SizedBox(width: AppSpacing.sm),
-                  Text(
+                  EmojiText(
                     l10n.quranReaderGuideTitle,
                     style: const TextStyle(
                       fontFamily: 'Amiri',
@@ -245,7 +245,7 @@ class _PageNavigationDialogState
                     size: 20,
                   ),
                 ),
-                Text(
+                EmojiText(
                   l10n.quranReaderGoToPageTitle,
                   style: const TextStyle(
                     fontFamily: 'Amiri',
@@ -258,7 +258,7 @@ class _PageNavigationDialogState
               ],
             ),
             const SizedBox(height: 14),
-            Text(
+            EmojiText(
               l10n.quranReaderCurrentPageLabel(
                 localizedNumeral(context, widget.currentPage),
               ),
@@ -269,7 +269,7 @@ class _PageNavigationDialogState
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            Text(
+            EmojiText(
               l10n.quranReaderPageInputLabel(
                 l10n.quranReaderPageRangeHint(
                   localizedNumeral(context, widget.totalPages),
@@ -330,7 +330,7 @@ class _PageNavigationDialogState
                         border: Border.all(color: Colors.white12),
                       ),
                       child: Center(
-                        child: Text(
+                        child: EmojiText(
                           l10n.quranReaderCancelButton,
                           style: const TextStyle(
                             fontFamily: 'Amiri',
@@ -363,7 +363,7 @@ class _PageNavigationDialogState
                         ],
                       ),
                       child: Center(
-                        child: Text(
+                        child: EmojiText(
                           l10n.quranReaderGoButton,
                           style: const TextStyle(
                             fontFamily: 'Amiri',

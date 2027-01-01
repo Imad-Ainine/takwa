@@ -144,7 +144,7 @@ class _AdhkarTopBar extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        EmojiText(
                           l10n.adhkarScreenTitle,
                           style: context.typography.headingMedium.copyWith(
                             fontSize: 22,
@@ -160,7 +160,7 @@ class _AdhkarTopBar extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Text(
+                        EmojiText(
                           l10n.adhkarScreenSubtitle,
                           style: context.typography.caption.copyWith(
                             color: context.colors.textSecondary,
@@ -396,7 +396,7 @@ class _CategoryProgressBar extends StatelessWidget {
                   // Spacer(), not a boxed control — keep its current
                   // footprint rather than forcing the 48dp floor.
                   minTapSize: null,
-                  child: Text(
+                  child: EmojiText(
                     l10n.adhkarResetButton,
                     style: context.typography.caption.copyWith(
                       color: context.colors.textDim,
@@ -546,7 +546,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     // النص العربي
-                    Text(
+                    EmojiText(
                       widget.dhikr.arabic,
                       textAlign: TextAlign.center,
                       style: context.typography.headingMedium.copyWith(
@@ -577,7 +577,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                               ),
                             ),
                             const SizedBox(height: AppSpacing.sm),
-                            Text(
+                            EmojiText(
                               widget.dhikr.transliteration!,
                               textAlign: TextAlign.center,
                               style: context.typography.caption.copyWith(
@@ -609,7 +609,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                                   const IslamicGlyph('✨', size: 12),
                                   const SizedBox(width: 6),
                                   Expanded(
-                                    child: Text(
+                                    child: EmojiText(
                                       widget.dhikr.fadl!,
                                       style: context.typography.caption
                                           .copyWith(color: context.colors.gold),
@@ -623,7 +623,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                             const SizedBox(height: 6),
                             Align(
                               alignment: Alignment.centerLeft,
-                              child: Text(
+                              child: EmojiText(
                                 '— ${widget.dhikr.source}',
                                 style: context.typography.caption.copyWith(
                                   color: context.colors.textDim,
@@ -647,7 +647,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                             total: widget.dhikr.count,
                           ),
                           const SizedBox(width: AppSpacing.sm),
-                          Text(
+                          EmojiText(
                             l10n.adhkarRemainingCount(remaining.toString()),
                             style: context.typography.caption.copyWith(
                               color: context.colors.textDim,
@@ -679,7 +679,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                                   color: context.colors.success,
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
-                                Text(
+                                EmojiText(
                                   l10n.adhkarCompletedCount(
                                     widget.dhikr.count.toString(),
                                   ),
@@ -724,7 +724,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                         const SizedBox(width: AppSpacing.md),
 
                         // expand hint
-                        Text(
+                        EmojiText(
                           _expanded ? l10n.adhkarHideFadl : l10n.adhkarShowFadl,
                           style: context.typography.caption.copyWith(
                             color: context.colors.textDim,
@@ -796,14 +796,14 @@ class _CounterBubble extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          EmojiText(
             '$current',
             style: context.typography.bodyMedium.copyWith(
               color: context.colors.gold,
               fontWeight: FontWeight.w700,
             ),
           ),
-          Text(
+          EmojiText(
             ' / $total',
             style: context.typography.caption.copyWith(
               color: context.colors.textDim,
@@ -839,7 +839,7 @@ class _NotifSettingsButton extends ConsumerWidget {
           ),
         ),
         child: Center(
-          child: Text(
+          child: EmojiText(
             enabled ? '🔔' : '🔕',
             style: const TextStyle(fontSize: 18),
           ),
@@ -910,7 +910,7 @@ class _AdhkarNotifSheet extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
             child: Row(
               children: [
-                Text(
+                EmojiText(
                   l10n.adhkarNotifSettingsTitle,
                   style: context.typography.headingMedium.copyWith(
                     fontSize: 18,
@@ -948,7 +948,7 @@ class _AdhkarNotifSheet extends ConsumerWidget {
                 children: [
                   const IslamicGlyph('🔕', size: 20),
                   const SizedBox(width: 10),
-                  Text(
+                  EmojiText(
                     l10n.adhkarNotifDisabled,
                     style: context.typography.bodyMedium.copyWith(
                       color: context.colors.textDim,
@@ -1029,7 +1029,7 @@ class _AdhkarNotifSheet extends ConsumerWidget {
                       const IslamicGlyph('⏱', size: 18),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(
+                        child: EmojiText(
                           l10n.adhkarNotifDelayLabel,
                           style: context.typography.bodyMedium.copyWith(
                             color: context.colors.textPrimary,
@@ -1045,7 +1045,7 @@ class _AdhkarNotifSheet extends ConsumerWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Text(
+                  child: EmojiText(
                     l10n.adhkarNotifAnchorNote,
                     style: context.typography.bodySmall.copyWith(
                       color: context.colors.textDim,
@@ -1094,14 +1094,14 @@ class _AdhkarNotifSheet extends ConsumerWidget {
     final chosen = await showDialog<int>(
       context: context,
       builder: (ctx) => SimpleDialog(
-        title: Text(l10n.adhkarNotifDelayLabel),
+        title: EmojiText(l10n.adhkarNotifDelayLabel),
         children: [
           for (final mins in const [5, 10, 15, 20, 30])
             SimpleDialogOption(
               onPressed: () => Navigator.pop(ctx, mins),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Text(
+                child: EmojiText(
                   l10n.adhkarNotifDelayMinutes(mins),
                   style: TextStyle(
                     fontWeight: mins == current
@@ -1126,7 +1126,7 @@ class _NotifSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
-    child: Text(
+    child: EmojiText(
       text,
       style: context.typography.bodySmall.copyWith(
         color: context.colors.gold,
@@ -1152,7 +1152,7 @@ class _TimeChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: context.colors.gold.withValues(alpha: 0.25)),
       ),
-      child: Text(
+      child: EmojiText(
         text,
         style: context.typography.bodyLarge.copyWith(
           color: context.colors.gold,
@@ -1186,7 +1186,7 @@ class _AdhkarReminderRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final trailing = anchoredHint != null
-        ? Text(
+        ? EmojiText(
             anchoredHint!,
             style: context.typography.bodySmall.copyWith(
               color: context.colors.textDim,
@@ -1210,7 +1210,7 @@ class _AdhkarReminderRow extends StatelessWidget {
             IslamicGlyph(icon, size: 18),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
+              child: EmojiText(
                 label,
                 style: context.typography.bodyMedium.copyWith(
                   color: context.colors.textPrimary,
@@ -1253,7 +1253,7 @@ class _ToggleRow extends StatelessWidget {
         IslamicGlyph(icon, size: 18),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(
+          child: EmojiText(
             label,
             style: context.typography.bodyMedium.copyWith(
               color: context.colors.textPrimary,

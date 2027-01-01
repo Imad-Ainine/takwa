@@ -14,6 +14,7 @@ import '../../../../core/widgets/takwa_error_state.dart';
 import '../../../../core/notifications/notification_digest_service.dart';
 import '../../../../core/notifications/smart_silencing_service.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Screen for configuring smart notification features.
 class SmartNotificationsSettingsScreen extends ConsumerStatefulWidget {
@@ -39,7 +40,7 @@ class _SmartNotificationsSettingsScreenState
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: AppBar(
-        title: Text(l10n.smartNotificationsTitle),
+        title: EmojiText(l10n.smartNotificationsTitle),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: prefsAsync.when(
@@ -225,11 +226,11 @@ class _SmartNotificationsSettingsScreenState
       await NotificationDigestService.showDigest(context);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.notificationDigestTitle)),
+        SnackBar(content: EmojiText(l10n.notificationDigestTitle)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.smartSilencingDisabled)),
+        SnackBar(content: EmojiText(l10n.smartSilencingDisabled)),
       );
     }
   }
@@ -258,7 +259,7 @@ class _SmartNotificationsSettingsScreenState
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: EmojiText(
               l10n.notificationDigestDigestScheduled(
                 '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',
               ),
@@ -284,12 +285,12 @@ class _SmartNotificationsSettingsScreenState
     if (value) {
       SmartSilencingService.enable();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.smartSilencingEnabled)),
+        SnackBar(content: EmojiText(l10n.smartSilencingEnabled)),
       );
     } else {
       SmartSilencingService.disable();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.smartSilencingDisabled)),
+        SnackBar(content: EmojiText(l10n.smartSilencingDisabled)),
       );
     }
   }
@@ -308,11 +309,11 @@ class _SmartNotificationsSettingsScreenState
     if (!context.mounted) return;
     if (value) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.contextualRemindersTitle)),
+        SnackBar(content: EmojiText(l10n.contextualRemindersTitle)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.smartSilencingDisabled)),
+        SnackBar(content: EmojiText(l10n.smartSilencingDisabled)),
       );
     }
   }
@@ -331,11 +332,11 @@ class _SmartNotificationsSettingsScreenState
     if (!context.mounted) return;
     if (value) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.reminderBundlingEnabled)),
+        SnackBar(content: EmojiText(l10n.reminderBundlingEnabled)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.reminderBundlingDisabled)),
+        SnackBar(content: EmojiText(l10n.reminderBundlingDisabled)),
       );
     }
   }
@@ -354,7 +355,7 @@ class _SmartNotificationsSettingsScreenState
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
+          content: EmojiText(
             '${l10n.reminderBundlingWindow}: $value min',
           ),
         ),
@@ -375,7 +376,7 @@ class _SettingsSection extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Text(
+          child: EmojiText(
             title,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   color: Theme.of(context).colorScheme.secondary,
@@ -414,11 +415,11 @@ class _TimeSettingTile extends StatelessWidget {
           color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(subtitle, style: theme.textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: InkWell(
@@ -430,7 +431,7 @@ class _TimeSettingTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: colorScheme.outline),
           ),
-          child: Text(
+          child: EmojiText(
             '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',
             style: theme.textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurface,
@@ -468,11 +469,11 @@ class _SwitchSettingTile extends StatelessWidget {
           color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(subtitle, style: theme.textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       value: value,
@@ -511,8 +512,8 @@ class _DropdownSettingTile extends StatelessWidget {
           child: Icon(Icons.percent, size: 20, color: colorScheme.primary),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(subtitle, style: theme.textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: DropdownButton<int>(
@@ -521,7 +522,7 @@ class _DropdownSettingTile extends StatelessWidget {
         items: options.map((option) {
           return DropdownMenuItem(
             value: option.$2,
-            child: Text(option.$1),
+            child: EmojiText(option.$1),
           );
         }).toList(),
         onChanged: (v) {
@@ -556,11 +557,11 @@ class _InfoTile extends StatelessWidget {
           color: colorScheme.tertiary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
-      subtitle: Text(
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
+      subtitle: EmojiText(
         subtitle,
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurface.withValues(alpha: 0.7),
@@ -595,10 +596,10 @@ class _SummaryListTile extends StatelessWidget {
           color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
-          child: Text(icon, style: const TextStyle(fontSize: 20)),
+          child: EmojiText(icon, style: const TextStyle(fontSize: 20)),
         ),
       ),
-      title: Text(title, style: theme.textTheme.bodyLarge),
+      title: EmojiText(title, style: theme.textTheme.bodyLarge),
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
@@ -607,7 +608,7 @@ class _SummaryListTile extends StatelessWidget {
               ? colorScheme.primary.withValues(alpha: 0.2)
               : colorScheme.surface.withValues(alpha: 0.8),
         ),
-        child: Text(
+        child: EmojiText(
           status,
           style: theme.textTheme.labelSmall?.copyWith(
             color: status == 'Enabled' ? colorScheme.primary : colorScheme.onSurface,

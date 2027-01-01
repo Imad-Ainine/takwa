@@ -15,6 +15,7 @@ import '../../../../core/supabase/supabase_config.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -123,11 +124,11 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
                 child: Center(
-                  child: Text(avatar, style: const TextStyle(fontSize: 48)),
+                  child: EmojiText(avatar, style: const TextStyle(fontSize: 48)),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(
+              EmojiText(
                 username,
                 style: context.typography.headingLarge.copyWith(
                   fontSize: 24,
@@ -148,7 +149,7 @@ class ProfileScreen extends ConsumerWidget {
                       color: context.colors.gold.withValues(alpha: 0.4),
                     ),
                   ),
-                  child: Text(
+                  child: EmojiText(
                     profile!['gender'] == 'male'
                         ? l10n.profileGenderMale
                         : l10n.profileGenderFemale,
@@ -161,7 +162,7 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: AppSpacing.xs),
-              Text(
+              EmojiText(
                 profile?['email'] ?? '',
                 style: context.typography.caption.copyWith(
                   color: context.colors.textSecondary,
@@ -255,16 +256,16 @@ class ProfileScreen extends ConsumerWidget {
         final proceed = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: Text(l10n.profileLogoutDialogTitle),
-            content: Text(l10n.profileLogoutDialogConfirm),
+            title: EmojiText(l10n.profileLogoutDialogTitle),
+            content: EmojiText(l10n.profileLogoutDialogConfirm),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(l10n.adhkarCancelButton),
+                child: EmojiText(l10n.adhkarCancelButton),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: Text(l10n.profileLogoutConfirmButton),
+                child: EmojiText(l10n.profileLogoutConfirmButton),
               ),
             ],
           ),
@@ -307,14 +308,14 @@ class _StatCard extends StatelessWidget {
         children: [
           IslamicGlyph(icon, size: 24),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             value,
             style: context.typography.taqwaScore.copyWith(
               color: color,
               fontSize: 22,
             ),
           ),
-          Text(
+          EmojiText(
             label,
             style: context.typography.caption.copyWith(
               color: context.colors.textSecondary,
@@ -352,7 +353,7 @@ class _MenuTile extends StatelessWidget {
           onTap: onTap,
           dense: true,
           leading: icon,
-          title: Text(title, style: context.typography.labelLarge),
+          title: EmojiText(title, style: context.typography.labelLarge),
           trailing: Icon(
             Icons.arrow_forward_ios_rounded,
             size: 14,

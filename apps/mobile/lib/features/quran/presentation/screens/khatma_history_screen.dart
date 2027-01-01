@@ -12,6 +12,7 @@ import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // Styles are managed via AdaptiveStyle
 
@@ -115,7 +116,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         children: [
           const CustomLeadingButton(),
           const Spacer(),
-          Text(
+          EmojiText(
             l10n.khatmaHistoryTitle,
             style: style.amiri(22, color: style.text, weight: FontWeight.bold),
           ),
@@ -155,7 +156,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
                   children: [
                     Icon(Icons.bar_chart_rounded, size: 18, color: style.gold),
                     const SizedBox(width: AppSpacing.sm),
-                    Text(
+                    EmojiText(
                       l10n.khatmaHistoryShowStats,
                       style: style.naskh(14, color: style.text),
                     ),
@@ -185,7 +186,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
             color: selected ? style.gold : style.textDim,
           ),
           const SizedBox(width: AppSpacing.sm),
-          Text(
+          EmojiText(
             label,
             style: style.naskh(
               14,
@@ -225,7 +226,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
               children: [
                 const Icon(Icons.check_circle_outline, size: 16),
                 const SizedBox(width: 6),
-                Text(
+                EmojiText(
                   l10n.khatmaHistoryCompletedTab(completedCount.toString()),
                   style: style.naskh(13, weight: FontWeight.bold),
                 ),
@@ -238,7 +239,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
               children: [
                 const Icon(Icons.archive_outlined, size: 16),
                 const SizedBox(width: 6),
-                Text(
+                EmojiText(
                   l10n.khatmaHistoryCancelledTab(cancelledCount.toString()),
                   style: style.naskh(13, weight: FontWeight.bold),
                 ),
@@ -258,7 +259,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
     return async.when(
       loading: () => const Center(child: TakwaLoadingIndicator()),
       error: (_, __) => Center(
-        child: Text(l10n.khatmaHistoryError, style: style.naskh(14, color: style.text)),
+        child: EmojiText(l10n.khatmaHistoryError, style: style.naskh(14, color: style.text)),
       ),
       data: (list) {
         if (list.isEmpty) {
@@ -296,7 +297,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
     return async.when(
       loading: () => const Center(child: TakwaLoadingIndicator()),
       error: (_, __) => Center(
-        child: Text(l10n.khatmaHistoryError, style: style.naskh(14, color: style.text)),
+        child: EmojiText(l10n.khatmaHistoryError, style: style.naskh(14, color: style.text)),
       ),
       data: (list) {
         if (list.isEmpty) {
@@ -341,7 +342,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
             child: Salah3DIcon(icon, size: 72),
           ),
           const SizedBox(height: AppSpacing.xl),
-          Text(
+          EmojiText(
             title,
             style: style.naskh(18, color: style.textDim),
             textAlign: TextAlign.center,
@@ -349,7 +350,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
           const SizedBox(height: AppSpacing.sm),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Text(
+            child: EmojiText(
               subtitle,
               style: style.naskh(13, color: style.textSec.withValues(alpha: 0.5)),
               textAlign: TextAlign.center,
@@ -376,12 +377,12 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: style.border),
         ),
-        title: Text(
+        title: EmojiText(
           l10n.khatmaHistoryDeleteTitle,
           textAlign: TextAlign.start,
           style: style.amiri(20, color: style.text, weight: FontWeight.bold),
         ),
-        content: Text(
+        content: EmojiText(
           l10n.khatmaHistoryDeleteConfirm,
           textAlign: TextAlign.start,
           style: style.naskh(14, color: style.textSec),
@@ -389,7 +390,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(
+            child: EmojiText(
               l10n.adhkarCancelButton,
               style: style.naskh(14, color: style.textDim),
             ),
@@ -401,7 +402,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
               ref.invalidate(ownerProvider);
               _showToast(l10n.khatmaHistoryDeletedToast);
             },
-            child: Text(
+            child: EmojiText(
               l10n.adhkarDeleteTooltip,
               style: const TextStyle(color: Colors.redAccent),
             ),
@@ -425,7 +426,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: style.border),
         ),
-        title: Text(
+        title: EmojiText(
           l10n.khatmaHistoryDetailsTitle,
           textAlign: TextAlign.right,
           style: style.amiri(20, color: style.text, weight: FontWeight.bold),
@@ -477,7 +478,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(
+            child: EmojiText(
               l10n.khatmaHistoryCloseButton,
               style: style.naskh(14, color: style.gold, weight: FontWeight.bold),
             ),
@@ -493,8 +494,8 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(value, style: style.naskh(13, color: style.text, weight: FontWeight.w600)),
-          Text(label, style: style.naskh(13, color: style.textSec)),
+          EmojiText(value, style: style.naskh(13, color: style.text, weight: FontWeight.w600)),
+          EmojiText(label, style: style.naskh(13, color: style.textSec)),
         ],
       ),
     );
@@ -516,7 +517,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: style.border),
         ),
-        title: Text(
+        title: EmojiText(
           l10n.khatmaHistoryStatsTitle,
           textAlign: TextAlign.right,
           style: style.amiri(20, color: style.text, weight: FontWeight.bold),
@@ -550,7 +551,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(
+            child: EmojiText(
               l10n.khatmaHistoryCloseButton,
               style: style.naskh(14, color: style.gold, weight: FontWeight.bold),
             ),
@@ -575,7 +576,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
         vertical: 14,
       ),
       color: style.gold.withValues(alpha: 0.9),
-      child: Text(
+      child: EmojiText(
         _toastMsg ?? '',
         textAlign: TextAlign.start,
         style: style.naskh(14, color: Colors.white, weight: FontWeight.bold),
@@ -651,7 +652,7 @@ class _KhatmaCard extends StatelessWidget {
                       : Colors.redAccent.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Text(
+                child: EmojiText(
                   session.isCompleted
                       ? l10n.khatmaHistoryStatusCompleted
                       : l10n.khatmaHistoryStatusCancelled,
@@ -663,7 +664,7 @@ class _KhatmaCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(
+              EmojiText(
                 session.label,
                 style: style.amiri(
                   18,
@@ -723,7 +724,7 @@ class _KhatmaCard extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 icon: Icon(Icons.visibility_outlined, size: 15, color: style.gold),
-                label: Text(
+                label: EmojiText(
                   l10n.khatmaHistoryViewDetails,
                   style: style.naskh(12, color: style.gold, weight: FontWeight.w600),
                 ),
@@ -740,7 +741,7 @@ class _KhatmaCard extends StatelessWidget {
     children: [
       IslamicGlyph(glyph, size: 12),
       const SizedBox(width: AppSpacing.xs),
-      Text(text, style: style.naskh(11, color: style.textSec)),
+      EmojiText(text, style: style.naskh(11, color: style.textSec)),
     ],
   );
 }

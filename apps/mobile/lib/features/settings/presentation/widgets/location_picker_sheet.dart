@@ -8,6 +8,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/notifications/location_prayer_update.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 sealed class LocationPickerSelection {
   const LocationPickerSelection();
@@ -62,7 +63,7 @@ class LocationPickerSheet extends ConsumerStatefulWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     l10n?.overlayServiceUpdatingLocation ??
                         (isArabic
                             ? '🔄 جاري تحديث الموقع...'
@@ -119,7 +120,7 @@ class LocationPickerSheet extends ConsumerStatefulWidget {
           messenger.removeCurrentSnackBar();
           messenger.showSnackBar(
             SnackBar(
-              content: Text(
+              content: EmojiText(
                 successText,
                 style: const TextStyle(
                   fontFamily: 'NotoNaskhArabic',
@@ -337,7 +338,7 @@ class _LocationPickerSheetState extends ConsumerState<LocationPickerSheet> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          EmojiText(
                             l10n.locationPickerTitle,
                             style: TextStyle(
                               fontFamily: 'Amiri',
@@ -346,7 +347,7 @@ class _LocationPickerSheetState extends ConsumerState<LocationPickerSheet> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Text(
+                          EmojiText(
                             l10n.locationPickerSubtitle,
                             style: TextStyle(
                               fontFamily: 'NotoNaskhArabic',
@@ -398,7 +399,7 @@ class _LocationPickerSheetState extends ConsumerState<LocationPickerSheet> {
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.lg,
                           ),
-                          child: Text(
+                          child: EmojiText(
                             l10n.locationPickerOrChooseCity,
                             style: TextStyle(
                               fontFamily: 'NotoNaskhArabic',
@@ -559,7 +560,7 @@ class _AutoDetectCardState extends State<_AutoDetectCard>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      EmojiText(
                         l10n.locationPickerAutoDetectTitle,
                         style: const TextStyle(
                           fontFamily: 'NotoNaskhArabic',
@@ -569,7 +570,7 @@ class _AutoDetectCardState extends State<_AutoDetectCard>
                         ),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                      EmojiText(
                         l10n.locationPickerAutoDetectSubtitle,
                         style: TextStyle(
                           fontFamily: 'NotoNaskhArabic',
@@ -621,13 +622,13 @@ class _CityCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Text(cityData['emoji'], style: const TextStyle(fontSize: 22)),
+            EmojiText(cityData['emoji'], style: const TextStyle(fontSize: 22)),
             const SizedBox(width: AppSpacing.lg),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  EmojiText(
                     isArabic ? cityData['name'] : cityData['nameEn'],
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -636,7 +637,7 @@ class _CityCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Text(
+                  EmojiText(
                     isArabic ? cityData['country'] : cityData['countryEn'],
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -656,7 +657,7 @@ class _CityCard extends StatelessWidget {
                 color: context.colors.textDim.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
-              child: Text(
+              child: EmojiText(
                 l10n.locationPickerSelectButton,
                 style: TextStyle(
                   fontFamily: 'NotoNaskhArabic',

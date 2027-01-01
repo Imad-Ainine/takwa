@@ -9,6 +9,7 @@ import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:takwa/features/auth/presentation/widgets/auth_success_overlay.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class UpdatePasswordScreen extends ConsumerStatefulWidget {
   const UpdatePasswordScreen({super.key});
@@ -145,13 +146,13 @@ class _UpdatePasswordScreenState extends ConsumerState<UpdatePasswordScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xxl),
-                  Text(
+                  EmojiText(
                     l10n.updatePasswordTitle,
                     style: typography.displayLarge.copyWith(fontSize: 28),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  Text(
+                  EmojiText(
                     l10n.updatePasswordSubtitle,
                     style: typography.bodyMedium.copyWith(
                       color: colors.textSecondary,
@@ -235,7 +236,7 @@ class _UpdatePasswordScreenState extends ConsumerState<UpdatePasswordScreen> {
                       Routes.auth,
                       (route) => false,
                     ),
-                child: Text(
+                child: EmojiText(
                   l10n.updatePasswordCancelButton,
                   style: typography.labelMedium.copyWith(
                     color: colors.textSecondary,

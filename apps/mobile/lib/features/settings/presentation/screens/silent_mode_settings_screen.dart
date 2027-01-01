@@ -12,6 +12,7 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/core/supabase/sync_manager.dart';
 import '../widgets/settings_widgets.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Minutes options offered for "how long to silence the phone after each
 /// prayer time starts" — read by OverlayBackgroundService's
@@ -63,7 +64,7 @@ class SilentModeSettingsScreen extends ConsumerWidget {
                       loading: () =>
                           const Center(child: TakwaLoadingIndicator(size: 40)),
                       error: (err, _) =>
-                          Center(child: Text(l10n.checklistErrorPrefix('$err'))),
+                          Center(child: EmojiText(l10n.checklistErrorPrefix('$err'))),
                       data: (prefs) => Column(
                         children: [
                           SettingsCard(
@@ -209,7 +210,7 @@ class _SilentDurationSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        EmojiText(
           l10n.silentModeDurationLabel,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
@@ -220,7 +221,7 @@ class _SilentDurationSelector extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
-                label: Text('$mins ${l10n.commonMinutes}'),
+                label: EmojiText('$mins ${l10n.commonMinutes}'),
                 selected: isSelected,
                 onSelected: (selected) {
                   if (selected) onChanged(mins);

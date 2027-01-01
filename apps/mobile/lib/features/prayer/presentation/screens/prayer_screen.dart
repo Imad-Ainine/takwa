@@ -18,6 +18,7 @@ import 'package:takwa/core/utils/prayer_display.dart';
 import 'package:takwa/core/utils/prayer_schedule_params.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/settings/presentation/widgets/location_picker_sheet.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ─────────────────────────────────────────
 //  PRAYER VISUAL DATA – Refined Islamic Palette
@@ -741,7 +742,7 @@ class _PrayerHeader extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              EmojiText(
                                 l10n.prayerScreenTitle,
                                 style: style.amiri(26, color: style.gold),
                               ),
@@ -764,7 +765,7 @@ class _PrayerHeader extends StatelessWidget {
                                         color: style.gold,
                                       ),
                                       const SizedBox(width: 3),
-                                      Text(
+                                      EmojiText(
                                         cityName,
                                         style: style.naskh(
                                           12,
@@ -1012,14 +1013,14 @@ class _PrayerNameBadge extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        Text(
+        EmojiText(
           isIqama
               ? l10n.prayerScreenIqamaTimeFor(name)
               : l10n.prayerScreenPrayerFor(name),
           style: style.amiri(28, color: style.text, weight: FontWeight.w700),
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           isIqama
               ? l10n.prayerScreenEstablishPrayer
               : l10n.prayerScreenNextPrayerLabel,
@@ -1130,7 +1131,7 @@ class _CountdownRing extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
+                  EmojiText(
                     isIqama
                         ? l10n.prayerScreenIqamaCountdownLabel
                         : l10n.prayerScreenAdhanCountdownLabel,
@@ -1141,7 +1142,7 @@ class _CountdownRing extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
+                  EmojiText(
                     _timeStr,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -1169,7 +1170,7 @@ class _CountdownRing extends StatelessWidget {
                         color: Colors.white.withValues(alpha: 0.15),
                       ),
                     ),
-                    child: Text(
+                    child: EmojiText(
                       isIqama
                           ? '🕌 ${l10n.prayerScreenEstablishPrayer}'
                           : '🔔 ${l10n.prayerScreenGetReady}',
@@ -1400,7 +1401,7 @@ class _TimeCard extends StatelessWidget {
         children: [
           IslamicGlyph(icon, size: 21),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             label,
             style: TextStyle(
               fontFamily: 'NotoNaskhArabic',
@@ -1438,7 +1439,7 @@ class _TimeCard extends StatelessWidget {
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 3),
-            Text(
+            EmojiText(
               subtitle!,
               style: TextStyle(
                 fontFamily: 'NotoNaskhArabic',
@@ -1522,7 +1523,7 @@ class _DailyPrayersTable extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Text(
+                    EmojiText(
                       l10n.prayerScreenTodaysPrayers,
                       style: TextStyle(
                         fontFamily: 'Amiri',
@@ -1546,7 +1547,7 @@ class _DailyPrayersTable extends StatelessWidget {
                           color: style.gold.withValues(alpha: 0.12),
                         ),
                       ),
-                      child: Text(
+                      child: EmojiText(
                         _dateHeaderLabel(context),
                         style: TextStyle(
                           fontFamily: 'NotoNaskhArabic',
@@ -1637,7 +1638,7 @@ class _PrayerTableRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      EmojiText(
                         prayerLocalizedName(l10n, prayer.name),
                         style: TextStyle(
                           fontFamily: 'NotoNaskhArabic',
@@ -1653,7 +1654,7 @@ class _PrayerTableRow extends StatelessWidget {
                         ),
                       ),
                       if (isNext)
-                        Text(
+                        EmojiText(
                           l10n.prayerScreenAdhanNowBadge,
                           style: TextStyle(
                             fontFamily: 'NotoNaskhArabic',
@@ -1669,7 +1670,7 @@ class _PrayerTableRow extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
+                    EmojiText(
                       formatTime(prayer.time),
                       style: TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -1708,7 +1709,7 @@ class _PrayerTableRow extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
+                      EmojiText(
                         formatTime(iqamaTime),
                         style: TextStyle(
                           fontFamily: 'NotoNaskhArabic',
@@ -1780,7 +1781,7 @@ class _MihrabPrayerChip extends StatelessWidget {
           color: color.withValues(alpha: isActive ? 0.32 : 0.1),
         ),
       ),
-      child: Text(
+      child: EmojiText(
         label,
         style: TextStyle(
           fontFamily: 'NotoNaskhArabic',
@@ -1874,7 +1875,7 @@ class _LiveClockBanner extends ConsumerWidget {
 
               Padding(
                 padding: const EdgeInsets.only(top: 18),
-                child: Text(
+                child: EmojiText(
                   ':$s',
                   style: TextStyle(
                     fontFamily: 'NotoNaskhArabic',
@@ -1889,7 +1890,7 @@ class _LiveClockBanner extends ConsumerWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(
+                  EmojiText(
                     weekday,
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -1899,7 +1900,7 @@ class _LiveClockBanner extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                  EmojiText(
                     date,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -2013,7 +2014,7 @@ class _SunChip extends StatelessWidget {
         children: [
           IslamicGlyph(icon, size: 20),
           const SizedBox(height: AppSpacing.xs),
-          Text(
+          EmojiText(
             label,
             style: TextStyle(
               fontFamily: 'NotoNaskhArabic',
@@ -2246,7 +2247,7 @@ class _ErrorView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          EmojiText(
             l10n.prayerScreenLocationErrorTitle,
             style: TextStyle(
               fontFamily: 'Amiri',
@@ -2255,7 +2256,7 @@ class _ErrorView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             l10n.prayerScreenLocationErrorSubtitle,
             style: TextStyle(
               fontFamily: 'NotoNaskhArabic',

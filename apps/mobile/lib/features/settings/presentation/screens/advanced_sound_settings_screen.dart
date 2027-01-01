@@ -18,6 +18,7 @@ import 'package:takwa/core/notifications/sound_queue_service.dart';
 import 'package:takwa/core/notifications/accessibility_service.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Advanced sound settings screen with all sound-related options.
 class AdvancedSoundSettingsScreen extends ConsumerStatefulWidget {
@@ -43,7 +44,7 @@ class _AdvancedSoundSettingsScreenState
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: AppBar(
-        title: Text(l10n.advancedSoundSettingsTitle),
+        title: EmojiText(l10n.advancedSoundSettingsTitle),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           IconButton(
@@ -230,7 +231,7 @@ class _AdvancedSoundSettingsScreenState
                   // Would open file picker
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text(l10n.customSoundsAddComingSoon),
+                      content: EmojiText(l10n.customSoundsAddComingSoon),
                     ),
                   );
                 },
@@ -248,7 +249,7 @@ class _AdvancedSoundSettingsScreenState
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text(l10n.customSoundsAddComingSoon),
+                      content: EmojiText(l10n.customSoundsAddComingSoon),
                     ),
                   );
                 },
@@ -393,7 +394,7 @@ class _SettingsSection extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Text(
+          child: EmojiText(
             title,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   color: Theme.of(context).colorScheme.secondary,
@@ -423,9 +424,9 @@ class _SoundQualityCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.soundQualityTitle, style: Theme.of(context).textTheme.titleMedium),
+            EmojiText(l10n.soundQualityTitle, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
-            Text(l10n.soundQualityDescription, style: Theme.of(context).textTheme.bodySmall),
+            EmojiText(l10n.soundQualityDescription, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 12),
             // Sound preview
             _SoundPreview(
@@ -460,7 +461,7 @@ class _SoundPreview extends StatelessWidget {
           tooltip: 'Play preview',
         ),
         const SizedBox(width: 8),
-        Text(currentSound.replaceAll('.mp3', ''), style: Theme.of(context).textTheme.bodyLarge),
+        EmojiText(currentSound.replaceAll('.mp3', ''), style: Theme.of(context).textTheme.bodyLarge),
         const SizedBox(width: 8),
         IconButton(
           icon: const Icon(Icons.stop),
@@ -496,9 +497,9 @@ class _VolumeControl extends StatelessWidget {
                 const Icon(Icons.volume_up),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(l10n.adhanVolumeLabel, style: Theme.of(context).textTheme.titleMedium),
+                  child: EmojiText(l10n.adhanVolumeLabel, style: Theme.of(context).textTheme.titleMedium),
                 ),
-                Text('${value.toStringAsFixed(0)}%', style: Theme.of(context).textTheme.bodyLarge),
+                EmojiText('${value.toStringAsFixed(0)}%', style: Theme.of(context).textTheme.bodyLarge),
               ],
             ),
             Slider(
@@ -527,8 +528,8 @@ class _AudioFocusSetting extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return Card(
       child: SwitchListTile(
-        title: Text(l10n.audioFocusLabel),
-        subtitle: Text(l10n.audioFocusDescription),
+        title: EmojiText(l10n.audioFocusLabel),
+        subtitle: EmojiText(l10n.audioFocusDescription),
         value: value,
         onChanged: onChanged,
       ),
@@ -553,9 +554,9 @@ class _SwitchSettingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SwitchListTile(
-      secondary: Text(icon, style: const TextStyle(fontSize: 24)),
-      title: Text(title),
-      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+      secondary: EmojiText(icon, style: const TextStyle(fontSize: 24)),
+      title: EmojiText(title),
+      subtitle: EmojiText(subtitle, style: Theme.of(context).textTheme.bodySmall),
       value: value,
       onChanged: onChanged,
     );
@@ -579,13 +580,13 @@ class _DropdownSettingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(title),
-      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+      title: EmojiText(title),
+      subtitle: EmojiText(subtitle, style: Theme.of(context).textTheme.bodySmall),
       trailing: DropdownButton<int>(
         value: value,
         items: options.map((opt) => DropdownMenuItem(
           value: opt.$2,
-          child: Text(opt.$1),
+          child: EmojiText(opt.$1),
         )).toList(),
         onChanged: (v) {
           if (v != null) onChanged(v);
@@ -611,8 +612,8 @@ class _DurationSettingTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return ListTile(
-      title: Text(title),
-      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+      title: EmojiText(title),
+      subtitle: EmojiText(subtitle, style: Theme.of(context).textTheme.bodySmall),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -620,7 +621,7 @@ class _DurationSettingTile extends StatelessWidget {
             icon: const Icon(Icons.remove),
             onPressed: value > 5 ? () => onChanged(value - 5) : null,
           ),
-          Text('$value ${l10n.commonMinutes}'),
+          EmojiText('$value ${l10n.commonMinutes}'),
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: value < 60 ? () => onChanged(value + 5) : null,
@@ -646,9 +647,9 @@ class _ButtonSettingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Text(icon, style: const TextStyle(fontSize: 24)),
-      title: Text(title),
-      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+      leading: EmojiText(icon, style: const TextStyle(fontSize: 24)),
+      title: EmojiText(title),
+      subtitle: EmojiText(subtitle, style: Theme.of(context).textTheme.bodySmall),
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     );
@@ -668,9 +669,9 @@ class _InfoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Text(icon, style: const TextStyle(fontSize: 24)),
-      title: Text(title),
-      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+      leading: EmojiText(icon, style: const TextStyle(fontSize: 24)),
+      title: EmojiText(title),
+      subtitle: EmojiText(subtitle, style: Theme.of(context).textTheme.bodySmall),
       dense: true,
     );
   }
@@ -689,8 +690,8 @@ class _CustomSoundsList extends StatelessWidget {
     return Column(
       children: sounds.map((sound) {
         return ListTile(
-          title: Text(sound.name),
-          subtitle: Text(sound.filePath.split('/').last),
+          title: EmojiText(sound.name),
+          subtitle: EmojiText(sound.filePath.split('/').last),
           trailing: IconButton(
             icon: const Icon(Icons.delete, color: Colors.red),
             onPressed: () => onDelete(sound.id),
@@ -714,25 +715,25 @@ class _SoundQueueList extends StatelessWidget {
     if (queue.isEmpty) {
       return const Padding(
         padding: EdgeInsets.all(16),
-        child: Center(child: Text('Sound queue is empty')),
+        child: Center(child: EmojiText('Sound queue is empty')),
       );
     }
 
     return Column(
       children: [
         ...queue.map((item) => ListTile(
-          title: Text(item.config.name),
-          subtitle: Text(item.config.soundAsset),
-          trailing: Text(
+          title: EmojiText(item.config.name),
+          subtitle: EmojiText(item.config.soundAsset),
+          trailing: EmojiText(
             '${item.addedAt.hour.toString().padLeft(2, '0')}:'
             '${item.addedAt.minute.toString().padLeft(2, '0')}',
           ),
         )),
         ListTile(
-          title: const Text('Clear Queue'),
+          title: const EmojiText('Clear Queue'),
           trailing: TextButton(
             onPressed: onClear,
-            child: const Text('Clear'),
+            child: const EmojiText('Clear'),
           ),
         ),
       ],
@@ -753,8 +754,8 @@ class _EventSoundsConfig extends StatelessWidget {
     return Column(
       children: events.entries.map((entry) {
         return ListTile(
-          title: Text(entry.value.name),
-          subtitle: Text(entry.value.soundAsset),
+          title: EmojiText(entry.value.name),
+          subtitle: EmojiText(entry.value.soundAsset),
           trailing: const Icon(Icons.music_note),
           onTap: () {
             // Would open sound picker

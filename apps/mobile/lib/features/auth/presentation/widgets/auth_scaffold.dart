@@ -6,6 +6,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ══════════════════════════════════════════════════════
 //  AUTH VISUAL SYSTEM — shared shell, surfaces and
@@ -318,7 +319,7 @@ class AuthGoldTitle extends StatelessWidget {
     final colors = context.colors;
     return ShaderMask(
       shaderCallback: (bounds) => colors.goldGradient.createShader(bounds),
-      child: Text(
+      child: EmojiText(
         text,
         textAlign: textAlign,
         style: context.typography.displayLarge.copyWith(
@@ -388,7 +389,7 @@ class AuthBanner extends StatelessWidget {
               Icon(icon, color: fg, size: 18),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   message,
                   style: context.typography.bodySmall.copyWith(color: fg),
                 ),

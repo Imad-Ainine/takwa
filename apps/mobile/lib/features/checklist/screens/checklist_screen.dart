@@ -75,7 +75,7 @@ Future<bool> _saveAndSync(
     if (context.mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.checklistSaveError)));
+      ).showSnackBar(SnackBar(content: EmojiText(l10n.checklistSaveError)));
     }
     return false;
   }
@@ -86,7 +86,7 @@ Future<bool> _saveAndSync(
     if (context.mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.checklistSyncError)));
+      ).showSnackBar(SnackBar(content: EmojiText(l10n.checklistSyncError)));
     }
   }
   return true;
@@ -183,7 +183,7 @@ class _ChecklistScreenState extends ConsumerState<ChecklistScreen>
               ),
             ),
             error: (e, _) => Center(
-              child: Text(
+              child: EmojiText(
                 AppLocalizations.of(
                   context,
                 )!.checklistErrorPrefix(e.toString()),
@@ -318,7 +318,7 @@ class _TopBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                EmojiText(
                   AppLocalizations.of(context)!.checklistTitle,
                   style: context.typography.headingMedium.copyWith(
                     fontSize: 22,
@@ -326,7 +326,7 @@ class _TopBar extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                Text(
+                EmojiText(
                   hijriStr,
                   style: context.typography.caption.copyWith(
                     color: context.colors.textSecondary,
@@ -396,7 +396,7 @@ class _PointsPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
-      child: Text(
+      child: EmojiText(
         '$label$value${AppLocalizations.of(context)!.checklistPointsSuffix}',
         style: context.typography.bodySmall.copyWith(
           fontSize: small ? 10 : 12,
@@ -443,13 +443,13 @@ class _DayProgressBar extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              EmojiText(
                 AppLocalizations.of(context)!.checklistTodayProgress,
                 style: context.typography.bodySmall.copyWith(
                   color: context.colors.textSecondary,
                 ),
               ),
-              Text(
+              EmojiText(
                 '$done / $totalIbadah',
                 style: context.typography.bodySmall.copyWith(
                   color: context.colors.gold,
@@ -470,7 +470,7 @@ class _DayProgressBar extends ConsumerWidget {
                   color: context.colors.textDim,
                 ),
               ),
-              Text(
+              EmojiText(
                 '${(pct * 100).round()}%',
                 style: context.typography.caption.copyWith(
                   color: pct >= 0.8
@@ -738,7 +738,7 @@ class _PrayerRow extends StatelessWidget {
                 ),
                 child: isDone
                     ? const Center(
-                        child: Text(
+                        child: EmojiText(
                           '✓',
                           style: TextStyle(color: Colors.white, fontSize: 12),
                         ),
@@ -752,7 +752,7 @@ class _PrayerRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    EmojiText(
                       name,
                       style: context.typography.bodyMedium.copyWith(
                         fontSize: 13,
@@ -860,7 +860,7 @@ class _PrayerStatusSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          EmojiText(
             AppLocalizations.of(context)!.checklistPrayerSheetTitle(prayerName),
             style: context.typography.headingMedium.copyWith(
               fontSize: 18,
@@ -931,7 +931,7 @@ class _StatusOption extends StatelessWidget {
             IslamicGlyph(emoji, size: 18),
             const SizedBox(width: AppSpacing.md),
             Expanded(
-              child: Text(
+              child: EmojiText(
                 label,
                 style: context.typography.bodyMedium.copyWith(
                   fontSize: 13,
@@ -1099,14 +1099,14 @@ class _QuranInput extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   AppLocalizations.of(context)!.checklistQuranInputLabel,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
                     color: context.colors.textPrimary,
                   ),
                 ),
-                Text(
+                EmojiText(
                   AppLocalizations.of(context)!.checklistQuranPagesHint,
                   style: context.typography.caption.copyWith(
                     fontSize: 10,
@@ -1167,14 +1167,14 @@ class _QuranInput extends ConsumerWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.xs),
-          Text(
+          EmojiText(
             _signedPoints(context, 1),
             style: context.typography.caption.copyWith(
               fontSize: 10,
               color: context.colors.teal,
             ),
           ),
-          Text(
+          EmojiText(
             AppLocalizations.of(context)!.checklistQuranPageSuffix,
             style: context.typography.caption.copyWith(
               fontSize: 9,
@@ -1256,7 +1256,7 @@ class _ToggleRow extends StatelessWidget {
                 ),
                 child: value
                     ? const Center(
-                        child: Text(
+                        child: EmojiText(
                           '✓',
                           style: TextStyle(color: Colors.white, fontSize: 12),
                         ),
@@ -1270,7 +1270,7 @@ class _ToggleRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    EmojiText(
                       label,
                       style: context.typography.bodyMedium.copyWith(
                         fontSize: 13,
@@ -1278,7 +1278,7 @@ class _ToggleRow extends StatelessWidget {
                         fontWeight: value ? FontWeight.w600 : FontWeight.w400,
                       ),
                     ),
-                    Text(
+                    EmojiText(
                       sublabel,
                       style: context.typography.caption.copyWith(
                         fontSize: 10,
@@ -1463,7 +1463,7 @@ class _FastingSelector extends ConsumerWidget {
               const IslamicGlyph('🌙', size: 18),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   l10n.checklistFastingLabel,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
@@ -1550,7 +1550,7 @@ class _FastingSelector extends ConsumerWidget {
             ),
           ),
           child: Center(
-            child: Text(
+            child: EmojiText(
               label,
               style: context.typography.caption.copyWith(
                 fontSize: 11,
@@ -1618,10 +1618,10 @@ class _ProhibitionsGroup extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              const Text('⚠️', style: TextStyle(fontSize: 14)),
+              const EmojiText('⚠️', style: TextStyle(fontSize: 14)),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   l10n.checklistProhibitionsSubtitle,
                   style: context.typography.caption.copyWith(
                     fontSize: 11,
@@ -1776,7 +1776,7 @@ class _ProhibitionRowState extends ConsumerState<_ProhibitionRow> {
                 ),
                 child: _committed
                     ? const Center(
-                        child: Text(
+                        child: EmojiText(
                           '✗',
                           style: TextStyle(color: Colors.white, fontSize: 13),
                         ),
@@ -1792,7 +1792,7 @@ class _ProhibitionRowState extends ConsumerState<_ProhibitionRow> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   widget.name,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
@@ -1802,7 +1802,7 @@ class _ProhibitionRowState extends ConsumerState<_ProhibitionRow> {
                     fontWeight: _committed ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),
-                Text(
+                EmojiText(
                   widget.desc,
                   style: context.typography.caption.copyWith(
                     fontSize: 10,
@@ -1837,7 +1837,7 @@ class _ProhibitionRowState extends ConsumerState<_ProhibitionRow> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
+                      EmojiText(
                         '$_count×',
                         style: context.typography.bodySmall.copyWith(
                           fontSize: 12,
@@ -2019,7 +2019,7 @@ class _GroupCard extends StatelessWidget {
             children: [
               IslamicGlyph(icon, size: 16),
               const SizedBox(width: AppSpacing.sm),
-              Text(
+              EmojiText(
                 title,
                 style: context.typography.headingMedium.copyWith(
                   fontSize: 16,
@@ -2029,7 +2029,7 @@ class _GroupCard extends StatelessWidget {
               ),
               const Spacer(),
               if (trailing != null)
-                Text(
+                EmojiText(
                   trailing!,
                   style: context.typography.bodySmall.copyWith(
                     fontSize: 12,
@@ -2063,7 +2063,7 @@ class _MiniPts extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.xl),
       border: Border.all(color: color.withValues(alpha: 0.3)),
     ),
-    child: Text(
+    child: EmojiText(
       label,
       style: context.typography.caption.copyWith(
         fontSize: 10,

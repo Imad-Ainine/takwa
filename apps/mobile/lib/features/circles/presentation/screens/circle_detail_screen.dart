@@ -85,7 +85,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                           ),
                         ],
                         const SizedBox(height: AppSpacing.lg),
-                        Text(
+                        EmojiText(
                           l10n.circleLeaderboardTitle,
                           style: context.typography.headingMedium,
                         ),
@@ -126,7 +126,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
           CustomLeadingButton(onPressed: () => Navigator.pop(context)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Text(
+            child: EmojiText(
               widget.circle.name,
               style: context.typography.headingMedium,
             ),
@@ -145,11 +145,11 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: _OwnerAction.rename,
-                  child: Text(l10n.circleRenameButton),
+                  child: EmojiText(l10n.circleRenameButton),
                 ),
                 PopupMenuItem(
                   value: _OwnerAction.delete,
-                  child: Text(
+                  child: EmojiText(
                     l10n.circleDeleteButton,
                     style: TextStyle(color: context.colors.danger),
                   ),
@@ -173,7 +173,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
           String? errorText;
 
           return AlertDialog(
-            title: Text(l10n.circleRenameDialogTitle),
+            title: EmojiText(l10n.circleRenameDialogTitle),
             content: TextField(
               controller: controller,
               autofocus: true,
@@ -186,7 +186,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: Text(l10n.commonCancel),
+                child: EmojiText(l10n.commonCancel),
               ),
               TextButton(
                 onPressed: () async {
@@ -206,12 +206,12 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                   } catch (_) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.circleErrorGeneric)),
+                        SnackBar(content: EmojiText(l10n.circleErrorGeneric)),
                       );
                     }
                   }
                 },
-                child: Text(l10n.circleRenameConfirm),
+                child: EmojiText(l10n.circleRenameConfirm),
               ),
             ],
           );
@@ -228,17 +228,17 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.circleDeleteConfirmTitle),
-        content: Text(l10n.circleDeleteConfirmBody),
+        title: EmojiText(l10n.circleDeleteConfirmTitle),
+        content: EmojiText(l10n.circleDeleteConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.commonCancel),
+            child: EmojiText(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: TextButton.styleFrom(foregroundColor: context.colors.danger),
-            child: Text(l10n.circleDeleteConfirm),
+            child: EmojiText(l10n.circleDeleteConfirm),
           ),
         ],
       ),
@@ -251,7 +251,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
         if (context.mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(l10n.circleErrorGeneric)));
+          ).showSnackBar(SnackBar(content: EmojiText(l10n.circleErrorGeneric)));
         }
       }
     }
@@ -278,12 +278,12 @@ class _InviteCodeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   l10n.circlesInviteCodeLabel,
                   style: context.typography.caption,
                 ),
                 const SizedBox(height: 2),
-                Text(
+                EmojiText(
                   circle.inviteCode,
                   style: context.typography.headingLarge.copyWith(
                     color: context.colors.goldText,
@@ -349,7 +349,7 @@ class _SharingSettingsCard extends ConsumerWidget {
         if (context.mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(l10n.circleErrorGeneric)));
+          ).showSnackBar(SnackBar(content: EmojiText(l10n.circleErrorGeneric)));
         }
       }
     }
@@ -364,7 +364,7 @@ class _SharingSettingsCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          EmojiText(
             l10n.circleSharingSectionTitle,
             style: context.typography.labelLarge,
           ),
@@ -408,7 +408,7 @@ class _SharingSettingsCard extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: context.typography.bodyMedium)),
+          Expanded(child: EmojiText(label, style: context.typography.bodyMedium)),
           PrimarySwitch(value: value, onChanged: onChanged),
         ],
       ),
@@ -614,7 +614,7 @@ class _SortSelector extends ConsumerWidget {
             color: selected ? context.colors.teal : context.colors.border,
           ),
         ),
-        child: Text(
+        child: EmojiText(
           label,
           style: context.typography.labelMedium.copyWith(
             color: selected
@@ -655,13 +655,13 @@ class _MemberTile extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          Text(row.avatarEmoji ?? '🙂', style: const TextStyle(fontSize: 28)),
+          EmojiText(row.avatarEmoji ?? '🙂', style: const TextStyle(fontSize: 28)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(row.username ?? '—', style: context.typography.labelLarge),
+                EmojiText(row.username ?? '—', style: context.typography.labelLarge),
                 const SizedBox(height: 2),
                 Row(
                   children: [
@@ -712,7 +712,7 @@ class _MemberTile extends ConsumerWidget {
       children: [
         IslamicGlyph(emoji, size: 12),
         const SizedBox(width: 2),
-        Text(value, style: context.typography.caption),
+        EmojiText(value, style: context.typography.caption),
       ],
     );
   }
@@ -745,7 +745,7 @@ class _MemberTile extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(l10n.circleErrorGeneric)));
+        ).showSnackBar(SnackBar(content: EmojiText(l10n.circleErrorGeneric)));
       }
     }
   }
@@ -758,17 +758,17 @@ class _MemberTile extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.circleRemoveMemberConfirmTitle),
-        content: Text(l10n.circleRemoveMemberConfirmBody(memberName)),
+        title: EmojiText(l10n.circleRemoveMemberConfirmTitle),
+        content: EmojiText(l10n.circleRemoveMemberConfirmBody(memberName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.commonCancel),
+            child: EmojiText(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: TextButton.styleFrom(foregroundColor: context.colors.danger),
-            child: Text(l10n.circleRemoveMemberConfirm),
+            child: EmojiText(l10n.circleRemoveMemberConfirm),
           ),
         ],
       ),
@@ -782,7 +782,7 @@ class _MemberTile extends ConsumerWidget {
         if (context.mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(l10n.circleErrorGeneric)));
+          ).showSnackBar(SnackBar(content: EmojiText(l10n.circleErrorGeneric)));
         }
       }
     }
@@ -811,7 +811,7 @@ class _ReactionPicker extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            EmojiText(
               l10n.circleReactionSheetTitle,
               style: context.typography.headingMedium,
             ),
@@ -819,7 +819,7 @@ class _ReactionPicker extends StatelessWidget {
             ...ReactionPhrase.values.map(
               (p) => ListTile(
                 leading: IslamicGlyph(p.emoji, size: 22),
-                title: Text(reactionPhraseLabel(l10n, p)),
+                title: EmojiText(reactionPhraseLabel(l10n, p)),
                 onTap: () => Navigator.pop(context, p),
               ),
             ),
@@ -842,16 +842,16 @@ class _LeaveButton extends ConsumerWidget {
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text(l10n.circlesLeaveConfirmTitle),
-            content: Text(l10n.circlesLeaveConfirmBody),
+            title: EmojiText(l10n.circlesLeaveConfirmTitle),
+            content: EmojiText(l10n.circlesLeaveConfirmBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: Text(l10n.commonCancel),
+                child: EmojiText(l10n.commonCancel),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: Text(l10n.circlesLeaveButton),
+                child: EmojiText(l10n.circlesLeaveButton),
               ),
             ],
           ),
@@ -861,7 +861,7 @@ class _LeaveButton extends ConsumerWidget {
           if (context.mounted) Navigator.pop(context);
         }
       },
-      child: Text(
+      child: EmojiText(
         l10n.circlesLeaveButton,
         style: TextStyle(color: context.colors.danger),
       ),

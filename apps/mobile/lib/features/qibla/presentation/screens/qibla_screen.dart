@@ -159,7 +159,7 @@ class _QiblaTopBar extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.qiblaScreenTitle, style: style.amiri(22)),
+                EmojiText(l10n.qiblaScreenTitle, style: style.amiri(22)),
                 EmojiText(
                   l10n.qiblaScreenSubtitle,
                   style: style.naskh(11, color: style.textSec),
@@ -493,7 +493,7 @@ class _CompassCenter extends StatelessWidget {
             isAligned ? '🕋' : '🧭',
             size: isAligned ? 26 : 22,
           ),
-          Text(
+          EmojiText(
             '${qiblaDir.round()}°',
             style: style.naskh(11, color: style.gold, weight: FontWeight.w700),
           ),
@@ -592,7 +592,7 @@ class _InfoCard extends StatelessWidget {
       children: [
         IslamicGlyph(icon, size: 18),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           value,
           style: style.naskh(
             14,
@@ -648,9 +648,9 @@ class _QiblaHint extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(isAligned ? '✅' : '📱', style: const TextStyle(fontSize: 18)),
+            EmojiText(isAligned ? '✅' : '📱', style: const TextStyle(fontSize: 18)),
             const SizedBox(width: 10),
-            Text(
+            EmojiText(
               isAligned ? l10n.qiblaFacingNowHint : l10n.qiblaHoldPhoneHint,
               style: style.naskh(
                 12,
@@ -687,9 +687,9 @@ class _QiblaLocationError extends StatelessWidget {
         children: [
           const IslamicGlyph('📍', size: 40),
           const SizedBox(height: AppSpacing.md),
-          Text(l10n.qiblaLocationRequiredTitle, style: style.amiri(16)),
+          EmojiText(l10n.qiblaLocationRequiredTitle, style: style.amiri(16)),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             l10n.qiblaLocationRequiredSubtitle,
             style: style.naskh(12, color: style.textSec),
           ),
@@ -712,9 +712,9 @@ class _QiblaCompassError extends StatelessWidget {
         children: [
           const IslamicGlyph('🧭', size: 40),
           const SizedBox(height: AppSpacing.md),
-          Text(l10n.qiblaCompassUnavailableTitle, style: style.amiri(16)),
+          EmojiText(l10n.qiblaCompassUnavailableTitle, style: style.amiri(16)),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             l10n.qiblaCompassUnavailableSubtitle,
             style: style.naskh(12, color: style.textSec),
           ),
