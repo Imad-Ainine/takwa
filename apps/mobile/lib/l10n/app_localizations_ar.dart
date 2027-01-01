@@ -3888,6 +3888,138 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notifAdhkarActionOpen => 'فتح الأذكار';
 
+  /// الترجمة المحلية لعنوان ملخص الإشعارات.
+  String get notificationDigestTitle => 'ملخصك اليومي';
+
+  /// الترجمة المحلية لوصف ملخص الإشعارات.
+  String get notificationDigestDescription => 'ملخص يومي للذكرات القادمة';
+
+  /// الترجمة المحلية لعنوان أوقات الصلاة في الملخص.
+  String get notificationDigestPrayerTimes => 'أوقات الصلاة';
+
+  /// الترجمة المحلية لفجر في الملخص.
+  String get notificationDigestFajr => 'الفجر';
+
+  /// الترجمة المحلية للظهر في الملخص.
+  String get notificationDigestDhuhr => 'الظهر';
+
+  /// الترجمة المحلية للعصر في الملخص.
+  String get notificationDigestAsr => 'العصر';
+
+  /// الترجمة المحلية للمغرب في الملخص.
+  String get notificationDigestMaghrib => 'المغرب';
+
+  /// الترجمة المحلية للعشاء في الملخص.
+  String get notificationDigestIsha => 'العشاء';
+
+  /// الترجمة المحلية لعنوان الذكرات الخاصة.
+  String get notificationDigestSpecialReminders => 'ذكرات خاصة';
+
+  /// الترجمة المحلية لسورة الكهف في الجمعة.
+  String get notificationDigestFridayKahf => 'سورة الكهف (السنم الجمعة)';
+
+  /// الترجمة المحلية للصلاة على النبي ﷺ في الجمعة.
+  String get notificationDigestFridaySalawat => 'الصلاة على النبي ﷺ (الجمعة)';
+
+  /// الترجمة المحلية للصيام 자발적 월요일.
+  String get notificationDigestMondayFasting => 'صيام Monday (نفل)';
+
+  /// الترجمة المحلية للصيام 목요일.
+  String get notificationDigestThursdayFasting => 'صيام 목요일 (نفل)';
+
+  /// الترجمة المحلية لأيام البياض.
+  String get notificationDigestWhiteDays => 'صيام أيام البياض (13-15)';
+
+  /// الترجمة المحلية لعنوان الأذكار.
+  String get notificationDigestAdhkar => 'الأذكار';
+
+  /// الترجمة المحلية للأذكار الصباحية.
+  String get notificationDigestMorningAdhkar => 'أذكار الصباح (بعد الفجر)';
+
+  /// الترجمة المحلية للأذكار المسائية.
+  String get notificationDigestEveningAdhkar => 'أذكار المساء (بعد العصر)';
+
+  /// الترجمة المحلية لعدم توفر بيانات الصلاة.
+  String get notificationDigestNoPrayerData => 'أوقات الصلاة غير متوفرة';
+
+  /// الترجمة المحلية لتأكيد جدولة ملخص الإشعارات.
+  String notificationDigestDigestScheduled(String time) => 'تم جدولة ملخص الإشعارات اليومي في $time';
+
+  /// الترجمة المحلية لعنوان إعدادات الإشعارات الذكية.
+  String get smartNotificationsTitle => 'الإشعارات الذكية';
+
+  /// الترجمة المحلية لعنوان الملخص.
+  String get smartNotificationsSummaryTitle => 'ملخص';
+
+  /// الترجمة المحلية لوصف ملخص الإشعارات الذكية.
+  String get smartNotificationsSummaryDescription => 'الحالة الحالية لجميع ميزات الإشعارات الذكية';
+
+  /// الترجمة المحلية لتسمية التفعيل.
+  String get smartNotificationsEnabledLabel => 'مفعل';
+
+  /// الترجمة المحلية لتسمية التعطيل.
+  String get smartNotificationsDisabledLabel => 'معطل';
+
+  /// الترجمة المحلية لعنوان الكتم الذكي.
+  String get smartSilencingTitle => 'الكتم الذكي';
+
+  /// الترجمة المحلية لوصف الكتم الذكي.
+  String get smartSilencingDescription => 'كتم الإشعارات تلقائياً أثناء أوقات الصلاة';
+
+  /// الترجمة المحلية للكتم الذكي مفعل.
+  String get smartSilencingEnabled => 'الكتم الذكي نشط';
+
+  /// الترجمة المحلية للكتم الذكي معطل.
+  String get smartSilencingDisabled => 'الكتم الذكي معطل';
+
+  /// الترجمة المحلية لإشعار تفعيل الكتم الذكي.
+  String smartSilencingActivated(String prayer) => 'تم كتم الإشعارات أثناء صلاة $prayer';
+
+  /// الترجمة المحلية لإشعار تعطيل الكتم الذكي.
+  String smartSilencingDeactivated(String prayer) => 'تم إعادة تفعيل الإشعارات بعد صلاة $prayer';
+
+  /// الترجمة المحلية لعنوان الذكات السياقية.
+  String get contextualRemindersTitle => 'الذكرات السياقية';
+
+  /// الترجمة المحلية لوصف الذكات السياقية.
+  String get contextualRemindersDescription => 'مشغلات الذكار القائمة على الموقع';
+
+  /// الترجمة المحلية لذكر عند الموقع.
+  String contextualRemindersAtLocation(String location) => 'أنت في $location — تم تفعيل الذكر';
+
+  /// الترجمة المحلية لعنوان تجميع الذكار.
+  String get reminderBundlingTitle => 'تجميع الذكار';
+
+  /// الترجمة المحلية لوصف تجميع الذكار.
+  String get reminderBundlingDescription => 'تجميع الذكار ذات الصلة لتقليل إكور الإشعارات';
+
+  /// الترجمة المحلية لتجميع الذكار مفعل.
+  String get reminderBundlingEnabled => 'تجميع الذكار نشط';
+
+  /// الترجمة المحلية لإشعار تجميع الذكار.
+  String reminderBundlingGrouped(int count) => '$count تذكار تم تجميعها في إشعار واحد';
+
+  /// الترجمة المحلية لتجميع الذكار معطل.
+  String get reminderBundlingDisabled => 'تجميع الذكار معطل';
+
+  /// الترجمة المحلية لعنوان إعدادات النافذة.
+  String get reminderBundlingWindow => 'نافذة التجميع';
+
+  /// الترجمة المحلية لوصف نافذة التجميع.
+  String get reminderBundlingWindowHint => 'الذكرات ضمن هذه الفترة سيتم تجميعها';
+
+  /// الترجمة المحلية لـ 5 دقائق.
+  String get reminderBundlingWindow5Min => '5 دقائق';
+
+  /// الترجمة المحلية لـ 10 دقائق.
+  String get reminderBundlingWindow10Min => '10 دقائق';
+
+  /// الترجمة المحلية لـ 15 دقائق.
+  String get reminderBundlingWindow15Min => '15 دقيقة';
+
+  /// الترجمة المحلية لـ 30 دقيقة.
+  String get reminderBundlingWindow30Min => '30 دقيقة';
+
   @override
   String get silentModeSettingsTitle => 'إعدادات الوضع الصامت';
 

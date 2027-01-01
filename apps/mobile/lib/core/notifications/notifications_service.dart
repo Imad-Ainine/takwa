@@ -877,6 +877,8 @@ class NotificationsService {
     required bool fridayReminders,
     required bool fastingReminders,
     required AppLocalizations l10n,
+    TimeOfDay? fridayKahfTime,
+    TimeOfDay? fridaySalawatTime,
   }) async {
     final ids = [
       NotifIds.fridayKahf,
@@ -888,14 +890,20 @@ class NotificationsService {
       await _plugin.cancel(id);
     }
 
+    // Use provided times or defaults
+    final kahfHour = fridayKahfTime?.hour ?? 9;
+    final kahfMinute = fridayKahfTime?.minute ?? 0;
+    final salawatHour = fridaySalawatTime?.hour ?? 13;
+    final salawatMinute = fridaySalawatTime?.minute ?? 0;
+
     if (fridayReminders) {
       await _scheduleWeekly(
         id: NotifIds.fridayKahf,
         title: '📖 ${l10n.notifFridayKahfTitle}',
         body: l10n.notifFridayKahfBody,
         day: DateTime.friday,
-        hour: 9,
-        minute: 0,
+        hour: kahfHour,
+        minute: kahfMinute,
         payload: 'reminder:kahf',
       );
       await _scheduleWeekly(
@@ -903,8 +911,8 @@ class NotificationsService {
         title: '💛 ${l10n.notifFridaySalawatTitle}',
         body: l10n.notifFridaySalawatBody,
         day: DateTime.friday,
-        hour: 13,
-        minute: 0,
+        hour: salawatHour,
+        minute: salawatMinute,
         payload: 'reminder:salawat',
       );
     }
@@ -1958,6 +1966,8 @@ class NotificationsManager {
       fridayReminders: prefs.specialRemindersOn,
       fastingReminders: prefs.fastingRemindersOn,
       l10n: l10n,
+      fridayKahfTime: prefs.fridayKahfReminderTime,
+      fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
   }
 
@@ -1998,17 +2008,58 @@ class NotificationsManager {
     // horizon is built: when none is stored yet, prayerTimesProvider is what
     // acquires one and writes it back to settings, so reading the coordinates
     // afterwards can't silently fall through to the default city.
-    await _ref.read(prayerTimesProvider.future);
+    List<PrayerTimeInfo>? todayPrayers;
+    try {
+      todayPrayers = await _ref.read(prayerTimesProvider.future);
+    } catch (e) {
+      debugPrint('NotificationsManager: failed to get prayer times: $e');
+      // Try once more with a delay
+      try {
+        await Future.delayed(const Duration(seconds: 2));
+        todayPrayers = await _ref.read(prayerTimesProvider.future);
+      } catch (retryE) {
+        debugPrint('NotificationsManager: retry failed: $retryE');
+        // Can't schedule without prayer times - user needs to check location
+        return;
+      }
+    }
+
+    if (todayPrayers == null || todayPrayers.isEmpty) {
+      debugPrint('NotificationsManager: empty prayer times');
+      return;
+    }
 
     final settings = _ref.read(settingsDaoProvider);
-    final latitude = double.tryParse(await settings.get('latitude') ?? '');
-    final longitude = double.tryParse(await settings.get('longitude') ?? '');
-    if (latitude == null || longitude == null) return;
+    var latitude = double.tryParse(await settings.get('latitude') ?? '');
+    var longitude = double.tryParse(await settings.get('longitude') ?? '');
+    
+    // If coordinates are missing or invalid, try to get them from the prayer times
+    if (latitude == null || longitude == null || 
+        latitude < -90 || latitude > 90 ||
+        longitude < -180 || longitude > 180) {
+      debugPrint('NotificationsManager: invalid coordinates, requesting location');
+      final pos = await PrayerTimesService.getLocation();
+      if (pos != null) {
+        latitude = pos.latitude;
+        longitude = pos.longitude;
+        await settings.set('latitude', latitude.toString());
+        await settings.set('longitude', longitude.toString());
+        // Also update shared preferences for background service
+        final prefsSp = _ref.read(sharedPreferencesProvider);
+        await prefsSp.setString('latitude', latitude.toString());
+        await prefsSp.setString('longitude', longitude.toString());
+      } else {
+        debugPrint('NotificationsManager: unable to get location');
+        return;
+      }
+    }
+
+    final timezone = await settings.get('timezone');
 
     await NotificationsService.scheduleUpcomingPrayerNotifications(
       latitude: latitude,
       longitude: longitude,
-      timezone: await settings.get('timezone'),
+      timezone: timezone,
       madhab: prefs.madhab,
       method: prefs.calcMethod,
       highLatitudeRule: prefs.highLatitudeRule,
@@ -2120,6 +2171,8 @@ class NotificationsManager {
       fridayReminders: prefs.specialRemindersOn,
       fastingReminders: prefs.fastingRemindersOn,
       l10n: l10n,
+      fridayKahfTime: prefs.fridayKahfReminderTime,
+      fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
   }
 }

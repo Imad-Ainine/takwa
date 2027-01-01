@@ -37,6 +37,10 @@ class UserPreferences {
   final bool specialRemindersOn;
   final bool fastingRemindersOn;
 
+  // Friday reminder times
+  final TimeOfDay fridayKahfReminderTime;
+  final TimeOfDay fridaySalawatReminderTime;
+
   final bool ramadanMode;
   final String themeMode; // "system", "light", "dark"
   final String adhanSound;
@@ -67,6 +71,14 @@ class UserPreferences {
   final String silentNotifPrayers;
 
   final bool autoSilentAfterAdhan;
+
+  // ── Smart Notification Features ──
+  final bool digestEnabled;
+  final TimeOfDay digestTime;
+  final bool smartSilencingEnabled;
+  final bool contextualRemindersEnabled;
+  final bool reminderBundlingEnabled;
+  final int bundleWindowMinutes;
 
   // `adhanInSilentEnabled`/`notifsInSilentEnabled` (blanket "allow during
   // silent mode" bools) were removed here — they had no reachable UI
@@ -141,6 +153,13 @@ class UserPreferences {
     this.asrOffset = 0,
     this.maghribOffset = 0,
     this.ishaOffset = 0,
+    // Smart notification features defaults
+    this.digestEnabled = false,
+    this.digestTime = const TimeOfDay(hour: 8, minute: 0),
+    this.smartSilencingEnabled = false,
+    this.contextualRemindersEnabled = false,
+    this.reminderBundlingEnabled = true,
+    this.bundleWindowMinutes = 10,
   });
 
   UserPreferences copyWith({
@@ -195,6 +214,13 @@ class UserPreferences {
     int? asrOffset,
     int? maghribOffset,
     int? ishaOffset,
+    // Smart notification features
+    bool? digestEnabled,
+    TimeOfDay? digestTime,
+    bool? smartSilencingEnabled,
+    bool? contextualRemindersEnabled,
+    bool? reminderBundlingEnabled,
+    int? bundleWindowMinutes,
   }) {
     return UserPreferences(
       madhab: madhab ?? this.madhab,
@@ -224,6 +250,11 @@ class UserPreferences {
       duaReminderTime: duaReminderTime ?? this.duaReminderTime,
       specialRemindersOn: specialRemindersOn ?? this.specialRemindersOn,
       fastingRemindersOn: fastingRemindersOn ?? this.fastingRemindersOn,
+      // Friday reminder times
+      fridayKahfReminderTime:
+          fridayKahfReminderTime ?? this.fridayKahfReminderTime,
+      fridaySalawatReminderTime:
+          fridaySalawatReminderTime ?? this.fridaySalawatReminderTime,
       ramadanMode: ramadanMode ?? this.ramadanMode,
       themeMode: themeMode ?? this.themeMode,
       adhanSound: adhanSound ?? this.adhanSound,
@@ -252,6 +283,15 @@ class UserPreferences {
       asrOffset: asrOffset ?? this.asrOffset,
       maghribOffset: maghribOffset ?? this.maghribOffset,
       ishaOffset: ishaOffset ?? this.ishaOffset,
+      // Smart notification features
+      digestEnabled: digestEnabled ?? this.digestEnabled,
+      digestTime: digestTime ?? this.digestTime,
+      smartSilencingEnabled: smartSilencingEnabled ?? this.smartSilencingEnabled,
+      contextualRemindersEnabled:
+          contextualRemindersEnabled ?? this.contextualRemindersEnabled,
+      reminderBundlingEnabled:
+          reminderBundlingEnabled ?? this.reminderBundlingEnabled,
+      bundleWindowMinutes: bundleWindowMinutes ?? this.bundleWindowMinutes,
     );
   }
 
@@ -287,6 +327,11 @@ class UserPreferences {
           '${duaReminderTime.hour.toString().padLeft(2, '0')}:${duaReminderTime.minute.toString().padLeft(2, '0')}',
       'special_reminders_on': specialRemindersOn,
       'fasting_reminders_on': fastingRemindersOn,
+      // Friday reminder times
+      'friday_kahf_reminder_time':
+          '${fridayKahfReminderTime.hour.toString().padLeft(2, '0')}:${fridayKahfReminderTime.minute.toString().padLeft(2, '0')}',
+      'friday_salawat_reminder_time':
+          '${fridaySalawatReminderTime.hour.toString().padLeft(2, '0')}:${fridaySalawatReminderTime.minute.toString().padLeft(2, '0')}',
       'ramadan_mode': ramadanMode,
       'theme_mode': themeMode,
       'adhan_sound': adhanSound,
@@ -314,6 +359,13 @@ class UserPreferences {
       'asr_offset': asrOffset,
       'maghrib_offset': maghribOffset,
       'isha_offset': ishaOffset,
+      // Smart notification features
+      'digest_enabled': digestEnabled,
+      'digest_time': '${digestTime.hour.toString().padLeft(2, '0')}:${digestTime.minute.toString().padLeft(2, '0')}',
+      'smart_silencing_enabled': smartSilencingEnabled,
+      'contextual_reminders_enabled': contextualRemindersEnabled,
+      'reminder_bundling_enabled': reminderBundlingEnabled,
+      'bundle_window_minutes': bundleWindowMinutes,
     };
   }
 
@@ -443,6 +495,15 @@ class UserPreferences {
         map['fasting_reminders_on'] ?? map['fastingRemindersOn'],
         defaultVal: true,
       ),
+      // Friday reminder times
+      fridayKahfReminderTime: parseTime(
+        map['friday_kahf_reminder_time'] ?? map['fridayKahfReminderTime'],
+        defaultVal: const TimeOfDay(hour: 9, minute: 0),
+      ),
+      fridaySalawatReminderTime: parseTime(
+        map['friday_salawat_reminder_time'] ?? map['fridaySalawatReminderTime'],
+        defaultVal: const TimeOfDay(hour: 13, minute: 0),
+      ),
       ramadanMode: parseBool(map['ramadan_mode'] ?? map['ramadanMode']),
       themeMode: map['theme_mode'] ?? map['themeMode'] ?? 'system',
       adhanSound: map['adhan_sound'] ?? map['adhanSound'] ?? 'Adhan-Makkah.mp3',
@@ -533,6 +594,31 @@ class UserPreferences {
       ishaOffset: parseInt(
         map['isha_offset'] ?? map['ishaOffset'],
         defaultVal: 0,
+      ),
+      // Smart notification features
+      digestEnabled: parseBool(
+        map['digest_enabled'] ?? map['digestEnabled'],
+        defaultVal: false,
+      ),
+      digestTime: parseTime(
+        map['digest_time'] ?? map['digestTime'],
+        defaultVal: const TimeOfDay(hour: 8, minute: 0),
+      ),
+      smartSilencingEnabled: parseBool(
+        map['smart_silencing_enabled'] ?? map['smartSilencingEnabled'],
+        defaultVal: false,
+      ),
+      contextualRemindersEnabled: parseBool(
+        map['contextual_reminders_enabled'] ?? map['contextualRemindersEnabled'],
+        defaultVal: false,
+      ),
+      reminderBundlingEnabled: parseBool(
+        map['reminder_bundling_enabled'] ?? map['reminderBundlingEnabled'],
+        defaultVal: true,
+      ),
+      bundleWindowMinutes: parseInt(
+        map['bundle_window_minutes'] ?? map['bundleWindowMinutes'],
+        defaultVal: 10,
       ),
     );
   }

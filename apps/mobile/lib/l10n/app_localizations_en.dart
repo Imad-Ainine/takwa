@@ -3930,6 +3930,138 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifAdhkarActionOpen => 'Open Adhkar';
 
+  /// Localized string for notification digest title.
+  String get notificationDigestTitle => 'Your Daily Summary';
+
+  /// Localized string for notification digest description.
+  String get notificationDigestDescription => 'Daily summary of upcoming reminders';
+
+  /// Localized string for notification digest prayer times header.
+  String get notificationDigestPrayerTimes => 'Prayer Times';
+
+  /// Localized string for notification digest Fajr.
+  String get notificationDigestFajr => 'Fajr';
+
+  /// Localized string for notification digest Dhuhr.
+  String get notificationDigestDhuhr => 'Dhuhr';
+
+  /// Localized string for notification digest Asr.
+  String get notificationDigestAsr => 'Asr';
+
+  /// Localized string for notification digest Maghrib.
+  String get notificationDigestMaghrib => 'Maghrib';
+
+  /// Localized string for notification digest Isha.
+  String get notificationDigestIsha => 'Isha';
+
+  /// Localized string for notification digest special reminders header.
+  String get notificationDigestSpecialReminders => 'Special Reminders';
+
+  /// Localized string for notification digest Friday Kahf.
+  String get notificationDigestFridayKahf => 'Surah Al-Kahf (Friday Sunnah)';
+
+  /// Localized string for notification digest Friday Salawat.
+  String get notificationDigestFridaySalawat => 'Salawat on the Prophet ﷺ (Friday)';
+
+  /// Localized string for notification digest Monday fasting.
+  String get notificationDigestMondayFasting => 'Monday Fasting (Nafl)';
+
+  /// Localized string for notification digest Thursday fasting.
+  String get notificationDigestThursdayFasting => 'Thursday Fasting (Nafl)';
+
+  /// Localized string for notification digest White Days.
+  String get notificationDigestWhiteDays => 'White Days Fasting (13th-15th)';
+
+  /// Localized string for notification digest adhkar header.
+  String get notificationDigestAdhkar => 'Adhkar';
+
+  /// Localized string for notification digest morning adhkar.
+  String get notificationDigestMorningAdhkar => 'Morning Adhkar (after Fajr)';
+
+  /// Localized string for notification digest evening adhkar.
+  String get notificationDigestEveningAdhkar => 'Evening Adhkar (after Asr)';
+
+  /// Localized string for notification digest no prayer data.
+  String get notificationDigestNoPrayerData => 'Prayer times are not available';
+
+  /// Localized string for notification digest scheduled confirmation.
+  String notificationDigestDigestScheduled(String time) => 'Daily summary notification scheduled for $time';
+
+  /// Localized string for smart notifications settings title.
+  String get smartNotificationsTitle => 'Smart Notifications';
+
+  /// Localized string for smart notifications summary title.
+  String get smartNotificationsSummaryTitle => 'Summary';
+
+  /// Localized string for smart notifications summary description.
+  String get smartNotificationsSummaryDescription => 'Current status of all smart notification features';
+
+  /// Localized string for smart notifications enabled label.
+  String get smartNotificationsEnabledLabel => 'Enabled';
+
+  /// Localized string for smart notifications disabled label.
+  String get smartNotificationsDisabledLabel => 'Disabled';
+
+  /// Localized string for smart silencing title.
+  String get smartSilencingTitle => 'Smart Silencing';
+
+  /// Localized string for smart silencing description.
+  String get smartSilencingDescription => 'Automatically silence notifications during prayer times';
+
+  /// Localized string for smart silencing enabled.
+  String get smartSilencingEnabled => 'Smart silencing is active';
+
+  /// Localized string for smart silencing disabled.
+  String get smartSilencingDisabled => 'Smart silencing is disabled';
+
+  /// Localized string for smart silencing activated notification.
+  String smartSilencingActivated(String prayer) => 'Notifications silenced during $prayer prayer';
+
+  /// Localized string for smart silencing deactivated notification.
+  String smartSilencingDeactivated(String prayer) => 'Notifications re-enabled after $prayer prayer';
+
+  /// Localized string for contextual reminders title.
+  String get contextualRemindersTitle => 'Contextual Reminders';
+
+  /// Localized string for contextual reminders description.
+  String get contextualRemindersDescription => 'Location-based reminder triggers';
+
+  /// Localized string for contextual reminders at location.
+  String contextualRemindersAtLocation(String location) => 'You\'re at $location — reminder triggered';
+
+  /// Localized string for reminder bundling title.
+  String get reminderBundlingTitle => 'Reminder Bundling';
+
+  /// Localized string for reminder bundling description.
+  String get reminderBundlingDescription => 'Group related reminders to reduce notification spam';
+
+  /// Localized string for reminder bundling enabled.
+  String get reminderBundlingEnabled => 'Reminder bundling is active';
+
+  /// Localized string for reminder bundling grouped notification.
+  String reminderBundlingGrouped(int count) => '$count reminders grouped into one notification';
+
+  /// Localized string for reminder bundling disabled.
+  String get reminderBundlingDisabled => 'Reminder bundling is disabled';
+
+  /// Localized string for reminder bundling window settings.
+  String get reminderBundlingWindow => 'Bundle window';
+
+  /// Localized string for reminder bundling window hint.
+  String get reminderBundlingWindowHint => 'Reminders within this time will be grouped';
+
+  /// Localized string for reminder bundling window 5 minutes.
+  String get reminderBundlingWindow5Min => '5 minutes';
+
+  /// Localized string for reminder bundling window 10 minutes.
+  String get reminderBundlingWindow10Min => '10 minutes';
+
+  /// Localized string for reminder bundling window 15 minutes.
+  String get reminderBundlingWindow15Min => '15 minutes';
+
+  /// Localized string for reminder bundling window 30 minutes.
+  String get reminderBundlingWindow30Min => '30 minutes';
+
   @override
   String get silentModeSettingsTitle => 'Silent Mode Settings';
 
