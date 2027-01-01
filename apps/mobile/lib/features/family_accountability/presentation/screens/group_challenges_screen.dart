@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:takwa/core/routes/app_routes.dart';
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -15,14 +18,23 @@ import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Group challenges: the user's joined challenges with progress on
 /// top, then the full catalog to join.
-class GroupChallengesScreen extends StatefulWidget {
-  const GroupChallengesScreen({super.key});
+///
+/// When [circleId] is set (entered from the Family hub's circle
+/// picker), joins/check-ins are shared with that circle and the
+/// detail screen shows everyone's progress; without it, challenges
+/// stay personal and on-device.
+class GroupChallengesScreen extends ConsumerStatefulWidget {
+  const GroupChallengesScreen({super.key, this.circleId, this.circleName});
+
+  final String? circleId;
+  final String? circleName;
 
   @override
-  State<GroupChallengesScreen> createState() => _GroupChallengesScreenState();
+  ConsumerState<GroupChallengesScreen> createState() =>
+      _GroupChallengesScreenState();
 }
 
-class _GroupChallengesScreenState extends State<GroupChallengesScreen> {
+class _GroupChallengesScreenState extends ConsumerState<GroupChallengesScreen> {
   ChallengesService? _service;
   Map<String, ChallengeParticipation> _mine = const {};
 
@@ -32,8 +44,20 @@ class _GroupChallengesScreenState extends State<GroupChallengesScreen> {
     unawaited(_load());
   }
 
+  /// The Supabase service when initialized; null keeps challenges
+  /// purely local (guest/offline shells).
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
-    final service = await ChallengesService.create();
+    final service = await ChallengesService.create(
+      supabase: _trySupabaseService(),
+    );
     if (!mounted) return;
     setState(() {
       _service = service;
@@ -45,7 +69,13 @@ class _GroupChallengesScreenState extends State<GroupChallengesScreen> {
     await Navigator.pushNamed(
       context,
       Routes.challengeDetail,
-      arguments: challengeId,
+      arguments: widget.circleId == null
+          ? challengeId
+          : {
+              'challengeId': challengeId,
+              'circleId': widget.circleId!,
+              'circleName': widget.circleName ?? '',
+            },
     );
     if (!mounted) return;
     final service = _service;
@@ -76,7 +106,7 @@ class _GroupChallengesScreenState extends State<GroupChallengesScreen> {
               children: [
                 FamilyAccountabilityHeader(
                   title: l10n.groupChallengesTitle,
-                  subtitle: l10n.groupChallengesSubtitle,
+                  subtitle: widget.circleName ?? l10n.groupChallengesSubtitle,
                 ),
                 Expanded(
                   child: _service == null

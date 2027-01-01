@@ -10740,6 +10740,26 @@ abstract class AppLocalizations {
 
   /// Localized string for tips.
   String get tips;
+  /// In en_US, this message translates to:
+  ///
+  /// **'Circle Challenges'**
+  String get circleChallengesTitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Join a challenge with your circle and keep up together'**
+  String get circleChallengesSubtitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Circle progress'**
+  String get challengeCircleProgressLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'No circle members have joined this challenge yet.'**
+  String get challengeCircleProgressEmpty;
+
 
   /// Localized string for verseByVerseTitle.
   String get verseByVerseTitle;

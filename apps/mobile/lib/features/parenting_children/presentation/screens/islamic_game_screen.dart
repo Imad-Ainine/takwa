@@ -315,7 +315,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Salah3DIcon(
+            const Salah3DIcon(
               'prayer-streak',
               size: 90,
             ),

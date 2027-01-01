@@ -1,33 +1,40 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/ask_scholar_models.dart';
+import '../../data/scholars.dart';
 import '../../services/ask_scholar_service.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Ask a Scholar: verified panel, a validated ask form, the user's own
-/// locally-stored questions with their status, and a pre-answered FAQ.
+/// questions with their status/answers, and a pre-answered FAQ.
 ///
-/// Submissions are local-first (SharedPreferences outbox via
-/// AskScholarService) until the scholar backend integration lands;
-/// answered questions will then arrive with their answer text.
-class AskScholarScreen extends StatefulWidget {
+/// Local-first with server sync (AskScholarService): submissions are
+/// stored on-device first and pushed to `scholar_questions`
+/// best-effort; on open, server questions (with scholar answers) and
+/// the server scholar panel are merged in, falling back to the
+/// bundled panel and local copies whenever the backend is offline.
+class AskScholarScreen extends ConsumerStatefulWidget {
   const AskScholarScreen({super.key});
 
   @override
-  State<AskScholarScreen> createState() => _AskScholarScreenState();
+  ConsumerState<AskScholarScreen> createState() => _AskScholarScreenState();
 }
 
-class _AskScholarScreenState extends State<AskScholarScreen> {
+class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
   AskScholarService? _service;
   List<ScholarQuestion> _mine = const [];
+  List<Scholar> _scholars = kScholars;
   int _tab = 0; // 0 ask · 1 mine · 2 faq
   String _categoryId = 'prayer';
   bool _submitting = false;
@@ -48,12 +55,34 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
     super.dispose();
   }
 
+  /// The Supabase service when the backend is initialized (it may
+  /// not be in guest/offline shells); null keeps the screen purely
+  /// local, exactly as it behaved before sync existed.
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
-    final service = await AskScholarService.create();
+    final service = await AskScholarService.create(
+      supabase: _trySupabaseService(),
+    );
     if (!mounted) return;
     setState(() {
       _service = service;
       _mine = service.loadQuestions();
+    });
+    // Best-effort refresh: scholar answers + the live panel. Both
+    // calls fall back to local/bundled data on any failure.
+    final synced = await service.syncQuestions();
+    final scholars = await service.fetchScholars();
+    if (!mounted) return;
+    setState(() {
+      _mine = synced;
+      _scholars = scholars;
     });
   }
 
@@ -196,10 +225,10 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
           height: 158,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: service.scholars().length,
+            itemCount: _scholars.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
             itemBuilder: (context, i) {
-              final scholar = service.scholars()[i];
+              final scholar = _scholars[i];
               final name = isArabic ? scholar.nameAr : scholar.nameEn;
               final initials = name
                   .split(' ')

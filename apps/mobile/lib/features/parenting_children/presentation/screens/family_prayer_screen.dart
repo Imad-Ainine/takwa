@@ -217,7 +217,7 @@ class _FamilyPrayerScreenState extends State<FamilyPrayerScreen> {
                                 ),
                                 child: Column(
                                   children: [
-                                    Salah3DIcon(
+                                    const Salah3DIcon(
                                       'family-visit',
                                       size: 56,
                                     ),

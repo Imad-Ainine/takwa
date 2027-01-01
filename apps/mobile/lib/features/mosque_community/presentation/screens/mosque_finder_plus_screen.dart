@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:takwa/core/routes/app_routes.dart';
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import '../../data/mosque_models.dart';
 import '../../services/mosque_community_service.dart';
 import '../../services/mosque_reviews_service.dart';
 import '../widgets/feature_header.dart';
@@ -14,17 +18,22 @@ import 'package:takwa/core/widgets/salah3d_icon.dart';
 /// Mosque Finder Plus: search the featured mosques and open a rich
 /// profile (events, classes, donations, volunteers, reviews) for each.
 /// Complements the GPS/OSM finder in the Prayer tab.
-class MosqueFinderPlusScreen extends StatefulWidget {
+class MosqueFinderPlusScreen extends ConsumerStatefulWidget {
   const MosqueFinderPlusScreen({super.key});
 
   @override
-  State<MosqueFinderPlusScreen> createState() => _MosqueFinderPlusScreenState();
+  ConsumerState<MosqueFinderPlusScreen> createState() =>
+      _MosqueFinderPlusScreenState();
 }
 
-class _MosqueFinderPlusScreenState extends State<MosqueFinderPlusScreen> {
+class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen> {
   final _service = const MosqueCommunityService();
   final _queryController = TextEditingController();
   MosqueReviewsService? _reviewsService;
+
+  /// Server-merged reviews per mosque, once fetched; the list's
+  /// average ratings prefer these over the synchronous local view.
+  Map<String, List<MosqueReview>> _remoteReviews = const {};
 
   @override
   void initState() {
@@ -38,10 +47,35 @@ class _MosqueFinderPlusScreenState extends State<MosqueFinderPlusScreen> {
     super.dispose();
   }
 
+  /// The Supabase service when initialized; null keeps the list on
+  /// its local (seeded + own) reviews (guest/offline shells).
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _loadReviews() async {
-    final service = await MosqueReviewsService.create();
+    final service = await MosqueReviewsService.create(
+      supabase: _trySupabaseService(),
+    );
     if (!mounted) return;
     setState(() => _reviewsService = service);
+    // Best-effort: merge community reviews from the server so the
+    // averages reflect everyone's ratings, not just seeded + own.
+    final fetched = await Future.wait([
+      for (final mosque in _service.mosques())
+        service.fetchReviewsFor(mosque.id),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _remoteReviews = {
+        for (var i = 0; i < fetched.length; i++)
+          _service.mosques()[i].id: fetched[i],
+      };
+    });
   }
 
   @override
@@ -127,9 +161,9 @@ class _MosqueFinderPlusScreenState extends State<MosqueFinderPlusScreen> {
                               const SizedBox(height: AppSpacing.md),
                           itemBuilder: (context, i) {
                             final mosque = mosques[i];
-                            final reviews = _reviewsService!.reviewsFor(
-                              mosque.id,
-                            );
+                            final reviews =
+                                _remoteReviews[mosque.id] ??
+                                _reviewsService!.reviewsFor(mosque.id);
                             final avg = averageRating(reviews);
                             final nextEvents = _service.eventsForMosque(
                               mosque.id,

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 /// Which part of the lesson a step belongs to.
 enum NamazPhase { wudu, salah }
 

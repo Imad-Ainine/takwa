@@ -15,7 +15,29 @@ import 'package:takwa/core/widgets/salah3d_icon.dart';
 class FamilyAccountabilityHubScreen extends ConsumerWidget {
   const FamilyAccountabilityHubScreen({super.key});
 
-  void _openChatPicker(BuildContext context, WidgetRef ref) {
+  void _openChatPicker(BuildContext context, WidgetRef ref) =>
+      _openCirclePicker(context, ref, (circleId, circleName) {
+        Navigator.pushNamed(context, Routes.circleChat, arguments: {
+          'circleId': circleId,
+          'circleName': circleName,
+        });
+      });
+
+  void _openChallengesPicker(BuildContext context, WidgetRef ref) =>
+      _openCirclePicker(context, ref, (circleId, circleName) {
+        Navigator.pushNamed(context, Routes.groupChallenges, arguments: {
+          'circleId': circleId,
+          'circleName': circleName,
+        });
+      });
+
+  /// Shared "which circle?" sheet behind the chat and circle-
+  /// challenges hub tiles; [onPicked] receives the chosen circle.
+  void _openCirclePicker(
+    BuildContext context,
+    WidgetRef ref,
+    void Function(String circleId, String circleName) onPicked,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final circles = ref.read(myCirclesProvider).valueOrNull;
     if (circles == null || circles.isEmpty) {
@@ -45,14 +67,7 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
               subtitle: Text('${circle.memberCount}'),
               onTap: () {
                 Navigator.pop(sheetContext);
-                Navigator.pushNamed(
-                  context,
-                  Routes.circleChat,
-                  arguments: {
-                    'circleId': circle.id,
-                    'circleName': circle.name,
-                  },
-                );
+                onPicked(circle.id, circle.name);
               },
             ),
         ],

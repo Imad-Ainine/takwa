@@ -6856,4 +6856,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tips => 'Tips';
+
+  @override
+  String get circleChallengesTitle => 'Circle Challenges';
+
+  @override
+  String get circleChallengesSubtitle => 'Join a challenge with your circle and keep up together';
+
+  @override
+  String get challengeCircleProgressLabel => 'Circle progress';
+
+  @override
+  String get challengeCircleProgressEmpty => 'No circle members have joined this challenge yet.';
 }
