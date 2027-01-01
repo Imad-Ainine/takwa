@@ -52,6 +52,12 @@ abstract class AppRouteNames {
   static const quranReaderPage = '/quran/reader/page';
   static const quranBookmark = '/quran/bookmark';
 
+  // Quran memorization
+  static const hifzTracker = '/quran/hifz';
+  static const audioComparison = '/quran/audio-comparison';
+  static const tajweedLearning = '/quran/tajweed';
+  static const verseByVerse = '/quran/verse-by-verse';
+
   // Zakat
   static const zakatCalculator = '/zakat-calculator';
 
