@@ -160,8 +160,8 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final service = await AskScholarService.create();
 
-      expect(
-        () => service.submit(
+      await expectLater(
+        service.submit(
           question: 'short',
           name: '',
           categoryId: 'prayer',

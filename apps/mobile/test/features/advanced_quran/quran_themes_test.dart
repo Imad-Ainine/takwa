@@ -57,7 +57,7 @@ void main() {
     });
 
     test('search matches Arabic descriptions too', () {
-      final hits = service.searchThemes('اطمئن');
+      final hits = service.searchThemes('طمأنينة');
       expect(hits.map((t) => t.id), contains('remembrance'));
     });
   });

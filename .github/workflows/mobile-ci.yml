@@ -102,7 +102,10 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        id: tests  # TEMP-DIAG
+        run: |
+          flutter test --reporter expanded 2>&1 | tee test.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
@@ -111,6 +114,26 @@ jobs:
   # here instead of surfacing only when someone tries to cut a TestFlight
   # build. Real device installs need code signing — see release-testflight.yml
   # and docs/ios-testflight-setup.md.
+
+      - name: Post test output (TEMP-DIAG)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_number: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR_number" ]; then echo "not a PR run"; exit 0; fi
+          {
+            echo "### Flutter test output (TEMP-DIAG)"
+            echo '```'
+            tail -n 300 test.log
+            echo '```'
+          } > comment-test.md
+          gh pr comment "$PR_number" --body-file comment-test.md
+
+      - name: Gate on tests (TEMP-DIAG)
+        if: steps.tests.outputs.exit_code != '0'
+        run: exit 1
+
   ios-build:
     runs-on: macos-latest
     defaults:
