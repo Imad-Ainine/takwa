@@ -6,10 +6,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:uuid/uuid.dart';
-import 'package:takwa/features/settings/data/user_preferences.dart';
-import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for managing custom adhan sounds.
 ///
@@ -26,6 +22,7 @@ class CustomSoundService {
   static Future<void> initialize() async {
     try {
       final dir = await _getCustomSoundsDirectory();
+      await dir.create(recursive: true);
       _customSoundsDir = dir;
       await _loadCustomSounds();
       debugPrint('Custom Sound Service initialized');
@@ -48,7 +45,8 @@ class CustomSoundService {
       final files = _customSoundsDir!.listSync();
       for (final file in files) {
         if (file is File && file.path.endsWith('.mp3')) {
-          final soundId = file.name.replaceAll('.mp3', '');
+          final fileName = file.path.split('/').last;
+          final soundId = fileName.replaceAll('.mp3', '');
           final metadataFile = File('${file.path}.meta.json');
           
           CustomSound metadata;
@@ -92,7 +90,7 @@ class CustomSoundService {
       if (_customSoundsDir == null) return null;
 
       // Generate unique ID
-      final id = const Uuid().v4();
+      final id = DateTime.now().millisecondsSinceEpoch.toString();
 
       // Create file
       final file = File('${_customSoundsDir!.path}/$id.$extension');
@@ -130,7 +128,7 @@ class CustomSoundService {
       final byteData = await rootBundle.load(assetPath);
       final bytes = byteData.buffer.asUint8List();
       
-      return addCustomSound(
+      return await addCustomSound(
         name: name,
         bytes: bytes,
         extension: 'mp3',
@@ -140,6 +138,10 @@ class CustomSoundService {
       return null;
     }
   }
+
+  /// All custom sounds (unmodifiable snapshot).
+  static List<CustomSound> get customSounds =>
+      List.unmodifiable(_customSounds.values);
 
   /// Get all custom sounds.
   static List<CustomSound> getCustomSounds() {
@@ -184,7 +186,6 @@ class CustomSoundService {
     required String soundId,
   }) async {
     try {
-      final prefs = ref.read(userPreferencesProvider);
       // Store the mapping in preferences
       // This would use the preferences system
       debugPrint('Set custom sound $soundId for event $eventId');

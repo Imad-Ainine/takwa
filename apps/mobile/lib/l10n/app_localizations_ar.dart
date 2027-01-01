@@ -5780,4 +5780,246 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get bootAutostartRearmedToast =>
       'أُعيد تهيئة التشغيل التلقائي في الخلفية';
+
+  // Quran Memorization Features
+  String get hifzTrackerTitle => 'متتبع الحفظ';
+  String get myMemorizationProgress => 'تقدم حفظي';
+  String get myGoals => 'أهدافي';
+  String get recentSessions => 'الجلسات الأخيرة';
+  String get sectionAdded => 'تم إضافة القسم بنجاح';
+  String get sectionName => 'اسم القسم';
+  String get surahName => 'اسم السورة';
+  String get startPage => 'الصفحة البدءية';
+  String get endPage => 'الصفحة النهائية';
+  String get memorizationType => 'النوع';
+  String get surah => 'سورة';
+  String get juz => 'جزء';
+  String get hizb => 'حزبة';
+  String get rub => 'ربع';
+  String get memorizedPages => 'الصفحات المحفوظة';
+  String get totalPages => 'الصفحات الإجمالية';
+  String get updateProgress => 'تحديث التقدم';
+  String get editGoal => 'تعديل الهدف';
+  String get deleteGoal => 'حذف الهدف';
+  String get goalAdded => 'تم إضافة الهدف بنجاح';
+  String get goalName => 'اسم الهدف';
+  String get targetPages => 'الصفحات المستهدفة';
+  String get dailyTarget => 'الهدف اليومي';
+  String get dailyPages => 'الصفحات اليومية';
+  String get startDate => 'تاريخ البدء';
+  String get targetDate => 'تاريخ الهدف';
+
+  // Audio Comparison
+  String get audioComparisonTitle => 'مقارنة الصوت';
+  String get selectQari => 'اختر القاري';
+  String get selectSurah => 'اختر السورة';
+  String get recordRecitation => 'تسجيل التلاوة';
+  String get compareRecitation => 'مقارنة التلاوة';
+  String get recordingStarted => 'بدأت التسجيل';
+  String get recordingSaved => 'تم حفظ التسجيل';
+  String get recordingCancelled => 'تم إلغاء التسجيل';
+  String get playQariAudio => 'تشغيل صوت القاري';
+  String get playYourRecording => 'تشغيل تسجيلك';
+  String get stopAll => 'إيقاف الكل';
+
+  // Tajweed Learning
+  String get tajweedLearningTitle => 'تعلم التجويد';
+  String get takeQuiz => 'إجراء اختبار';
+  String get categoryDescription => 'تعلم {category}';
+  String get ruleTitle => '{title}';
+  String get ruleDescription => 'الوصف';
+  String get ruleDetails => 'التفاصيل';
+  String get ruleExamples => 'أمثلة';
+  String get playAudio => 'تشغيل الصوت';
+  String get markImportant => 'وضع علامة مهم';
+  String get markNotImportant => 'إزالة العلامة';
+
+  // Verse by Verse
+  String get verseByVerseTitle => 'حفظ الآية آية';
+  String get selectLevel => 'اختر المستوى';
+  String get beginnerLevel => 'مبتدئ';
+  String get intermediateLevel => 'متوسط';
+  String get advancedLevel => 'متقدم';
+  String get selectAyahs => 'اختر الآيات';
+  String get startMemorization => 'بدء الحفظ';
+  String get needsReview => 'وضع للمراجعة';
+  String get memorized => 'وضع محفوظ';
+  String get memorizationTips => 'نصائح الحفظ';
+  String get previous => 'السابقة';
+  String get next => 'الآتية';
+  String get play => 'تشغيل';
+  String get pause => 'إيقاف مؤقت';
+  String get resume => 'استئناف';
+
+  // Memorization Tips Text
+  String get memorizationTip1 => 'استمع للآية عدة مرات قبل الحفظ';
+  String get memorizationTip2 => 'افهم المعنى لمساعدة الحفظ';
+  String get memorizationTip3 => 'قسّم الآيات الطويلة لأجزاء أصغر';
+  String get memorizationTip4 => 'كرر كل آية 10-20 مرة';
+  String get memorizationTip5 => 'رتل من الذاكرة دون النظر';
+  String get memorizationTip6 => 'استمع شخص وأصححك';
+  String get memorizationTip7 => 'راجع ما حفظته بانتظام';
+  String get memorizationTip8 => 'كن متسقاً - احفظ قليلاً كل يوم';
+
+  @override
+  String get adhanModeSilentLabel => 'الوضع الصامت';
+
+  @override
+  String get adhanModeVibrateLabel => 'الاهتزاز فقط';
+
+  @override
+  String get adhkarRemindersTitle => 'تذكيرات الأذكار';
+
+  @override
+  String get audioFocusDescription => 'إيقاف الأصوات الأخرى مؤقتًا عند تشغيل الأذان أو التذكير';
+
+  @override
+  String get audioFocusLabel => 'تركيز الصوت';
+
+  @override
+  String get commonMinutes => 'دقيقة';
+
+  @override
+  String get dailyDuaReminderSubtitle => 'نفحات من الأدعية النبوية';
+
+  @override
+  String get dailyDuaReminderTitle => 'الأدعية اليومية';
+
+  @override
+  String get eveningAdhkarReminderSubtitle => 'تذكير في الوقت المحدد أو بعد العصر';
+
+  @override
+  String get eveningAdhkarReminderTitle => 'أذكار المساء';
+
+  @override
+  String get fajrNotificationSubtitle => 'تذكير قبل صلاة الفجر';
+
+  @override
+  String get fajrNotificationTitle => 'تنبيه صلاة الفجر';
+
+  @override
+  String get fastingRemindersTitle => 'تنبيهات الصيام';
+
+  @override
+  String get fridayKahfReminderSubtitle => 'قراءة سورة الكهف يوم الجمعة';
+
+  @override
+  String get fridayKahfReminderTitle => 'تذكير الكهف يوم الجمعة';
+
+  @override
+  String get fridayRemindersTitle => 'تذكيرات الجمعة';
+
+  @override
+  String get fridaySalawatReminderSubtitle => 'الصلاة على النبي ﷺ يوم الجمعة';
+
+  @override
+  String get fridaySalawatReminderTitle => 'تذكير الصلاة على النبي يوم الجمعة';
+
+  @override
+  String get iftarReminderSubtitle => 'تذكير عند وقت المغرب';
+
+  @override
+  String get iftarReminderTitle => 'تذكير الإفطار';
+
+  @override
+  String get iqamaNotificationSubtitle => 'تذكير عند وقت الإقامة';
+
+  @override
+  String get iqamaNotificationTitle => 'تنبيه الإقامة';
+
+  @override
+  String get mondayFastingReminderSubtitle => 'تذكير مساء الأحد';
+
+  @override
+  String get mondayFastingReminderTitle => 'تذكير بصيام الاثنين';
+
+  @override
+  String get morningAdhkarReminderSubtitle => 'تذكير في الوقت المحدد أو بعد الفجر';
+
+  @override
+  String get morningAdhkarReminderTitle => 'أذكار الصباح';
+
+  @override
+  String get muhasabaReminderSubtitle => 'تذكير يومي للمحاسبة';
+
+  @override
+  String get muhasabaReminderTitle => 'محاسبة مسائية';
+
+  @override
+  String get notificationDisabled => 'تم إيقاف الإشعارات';
+
+  @override
+  String get notificationEnabled => 'تم تفعيل الإشعارات';
+
+  @override
+  String get notificationStatusError => 'تعذّر تحميل حالة الإشعارات';
+
+  @override
+  String get notificationStatusTitle => 'حالة الإشعارات';
+
+  @override
+  String get otherRemindersTitle => 'تذكيرات أخرى';
+
+  @override
+  String get prayerRemindersTitle => 'تذكيرات الصلاة';
+
+  @override
+  String get preAdhanNotificationSubtitle => 'تذكير قبل وقت الأذان';
+
+  @override
+  String get preAdhanNotificationTitle => 'تنبيه قبل الأذان';
+
+  @override
+  String get ramadanInfoSectionTitle => 'معلومات رمضان';
+
+  @override
+  String get ramadanInfoSubtitle => 'ميزات وتذكيرات خاصة خلال رمضان';
+
+  @override
+  String get ramadanInfoTitle => 'وضع رمضان';
+
+  @override
+  String get ramadanModeDisabled => 'تم إيقاف وضع رمضان';
+
+  @override
+  String get ramadanModeEnabled => 'تم تفعيل وضع رمضان';
+
+  @override
+  String get ramadanNotificationSettingsTitle => 'إشعارات رمضان';
+
+  @override
+  String get ramadanNotificationsEnabledSubtitle => 'تفعيل إشعارات رمضان';
+
+  @override
+  String get ramadanNotificationsEnabledTitle => 'إشعارات رمضان';
+
+  @override
+  String get ramadanNotificationsInfoSubtitle => 'يُحدَّد تذكيرا السحور والإفطار من مواقيت صلاتك';
+
+  @override
+  String get ramadanNotificationsInfoTitle => 'أوقات الإشعارات';
+
+  @override
+  String get ramadanNotificationsSectionTitle => 'إشعارات رمضان';
+
+  @override
+  String get settingsError => 'حدث خطأ أثناء حفظ الإعدادات';
+
+  @override
+  String get settingsSaved => 'تم حفظ الإعدادات';
+
+  @override
+  String get suhoorReminderSubtitle => 'وقت الاستيقاظ للسحور';
+
+  @override
+  String get suhoorReminderTitle => 'تذكير السحور';
+
+  @override
+  String get thursdayFastingReminderSubtitle => 'تذكير مساء الأربعاء';
+
+  @override
+  String get thursdayFastingReminderTitle => 'تذكير بصيام الخميس';
+
+  @override
+  String get tips => 'نصائح';
 }

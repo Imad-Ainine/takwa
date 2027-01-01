@@ -4,8 +4,17 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:takwa/core/notifications/prayer_times_provider.dart';
-import 'package:takwa_core/takwa_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
+
+/// The five daily prayers smart silencing watches.
+enum PrayerType {
+  fajr,
+  dhuhr,
+  asr,
+  maghrib,
+  isha,
+}
 
 /// Service for auto-silencing notifications during prayer times.
 class SmartSilencingService {
@@ -15,6 +24,7 @@ class SmartSilencingService {
 
   /// Whether smart silencing is enabled.
   static bool get isEnabled => _enabled;
+  static bool _enabled = false;
 
   /// The current prayer being waited for.
   static PrayerType? get currentPrayer => _currentPrayer;
@@ -22,9 +32,6 @@ class SmartSilencingService {
 
   /// Timer for checking prayer times.
   static Timer? _checkTimer;
-
-  /// Whether smart silencing is enabled.
-  static bool _enabled = false;
 
   /// Enable smart silencing.
   static void enable() {
@@ -74,18 +81,37 @@ class SmartSilencingService {
   static void _checkPrayerTime(BuildContext context) {
     if (!_enabled) return;
 
-    final now = DateTime.now();
-
     // Access prayer times through the provider
     // Note: This requires a Riverpod ProviderScope ancestor
-    final prayerTimes = context.read(prayerTimesProvider);
-    if (prayerTimes == null) return;
+    final List<PrayerTimeInfo> prayerTimes;
+    try {
+      prayerTimes =
+          ProviderScope.containerOf(context, listen: false)
+              .read(prayerTimesProvider)
+              .value ??
+          [];
+    } catch (_) {
+      return;
+    }
+    if (prayerTimes.isEmpty) return;
 
-    _checkPrayer(context, PrayerType.fajr, prayerTimes.fajr, now);
-    _checkPrayer(context, PrayerType.dhuhr, prayerTimes.dhuhr, now);
-    _checkPrayer(context, PrayerType.asr, prayerTimes.asr, now);
-    _checkPrayer(context, PrayerType.maghrib, prayerTimes.maghrib, now);
-    _checkPrayer(context, PrayerType.isha, prayerTimes.isha, now);
+    final now = DateTime.now();
+    for (final prayer in prayerTimes) {
+      final type = _typeForName(prayer.name);
+      if (type == null) continue;
+      _checkPrayer(context, type, prayer.time, now);
+    }
+  }
+
+  static PrayerType? _typeForName(String name) {
+    return switch (name) {
+      'fajr' => PrayerType.fajr,
+      'dhuhr' => PrayerType.dhuhr,
+      'asr' => PrayerType.asr,
+      'maghrib' => PrayerType.maghrib,
+      'isha' => PrayerType.isha,
+      _ => null,
+    };
   }
 
   static void _checkPrayer(

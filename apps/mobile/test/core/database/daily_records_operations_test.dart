@@ -8,7 +8,6 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:takwa/core/database/app_database.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 void main() {
   late AppDatabase db;
@@ -101,10 +100,10 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.fajrStatus, PrayerStatus.performed);
-      expect(updated!.dhuhrStatus, PrayerStatus.performed);
-      expect(updated!.asrStatus, PrayerStatus.performed);
-      expect(updated!.maghribStatus, PrayerStatus.performed);
-      expect(updated!.ishaStatus, PrayerStatus.performed);
+      expect(updated.dhuhrStatus, PrayerStatus.performed);
+      expect(updated.asrStatus, PrayerStatus.performed);
+      expect(updated.maghribStatus, PrayerStatus.performed);
+      expect(updated.ishaStatus, PrayerStatus.performed);
       // 5 performed prayers = 50 points
       expect(updated.taqwaPoints, 50);
     });
@@ -167,7 +166,7 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.morningAdhkar, isFalse);
-      expect(updated!.eveningAdhkar, isFalse);
+      expect(updated.eveningAdhkar, isFalse);
     });
 
     test('toggleAdhkar helper works correctly', () async {
@@ -179,8 +178,8 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.morningAdhkar, isTrue);
-      expect(updated!.eveningAdhkar, isTrue);
-      expect(updated!.afterPrayerAdhkar, isTrue);
+      expect(updated.eveningAdhkar, isTrue);
+      expect(updated.afterPrayerAdhkar, isTrue);
     });
   });
 
@@ -220,7 +219,7 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.quranPages, 10);
-      expect(updated!.quranJuzaa, 2.0);
+      expect(updated.quranJuzaa, 2.0);
       // 10 pages + 2 juzaa (20 points) = 30 points
       expect(updated.taqwaPoints, greaterThanOrEqualTo(30));
     });
@@ -260,19 +259,25 @@ void main() {
         prayerName: 'fajr',
         status: PrayerStatus.performed,
       );
-      // Night prayer is stored as a boolean, not via updatePrayerStatus
+      // Night prayer is stored as a boolean, not via updatePrayerStatus.
+      // Drift validates the companion as an insert, so the required
+      // `date` must be present even though the row already exists.
       await (db.into(db.dailyRecords)
             .insertOnConflictUpdate(DailyRecordsCompanion(
           id: Value(record.id),
+          date: Value(record.date),
           nightPrayer: const Value(true),
           witr: const Value(true),
           rawatib: const Value(6),
         )));
+      // The raw insert bypasses the DAO, so recalculate points explicitly
+      // (toggleNightPrayer/updatePrayerStatus do this internally).
+      await db.dailyRecordDao.recalcPoints(record.id);
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.nightPrayer, isTrue);
-      expect(updated!.witr, isTrue);
-      expect(updated!.rawatib, 6);
+      expect(updated.witr, isTrue);
+      expect(updated.rawatib, 6);
       // Fajr (10) + night prayer (15) + witr (5) + rawatib 6*2 (12) = 42
       expect(updated.taqwaPoints, 42);
     });
@@ -348,7 +353,12 @@ void main() {
             ),
           );
 
-      final ibadah = await db.customIbadah.select().getSingle();
+      // The table is seeded with default ibadah on database creation,
+      // so select the row just inserted by name instead of getSingle()
+      // over the whole table.
+      final ibadah = await (db.select(db.customIbadah)
+            ..where((t) => t.nameAr.equals('التطوع')))
+          .getSingle();
       final ibadahId = ibadah.id;
       final record = await db.dailyRecordDao.getOrCreateToday();
 
@@ -385,7 +395,9 @@ void main() {
             ),
           );
 
-      final ibadah = await db.customIbadah.select().getSingle();
+      final ibadah = await (db.select(db.customIbadah)
+            ..where((t) => t.nameAr.equals('الGhibah')))
+          .getSingle();
       final ibadahId = ibadah.id;
       final record = await db.dailyRecordDao.getOrCreateToday();
 

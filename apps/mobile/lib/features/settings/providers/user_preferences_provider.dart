@@ -8,7 +8,6 @@ import '../../../core/providers/shared_preferences_provider.dart';
 import '../../../core/supabase/sync_manager.dart';
 import '../../../core/notifications/notifications_service.dart';
 import '../../../core/notifications/overlay_background_service.dart';
-import '../../../core/notifications/notification_category.dart';
 import '../data/settings_prefs_bridge.dart';
 import '../data/user_preferences.dart';
 

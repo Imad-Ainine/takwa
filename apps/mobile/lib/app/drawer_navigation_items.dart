@@ -5,7 +5,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:takwa/core/router/app_route_names.dart';
-import 'package:takwa/l10n/app_localizations.dart';
 
 /// Navigation items for the drawer menu.
 ///
@@ -66,8 +65,8 @@ class DrawerNavigationItems {
     ),
     NavItemConfig(
       route: AppRouteNames.khatma,
-      icon: Icons.layered_outlined,
-      selectedIcon: Icons.layered,
+      icon: Icons.layers_outlined,
+      selectedIcon: Icons.layers,
     ),
     NavItemConfig(
       route: AppRouteNames.qiyam,

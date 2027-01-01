@@ -27,10 +27,24 @@ jobs:
         with:
           channel: 'stable'
           flutter-version: '3.47.2'
-          cache: true
+          cache: false
+
+      - name: Debug environment
+        run: |
+          echo "=== Flutter version ==="
+          flutter --version
+          echo "=== Pub cache info ==="
+          flutter pub cache info || true
+          echo "=== Network test ==="
+          curl -sI https://pub.dev | head -3 || echo "pub.dev unreachable"
 
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          echo "=== Starting flutter pub get ==="
+          flutter pub get 2>&1 | tee pub-get.log
+          echo "=== Exit code: $? ==="
+          echo "=== Pub get log (last 50 lines) ==="
+          tail -50 pub-get.log || true
 
       - name: Install sqlite3 (needed by Drift's native tests)
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-0
@@ -85,10 +99,24 @@ jobs:
         with:
           channel: 'stable'
           flutter-version: '3.47.2'
-          cache: true
+          cache: false
+
+      - name: Debug environment
+        run: |
+          echo "=== Flutter version ==="
+          flutter --version
+          echo "=== Pub cache info ==="
+          flutter pub cache info || true
+          echo "=== Network test ==="
+          curl -sI https://pub.dev | head -3 || echo "pub.dev unreachable"
 
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          echo "=== Starting flutter pub get ==="
+          flutter pub get 2>&1 | tee pub-get.log
+          echo "=== Exit code: $? ==="
+          echo "=== Pub get log (last 50 lines) ==="
+          tail -50 pub-get.log || true
 
       # Same rationale as analyze-and-test's placeholder .env: it's a
       # declared Flutter asset, so the build fails with asset_does_not_exist

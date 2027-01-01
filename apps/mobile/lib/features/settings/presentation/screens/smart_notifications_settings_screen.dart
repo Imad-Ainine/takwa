@@ -13,7 +13,7 @@ import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/widgets/takwa_error_state.dart';
 import '../../../../core/notifications/notification_digest_service.dart';
 import '../../../../core/notifications/smart_silencing_service.dart';
-import '../../../../core/notifications/reminder_bundling_service.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
 
 /// Screen for configuring smart notification features.
 class SmartNotificationsSettingsScreen extends ConsumerStatefulWidget {
@@ -40,14 +40,13 @@ class _SmartNotificationsSettingsScreenState
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.smartNotificationsTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: prefsAsync.when(
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.settingsError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildSettings(context, prefs, l10n),
       ),
@@ -221,12 +220,14 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.reminders,
         );
-    if (value && context.mounted) {
+    if (!context.mounted) return;
+    if (value) {
       await NotificationDigestService.showDigest(context);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.notificationDigestTitle)),
       );
-    } else if (!value && context.mounted) {
+    } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.smartSilencingDisabled)),
       );
@@ -243,7 +244,7 @@ class _SmartNotificationsSettingsScreenState
       initialTime: prefs.digestTime,
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: AppTheme.dark(context).colorScheme,
+          colorScheme: Theme.of(context).colorScheme,
         ),
         child: child!,
       ),
@@ -279,6 +280,7 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.prayer,
         );
+    if (!context.mounted) return;
     if (value) {
       SmartSilencingService.enable();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -303,6 +305,7 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.reminders,
         );
+    if (!context.mounted) return;
     if (value) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.contextualRemindersTitle)),
@@ -325,6 +328,7 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.reminders,
         );
+    if (!context.mounted) return;
     if (value) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.reminderBundlingEnabled)),
@@ -351,7 +355,7 @@ class _SmartNotificationsSettingsScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '${l10n.reminderBundlingWindow}: ${value} min',
+            '${l10n.reminderBundlingWindow}: $value min',
           ),
         ),
       );
@@ -407,7 +411,7 @@ class _TimeSettingTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -415,7 +419,7 @@ class _TimeSettingTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
+            color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: InkWell(
         onTap: onTap,
@@ -461,7 +465,7 @@ class _SwitchSettingTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -469,11 +473,11 @@ class _SwitchSettingTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
+            color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       value: value,
       onChanged: onChanged,
-      activeColor: colorScheme.primary,
+      activeThumbColor: colorScheme.primary,
     );
   }
 }
@@ -501,7 +505,7 @@ class _DropdownSettingTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Icon(Icons.percent, size: 20, color: colorScheme.primary),
@@ -509,7 +513,7 @@ class _DropdownSettingTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
+            color: colorScheme.onSurface.withValues(alpha: 0.7),
           )),
       trailing: DropdownButton<int>(
         value: value,
@@ -549,7 +553,7 @@ class _InfoTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.tertiary.withOpacity(0.2),
+          color: colorScheme.tertiary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -559,7 +563,7 @@ class _InfoTile extends StatelessWidget {
       subtitle: Text(
         subtitle,
         style: theme.textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurface.withOpacity(0.7),
+          color: colorScheme.onSurface.withValues(alpha: 0.7),
         ),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
@@ -588,7 +592,7 @@ class _SummaryListTile extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: colorScheme.primary.withOpacity(0.2),
+          color: colorScheme.primary.withValues(alpha: 0.2),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -600,8 +604,8 @@ class _SummaryListTile extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: status == 'Enabled'
-              ? colorScheme.primary.withOpacity(0.2)
-              : colorScheme.surface.withOpacity(0.8),
+              ? colorScheme.primary.withValues(alpha: 0.2)
+              : colorScheme.surface.withValues(alpha: 0.8),
         ),
         child: Text(
           status,

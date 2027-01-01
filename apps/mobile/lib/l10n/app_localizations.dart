@@ -10168,6 +10168,237 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أُعيد تهيئة التشغيل التلقائي في الخلفية'**
   String get bootAutostartRearmedToast;
+  /// Localized string for adhanModeSilentLabel.
+  String get adhanModeSilentLabel;
+
+  /// Localized string for adhanModeVibrateLabel.
+  String get adhanModeVibrateLabel;
+
+  /// Localized string for adhkarRemindersTitle.
+  String get adhkarRemindersTitle;
+
+  /// Localized string for audioComparisonTitle.
+  String get audioComparisonTitle;
+
+  /// Localized string for audioFocusDescription.
+  String get audioFocusDescription;
+
+  /// Localized string for audioFocusLabel.
+  String get audioFocusLabel;
+
+  /// Localized string for commonMinutes.
+  String get commonMinutes;
+
+  /// Localized string for compareRecitation.
+  String get compareRecitation;
+
+  /// Localized string for dailyDuaReminderSubtitle.
+  String get dailyDuaReminderSubtitle;
+
+  /// Localized string for dailyDuaReminderTitle.
+  String get dailyDuaReminderTitle;
+
+  /// Localized string for deleteGoal.
+  String get deleteGoal;
+
+  /// Localized string for editGoal.
+  String get editGoal;
+
+  /// Localized string for eveningAdhkarReminderSubtitle.
+  String get eveningAdhkarReminderSubtitle;
+
+  /// Localized string for eveningAdhkarReminderTitle.
+  String get eveningAdhkarReminderTitle;
+
+  /// Localized string for fajrNotificationSubtitle.
+  String get fajrNotificationSubtitle;
+
+  /// Localized string for fajrNotificationTitle.
+  String get fajrNotificationTitle;
+
+  /// Localized string for fastingRemindersTitle.
+  String get fastingRemindersTitle;
+
+  /// Localized string for fridayKahfReminderSubtitle.
+  String get fridayKahfReminderSubtitle;
+
+  /// Localized string for fridayKahfReminderTitle.
+  String get fridayKahfReminderTitle;
+
+  /// Localized string for fridayRemindersTitle.
+  String get fridayRemindersTitle;
+
+  /// Localized string for fridaySalawatReminderSubtitle.
+  String get fridaySalawatReminderSubtitle;
+
+  /// Localized string for fridaySalawatReminderTitle.
+  String get fridaySalawatReminderTitle;
+
+  /// Localized string for goalAdded.
+  String get goalAdded;
+
+  /// Localized string for hifzTrackerTitle.
+  String get hifzTrackerTitle;
+
+  /// Localized string for iftarReminderSubtitle.
+  String get iftarReminderSubtitle;
+
+  /// Localized string for iftarReminderTitle.
+  String get iftarReminderTitle;
+
+  /// Localized string for iqamaNotificationSubtitle.
+  String get iqamaNotificationSubtitle;
+
+  /// Localized string for iqamaNotificationTitle.
+  String get iqamaNotificationTitle;
+
+  /// Localized string for memorizationTips.
+  String get memorizationTips;
+
+  /// Localized string for memorized.
+  String get memorized;
+
+  /// Localized string for mondayFastingReminderSubtitle.
+  String get mondayFastingReminderSubtitle;
+
+  /// Localized string for mondayFastingReminderTitle.
+  String get mondayFastingReminderTitle;
+
+  /// Localized string for morningAdhkarReminderSubtitle.
+  String get morningAdhkarReminderSubtitle;
+
+  /// Localized string for morningAdhkarReminderTitle.
+  String get morningAdhkarReminderTitle;
+
+  /// Localized string for muhasabaReminderSubtitle.
+  String get muhasabaReminderSubtitle;
+
+  /// Localized string for muhasabaReminderTitle.
+  String get muhasabaReminderTitle;
+
+  /// Localized string for myGoals.
+  String get myGoals;
+
+  /// Localized string for myMemorizationProgress.
+  String get myMemorizationProgress;
+
+  /// Localized string for needsReview.
+  String get needsReview;
+
+  /// Localized string for notificationDisabled.
+  String get notificationDisabled;
+
+  /// Localized string for notificationEnabled.
+  String get notificationEnabled;
+
+  /// Localized string for notificationStatusError.
+  String get notificationStatusError;
+
+  /// Localized string for notificationStatusTitle.
+  String get notificationStatusTitle;
+
+  /// Localized string for otherRemindersTitle.
+  String get otherRemindersTitle;
+
+  /// Localized string for prayerRemindersTitle.
+  String get prayerRemindersTitle;
+
+  /// Localized string for preAdhanNotificationSubtitle.
+  String get preAdhanNotificationSubtitle;
+
+  /// Localized string for preAdhanNotificationTitle.
+  String get preAdhanNotificationTitle;
+
+  /// Localized string for ramadanInfoSectionTitle.
+  String get ramadanInfoSectionTitle;
+
+  /// Localized string for ramadanInfoSubtitle.
+  String get ramadanInfoSubtitle;
+
+  /// Localized string for ramadanInfoTitle.
+  String get ramadanInfoTitle;
+
+  /// Localized string for ramadanModeDisabled.
+  String get ramadanModeDisabled;
+
+  /// Localized string for ramadanModeEnabled.
+  String get ramadanModeEnabled;
+
+  /// Localized string for ramadanNotificationSettingsTitle.
+  String get ramadanNotificationSettingsTitle;
+
+  /// Localized string for ramadanNotificationsEnabledSubtitle.
+  String get ramadanNotificationsEnabledSubtitle;
+
+  /// Localized string for ramadanNotificationsEnabledTitle.
+  String get ramadanNotificationsEnabledTitle;
+
+  /// Localized string for ramadanNotificationsInfoSubtitle.
+  String get ramadanNotificationsInfoSubtitle;
+
+  /// Localized string for ramadanNotificationsInfoTitle.
+  String get ramadanNotificationsInfoTitle;
+
+  /// Localized string for ramadanNotificationsSectionTitle.
+  String get ramadanNotificationsSectionTitle;
+
+  /// Localized string for recentSessions.
+  String get recentSessions;
+
+  /// Localized string for recordRecitation.
+  String get recordRecitation;
+
+  /// Localized string for recordingCancelled.
+  String get recordingCancelled;
+
+  /// Localized string for recordingSaved.
+  String get recordingSaved;
+
+  /// Localized string for recordingStarted.
+  String get recordingStarted;
+
+  /// Localized string for sectionAdded.
+  String get sectionAdded;
+
+  /// Localized string for selectAyahs.
+  String get selectAyahs;
+
+  /// Localized string for selectQari.
+  String get selectQari;
+
+  /// Localized string for selectSurah.
+  String get selectSurah;
+
+  /// Localized string for settingsError.
+  String get settingsError;
+
+  /// Localized string for settingsSaved.
+  String get settingsSaved;
+
+  /// Localized string for startMemorization.
+  String get startMemorization;
+
+  /// Localized string for suhoorReminderSubtitle.
+  String get suhoorReminderSubtitle;
+
+  /// Localized string for suhoorReminderTitle.
+  String get suhoorReminderTitle;
+
+  /// Localized string for tajweedLearningTitle.
+  String get tajweedLearningTitle;
+
+  /// Localized string for thursdayFastingReminderSubtitle.
+  String get thursdayFastingReminderSubtitle;
+
+  /// Localized string for thursdayFastingReminderTitle.
+  String get thursdayFastingReminderTitle;
+
+  /// Localized string for tips.
+  String get tips;
+
+  /// Localized string for verseByVerseTitle.
+  String get verseByVerseTitle;
+
 }
 
 class _AppLocalizationsDelegate

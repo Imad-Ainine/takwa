@@ -5,10 +5,6 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:takwa/features/settings/data/user_preferences.dart';
-import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for integrating with Android Do Not Disturb (DND) mode.
 ///
@@ -86,6 +82,18 @@ class DndIntegrationService {
       debugPrint('Failed to apply DND settings: $e');
     }
   }
+
+  /// Whether DND integration is enabled.
+  static bool get enabled => _enabled;
+
+  /// Whether prayer notifications should bypass DND.
+  static bool get bypassDnd => _bypassDnd;
+
+  /// Whether adhan sounds should bypass DND.
+  static bool get bypassDndForAdhan => _bypassDndForAdhan;
+
+  /// The current DND mode setting.
+  static DndMode get dndMode => _dndMode;
 
   /// Get the current DND bypass status.
   static bool get isBypassEnabled => _bypassDnd;

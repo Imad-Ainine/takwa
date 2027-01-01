@@ -4,7 +4,7 @@
 // configure notification sound behavior, and test sounds.
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:takwa/core/notifications/adhan_auto_trigger.dart';
 import 'package:takwa/core/theme/app_theme.dart';
@@ -87,7 +87,7 @@ class _AdhanSoundSettingsScreenState
       backgroundColor: context.colors.background,
       appBar: AppBar(
         title: Text(l10n.adhanSoundSectionTitle),
-        backgroundColor: AppTheme.dark(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           // Preview play/stop button
           IconButton(
@@ -101,8 +101,7 @@ class _AdhanSoundSettingsScreenState
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.settingsError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildContent(context, prefs, l10n),
       ),
@@ -128,8 +127,8 @@ class _AdhanSoundSettingsScreenState
         const SizedBox(height: 16),
 
         // Sound Selection
-        _SectionTitle(title: 'Select Adhan Sound'),
-        ...ADHAN_SOUNDS.map((sound) {
+        const _SectionTitle(title: 'Select Adhan Sound'),
+        ...adhanSounds.map((sound) {
           final isSelected = prefs.adhanSound == sound;
           return ListTile(
             leading: Container(
@@ -138,13 +137,13 @@ class _AdhanSoundSettingsScreenState
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isSelected
-                    ? AppTheme.dark(context).colorScheme.primary.withOpacity(0.2)
+                    ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.2)
                     : Colors.transparent,
               ),
               child: IconButton(
                 icon: Icon(isSelected ? Icons.check_circle : Icons.check_circle_outline),
                 color: isSelected
-                    ? AppTheme.dark(context).colorScheme.primary
+                    ? Theme.of(context).colorScheme.primary
                     : Colors.grey,
                 iconSize: 24,
                 onPressed: () async {
@@ -164,7 +163,7 @@ class _AdhanSoundSettingsScreenState
             ),
             title: Text(_getSoundDisplayName(sound)),
             trailing: isSelected
-                ? Icon(Icons.check, color: AppTheme.dark(context).colorScheme.primary)
+                ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary)
                 : null,
             onTap: () async {
               await _stopPreview();
@@ -198,7 +197,7 @@ class _AdhanSoundSettingsScreenState
         const SizedBox(height: 16),
 
         // Notification Sound Settings
-        _SectionTitle(title: 'Notification Sound Settings'),
+        const _SectionTitle(title: 'Notification Sound Settings'),
         _SoundModeSettings(
           prefs: prefs,
           l10n: l10n,
@@ -206,7 +205,7 @@ class _AdhanSoundSettingsScreenState
         const Divider(height: 32),
 
         // Test Notification Button
-        _SectionTitle(title: 'Test Sounds'),
+        const _SectionTitle(title: 'Test Sounds'),
         _TestSoundCard(
           onTestNotification: () => _testNotificationSound(context, l10n),
           onTestAdhan: () => _testAdhanSound(context, l10n),
@@ -218,7 +217,7 @@ class _AdhanSoundSettingsScreenState
   Future<void> _testNotificationSound(BuildContext context, AppLocalizations l10n) async {
     // This would trigger a test notification with sound
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Test notification sent with sound')),
+      const SnackBar(content: Text('Test notification sent with sound')),
     );
   }
 
@@ -277,7 +276,7 @@ class _SoundPreviewCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  isPlaying ? Icons.music_note : Icons.music_note_off,
+                  isPlaying ? Icons.music_note : Icons.music_off,
                   color: isPlaying ? Colors.green : Colors.grey,
                 ),
                 const SizedBox(width: 12),
@@ -334,7 +333,7 @@ class _VolumeSlider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.volume_up, size: 24),
+        const Icon(Icons.volume_up, size: 24),
         Expanded(
           child: Slider(
             value: value,
@@ -343,7 +342,7 @@ class _VolumeSlider extends StatelessWidget {
             onChanged: onChanged,
           ),
         ),
-        Icon(Icons.volume_down, size: 24),
+        const Icon(Icons.volume_down, size: 24),
         const SizedBox(width: 8),
         Text(
           '${(value * 100).toInt()}%',
@@ -386,7 +385,7 @@ class _SoundModeSettingsState extends ConsumerState<_SoundModeSettings> {
                 );
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Adhan mode set to Sound')),
+                const SnackBar(content: Text('Adhan mode set to Sound')),
               );
             }
           },
@@ -403,7 +402,7 @@ class _SoundModeSettingsState extends ConsumerState<_SoundModeSettings> {
                 );
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Adhan mode set to Vibrate')),
+                const SnackBar(content: Text('Adhan mode set to Vibrate')),
               );
             }
           },
@@ -420,7 +419,7 @@ class _SoundModeSettingsState extends ConsumerState<_SoundModeSettings> {
                 );
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Adhan mode set to Silent')),
+                const SnackBar(content: Text('Adhan mode set to Silent')),
               );
             }
           },
@@ -456,8 +455,8 @@ class _OptionTile extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: value
-              ? theme.colorScheme.primary.withOpacity(0.2)
-              : theme.colorScheme.surface.withOpacity(0.8),
+              ? theme.colorScheme.primary.withValues(alpha: 0.2)
+              : theme.colorScheme.surface.withValues(alpha: 0.8),
         ),
         child: Center(
           child: Text(icon, style: const TextStyle(fontSize: 20)),
@@ -496,13 +495,13 @@ class _TestSoundCard extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.colorScheme.primary.withOpacity(0.2),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
                   child: Icon(Icons.notifications, size: 20),
                 ),
               ),
-              title: Text('Test Notification Sound'),
+              title: const Text('Test Notification Sound'),
               subtitle: const Text('Play a test notification with sound'),
               trailing: ElevatedButton(
                 onPressed: onTestNotification,
@@ -516,13 +515,13 @@ class _TestSoundCard extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.colorScheme.tertiary.withOpacity(0.2),
+                  color: theme.colorScheme.tertiary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
                   child: Icon(Icons.music_note, size: 20),
                 ),
               ),
-              title: Text('Test Adhan Sound'),
+              title: const Text('Test Adhan Sound'),
               subtitle: const Text('Play a preview of the adhan sound'),
               trailing: ElevatedButton(
                 onPressed: onTestAdhan,
@@ -537,7 +536,7 @@ class _TestSoundCard extends StatelessWidget {
 }
 
 // Available adhan sounds
-const List<String> ADHAN_SOUNDS = [
+const List<String> adhanSounds = [
   'Adhan-Makkah.mp3',
   'Adhan-Madinah.mp3',
   'Adhan-Alaqsa.mp3',

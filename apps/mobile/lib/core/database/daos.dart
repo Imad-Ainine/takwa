@@ -1487,6 +1487,18 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
       // for them (see docs/specs/settings-notifications-improvements.md
       // R3/R5); any lingering remote rows for old accounts are simply
       // ignored on pull now.
+
+      // ── Smart notifications ─────────────────────────────────────
+      // FIX: completely missing from the mapping — pushed by toMap()
+      // but never read back, so they were lost on every new device.
+      'friday_kahf_reminder_time': 'friday_kahf_reminder_time',
+      'friday_salawat_reminder_time': 'friday_salawat_reminder_time',
+      'digest_enabled': 'digest_enabled',
+      'digest_time': 'digest_time',
+      'smart_silencing_enabled': 'smart_silencing_enabled',
+      'contextual_reminders_enabled': 'contextual_reminders_enabled',
+      'reminder_bundling_enabled': 'reminder_bundling_enabled',
+      'bundle_window_minutes': 'bundle_window_minutes',
     };
 
     for (final entry in mapping.entries) {

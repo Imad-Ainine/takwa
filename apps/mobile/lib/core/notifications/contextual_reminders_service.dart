@@ -3,9 +3,41 @@
 // Location-based reminder triggers.
 
 import 'package:flutter/material.dart';
-import 'package:takwa/core/notifications/notifications_service.dart';
-import 'package:takwa_core/location_service.dart';
-import 'package:takwa_core/takwa_core.dart';
+
+/// A named geographic location that reminders can be attached to.
+class Location {
+  final String name;
+  final double latitude;
+  final double longitude;
+
+  const Location({
+    required this.name,
+    required this.latitude,
+    required this.longitude,
+  });
+}
+
+/// Minimal location-tracking surface used by [ContextualRemindersService].
+///
+/// Implementations wrap the platform location source (geolocator) and
+/// notify when the device arrives at or leaves a tracked location.
+abstract class LocationService {
+  /// The location the device is currently at, if known.
+  Location? get currentLocation;
+
+  /// Whether the device is currently at a mosque location.
+  bool get isAtMosque;
+
+  /// Start watching [location], invoking [onArrive]/[onLeave] on transitions.
+  void addLocationTrigger(
+    Location location, {
+    void Function(Location location)? onArrive,
+    void Function(Location location)? onLeave,
+  });
+
+  /// Stop watching the location with the given name.
+  void removeLocationTrigger(String locationName);
+}
 
 /// Service for location-based reminder triggers.
 ///

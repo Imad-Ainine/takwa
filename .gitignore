@@ -70,3 +70,4 @@ key.properties
 .claude/
 # Kiro AI local config
 .kiro/
+.arena_analyze*.txt

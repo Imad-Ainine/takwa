@@ -4,10 +4,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:takwa/features/settings/data/user_preferences.dart';
-import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
-import 'package:takwa/l10n/app_localizations.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for providing accessibility features for hearing-impaired users.
 ///
@@ -246,6 +242,12 @@ class AccessibilityService {
 
   /// Check if accessibility features are enabled.
   static bool get isEnabled => _enabled;
+
+  /// Whether text captions are shown.
+  static bool get showCaptions => _showCaptions;
+
+  /// Whether the LED flash is used.
+  static bool get useLedFlash => _useLedFlash;
 
   /// Check if visual notifications are enabled.
   static bool get areVisualNotificationsEnabled => _enabled && _visualMode != VisualNotificationMode.none;

@@ -6047,4 +6047,285 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bootAutostartRearmedToast => 'Background auto-start re-armed';
+
+  // Quran Memorization Features
+  @override
+  String get hifzTrackerTitle => 'Hifz Tracker';
+  @override
+  String get myMemorizationProgress => 'My Memorization Progress';
+  @override
+  String get myGoals => 'My Goals';
+  @override
+  String get recentSessions => 'Recent Sessions';
+  @override
+  String get sectionAdded => 'Section added successfully';
+  @override
+  String get sectionName => 'Section Name';
+  @override
+  String get surahName => 'Surah Name';
+  @override
+  String get startPage => 'Start Page';
+  @override
+  String get endPage => 'End Page';
+  @override
+  String get memorizationType => 'Type';
+  @override
+  String get surah => 'Surah';
+  @override
+  String get juz => 'Juz';
+  @override
+  String get dailyPages => 'Daily Pages';
+  @override
+  String get startDate => 'Start Date';
+  @override
+  String get targetDate => 'Target Date';
+  @override
+  String get audioComparisonTitle => 'Audio Comparison';
+  @override
+  String get selectQari => 'Select Qari';
+  @override
+  String get selectSurah => 'Select Surah';
+  @override
+  String get recordRecitation => 'Record Recitation';
+  @override
+  String get compareRecitation => 'Compare Recitation';
+  @override
+  String get recordingStarted => 'Recording started';
+  @override
+  String get recordingSaved => 'Recording saved';
+  @override
+  String get recordingCancelled => 'Recording cancelled';
+  @override
+  String get playQariAudio => 'Play Qari Audio';
+  @override
+  String get playYourRecording => 'Play Your Recording';
+  @override
+  String get stopAll => 'Stop All';
+  @override
+  String get tajweedLearningTitle => 'Tajweed Learning';
+  @override
+  String get takeQuiz => 'Take Quiz';
+  @override
+  String get categoryDescription => 'Learn {category}';
+  @override
+  String get ruleTitle => '{title}';
+  @override
+  String get ruleDescription => 'Description';
+  @override
+  String get ruleDetails => 'Details';
+  @override
+  String get ruleExamples => 'Examples';
+  @override
+  String get playAudio => 'Play Audio';
+  @override
+  String get markImportant => 'Mark Important';
+  @override
+  String get markNotImportant => 'Mark Not Important';
+  @override
+  String get verseByVerseTitle => 'Verse by Verse Memorization';
+  @override
+  String get selectLevel => 'Select Level';
+  @override
+  String get beginnerLevel => 'Beginner';
+  @override
+  String get intermediateLevel => 'Intermediate';
+  @override
+  String get advancedLevel => 'Advanced';
+  @override
+  String get selectAyahs => 'Select Ayahs';
+  @override
+  String get startMemorization => 'Start Memorization';
+  @override
+  String get needsReview => 'Mark for Review';
+  @override
+  String get memorized => 'Mark as Memorized';
+  @override
+  String get memorizationTips => 'Memorization Tips';
+  @override
+  String get previous => 'Previous';
+  @override
+  String get next => 'Next';
+  @override
+  String get play => 'Play';
+  @override
+  String get pause => 'Pause';
+  @override
+  String get resume => 'Resume';
+  @override
+  String get memorizationTip1 => 'Listen to the verse multiple times before memorizing';
+  @override
+  String get memorizationTip2 => 'Understand the meaning to help memorization';
+  @override
+  String get memorizationTip3 => 'Break long verses into smaller parts';
+
+  @override
+  String get adhanModeSilentLabel => 'Silent mode';
+
+  @override
+  String get adhanModeVibrateLabel => 'Vibrate only';
+
+  @override
+  String get adhkarRemindersTitle => 'Adhkar Reminders';
+
+  @override
+  String get audioFocusDescription => 'Pause other audio when the adhan or a reminder plays';
+
+  @override
+  String get audioFocusLabel => 'Audio Focus';
+
+  @override
+  String get commonMinutes => 'minutes';
+
+  @override
+  String get dailyDuaReminderSubtitle => 'Gentle reminders from the Prophetic duas';
+
+  @override
+  String get dailyDuaReminderTitle => 'Daily Duas';
+
+  @override
+  String get deleteGoal => 'Delete Goal';
+
+  @override
+  String get editGoal => 'Edit Goal';
+
+  @override
+  String get eveningAdhkarReminderSubtitle => 'Reminder at the set time or after Asr';
+
+  @override
+  String get eveningAdhkarReminderTitle => 'Evening Adhkar';
+
+  @override
+  String get fajrNotificationSubtitle => 'Reminder before Fajr prayer';
+
+  @override
+  String get fajrNotificationTitle => 'Fajr Prayer Notification';
+
+  @override
+  String get fastingRemindersTitle => 'Fasting reminders';
+
+  @override
+  String get fridayKahfReminderSubtitle => 'Read Surah Al-Kahf on Friday';
+
+  @override
+  String get fridayKahfReminderTitle => 'Friday Kahf Reminder';
+
+  @override
+  String get fridayRemindersTitle => 'Friday Reminders';
+
+  @override
+  String get fridaySalawatReminderSubtitle => 'Send blessings upon the Prophet ﷺ on Friday';
+
+  @override
+  String get fridaySalawatReminderTitle => 'Friday Salawat Reminder';
+
+  @override
+  String get goalAdded => 'Goal added successfully';
+
+  @override
+  String get iftarReminderSubtitle => 'Reminder at Maghrib time';
+
+  @override
+  String get iftarReminderTitle => 'Iftar Reminder';
+
+  @override
+  String get iqamaNotificationSubtitle => 'Reminder at iqama time';
+
+  @override
+  String get iqamaNotificationTitle => 'Iqama Notification';
+
+  @override
+  String get mondayFastingReminderSubtitle => 'Reminder on Sunday evening';
+
+  @override
+  String get mondayFastingReminderTitle => 'Monday Fasting Reminder';
+
+  @override
+  String get morningAdhkarReminderSubtitle => 'Reminder at the set time or after Fajr';
+
+  @override
+  String get morningAdhkarReminderTitle => 'Morning Adhkar';
+
+  @override
+  String get muhasabaReminderSubtitle => 'Daily reminder for self-accountability';
+
+  @override
+  String get muhasabaReminderTitle => 'Evening self-accountability';
+
+  @override
+  String get notificationDisabled => 'Notification disabled';
+
+  @override
+  String get notificationEnabled => 'Notification enabled';
+
+  @override
+  String get notificationStatusError => 'Failed to load notification status';
+
+  @override
+  String get notificationStatusTitle => 'Notification Status';
+
+  @override
+  String get otherRemindersTitle => 'Other Reminders';
+
+  @override
+  String get prayerRemindersTitle => 'Prayer Reminders';
+
+  @override
+  String get preAdhanNotificationSubtitle => 'Reminder before adhan time';
+
+  @override
+  String get preAdhanNotificationTitle => 'Pre-Adhan Notification';
+
+  @override
+  String get ramadanInfoSectionTitle => 'Ramadan Info';
+
+  @override
+  String get ramadanInfoSubtitle => 'Special features and reminders during Ramadan';
+
+  @override
+  String get ramadanInfoTitle => 'Ramadan Mode';
+
+  @override
+  String get ramadanModeDisabled => 'Ramadan mode disabled';
+
+  @override
+  String get ramadanModeEnabled => 'Ramadan mode enabled';
+
+  @override
+  String get ramadanNotificationSettingsTitle => 'Ramadan Notifications';
+
+  @override
+  String get ramadanNotificationsEnabledSubtitle => 'Enable Ramadan-related notifications';
+
+  @override
+  String get ramadanNotificationsEnabledTitle => 'Ramadan Notifications';
+
+  @override
+  String get ramadanNotificationsInfoSubtitle => 'Suhoor and iftar reminders follow your prayer times';
+
+  @override
+  String get ramadanNotificationsInfoTitle => 'Notification Times';
+
+  @override
+  String get ramadanNotificationsSectionTitle => 'Ramadan Notifications';
+
+  @override
+  String get settingsError => 'An error occurred while saving settings';
+
+  @override
+  String get settingsSaved => 'Settings saved';
+
+  @override
+  String get suhoorReminderSubtitle => 'Wake-up time for suhoor';
+
+  @override
+  String get suhoorReminderTitle => 'Suhoor Reminder';
+
+  @override
+  String get thursdayFastingReminderSubtitle => 'Reminder on Wednesday evening';
+
+  @override
+  String get thursdayFastingReminderTitle => 'Thursday Fasting Reminder';
+
+  @override
+  String get tips => 'Tips';
 }
