@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart' as ow;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:adhan/adhan.dart' as adhan;
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 import 'package:geolocator/geolocator.dart';
@@ -13,8 +15,7 @@ import 'package:sound_mode/sound_mode.dart';
 import 'package:sound_mode/utils/ringer_mode_statuses.dart';
 
 import '../utils/timezone_resolver.dart';
-import '../providers/adhkar_providers.dart';
-import '../../features/duas/data/duas_data.dart';
+import 'adhan_auto_trigger.dart';
 import 'notifications_service.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
@@ -33,16 +34,15 @@ const _kLngKey = 'longitude';
 const _kMadhabKey = 'madhab';
 const _kCalcMethodKey = 'calc_method';
 const _kCityNameKey = 'cityName';
+const _kTimezoneKey = 'timezone';
+const _kHighLatitudeRuleKey = 'high_latitude_rule';
 const _kLastPopupMsKey = 'last_adhkar_popup_ms';
-const _kLastAdhkarNotifMsKey = 'last_adhkar_notif_ms';
-const _kLastDuaNotifMsKey = 'last_dua_notif_ms';
 const _kOverlayEnabledKey = 'overlay_popups_enabled';
-const _kPreAdhanNotifEnabledKey = 'pre_adhan_notif_enabled';
+const _kPreAdhanNotifEnabledKey = 'pre_adhan_notif';
 const _kPopupIntervalMinsKey = 'popup_interval_minutes';
-const _kAdhanScreenTriggeredKey = 'adhan_screen_triggered';
+const _kWakeScreenEnabledKey = 'wake_screen_enabled';
 const _kSilentModeEnabledKey = 'silent_mode_enabled';
 const _kSilentDurationMinsKey = 'silent_duration_mins';
-const _kAutoSilentAfterAdhanKey = 'auto_silent_after_adhan';
 const _kSilentModeVibrationKey = 'silent_vibration_enabled';
 // Adhan mode ('sound' | 'vibrate' | 'silent') — mirrored from SQLite via
 // SettingsPrefsBridge so the background isolate can read the canonical
@@ -57,32 +57,29 @@ const _kOngoingNotifEnabledKey = 'ongoing_notif_enabled';
 // ─────────────────────────────────────────
 /// كل 24 دقيقة = 60 مرة يومياً تقريباً
 const _kDefaultPopupIntervalMins = 24;
-const _kAdhkarNotifIntervalMins = 15;
-const _kDuaNotifOffsetMins = 7;
-
-/// نافذة اكتشاف وقت الصلاة: ±90 ثانية
-const _kPrayerWindowSecs = 90;
-
-/// حجب إعادة الأذان لنفس الصلاة لمدة 30 دقيقة
-const _kAdhanCooldownMins = 30;
-
-/// مدة عرض الـ overlay قبل إغلاقه تلقائياً (ثانية)
-const _kOverlayAutoCloseSecs = 20;
 
 // ─────────────────────────────────────────
 //  PRAYER INFO MODEL
 // ─────────────────────────────────────────
-class _PrayerInfo {
-  final String name;
-  final String nameAr;
-  final String emoji;
-  final DateTime time;
-  const _PrayerInfo(this.name, this.nameAr, this.emoji, this.time);
-}
+// The task handler stores the same [PrayerTimeInfo] records the main
+// isolate produces (via the identical PrayerTimesService.calculate call),
+// so the ongoing notification and the Adhan screen resolve the next prayer
+// through one shared code path and can't drift apart.
+typedef _PrayerInfo = PrayerTimeInfo;
+
+/// Snapshot of the boot path as the device sees it: [armed] is native's flag
+/// for "restart the service when the phone boots", [serviceRunning] whether
+/// it is up at this moment.
+typedef BootAutostartStatus = ({bool armed, bool serviceRunning});
 
 class OverlayBackgroundService {
   static const _channelId = 'takkwa_background_overlay';
   static const _channelName = 'Takkwa Overlay Background';
+
+  // Platform state no plugin exposes: `canUseFullScreenIntent` (Android 14+)
+  // and the boot-autostart flag a BOOT_COMPLETED receiver reads before any
+  // Dart exists. See `MainActivity.kt` and `TakwaBootReceiver.kt`.
+  static const _permissionsChannel = MethodChannel('com.takwa/permissions');
 
   static void init() {
     FlutterForegroundTask.init(
@@ -103,18 +100,38 @@ class OverlayBackgroundService {
         eventAction: ForegroundTaskEventAction.repeat(1000), // كل ثانية
         autoRunOnBoot: true,
         allowWifiLock: true,
+        // An app update kills the service, and this is the only flag that
+        // brings it back without the user opening Takwa first. Releases here
+        // are frequent, so without it every update silently stopped the
+        // adhkar popups and the Adhan screen until the next manual launch.
+        autoRunOnMyPackageReplaced: true,
+        // The plugin re-arms itself (RestartReceiver) when the system kills
+        // the process, which is routine on OEM skins. Default is true; set
+        // explicitly so a plugin upgrade can't quietly flip it.
+        allowAutoRestart: true,
+        // `stopWithTask="false"` is already on the <service> element, but the
+        // plugin checks a persisted pref *first* and, when the manifest read
+        // fails, `isSetStopWithTaskFlag` returns true — which makes its
+        // RebootReceiver skip autoRunOnBoot entirely. Writing the pref keeps
+        // the boot path off that fragile code path.
+        stopWithTask: false,
       ),
     );
   }
 
   static Future<void> start() async {
+    // Mirror the setting before the gates below, so a run that decides not to
+    // start the service still records the same answer for the next boot.
+    unawaited(syncBootAutostart());
+
     if (await FlutterForegroundTask.isRunningService) return;
     final perm = await FlutterForegroundTask.checkNotificationPermission();
     if (perm != NotificationPermission.granted) return;
 
     final prefs = await SharedPreferences.getInstance();
-    // Gate: respect the user's choice to hide the persistent foreground notification.
-    if (!(prefs.getBool(_kOngoingNotifEnabledKey) ?? true)) return;
+    // Gate: respect the user's choice to hide the persistent foreground
+    // notification — the service cannot run without one on API 26+.
+    if (!_OverlayTaskHandler._boolPref(prefs, _kOngoingNotifEnabledKey)) return;
 
     final cityName =
         prefs.getString(_kCityNameKey) ?? _l10n.overlayServiceDefaultCity;
@@ -134,6 +151,65 @@ class OverlayBackgroundService {
       ],
       callback: startCallback,
     );
+  }
+
+  /// Mirrors "should Takwa restart itself after the phone reboots" into native
+  /// storage, because a BOOT_COMPLETED receiver runs with no Flutter engine
+  /// attached and so cannot read this app's Dart-side settings. The gate is
+  /// the same one [start] applies, so the recorded answer never disagrees
+  /// with what the app actually does when it is opened. See
+  /// `TakwaBootReceiver.kt`.
+  static Future<void> syncBootAutostart() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final enabled = _OverlayTaskHandler._boolPref(
+        prefs,
+        _kOngoingNotifEnabledKey,
+      );
+      await _permissionsChannel.invokeMethod<bool>('setBootAutostart', enabled);
+    } catch (e) {
+      debugPrint('OverlayBackgroundService: boot autostart sync failed: $e');
+    }
+  }
+
+  /// The device's own view of the boot path, for the settings screen: whether
+  /// native is armed to restart the service and whether it is running right
+  /// now. Never throws — no channel (iOS, tests) simply reads as not armed.
+  static Future<BootAutostartStatus> autostartStatus() async {
+    var armed = false;
+    var running = false;
+    try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        armed =
+            await _permissionsChannel.invokeMethod<bool>(
+              'isBootAutostartArmed',
+            ) ??
+            false;
+      }
+      running = await FlutterForegroundTask.isRunningService;
+    } catch (e) {
+      debugPrint('OverlayBackgroundService: autostart status failed: $e');
+    }
+    return (armed: armed, serviceRunning: running);
+  }
+
+  /// Tells the running background task (when there is one) to re-read the
+  /// mirrored settings and recompute its prayer lists. Call this after any
+  /// write to the SharedPreferences keys `_OverlayTaskHandler` reads —
+  /// calculation method, madhab, offsets, coordinates, timezone — otherwise
+  /// the ongoing notification keeps displaying times computed from the old
+  /// settings until the next midnight refresh while the screen already shows
+  /// the new ones. A no-op (swallowed) when the service isn't running; it
+  /// recomputes from prefs on its own at `onStart` in that case.
+  static void requestPrayerTimesRefresh() {
+    try {
+      FlutterForegroundTask.sendDataToTask(
+        const {'action': 'refresh_prayer_times'},
+      );
+    } catch (e) {
+      debugPrint('OverlayBackgroundService: refresh signal failed: $e');
+    }
   }
 
   static Future<void> stop() async {
@@ -205,7 +281,8 @@ class OverlayBackgroundService {
     bool? silentModeEnabled,
     int? silentDurationMins,
     double? adhanVolumeLevel,
-  }) {    final Map<String, dynamic> data = {};
+  }) {
+    final Map<String, dynamic> data = {};
     if (overlayEnabled != null) data['overlay_popups_enabled'] = overlayEnabled;
     if (popupIntervalMins != null) {
       data['popup_interval_minutes'] = popupIntervalMins;
@@ -258,6 +335,7 @@ void startCallback() {
 
 class _OverlayTaskHandler extends TaskHandler {
   List<_PrayerInfo> _todayPrayers = [];
+  List<_PrayerInfo> _tomorrowPrayers = [];
   String _lastPrayerDate = '';
 
   // إعدادات قابلة للتحديث ديناميكياً
@@ -302,8 +380,6 @@ class _OverlayTaskHandler extends TaskHandler {
     await _checkAndTriggerAdhan();
     await _checkAndApplySilentMode();
     if (_overlayEnabled) await _checkAndShowAdhkarOverlay();
-    await _sendPeriodicAdhkarNotification();
-    await _sendPeriodicDuaNotification();
   }
 
   @override
@@ -314,6 +390,12 @@ class _OverlayTaskHandler extends TaskHandler {
     if (data is Map) {
       final action = data['action'];
       if (action == 'update_location') _handleLocationUpdate();
+      // Pushed by the main isolate whenever a prayer-calculation setting
+      // changes (or on app resume): re-read the mirrored prefs, recompute
+      // both day lists, and repaint the ongoing notification immediately —
+      // otherwise the notification keeps showing times computed with the
+      // old method/offsets until the next midnight refresh.
+      if (action == 'refresh_prayer_times') _refreshAndRepaint();
       if (data.containsKey('overlay_popups_enabled')) {
         _overlayEnabled = data['overlay_popups_enabled'] as bool;
       }
@@ -424,6 +506,7 @@ class _OverlayTaskHandler extends TaskHandler {
     if (_todayPrayers.isEmpty) return;
 
     final next = _nextPrayer(now);
+    if (next == null) return;
     final countdown = _countdown(now, next.time);
     final text =
         '$countdown ${next.emoji} ${next.nameAr}  |  ${DateFormat('HH:mm').format(next.time)}';
@@ -549,11 +632,59 @@ class _OverlayTaskHandler extends TaskHandler {
             'adhanMode': _adhanMode,
             'sound': _adhanMode == 'sound', // legacy compat
           });
+          await _launchForAdhan(prayer, prefs);
         }
 
         debugPrint('🕌 أُطلق أذان ${prayer.nameAr}');
         return;
       }
+    }
+  }
+
+  /// Start the app for [prayer] when no main isolate is alive to hear
+  /// `sendDataToMain`.
+  ///
+  /// That message is the fast path, and it only reaches a live process. Once
+  /// Takwa has been swiped away nothing is listening, and the one remaining
+  /// route to the Adhan screen was the prayer notification's
+  /// `fullScreenIntent` — which Android 14+ withdraws from any app it does not
+  /// classify as an alarm or call app, so the OS posts a banner and never
+  /// starts the activity. That is the reported "لا تظهر شاشة الأذان إلا عند
+  /// فتح التطبيق".
+  ///
+  /// Starting an activity from here is itself refused on Android 10+ unless
+  /// the app holds `SYSTEM_ALERT_WINDOW`, which is also what the adhkar popup
+  /// in [_checkAndShowAdhkarOverlay] needs — so it is the one permission the
+  /// settings screen has to ask for by name.
+  Future<void> _launchForAdhan(
+    _PrayerInfo prayer,
+    SharedPreferences prefs,
+  ) async {
+    try {
+      if (await FlutterForegroundTask.isAppOnForeground) return;
+      if (!await FlutterForegroundTask.canDrawOverlays) {
+        debugPrint(
+          'OverlayService: adhan launch refused — no "display over other apps"',
+        );
+        return;
+      }
+      await prefs.setString(
+        AdhanAutoTrigger.pendingAdhanKey,
+        AdhanAutoTrigger.pendingAdhanMarker(
+          key: prayer.name,
+          nameAr: prayer.nameAr,
+          at: DateTime.now(),
+        ),
+      );
+      // The notification would have lit the screen; without fullScreenIntent
+      // nothing else does, so wake it here when the user asked for that.
+      if (prefs.getBool(_kWakeScreenEnabledKey) ?? true) {
+        FlutterForegroundTask.wakeUpScreen();
+      }
+      FlutterForegroundTask.launchApp();
+      debugPrint('🕌 Launching app for ${prayer.nameAr}');
+    } catch (e) {
+      debugPrint('OverlayService: adhan launch failed: $e');
     }
   }
 
@@ -583,7 +714,9 @@ class _OverlayTaskHandler extends TaskHandler {
       final showType = _shouldShowDua() ? 'dua' : 'adhkar';
 
       await ow.FlutterOverlayWindow.showOverlay(
-        enableDrag: true,
+        // نافذة بارتفاع الشاشة كاملاً: لا داعي للسحب، وتفعيله كان يلتهم
+        // إيماءات السحب العمودية قبل أن تصل إلى محتوى الذكر/الدعاء.
+        enableDrag: false,
         overlayTitle: showType == 'dua'
             ? _l10n.overlayServiceDuaOverlayTitle
             : _l10n.overlayServiceAdhkarOverlayTitle,
@@ -628,192 +761,121 @@ class _OverlayTaskHandler extends TaskHandler {
   }
 
   // ──────────────────────────────────────
-  //  PERIODIC ADHKAR NOTIFICATION
-  // ──────────────────────────────────────
-  Future<void> _sendPeriodicAdhkarNotification() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final lastMs = prefs.getInt(_kLastAdhkarNotifMsKey) ?? 0;
-      final now = DateTime.now().millisecondsSinceEpoch;
-      const intervalMs = _kAdhkarNotifIntervalMins * 60 * 1000;
-
-      if (now - lastMs < intervalMs) return;
-
-      final allAdhkar = kAdhkarData.values.expand((e) => e).toList();
-      if (allAdhkar.isEmpty) return;
-
-      // اختر أذكاراً مناسبة للوقت
-      final timeBasedAdhkar = _getTimeBasedAdhkar();
-      final dhikr = timeBasedAdhkar.isNotEmpty
-          ? timeBasedAdhkar[_random.nextInt(timeBasedAdhkar.length)]
-          : allAdhkar[_random.nextInt(allAdhkar.length)];
-
-      final arabic = dhikr.arabic.replaceAll('\n', ' ');
-      final preview = arabic.length > 100
-          ? '${arabic.substring(0, 100)}...'
-          : arabic;
-      final fadl = dhikr.fadl != null ? '\n✨ ${dhikr.fadl}' : '';
-
-      await NotificationsService.showNotification(
-        id: NotifIds.morningAdhkar,
-        title: '📿 ${_adhkarCategoryTitle(dhikr.category)}',
-        body: preview + fadl,
-        payload: 'adhkar:${dhikr.id}',
-        channel: NotifChannels.adhkar,
-      );
-
-      await prefs.setInt(_kLastAdhkarNotifMsKey, now);
-    } catch (e) {
-      debugPrint('OverlayService: Adhkar notif error: $e');
-    }
-  }
-
-  List<DhikrItem> _getTimeBasedAdhkar() {
-    final hour = DateTime.now().hour;
-    if (hour >= 5 && hour <= 9) {
-      return kAdhkarData[AdhkarCategory.morning] ?? [];
-    } else if (hour >= 16 && hour <= 19) {
-      return kAdhkarData[AdhkarCategory.evening] ?? [];
-    } else if (hour >= 21 || hour <= 4) {
-      return kAdhkarData[AdhkarCategory.sleep] ?? [];
-    }
-    return kAdhkarData[AdhkarCategory.misc] ?? [];
-  }
-
-  String _adhkarCategoryTitle(AdhkarCategory cat) => switch (cat) {
-    AdhkarCategory.morning => '🌅 أذكار الصباح',
-    AdhkarCategory.evening => '🌆 أذكار المساء',
-    AdhkarCategory.afterPrayer => '🕌 بعد الصلاة',
-    AdhkarCategory.sleep => '🌙 أذكار النوم',
-    AdhkarCategory.misc => '📿 متنوعة',
-    AdhkarCategory.wakingUp => '📿 الاستيقاظ من النوم',
-    AdhkarCategory.food => '📿 الطعام',
-  };
-
-  // ──────────────────────────────────────
-  //  PERIODIC DUA NOTIFICATION
-  // ──────────────────────────────────────
-  Future<void> _sendPeriodicDuaNotification() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final lastDuaMs = prefs.getInt(_kLastDuaNotifMsKey) ?? 0;
-      final lastAdhkarMs = prefs.getInt(_kLastAdhkarNotifMsKey) ?? 0;
-      final now = DateTime.now().millisecondsSinceEpoch;
-      const intervalMs = _kAdhkarNotifIntervalMins * 60 * 1000;
-      const offsetMs = _kDuaNotifOffsetMins * 60 * 1000;
-
-      if (now - lastDuaMs < intervalMs) return;
-      if (now - lastAdhkarMs < offsetMs) return; // انتظر بعد الأذكار
-
-      final allDuas = kDuasData.values.expand((e) => e).toList();
-      if (allDuas.isEmpty) return;
-
-      // اختر دعاءً مناسباً للوقت
-      final timeBasedDuas = _getTimeBasedDuas();
-      final dua = timeBasedDuas.isNotEmpty
-          ? timeBasedDuas[_random.nextInt(timeBasedDuas.length)]
-          : allDuas[_random.nextInt(allDuas.length)];
-
-      final arabic = dua.arabic;
-      final meaning = '\n💫 ${dua.meaning}';
-      final source = dua.source.isNotEmpty ? '\n— ${dua.source}' : '';
-
-      await NotificationsService.showNotification(
-        id: NotifIds.randomDua,
-        title: '${dua.emoji} دعاء من تقوى',
-        body: arabic + meaning + source,
-        payload: 'dua:${dua.id}',
-        channel: NotifChannels.duas,
-      );
-
-      await prefs.setInt(_kLastDuaNotifMsKey, now);
-    } catch (e) {
-      debugPrint('OverlayService: Dua notif error: $e');
-    }
-  }
-
-  List<DuaItem> _getTimeBasedDuas() {
-    final hour = DateTime.now().hour;
-    if (hour >= 5 && hour <= 9) {
-      return kDuasData[DuaCategory.morning] ?? [];
-    } else if (hour >= 7 && hour <= 22) {
-      // نهاراً: كل أنواع الأدعية
-      final all = <DuaItem>[
-        ...kDuasData[DuaCategory.guidance] ?? [],
-        ...kDuasData[DuaCategory.rizq] ?? [],
-        ...kDuasData[DuaCategory.health] ?? [],
-        ...kDuasData[DuaCategory.general] ?? [],
-      ];
-      return all;
-    } else {
-      return <DuaItem>[
-        ...kDuasData[DuaCategory.forgiveness] ?? [],
-        ...kDuasData[DuaCategory.general] ?? [],
-      ];
-    }
-  }
-
-  // ──────────────────────────────────────
   //  PRAYER TIMES
   // ──────────────────────────────────────
-  _PrayerInfo _nextPrayer(DateTime now) {
-    for (final p in _todayPrayers) {
-      if (p.time.isAfter(now)) return p;
-    }
-    // كل الصلوات انتهت → فجر الغد
-    final tomorrow = now.add(const Duration(days: 1));
-    return _PrayerInfo(
-      'fajr',
-      'الفجر',
-      '🌅',
-      DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 5, 0),
-    );
+  /// Same shared resolution the Adhan screen countdown uses: the next
+  /// adhan-bearing prayer today (sunrise skipped), rolling over into the
+  /// real computed tomorrow-Fajr time after Isha — never a hardcoded 05:00.
+  _PrayerInfo? _nextPrayer(DateTime now) => PrayerTimesService
+      .nextPrayerOrTomorrow(_todayPrayers, _tomorrowPrayers, now: now);
+
+  Future<void> _refreshAndRepaint() async {
+    await _refreshPrayerTimes();
+    await _updateForegroundNotification();
   }
 
   Future<void> _refreshPrayerTimes() async {
     _lastPrayerDate = _dateKey(DateTime.now());
     try {
       final prefs = await SharedPreferences.getInstance();
-      final latStr = prefs.getString(_kLatKey);
-      final lngStr = prefs.getString(_kLngKey);
+      final lat = _doublePref(prefs, _kLatKey);
+      final lng = _doublePref(prefs, _kLngKey);
+      if (lat == null || lng == null) {
+        // No fix saved yet. Previously this fell back to Algiers and then
+        // *scheduled alarms for that fallback*, overwriting whatever correct
+        // times the main isolate had written — someone in Cairo got Algiers
+        // alarms until their next location refresh. Leaving the existing
+        // schedule alone is strictly better than replacing it with a guess.
+        debugPrint(
+          'OverlayService: no saved coordinates, prayer times unchanged',
+        );
+        return;
+      }
+
+      // Same pure-Dart calculation the main isolate runs, so both sides agree
+      // to the minute. This isolate used to carry its own copy of the adhan
+      // parameter table, which had drifted from the main isolate's (Algeria
+      // resolved to different angles and different dhuhr/maghrib adjustments)
+      // — so the pre-scheduled exact alarms and this isolate's own polling
+      // could disagree about when the same prayer was.
+      // Defaults here must match UserPreferences exactly ('MWL', not
+      // 'Algeria'): a key the user never explicitly changed may simply not
+      // exist in the mirrored prefs, and a divergent default made this
+      // isolate compute Maghrib +5 min from the Algeria adjustment while
+      // the screen showed the MWL time.
+      final timezone =
+          prefs.getString(_kTimezoneKey) ??
+          TimezoneResolver.resolveFromCoordinates(lat, lng);
       final madhab = prefs.getString(_kMadhabKey) ?? 'shafi';
-      final method = prefs.getString(_kCalcMethodKey) ?? 'Algeria';
+      final method = prefs.getString(_kCalcMethodKey) ?? 'MWL';
+      final highLatitudeRule = prefs.getString(_kHighLatitudeRuleKey);
+      final fajrOffset = _intPref(prefs, 'fajr_offset');
+      final sunriseOffset = _intPref(prefs, 'sunrise_offset');
+      final dhuhrOffset = _intPref(prefs, 'dhuhr_offset');
+      final asrOffset = _intPref(prefs, 'asr_offset');
+      final maghribOffset = _intPref(prefs, 'maghrib_offset');
+      final ishaOffset = _intPref(prefs, 'isha_offset');
 
-      final lat = latStr != null ? double.tryParse(latStr) ?? 36.7 : 36.7;
-      final lng = lngStr != null ? double.tryParse(lngStr) ?? 3.0 : 3.0;
       final now = DateTime.now();
+      final todayDate = DateTime(now.year, now.month, now.day);
 
-      final coords = adhan.Coordinates(lat, lng);
-      final dateComponents = adhan.DateComponents(now.year, now.month, now.day);
-      final params = _buildAdhanParams(method, madhab, prefs);
-      final times = adhan.PrayerTimes(coords, dateComponents, params);
+      // Sunrise carries no adhan; the polling loops only ever care about the
+      // five prayers.
+      List<_PrayerInfo> adhanPrayersOnly(List<PrayerTimeInfo> times) => times
+          .where((p) => p.name != 'sunrise')
+          .toList();
 
-      // adhan.PrayerTimes returns UTC times; convert to local timezone
-      _todayPrayers = [
-        _PrayerInfo('fajr', 'الفجر', '🌅', times.fajr.toLocal()),
-        _PrayerInfo('dhuhr', 'الظهر', '☀️', times.dhuhr.toLocal()),
-        _PrayerInfo('asr', 'العصر', '🌤', times.asr.toLocal()),
-        _PrayerInfo('maghrib', 'المغرب', '🌆', times.maghrib.toLocal()),
-        _PrayerInfo('isha', 'العشاء', '🌃', times.isha.toLocal()),
-      ];
+      _todayPrayers = adhanPrayersOnly(
+        await PrayerTimesService.calculate(
+          latitude: lat,
+          longitude: lng,
+          timezone: timezone,
+          madhab: madhab,
+          method: method,
+          highLatitudeRule: highLatitudeRule,
+          fajrOffset: fajrOffset,
+          sunriseOffset: sunriseOffset,
+          dhuhrOffset: dhuhrOffset,
+          asrOffset: asrOffset,
+          maghribOffset: maghribOffset,
+          ishaOffset: ishaOffset,
+          date: todayDate,
+        ),
+      );
 
-      // Keep today's exact-alarm/full-screen-intent Adhan notifications
-      // (NotificationsService.schedulePrayerNotifications) in sync with
-      // whatever day this isolate thinks it is. That's the one mechanism
+      // Tomorrow's real Fajr — the after-Isha countdown target, shared with
+      // the main screen via nextPrayerOrTomorrow instead of a guessed 05:00.
+      _tomorrowPrayers = adhanPrayersOnly(
+        await PrayerTimesService.calculate(
+          latitude: lat,
+          longitude: lng,
+          timezone: timezone,
+          madhab: madhab,
+          method: method,
+          highLatitudeRule: highLatitudeRule,
+          fajrOffset: fajrOffset,
+          sunriseOffset: sunriseOffset,
+          dhuhrOffset: dhuhrOffset,
+          asrOffset: asrOffset,
+          maghribOffset: maghribOffset,
+          ishaOffset: ishaOffset,
+          date: todayDate.add(const Duration(days: 1)),
+        ),
+      );
+
+      // Keep the exact-alarm/full-screen-intent Adhan notifications in sync
+      // with whatever day this isolate thinks it is. That's the one mechanism
       // meant to fire the Adhan screen right on time regardless of Doze/
-      // App-Standby throttling — the two polling loops (this isolate's own
-      // 1s tick below and AdhanAutoTrigger's in the main isolate) are only
-      // a fallback, bounded by their own dedupe windows, and can't recover
-      // once the OS delays a tick past prayer time. Previously this was
-      // scheduled exactly once, from MainShell on cold start — fine for
-      // that day, but nothing ever rescheduled it for the next one if the
-      // app process (kept alive by this very foreground service) survived
-      // past midnight without a full restart. From the second day onward
-      // the exact alarms were stale/gone, silently degrading the whole
-      // feature to wall-clock polling — which is exactly what "the Adhan
-      // screen opens a few minutes late, with no sound" looks like: by the
-      // time a delayed tick or a reopened app catches up, it may already be
-      // outside the window that plays sound, or outside the window at all.
+      // App-Standby throttling — the two polling loops (this isolate's own 1s
+      // tick below and AdhanAutoTrigger's in the main isolate) are only a
+      // fallback, bounded by their own dedupe windows, and can't recover once
+      // the OS delays a tick past prayer time. Previously this was scheduled
+      // exactly once, from MainShell on cold start — fine for that day, but
+      // nothing ever rescheduled it for the next one if the app process (kept
+      // alive by this very foreground service) survived past midnight without
+      // a full restart, and from the second day onward the exact alarms were
+      // stale/gone. The call below now covers a multi-day horizon, so surviving
+      // past midnight no longer means praying to a stale schedule.
       await _rescheduleExactAlarms();
     } catch (e) {
       debugPrint('OverlayService: Failed to compute prayer times: $e');
@@ -821,54 +883,42 @@ class _OverlayTaskHandler extends TaskHandler {
   }
 
   /// Re-schedules the exact-alarm prayer notifications
-  /// (NotificationsService.schedulePrayerNotifications) for [_todayPrayers].
-  /// Safe to call repeatedly — that method cancels its own notification IDs
-  /// before rescheduling, so calling it again with the same day's prayers
-  /// is a no-op in effect, not a duplicate.
+  /// (NotificationsService.scheduleUpcomingPrayerNotifications) across the
+  /// same multi-day horizon the main isolate uses. Safe to call repeatedly:
+  /// that method cancels the IDs it owns before re-scheduling, so calling it
+  /// again over an overlapping range is idempotent rather than duplicating.
   Future<void> _rescheduleExactAlarms() async {
-    if (_todayPrayers.isEmpty) return;
     try {
       final prefs = await SharedPreferences.getInstance();
       // Mirrors NotificationsManager.scheduleAll()'s own gate — respect the
       // user turning prayer reminders off entirely.
-      if (!(prefs.getBool('prayer_reminder') ?? true)) return;
+      if (!_boolPref(prefs, 'prayer_reminder')) return;
 
-      const notifIds = {
-        'fajr': NotifIds.fajr,
-        'dhuhr': NotifIds.dhuhr,
-        'asr': NotifIds.asr,
-        'maghrib': NotifIds.maghrib,
-        'isha': NotifIds.isha,
-      };
-      final prayers = _todayPrayers
-          .map(
-            (p) => PrayerTimeInfo(
-              name: p.name,
-              nameAr: p.nameAr,
-              emoji: p.emoji,
-              time: p.time,
-              notifId: notifIds[p.name] ?? -1,
-            ),
-          )
-          .toList();
+      final lat = _doublePref(prefs, _kLatKey);
+      final lng = _doublePref(prefs, _kLngKey);
+      if (lat == null || lng == null) return;
 
       // Silent-mode allow-list gate for notifications.
       // When _silentModeEnabled is false, schedule for all prayers
       // unconditionally (Preservation: Requirement 3.11).
-      List<PrayerTimeInfo> prayersToSchedule = prayers;
+      Set<String>? onlyPrayers;
       if (_silentModeEnabled) {
         try {
           final ringerMode = await SoundMode.ringerModeStatus;
           if (ringerMode == RingerModeStatus.silent ||
               ringerMode == RingerModeStatus.vibrate) {
-            final allowListRaw =
-                prefs.getString(_kSilentNotifPrayersKey) ?? '';
-            final allowList = allowListRaw.isEmpty
+            final allowListRaw = prefs.getString(_kSilentNotifPrayersKey) ?? '';
+            onlyPrayers = allowListRaw.isEmpty
                 ? <String>{}
-                : allowListRaw.split(',').map((e) => e.trim()).toSet();
-            prayersToSchedule =
-                prayers.where((p) => allowList.contains(p.name)).toList();
-            if (prayersToSchedule.isEmpty) {
+                : allowListRaw
+                      .split(',')
+                      .map((e) => e.trim())
+                      .where((e) => e.isNotEmpty)
+                      .toSet();
+            if (onlyPrayers.isEmpty) {
+              // Deliberately *not* proceeding: an empty filter would cancel
+              // the whole horizon and schedule nothing, which is a much worse
+              // outcome than leaving the already-scheduled alarms in place.
               debugPrint(
                 '🔇 Exact alarms suppressed: phone in silent/vibrate '
                 'and no prayers in silent_notif_prayers allow-list',
@@ -878,86 +928,78 @@ class _OverlayTaskHandler extends TaskHandler {
           }
         } catch (e) {
           // If SoundMode throws, default to scheduling for all prayers.
-          debugPrint('OverlayService: SoundMode check in reschedule failed: $e');
-          prayersToSchedule = prayers;
+          debugPrint(
+            'OverlayService: SoundMode check in reschedule failed: $e',
+          );
+          onlyPrayers = null;
         }
       }
 
-      await NotificationsService.schedulePrayerNotifications(
-        prayers: prayersToSchedule,
+      await NotificationsService.scheduleUpcomingPrayerNotifications(
+        latitude: lat,
+        longitude: lng,
+        timezone:
+            prefs.getString(_kTimezoneKey) ??
+            TimezoneResolver.resolveFromCoordinates(lat, lng),
+        madhab: prefs.getString(_kMadhabKey) ?? 'shafi',
+        // Default must match UserPreferences.calcMethod ('MWL') — see the
+        // same note in _refreshPrayerTimes.
+        method: prefs.getString(_kCalcMethodKey) ?? 'MWL',
+        highLatitudeRule: prefs.getString(_kHighLatitudeRuleKey),
+        fajrOffset: _intPref(prefs, 'fajr_offset'),
+        sunriseOffset: _intPref(prefs, 'sunrise_offset'),
+        dhuhrOffset: _intPref(prefs, 'dhuhr_offset'),
+        asrOffset: _intPref(prefs, 'asr_offset'),
+        maghribOffset: _intPref(prefs, 'maghrib_offset'),
+        ishaOffset: _intPref(prefs, 'isha_offset'),
         l10n: _l10n,
-        preAdhanEnabled: prefs.getBool('pre_adhan_notif') ?? true,
-        iqamaEnabled: prefs.getBool('iqama_notif') ?? true,
+        preAdhanEnabled: _boolPref(prefs, _kPreAdhanNotifEnabledKey),
+        iqamaEnabled: _boolPref(prefs, 'iqama_notif'),
         adhanMode: _adhanMode,
-        adhanScreenEnabled: prefs.getBool('adhan_screen_enabled') ?? true,
-        adhanAlarmEnabled: prefs.getBool('adhan_alarm_enabled') ?? true,
+        adhanScreenEnabled: _boolPref(prefs, 'adhan_screen_enabled'),
+        adhanAlarmEnabled: _boolPref(prefs, 'adhan_alarm_enabled'),
+        onlyPrayers: onlyPrayers,
       );
     } catch (e) {
       debugPrint('OverlayService: exact-alarm reschedule failed: $e');
     }
   }
 
-  adhan.CalculationParameters _buildAdhanParams(
-    String method,
-    String madhab,
+  /// Bool pref read that tolerates the string form. Settings are stored in
+  /// SQLite as text (`SettingsPrefsBridge.mirror` only carries over the Dart
+  /// type it happens to be handed), so a raw `getBool` on a mirrored key can
+  /// throw and take the caller down with it.
+  static bool _boolPref(
     SharedPreferences prefs,
-  ) {
-    adhan.CalculationParameters p;
-    switch (method) {
-      case 'Algeria':
-        p = adhan.CalculationMethod.muslim_world_league.getParameters();
-        p.fajrAngle = 18.0;
-        p.ishaAngle = 17.0;
-        p.adjustments.dhuhr = 5;
-        p.adjustments.maghrib = 3;
-        break;
-      case 'Egypt':
-        p = adhan.CalculationMethod.egyptian.getParameters();
-        break;
-      case 'Karachi':
-        p = adhan.CalculationMethod.karachi.getParameters();
-        break;
-      case 'UmmAlQura':
-        p = adhan.CalculationMethod.umm_al_qura.getParameters();
-        break;
-      case 'Dubai':
-        p = adhan.CalculationMethod.dubai.getParameters();
-        break;
-      case 'Kuwait':
-        p = adhan.CalculationMethod.kuwait.getParameters();
-        break;
-      case 'Qatar':
-        p = adhan.CalculationMethod.qatar.getParameters();
-        break;
-      case 'Singapore':
-        p = adhan.CalculationMethod.singapore.getParameters();
-        break;
-      case 'Turkey':
-        p = adhan.CalculationMethod.turkey.getParameters();
-        break;
-      case 'Tehran':
-        p = adhan.CalculationMethod.tehran.getParameters();
-        break;
-      case 'ISNA':
-        p = adhan.CalculationMethod.north_america.getParameters();
-        break;
-      case 'MWL':
-      default:
-        p = adhan.CalculationMethod.muslim_world_league.getParameters();
-        p.fajrAngle = 18.0;
-        p.ishaAngle = 17.0;
+    String key, {
+    bool fallback = true,
+  }) {
+    final value = prefs.get(key);
+    if (value is bool) return value;
+    if (value is String) {
+      final lower = value.toLowerCase();
+      if (lower == 'true') return true;
+      if (lower == 'false') return false;
     }
-    p.madhab = (madhab == 'hanafi') ? adhan.Madhab.hanafi : adhan.Madhab.shafi;
+    return fallback;
+  }
 
-    // Apply manual minute offsets if configured
-    p.adjustments.fajr += prefs.getInt('fajr_offset') ?? 0;
-    p.adjustments.sunrise += prefs.getInt('sunrise_offset') ?? 0;
-    p.adjustments.dhuhr += prefs.getInt('dhuhr_offset') ?? 0;
-    p.adjustments.asr += prefs.getInt('asr_offset') ?? 0;
-    p.adjustments.maghrib += prefs.getInt('maghrib_offset') ?? 0;
-    p.adjustments.isha += prefs.getInt('isha_offset') ?? 0;
+  /// Int pref read that tolerates the string form — see [_boolPref].
+  static int _intPref(SharedPreferences prefs, String key) {
+    final value = prefs.get(key);
+    if (value is int) return value;
+    if (value is double) return value.round();
+    if (value is String) return int.tryParse(value) ?? 0;
+    return 0;
+  }
 
-    return p;
+  /// Double pref read that tolerates the string form — see [_boolPref].
+  static double? _doublePref(SharedPreferences prefs, String key) {
+    final value = prefs.get(key);
+    if (value is double) return value;
+    if (value is int) return value.toDouble();
+    if (value is String) return double.tryParse(value);
+    return null;
   }
 
   // ──────────────────────────────────────
@@ -1046,8 +1088,11 @@ class _OverlayTaskHandler extends TaskHandler {
   //  HELPERS
   // ──────────────────────────────────────
   String _countdown(DateTime now, DateTime target) {
-    Duration diff = target.difference(now);
-    if (diff.isNegative) diff = const Duration(hours: 24) + diff;
+    var diff = target.difference(now);
+    // The roll-over resolution guarantees a future target; a negative diff
+    // here only happens inside the one-tick window between a prayer arriving
+    // and the next recompute, so show 00:00:00 rather than wrapping +24h.
+    if (diff.isNegative) diff = Duration.zero;
     final h = diff.inHours;
     final m = diff.inMinutes % 60;
     final s = diff.inSeconds % 60;
@@ -1119,7 +1164,9 @@ class TestableOverlayHandler {
     required String emoji,
     required DateTime time,
   }) {
-    _prayers = [_PrayerInfo(name, nameAr, emoji, time)];
+    _prayers = [
+      PrayerTimeInfo(name: name, nameAr: nameAr, emoji: emoji, time: time, notifId: -1),
+    ];
   }
 
   /// Runs the adhan-trigger logic (mirrors [_OverlayTaskHandler._checkAndTriggerAdhan])
@@ -1187,5 +1234,3 @@ class TestableOverlayHandler {
     }
   }
 }
-
-

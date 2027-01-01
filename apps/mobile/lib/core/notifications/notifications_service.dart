@@ -10,15 +10,18 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:hijri/hijri_calendar.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:takwa/features/duas/data/duas_data.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/providers/locale_provider.dart';
+import 'package:takwa/core/providers/shared_preferences_provider.dart';
 import 'package:takwa/core/routes/app_routes.dart';
+import 'package:takwa/core/updates/app_update_sheet.dart';
 import 'package:takwa/core/providers/adhkar_providers.dart';
 import 'package:takwa/core/utils/prayer_display.dart';
+import 'package:takwa/core/utils/prayer_schedule_params.dart';
 import 'package:takwa/core/utils/timezone_resolver.dart';
+import 'package:takwa/features/settings/data/user_preferences.dart';
 import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
 import 'package:takwa/app/main_shell.dart' show currentTabProvider;
 import 'package:takwa/l10n/app_localizations.dart';
@@ -51,15 +54,17 @@ class NotifIds {
   // محاسبة مسائية
   static const eveningMuhasaba = 200;
 
-  // أذكار
-  static const morningAdhkar = 300;
-  static const eveningAdhkar = 301;
-  static const afterPrayerAdhkar = 302;
-  static const sleepAdhkar = 303;
-  static const randomAdhkar = 304;
+  // أذكار — the ids AdhkarNotificationService schedules under; its
+  // prayer-anchored one-shots use the 4000/4100 blocks further below.
+  static const adhkarMorning = 310;
+  static const adhkarEvening = 311;
+  static const adhkarSleep = 314;
 
   // أدعية
-  static const randomDua = 400;
+  static const dailyDua = 404;
+
+  /// Superseded by [dailyDua] — kept so `cancelDailyDuas()` can clear alarms
+  /// a user scheduled under an older build.
   static const dailyDuaMorning = 401;
   static const dailyDuaEvening = 402;
   static const distressDua = 403;
@@ -83,7 +88,91 @@ class NotifIds {
 
   // تحديثات التطبيق
   static const appUpdate = 900;
+
+  // ── تنبيهات الصلاة على مدى عدة أيام ──
+  // The five ids above (100–124) are single-day slots: whoever schedules last
+  // overwrites them. They're kept for the cancel paths, but the horizon below
+  // is what actually gets written now.
+
+  /// Internal prayer ids in canonical order. A prayer's index here is the
+  /// ones digit of its horizon alert id — see [_prayerAlertId].
+  static const prayerOrder = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+
+  /// Prayer-alert id bases, one block per alert kind, placed far above the
+  /// single-shot ids so nothing collides.
+  static const _adhanIdBase = 1000;
+  static const _preAdhanIdBase = 2000;
+  static const _iqamaIdBase = 3000;
+
+  /// `<base> + dayOffset * 10 + prayerIndex` — one id per prayer, per alert
+  /// kind, per day of the horizon. Names outside [prayerOrder] (sunrise) get
+  /// no id at all, which is how they're kept out of the alert schedule.
+  ///
+  /// Deterministic on purpose: the main isolate and the background-service
+  /// isolate both schedule the same horizon, and identical ids mean the later
+  /// writer replaces the earlier one instead of leaving two alarms racing to
+  /// announce the same prayer.
+  static int? _prayerAlertId(int base, int dayOffset, String prayerName) {
+    final index = prayerOrder.indexOf(prayerName);
+    if (index < 0) return null;
+    return base + dayOffset * 10 + index;
+  }
+
+  static int? adhanId(int dayOffset, String prayerName) =>
+      _prayerAlertId(_adhanIdBase, dayOffset, prayerName);
+
+  static int? preAdhanId(int dayOffset, String prayerName) =>
+      _prayerAlertId(_preAdhanIdBase, dayOffset, prayerName);
+
+  static int? iqamaId(int dayOffset, String prayerName) =>
+      _prayerAlertId(_iqamaIdBase, dayOffset, prayerName);
+
+  /// Ids 100–124 — what builds up to 1.6.x scheduled for a single day.
+  /// Nothing writes them any more, but a phone upgrading to this version can
+  /// still have them pending, so they're cancelled alongside the horizon.
+  static const legacyPrayerAlertIds = <int>{
+    100,
+    101,
+    102,
+    103,
+    104,
+    110,
+    111,
+    112,
+    113,
+    114,
+    120,
+    121,
+    122,
+    123,
+    124,
+  };
+
+  // ── أذكار مرتبطة بوقت الصلاة على مدى عدة أيام ──
+  // After-Fajr and after-Asr adhkar can't repeat on a fixed clock the way the
+  // morning/evening/sleep reminders do: Fajr moves through the year, so a
+  // hardcoded time drifts onto the wrong side of the prayer. They are
+  // therefore one-shot per day across the same horizon as the prayer alerts,
+  // which needs a distinct id per reminder per day.
+
+  static const _afterFajrAdhkarIdBase = 4000;
+  static const _afterAsrAdhkarIdBase = 4100;
+
+  static int afterFajrAdhkarId(int dayOffset) =>
+      _afterFajrAdhkarIdBase + dayOffset;
+
+  static int afterAsrAdhkarId(int dayOffset) =>
+      _afterAsrAdhkarIdBase + dayOffset;
 }
+
+/// How many days of prayer alerts are kept scheduled ahead of time.
+///
+/// The point is that alarms exist *before* the app is next opened: a
+/// single-day schedule — the previous behaviour — left nothing pending the
+/// moment the day rolled over, so a phone that went a day without Takwa being
+/// launched stopped announcing prayers entirely, no matter what the user had
+/// configured. 7 days is well inside Android's per-app alarm budget.
+const int kPrayerScheduleDays = 7;
 
 // ─────────────────────────────────────────
 //  NOTIFICATION CHANNELS (Android)
@@ -172,6 +261,39 @@ class NotifChannels {
     enableVibration: false,
   );
 
+  /// One channel per litanies category that can be reminded about, so the
+  /// system notification settings let a user silence أذكار النوم without
+  /// silencing أذكار الصباح. The ids must match the `adhkar_<category>` ids
+  /// AdhkarNotificationService posts to: Android drops a notification whose
+  /// channel was never created, and it does so silently — which is how the
+  /// adhkar reminders could be scheduled correctly and still never appear.
+  static List<AndroidNotificationChannel> get adhkarCategories => [
+    AndroidNotificationChannel(
+      'adhkar_morning',
+      _l10n.notifAdhkarMorningChannelName,
+      description: _l10n.notifAdhkarChannelDesc,
+      importance: Importance.defaultImportance,
+      playSound: false,
+      enableVibration: false,
+    ),
+    AndroidNotificationChannel(
+      'adhkar_evening',
+      _l10n.notifAdhkarEveningChannelName,
+      description: _l10n.notifAdhkarChannelDesc,
+      importance: Importance.defaultImportance,
+      playSound: false,
+      enableVibration: false,
+    ),
+    AndroidNotificationChannel(
+      'adhkar_sleep',
+      _l10n.notifAdhkarSleepChannelName,
+      description: _l10n.notifAdhkarChannelDesc,
+      importance: Importance.defaultImportance,
+      playSound: false,
+      enableVibration: false,
+    ),
+  ];
+
   /// قناة الأدعية
   static final AndroidNotificationChannel duas = AndroidNotificationChannel(
     'duas_channel',
@@ -246,6 +368,7 @@ class NotifChannels {
     alert,
     muhasaba,
     adhkar,
+    ...adhkarCategories,
     duas,
     achievement,
     reminders,
@@ -275,6 +398,11 @@ class PrayerTimeInfo {
 
 class NotificationsService {
   static final _plugin = FlutterLocalNotificationsPlugin();
+
+  /// Platform state flutter_local_notifications does not expose — see
+  /// `MainActivity.kt` (`canUseFullScreenIntent`).
+  static const _permissionsChannel = MethodChannel('com.takwa/permissions');
+
   static bool _initialized = false;
 
   // ── تهيئة الخدمة ──
@@ -328,6 +456,12 @@ class NotificationsService {
       if (!status.isGranted) return false;
       // Android 12+ يحتاج إذن التنبيه الدقيق
       final exact = await Permission.scheduleExactAlarm.request();
+      // Android 14+ ينزع USE_FULL_SCREEN_INTENT تلقائياً من التطبيقات التي
+      // لا يصنّفها متجر Play كتطبيقات منبّه — يُطلب هنا ضمن نفس مسار
+      // الأذونات حتى لا يبقى الإذن ناقصاً بصمت (R8). لا يؤثر على القيمة
+      // المُعادة: `checkPermissions()` يبقى مقياس "هل يمكن جدولة الإشعار
+      // أصلاً".
+      await ensureFullScreenIntentPermission();
       return exact.isGranted;
     }
     if (Platform.isIOS) {
@@ -343,10 +477,77 @@ class NotificationsService {
 
   static Future<bool> checkPermissions() async {
     if (Platform.isAndroid) {
-      return await Permission.notification.isGranted &&
-          await Permission.scheduleExactAlarm.isGranted;
+      if (!await Permission.notification.isGranted) return false;
+      // منح الإشعار على مستوى التطبيق لا يعني أنها مفعّلة فعلاً: يمكن
+      // للمستخدم (أو نظام تصنيف القنوات) إسكات إشعارات التطبيق من إعدادات
+      // النظام، فيبقى `Permission.notification` ممنوحاً بينما لا يظهر أي
+      // إشعار — وهذا بالضبط عرَض "لا شيء يحدث حتى أفتح تقوى". الفحص
+      // الفعلي أدق من فحص الإذن وحده.
+      final enabled = await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+      if (enabled == false) return false;
+      return await Permission.scheduleExactAlarm.isGranted;
     }
     return await Permission.notification.isGranted;
+  }
+
+  /// الحالة الفعلية لإذن `USE_FULL_SCREEN_INTENT` دون فتح أي شاشة.
+  ///
+  /// حزمة flutter_local_notifications 18 توفّر الطلب لا الاستعلام، والطلب وحده
+  /// يقذف المستخدم إلى صفحة إعدادات النظام حين يكون الإذن ناقصاً — لذا يُقرأ
+  /// الوضع من قناة المنصّة (`MainActivity.kt`) لتظهر البطاقة التحذيرية في
+  /// الإعدادات فقط عند الحاجة. تُرجع true على ما دون Android 14 حيث لا يُطلب
+  /// الإذن أصلاً، وعلى أي خطأ في القناة حتى لا نُظهر تحذيراً كاذباً.
+  static Future<bool> canUseFullScreenIntent() async {
+    if (!Platform.isAndroid) return true;
+    try {
+      final granted = await _permissionsChannel.invokeMethod<bool>(
+        'canUseFullScreenIntent',
+      );
+      return granted ?? true;
+    } catch (e) {
+      debugPrint('NotificationsService: FSI state query failed: $e');
+      return true;
+    }
+  }
+
+  /// Android 14+ (API 34) ينزع `USE_FULL_SCREEN_INTENT` عن التطبيقات التي
+  /// لا يصنّفها متجر Play كتطبيق منبّه أو اتصال. حينها يظهر إشعار وقت
+  /// الصلاة عادياً (بانر علوي) لكن النظام يتجاهل علم `fullScreenIntent`،
+  /// فلا تُفتح شاشة الأذان تلقائياً فوق التطبيقات ولا فوق شاشة القفل —
+  /// وهو سبب مباشر لشكوى "لا تظهر الشاشة إلا إذا فتحت التطبيق".
+  ///
+  /// هذا "تأكيد" لا "فحص": إن كان الإذن ممنوحاً (أو كان الإصدار أقدم من 14)
+  /// تُرجع الدالة true فوراً دون فتح أي شاشة، وتفتح صفحة إعدادات النظام فقط
+  /// عندما يكون ناقصاً فعلاً. للاستعلام دون أثر جانبي استخدم
+  /// [canUseFullScreenIntent].
+  static Future<bool> ensureFullScreenIntentPermission() async {
+    if (!Platform.isAndroid) return true;
+    try {
+      final granted = await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.requestFullScreenIntentPermission();
+      // `null` تعني أن الحزمة لا تدعم الاستدعاء (إصدار نظام أقدم) — نعتبره
+      // ممنوحاً بدل إظهار تحذير لا يمكن للمستخدم إصلاحه.
+      return granted ?? true;
+    } catch (e) {
+      debugPrint('NotificationsService: FSI permission request failed: $e');
+      return true;
+    }
+  }
+
+  /// هل النظام معفى من تحسين البطارية (Doze / App Standby)؟ المنبهات الدقيقة
+  /// تُطلق أثناء Doze بفضل `exactAllowWhileIdle`، لكن الإشعارات عالية
+  /// الأولوية وشاشة الأذان على هاتف نائم تتأخران أو تُحجَبان حين يقيّد
+  /// النظام التطبيق — وهي الحالة الثالثة التي طلبها المستخدم ("الهاتف نائم").
+  static Future<bool> isBatteryOptimizationExempt() async {
+    if (!Platform.isAndroid) return true;
+    return Permission.ignoreBatteryOptimizations.isGranted;
   }
 
   static Future<bool> requestBackgroundPermission() async {
@@ -362,49 +563,162 @@ class NotificationsService {
     return true;
   }
 
-  // ── جدولة إشعارات الصلاة الكاملة ──
+  /// Cancels every prayer alert this service can have scheduled: the legacy
+  /// single-day ids (100–124) *and* the whole [days]-day horizon.
+  ///
+  /// Both are needed. The legacy ids because an upgrade leaves them pending;
+  /// the horizon because it rolls — a run that scheduled 7 days starting
+  /// yesterday leaves a 7th day that this run won't overwrite, and it would
+  /// fire an alarm computed from stale times.
+  static Future<void> cancelPrayerNotifications({
+    int days = kPrayerScheduleDays,
+  }) async {
+    final targets = <int>{...NotifIds.legacyPrayerAlertIds};
+    for (int dayOffset = 0; dayOffset < days; dayOffset++) {
+      for (final name in NotifIds.prayerOrder) {
+        // Non-null: prayerOrder only ever holds ids these helpers know.
+        targets.add(NotifIds.adhanId(dayOffset, name)!);
+        targets.add(NotifIds.preAdhanId(dayOffset, name)!);
+        targets.add(NotifIds.iqamaId(dayOffset, name)!);
+      }
+    }
+    for (final id in targets) {
+      await _plugin.cancel(id);
+    }
+  }
+
+  /// Schedules the rolling prayer-alert horizon — [days] days starting today.
+  ///
+  /// This computes each day's times itself rather than taking one day's list
+  /// from the caller, because that is the entire point: the alarms have to be
+  /// in the OS queue before the user next opens the app.
+  ///
+  /// [onlyPrayers] restricts the horizon to a set of internal prayer ids
+  /// ('fajr'…'isha'); the background service uses it to honour the
+  /// silent-mode allow-list. Passing an *empty* set is treated as "suppress
+  /// everything" and returns without touching the existing schedule — a
+  /// partial or empty filter must never be able to wipe alarms that are the
+  /// user's only remaining way of hearing about a prayer.
+  static Future<void> scheduleUpcomingPrayerNotifications({
+    required double latitude,
+    required double longitude,
+    required String madhab,
+    required String method,
+    required AppLocalizations l10n,
+    String? highLatitudeRule,
+    String? timezone,
+    int days = kPrayerScheduleDays,
+    int fajrOffset = 0,
+    int sunriseOffset = 0,
+    int dhuhrOffset = 0,
+    int asrOffset = 0,
+    int maghribOffset = 0,
+    int ishaOffset = 0,
+    bool preAdhanEnabled = true,
+    bool iqamaEnabled = true,
+    String adhanMode = 'sound',
+    bool adhanScreenEnabled = true,
+    bool adhanAlarmEnabled = true,
+    Set<String>? onlyPrayers,
+  }) async {
+    if (onlyPrayers != null && onlyPrayers.isEmpty) {
+      debugPrint(
+        '[NotificationsService] horizon not scheduled: empty prayer filter',
+      );
+      return;
+    }
+
+    // iOS caps an app at 64 pending local notifications, and the oldest beyond
+    // that are dropped silently. A 7-day horizon is up to 105 entries, which
+    // would leave the tail unannounced; 3 days (45 entries) leaves room for
+    // the other alarms the same scheduleAll() writes — the adhkar reminders
+    // (up to 3 repeating + 4 anchored) and the daily dua.
+    final effectiveDays = Platform.isIOS ? min(days, 3) : days;
+
+    await cancelPrayerNotifications(days: effectiveDays);
+
+    final today = DateTime.now();
+    for (int dayOffset = 0; dayOffset < effectiveDays; dayOffset++) {
+      final date = DateTime(today.year, today.month, today.day + dayOffset);
+      List<PrayerTimeInfo> prayers;
+      try {
+        prayers = await PrayerTimesService.calculate(
+          latitude: latitude,
+          longitude: longitude,
+          madhab: madhab,
+          method: method,
+          highLatitudeRule: highLatitudeRule,
+          fajrOffset: fajrOffset,
+          sunriseOffset: sunriseOffset,
+          dhuhrOffset: dhuhrOffset,
+          asrOffset: asrOffset,
+          maghribOffset: maghribOffset,
+          ishaOffset: ishaOffset,
+          date: date,
+          timezone: timezone,
+        );
+      } catch (e) {
+        // One bad day (a malformed timezone rule, a date edge case) must not
+        // cost the user the other six.
+        debugPrint(
+          '[NotificationsService] horizon day $dayOffset calculation failed: $e',
+        );
+        continue;
+      }
+
+      if (onlyPrayers != null) {
+        prayers = prayers.where((p) => onlyPrayers.contains(p.name)).toList();
+      }
+
+      await schedulePrayerNotifications(
+        prayers: prayers,
+        l10n: l10n,
+        dayOffset: dayOffset,
+        preAdhanEnabled: preAdhanEnabled,
+        iqamaEnabled: iqamaEnabled,
+        adhanMode: adhanMode,
+        adhanScreenEnabled: adhanScreenEnabled,
+        adhanAlarmEnabled: adhanAlarmEnabled,
+      );
+    }
+  }
+
+  // ── جدولة إشعارات الصلاة ليوم واحد ──
+  /// Schedules one day's alerts — pre-adhan, adhan, and iqama — using the ids
+  /// for [dayOffset] days from today (0 = today).
+  ///
+  /// Only ever adds to the pending queue; cancelling is
+  /// [scheduleUpcomingPrayerNotifications]'s job so a 7-day pass doesn't
+  /// cancel its own first six days. Times already in the past are skipped by
+  /// [_scheduleExact], which is also what keeps re-running for today safe.
   static Future<void> schedulePrayerNotifications({
     required List<PrayerTimeInfo> prayers,
     required AppLocalizations l10n,
+    int dayOffset = 0,
     bool preAdhanEnabled = true,
     bool iqamaEnabled = true,
     String adhanMode = 'sound',
     bool adhanScreenEnabled = true,
     bool adhanAlarmEnabled = true,
   }) async {
-    // إلغاء القديمة
-    final ids = [
-      ...List.generate(5, (i) => 100 + i), // أذان
-      ...List.generate(5, (i) => 110 + i), // قبل الأذان
-      ...List.generate(5, (i) => 120 + i), // إقامة
-    ];
-    for (final id in ids) {
-      await _plugin.cancel(id);
-    }
-
-    final iqamaOffsets = {
-      'fajr': 20,
-      'dhuhr': 15,
-      'asr': 15,
-      'maghrib': 5,
-      'isha': 15,
-    };
+    const iqamaOffsets = PrayerScheduleParams.iqamaOffsets;
 
     final now = DateTime.now();
 
-    for (int i = 0; i < prayers.length; i++) {
-      final prayer = prayers[i];
-      // تخطي الشروق من إشعارات الأذان (notifId = -1)
-      if (prayer.notifId <= 0) continue;
+    for (final prayer in prayers) {
+      // null for anything outside NotifIds.prayerOrder — i.e. sunrise, which
+      // gets no alerts of any kind.
+      final adhanId = NotifIds.adhanId(dayOffset, prayer.name);
+      if (adhanId == null) continue;
 
       final prayerName = prayerLocalizedName(l10n, prayer.name);
 
       // 1. تنبيه قبل الأذان بـ 15 دقيقة
       if (preAdhanEnabled) {
-        final preTime = prayer.time.subtract(const Duration(minutes: 15));
+        final preTime = prayer.time.subtract(PrayerScheduleParams.preAdhanLead);
         if (preTime.isAfter(now)) {
           await _scheduleExact(
-            id: 110 + i,
+            id: NotifIds.preAdhanId(dayOffset, prayer.name)!,
             title: l10n.notifPreAdhanTitle(prayerName),
             body: l10n.notifPreAdhanBody(prayerName),
             scheduledTime: preTime,
@@ -426,7 +740,7 @@ class NotificationsService {
             : NotifChannels.prayerSilent;
 
         await _scheduleExact(
-          id: prayer.notifId,
+          id: adhanId,
           title: '${prayer.emoji} ${l10n.notifAdhanTitle(prayerName)}',
           // The Takbir/call-to-prayer phrase itself stays as-is in both
           // languages (transliterated for English) — it's the Adhan's own
@@ -434,7 +748,8 @@ class NotificationsService {
           body: l10n.notifAdhanBody,
           scheduledTime: prayer.time,
           channelId: selectedChannel.id,
-          sound: null, // لا نغمة أذان في الإشعار، الصوت يتم تشغيله حصراً في شاشة الأذان
+          sound:
+              null, // لا نغمة أذان في الإشعار، الصوت يتم تشغيله حصراً في شاشة الأذان
           payload: 'prayer:${prayer.name}',
           // مرتبط بإعداد "شاشة الأذان" (adhanScreenEnabled) وليس بنمط الصوت
           // (adhanMode) — سابقاً كان مرتبطاً بـ `adhanMode != 'silent'`، مما
@@ -456,7 +771,7 @@ class NotificationsService {
         final iqamaTime = prayer.time.add(Duration(minutes: offset));
         if (iqamaTime.isAfter(now)) {
           await _scheduleExact(
-            id: 120 + i,
+            id: NotifIds.iqamaId(dayOffset, prayer.name)!,
             title: l10n.notifIqamaTitle(prayerName),
             body: l10n.notifIqamaBody(prayerName),
             scheduledTime: iqamaTime,
@@ -516,100 +831,44 @@ class NotificationsService {
     );
   }
 
-  // ── جدولة أذكار الصباح والمساء يومياً ──
-  // Not called from anywhere in the app — AdhkarNotificationService in
-  // adhkar_providers.dart is the notifier actually wired up via
-  // NotificationsManager.scheduleAll(). Left as hardcoded Arabic
-  // (unlike the live methods above) rather than localized, since
-  // spending effort on unreachable code isn't worth the risk of a typo
-  // no one would ever see fire.
-  static Future<void> scheduleAdhkarReminders({
-    required TimeOfDay morningTime,
-    required TimeOfDay eveningTime,
+  // ── جدولة دعاء اليوم ──
+  //
+  // One reminder a day, at the time the user chose, drawing from the category
+  // that fits that hour: a 6 AM ping brings أدعية الصباح and a 10 PM one
+  // brings أدعية النوم. It used to post three fixed clocks (09:00, 12:00 and
+  // 21:00) regardless of the chosen time, and nothing cancelled them when
+  // `dailyDuasOn` was switched off — so the alarms stayed queued.
+  static Future<void> scheduleDailyDuas({
+    required UserPreferences prefs,
+    required AppLocalizations l10n,
   }) async {
-    await _plugin.cancel(NotifIds.morningAdhkar);
-    await _plugin.cancel(NotifIds.eveningAdhkar);
+    await cancelDailyDuas();
+    final time = prefs.duaReminderTime;
+    final now = DateTime.now();
+    var fireAt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    if (!fireAt.isAfter(now)) fireAt = fireAt.add(const Duration(days: 1));
 
-    // أذكار الصباح
-    final morningDhikr = _randomFromCategory(AdhkarCategory.morning);
-    await _scheduleDailyAt(
-      id: NotifIds.morningAdhkar,
-      title: '🌅 أذكار الصباح',
-      body: morningDhikr != null
-          ? _truncate(morningDhikr.arabic, 120)
-          : 'لا تنس أذكار الصباح — حصنك اليومي',
-      time: morningTime,
-      channelId: NotifChannels.adhkar.id,
-      payload: 'adhkar:morning',
-    );
+    final dua = duaForHour(time.hour, fireAt);
+    if (dua == null) return;
 
-    // أذكار المساء
-    final eveningDhikr = _randomFromCategory(AdhkarCategory.evening);
     await _scheduleDailyAt(
-      id: NotifIds.eveningAdhkar,
-      title: '🌆 أذكار المساء',
-      body: eveningDhikr != null
-          ? _truncate(eveningDhikr.arabic, 120)
-          : 'اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت',
-      time: eveningTime,
-      channelId: NotifChannels.adhkar.id,
-      payload: 'adhkar:evening',
-    );
-
-    // أذكار النوم
-    await _scheduleDailyAt(
-      id: NotifIds.sleepAdhkar,
-      title: '🌙 أذكار النوم',
-      body: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا — حان وقت أذكار النوم',
-      time: const TimeOfDay(hour: 22, minute: 0),
-      channelId: NotifChannels.adhkar.id,
-      payload: 'adhkar:sleep',
+      id: NotifIds.dailyDua,
+      title: '${dua.emoji} ${l10n.notifDuaTodayTitle}',
+      body: _truncate(dua.arabic, 150),
+      time: time,
+      channelId: NotifChannels.duas.id,
+      payload: 'dua:${dua.id}',
     );
   }
 
-  // ── جدولة أدعية يومية ──
-  static Future<void> scheduleDailyDuas({required AppLocalizations l10n}) async {
-    // دعاء الصباح (9:00)
-    final morningDua = _getTimedDua(DuaCategory.morning);
-    if (morningDua != null) {
-      await _scheduleDailyAt(
-        id: NotifIds.dailyDuaMorning,
-        title: '${morningDua.emoji} ${l10n.notifDuaMorningTitle}',
-        body: _truncate(morningDua.arabic, 150),
-        time: const TimeOfDay(hour: 9, minute: 0),
-        channelId: NotifChannels.duas.id,
-        payload: 'dua:${morningDua.id}',
-      );
-    }
-
-    // دعاء المساء (9:00 م)
-    final eveningDua = _getRandomDua([
-      DuaCategory.forgiveness,
-      DuaCategory.guidance,
-      DuaCategory.general,
-    ]);
-    if (eveningDua != null) {
-      await _scheduleDailyAt(
-        id: NotifIds.dailyDuaEvening,
-        title: '${eveningDua.emoji} ${l10n.notifDuaEveningTitle}',
-        body: _truncate(eveningDua.arabic, 150),
-        time: const TimeOfDay(hour: 21, minute: 0),
-        channelId: NotifChannels.duas.id,
-        payload: 'dua:${eveningDua.id}',
-      );
-    }
-
-    // دعاء الكرب (12:00) — وسط النهار
-    final distressDua = _getTimedDua(DuaCategory.distress);
-    if (distressDua != null) {
-      await _scheduleDailyAt(
-        id: NotifIds.distressDua,
-        title: '${distressDua.emoji} ${l10n.notifDuaTodayTitle}',
-        body: _truncate(distressDua.arabic, 150),
-        time: const TimeOfDay(hour: 12, minute: 0),
-        channelId: NotifChannels.duas.id,
-        payload: 'dua:${distressDua.id}',
-      );
+  static Future<void> cancelDailyDuas() async {
+    for (final id in [
+      NotifIds.dailyDua,
+      NotifIds.dailyDuaMorning,
+      NotifIds.dailyDuaEvening,
+      NotifIds.distressDua,
+    ]) {
+      await _plugin.cancel(id);
     }
   }
 
@@ -829,8 +1088,6 @@ class NotificationsService {
   // ── إلغاء الإشعارات ──
   static Future<void> cancel(int id) => _plugin.cancel(id);
   static Future<void> cancelAll() => _plugin.cancelAll();
-  static Future<List<PendingNotificationRequest>> getPending() =>
-      _plugin.pendingNotificationRequests();
 
   // ─────────────────── PRIVATE ───────────────────
 
@@ -844,7 +1101,7 @@ class NotificationsService {
     NotificationDetails notificationDetails, {
     required AndroidScheduleMode androidScheduleMode,
     required UILocalNotificationDateInterpretation
-        uiLocalNotificationDateInterpretation,
+    uiLocalNotificationDateInterpretation,
     DateTimeComponents? matchDateTimeComponents,
     String? payload,
   }) async {
@@ -1093,34 +1350,43 @@ class NotificationsService {
   }
 
   // ── helpers ──
-  static DhikrItem? _randomFromCategory(AdhkarCategory cat) {
-    final list = kAdhkarData[cat];
-    if (list == null || list.isEmpty) return null;
-    return list[Random(DateTime.now().dayOfYear).nextInt(list.length)];
+  /// The dua categories that fit a wall-clock hour: أدعية الصباح in the
+  /// morning, الاستغفار والرزق around midday, أدعية المساء from Asr onwards,
+  /// أدعية النوم at bedtime, and جوامع الدعاء for the last part of the night.
+  static List<DuaCategory> duaCategoriesForHour(int hour) {
+    if (hour >= 3 && hour < 11) {
+      return [DuaCategory.morning, DuaCategory.guidance];
+    }
+    if (hour >= 11 && hour < 16) {
+      return [DuaCategory.forgiveness, DuaCategory.rizq];
+    }
+    if (hour >= 16 && hour < 20) {
+      return [DuaCategory.evening, DuaCategory.distress];
+    }
+    if (hour >= 20) return [DuaCategory.sleep, DuaCategory.general];
+    // 0–2، آخر الليل: مناجاة عامة ودعاء الكرب.
+    return [DuaCategory.general, DuaCategory.distress];
   }
 
-  static DuaItem? _getTimedDua(DuaCategory cat) {
-    final list = kDuasData[cat];
-    if (list == null || list.isEmpty) return null;
-    return list[Random(DateTime.now().dayOfYear).nextInt(list.length)];
-  }
-
-  static DuaItem? _getRandomDua(List<DuaCategory> cats) {
-    final pool = cats.expand((c) => kDuasData[c] ?? []).toList();
+  /// Rotated by day rather than shuffled, so re-running a schedule for the
+  /// same day cannot change the text under an alarm that is already queued.
+  static DuaItem? duaForHour(int hour, DateTime date) {
+    final pool = [
+      for (final cat in duaCategoriesForHour(hour)) ...?kDuasData[cat],
+    ];
     if (pool.isEmpty) return null;
-    return pool[Random(DateTime.now().dayOfYear).nextInt(pool.length)];
+    return pool[date.dayOfYear % pool.length];
   }
 
+  /// Shortened at a word boundary — the plain `substring` this replaces cut
+  /// Arabic words in half mid-sentence.
   static String _truncate(String text, int maxLen) {
-    final clean = text.replaceAll('\n', ' ');
-    return clean.length > maxLen ? '${clean.substring(0, maxLen)}...' : clean;
-  }
-
-  static String _formatTime(DateTime dt) {
-    final h = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
-    final m = dt.minute.toString().padLeft(2, '0');
-    final ap = dt.hour < 12 ? 'ص' : 'م';
-    return '$h:$m $ap';
+    final clean = text.replaceAll('\n', ' ').trim();
+    if (clean.length <= maxLen) return clean;
+    var cut = clean.substring(0, maxLen);
+    final lastSpace = cut.lastIndexOf(' ');
+    if (lastSpace > maxLen * 3 ~/ 4) cut = cut.substring(0, lastSpace);
+    return '$cut…';
   }
 
   static void _onNotifTap(NotificationResponse response) {
@@ -1248,16 +1514,35 @@ class PrayerTimesService {
     );
   }
 
-  static PrayerTimeInfo? nextPrayer(List<PrayerTimeInfo> prayers) {
-    final now = DateTime.now();
+  /// The next adhan-bearing prayer after [now], or null once today's five
+  /// are done. Sunrise is never a countdown target — it is listed between
+  /// Fajr and Dhuhr but carries no adhan, and both the prayer screen and
+  /// the background service's notification must agree on skipping it.
+  static PrayerTimeInfo? nextPrayer(
+    List<PrayerTimeInfo> prayers, {
+    DateTime? now,
+  }) {
+    final reference = now ?? DateTime.now();
     for (final p in prayers) {
-      if (p.time.isAfter(now)) return p;
+      if (p.name == 'sunrise') continue;
+      if (p.time.isAfter(reference)) return p;
     }
     return null;
   }
 
-  static Duration? timeUntilNext(List<PrayerTimeInfo> prayers) =>
-      nextPrayer(prayers)?.time.difference(DateTime.now());
+  /// [nextPrayer] with a roll-over into tomorrow's Fajr once the last prayer
+  /// of today has passed. [tomorrow] must be tomorrow's list computed with
+  /// the same settings/location; its first entry is Fajr. This is the single
+  /// resolution both the Adhan screen countdown and the ongoing foreground
+  /// notification go through, so they can never disagree about the target.
+  static PrayerTimeInfo? nextPrayerOrTomorrow(
+    List<PrayerTimeInfo> today,
+    List<PrayerTimeInfo> tomorrow, {
+    DateTime? now,
+  }) {
+    return nextPrayer(today, now: now) ??
+        (tomorrow.isEmpty ? null : tomorrow.first);
+  }
 
   static String formatTime(DateTime dt) {
     final h = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
@@ -1360,6 +1645,53 @@ class NotificationRouter {
   static final _navigatorKey = GlobalKey<NavigatorState>();
   static GlobalKey<NavigatorState> get navigatorKey => _navigatorKey;
 
+  /// Which prayer last opened the Adhan screen, and when.
+  ///
+  /// Three independent paths can open that screen for the same prayer: this
+  /// router (a notification tap, or the full-screen-intent launch — the only
+  /// ones that fire while the app is backgrounded or killed), and
+  /// AdhanAutoTrigger's two triggers in the main isolate. Each path has its
+  /// own guard, but none of them covered this one, so a prayer arriving while
+  /// the app was backgrounded could stack a second Adhan screen on top of the
+  /// one the background signal had just opened: two audio players racing, the
+  /// top screen hiding the other, and dismissing it doesn't stop the rest.
+  /// All three now claim this same slot.
+  static String? _lastAdhanClaim;
+  static DateTime? _lastAdhanClaimAt;
+
+  /// Claims the Adhan screen on behalf of the caller for [prayerKey].
+  ///
+  /// Returns false when the same prayer already claimed the slot within
+  /// [_adhanClaimWindow] — i.e. an Adhan screen for it is already showing or
+  /// on its way, and the caller must not open a second one.
+  static bool claimAdhanRoute(String prayerKey, {DateTime? now}) {
+    final at = now ?? DateTime.now();
+    if (prayerKey == _lastAdhanClaim &&
+        _lastAdhanClaimAt != null &&
+        at.difference(_lastAdhanClaimAt!) < _adhanClaimWindow) {
+      return false;
+    }
+    _lastAdhanClaim = prayerKey;
+    _lastAdhanClaimAt = at;
+    return true;
+  }
+
+  /// How long a claim is honoured. Long enough to outlast the other paths'
+  /// navigator-ready waits (8s each, on top of their own polling), short
+  /// enough that deliberately re-tapping the Adhan notification a few minutes
+  /// later still reopens the screen.
+  static const _adhanClaimWindow = Duration(minutes: 2);
+
+  /// Whether an Adhan screen is already on the navigator stack.
+  static bool _adhanAlreadyOnStack() {
+    var visible = false;
+    _navigatorKey.currentState?.popUntil((route) {
+      if (route.settings.name == Routes.adhan) visible = true;
+      return true; // never actually pop anything
+    });
+    return visible;
+  }
+
   static Future<void> route(String payload) async {
     if (payload.isEmpty) return;
     final parts = payload.split(':');
@@ -1389,6 +1721,20 @@ class NotificationRouter {
 
     switch (type) {
       case 'prayer':
+        // A second Adhan screen for the same prayer is never wanted: the
+        // background isolate's signal or the in-app polling loop has usually
+        // opened one already (this path fires at the same instant — the
+        // full-screen intent launches the activity while the signal is being
+        // delivered), and the two would each play the Adhan. See
+        // [claimAdhanRoute].
+        if (param.isNotEmpty && !claimAdhanRoute(param)) {
+          debugPrint('NotificationRouter: adhan already claimed for $param');
+          break;
+        }
+        if (_adhanAlreadyOnStack()) {
+          debugPrint('NotificationRouter: adhan screen already open');
+          break;
+        }
         Navigator.pushNamed(ctx, Routes.adhan, arguments: _prayerNameAr(param));
         break;
       case 'wakeup':
@@ -1402,7 +1748,16 @@ class NotificationRouter {
         _goToShellTab(ctx, 2); // المحاسبة
         break;
       case 'adhkar':
-        Navigator.pushNamed(ctx, Routes.adhkar);
+        // `adhkar:<category>` (see AdhkarNotificationService) — land on the
+        // tab the reminder was about, not always the first one.
+        final catIndex = AdhkarCategory.values.indexWhere(
+          (c) => c.name == param,
+        );
+        Navigator.pushNamed(
+          ctx,
+          Routes.adhkar,
+          arguments: catIndex >= 0 ? catIndex : null,
+        );
         break;
       case 'dua':
         Navigator.pushNamed(ctx, Routes.duas);
@@ -1417,15 +1772,13 @@ class NotificationRouter {
         Navigator.pushNamed(ctx, Routes.prayer);
         break;
       case 'release_update':
-        // The URL itself contains colons (scheme + query), so it can't use
-        // the shared `param` above (a naive split(':') on
-        // "https://example.com/#x" fragments the URL) — reconstruct
-        // everything after the first colon instead. See
-        // docs/specs/release-push-notifications.md.
-        final url = payload.substring(payload.indexOf(':') + 1);
-        if (url.isNotEmpty) {
-          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-        }
+        // In-app rather than in a browser: a web page can only drop the APK in
+        // the Downloads folder, because the system package installer declares
+        // no CATEGORY_BROWSABLE activity for it to launch. Takwa holds
+        // REQUEST_INSTALL_PACKAGES, so it is the only place the update can be
+        // handed to the installer directly. The payload still carries the
+        // website URL (CI sends it) — the sheet offers it as a fallback.
+        showAppUpdateSheet(ctx);
         break;
     }
   }
@@ -1465,7 +1818,12 @@ class NotificationRouter {
   };
 }
 
-final prayerTimesProvider = FutureProvider<List<PrayerTimeInfo>>((ref) async {
+/// Shared body for [prayerTimesProvider] and [tomorrowPrayerTimesProvider] —
+/// one calculation path, parameterised only by which calendar day to resolve.
+Future<List<PrayerTimeInfo>> _computePrayerTimes(
+  Ref ref, {
+  int dayOffset = 0,
+}) async {
   final prefs = await ref.watch(userPreferencesProvider.future);
   final settings = ref.watch(settingsDaoProvider);
 
@@ -1491,10 +1849,21 @@ final prayerTimesProvider = FutureProvider<List<PrayerTimeInfo>>((ref) async {
     if (pos != null) {
       await settings.set('latitude', lat.toString());
       await settings.set('longitude', lng.toString());
+      // Mirrored too, for the same reason location_prayer_update persists
+      // both: the background-service isolate reads coordinates off
+      // SharedPreferences, not out of the Drift store.
+      final prefs = ref.read(sharedPreferencesProvider);
+      await prefs.setString('latitude', lat.toString());
+      await prefs.setString('longitude', lng.toString());
     }
   }
 
   final tzName = savedTz ?? TimezoneResolver.resolveFromCoordinates(lat, lng);
+
+  final now = DateTime.now();
+  final date = dayOffset == 0
+      ? null
+      : DateTime(now.year, now.month, now.day + dayOffset);
 
   return PrayerTimesService.calculate(
     latitude: lat,
@@ -1508,9 +1877,20 @@ final prayerTimesProvider = FutureProvider<List<PrayerTimeInfo>>((ref) async {
     asrOffset: prefs.asrOffset,
     maghribOffset: prefs.maghribOffset,
     ishaOffset: prefs.ishaOffset,
+    date: date,
     timezone: tzName,
   );
-});
+}
+
+final prayerTimesProvider = FutureProvider<List<PrayerTimeInfo>>(
+  (ref) => _computePrayerTimes(ref),
+);
+
+/// Tomorrow's times with the same settings as today — the roll-over target
+/// for every countdown once Isha has passed.
+final tomorrowPrayerTimesProvider = FutureProvider<List<PrayerTimeInfo>>(
+  (ref) => _computePrayerTimes(ref, dayOffset: 1),
+);
 
 final nextPrayerProvider = Provider<AsyncValue<PrayerTimeInfo?>>(
   (ref) => ref
@@ -1542,16 +1922,7 @@ class NotificationsManager {
 
     // أوقات الصلاة
     if (prefs.prayerReminder) {
-      final prayers = await _ref.read(prayerTimesProvider.future);
-      await NotificationsService.schedulePrayerNotifications(
-        prayers: prayers,
-        l10n: l10n,
-        preAdhanEnabled: prefs.preAdhanNotif,
-        iqamaEnabled: prefs.iqamaNotif,
-        adhanMode: prefs.adhanMode,
-        adhanScreenEnabled: prefs.adhanScreenEnabled,
-        adhanAlarmEnabled: prefs.adhanAlarmEnabled,
-      );
+      await _scheduleUpcomingPrayers(prefs, l10n);
     }
 
     // تنبيه اليقظة قبل الفجر
@@ -1573,11 +1944,13 @@ class NotificationsManager {
     }
 
     // الأذكار
-    await AdhkarNotificationService.rescheduleAll(prefs, l10n: l10n);
+    await _scheduleAdhkar(prefs, l10n);
 
     // الأدعية
     if (prefs.dailyDuasOn) {
-      await NotificationsService.scheduleDailyDuas(l10n: l10n);
+      await NotificationsService.scheduleDailyDuas(prefs: prefs, l10n: l10n);
+    } else {
+      await NotificationsService.cancelDailyDuas();
     }
 
     // التذكيرات الخاصة
@@ -1610,45 +1983,62 @@ class NotificationsManager {
     }
   }
 
-  Future<void> _reschedulePrayers() async {
-    // Cancel only prayer-related IDs
-    final ids = [
-      NotifIds.fajr,
-      NotifIds.dhuhr,
-      NotifIds.asr,
-      NotifIds.maghrib,
-      NotifIds.isha,
-      NotifIds.preFajr,
-      NotifIds.preDhuhr,
-      NotifIds.preAsr,
-      NotifIds.preMaghrib,
-      NotifIds.preIsha,
-      NotifIds.iqamaFajr,
-      NotifIds.iqamaDhuhr,
-      NotifIds.iqamaAsr,
-      NotifIds.iqamaMaghrib,
-      NotifIds.iqamaIsha,
-      NotifIds.wakeUpAlarm,
-    ];
+  /// Schedules the rolling multi-day prayer-alert horizon from the stored
+  /// location and calculation settings.
+  ///
+  /// This is the main isolate's replacement for scheduling "today's remaining
+  /// prayers". Everything about it exists so the alarms are already in the OS
+  /// queue when the user's next prayer arrives — including the case where they
+  /// haven't opened the app since yesterday.
+  Future<void> _scheduleUpcomingPrayers(
+    UserPreferences prefs,
+    AppLocalizations l10n,
+  ) async {
+    // Resolving today's times first guarantees a location exists before the
+    // horizon is built: when none is stored yet, prayerTimesProvider is what
+    // acquires one and writes it back to settings, so reading the coordinates
+    // afterwards can't silently fall through to the default city.
+    await _ref.read(prayerTimesProvider.future);
 
-    for (final id in ids) {
-      await NotificationsService.cancel(id);
-    }
+    final settings = _ref.read(settingsDaoProvider);
+    final latitude = double.tryParse(await settings.get('latitude') ?? '');
+    final longitude = double.tryParse(await settings.get('longitude') ?? '');
+    if (latitude == null || longitude == null) return;
+
+    await NotificationsService.scheduleUpcomingPrayerNotifications(
+      latitude: latitude,
+      longitude: longitude,
+      timezone: await settings.get('timezone'),
+      madhab: prefs.madhab,
+      method: prefs.calcMethod,
+      highLatitudeRule: prefs.highLatitudeRule,
+      fajrOffset: prefs.fajrOffset,
+      sunriseOffset: prefs.sunriseOffset,
+      dhuhrOffset: prefs.dhuhrOffset,
+      asrOffset: prefs.asrOffset,
+      maghribOffset: prefs.maghribOffset,
+      ishaOffset: prefs.ishaOffset,
+      l10n: l10n,
+      preAdhanEnabled: prefs.preAdhanNotif,
+      iqamaEnabled: prefs.iqamaNotif,
+      adhanMode: prefs.adhanMode,
+      adhanScreenEnabled: prefs.adhanScreenEnabled,
+      adhanAlarmEnabled: prefs.adhanAlarmEnabled,
+    );
+  }
+
+  Future<void> _reschedulePrayers() async {
+    // Cancels the legacy single-day ids and the whole rolling horizon —
+    // including the day that fell off the end of the previous run, which
+    // nothing else would ever overwrite.
+    await NotificationsService.cancelPrayerNotifications();
+    await NotificationsService.cancel(NotifIds.wakeUpAlarm);
 
     final prefs = await _ref.read(userPreferencesProvider.future);
-    final prayers = await _ref.read(prayerTimesProvider.future);
     final l10n = _currentL10n();
 
     if (prefs.prayerReminder) {
-      await NotificationsService.schedulePrayerNotifications(
-        prayers: prayers,
-        l10n: l10n,
-        preAdhanEnabled: prefs.preAdhanNotif,
-        iqamaEnabled: prefs.iqamaNotif,
-        adhanMode: prefs.adhanMode,
-        adhanScreenEnabled: prefs.adhanScreenEnabled,
-        adhanAlarmEnabled: prefs.adhanAlarmEnabled,
-      );
+      await _scheduleUpcomingPrayers(prefs, l10n);
     }
 
     if (prefs.wakeUpBeforeFajr) {
@@ -1659,10 +2049,41 @@ class NotificationsManager {
     }
   }
 
+  /// Hands the adhkar reminders their location, so the after-Fajr and
+  /// after-Asr ones can be anchored to the real prayer times instead of a
+  /// clock. Resolving today's prayer times first is what writes a first-run
+  /// user's coordinates back to settings (see [_scheduleUpcomingPrayers]);
+  /// if that fails the reminders still go out on their clock times, which
+  /// needs no location at all.
+  Future<void> _scheduleAdhkar(
+    UserPreferences prefs,
+    AppLocalizations l10n,
+  ) async {
+    double? latitude;
+    double? longitude;
+    String? timezone;
+    try {
+      await _ref.read(prayerTimesProvider.future);
+      final settings = _ref.read(settingsDaoProvider);
+      latitude = double.tryParse(await settings.get('latitude') ?? '');
+      longitude = double.tryParse(await settings.get('longitude') ?? '');
+      timezone = await settings.get('timezone');
+    } catch (e) {
+      debugPrint('NotificationsManager: location unavailable for adhkar: $e');
+    }
+    await AdhkarNotificationService.rescheduleAll(
+      prefs,
+      l10n: l10n,
+      latitude: latitude,
+      longitude: longitude,
+      timezone: timezone,
+    );
+  }
+
   Future<void> _rescheduleAdhkar() async {
-    // Adhkar IDs are handled internally by AdhkarNotificationService.rescheduleAll
+    // Adhkar ids are handled internally by AdhkarNotificationService.rescheduleAll
     final prefs = await _ref.read(userPreferencesProvider.future);
-    await AdhkarNotificationService.rescheduleAll(prefs, l10n: _currentL10n());
+    await _scheduleAdhkar(prefs, _currentL10n());
   }
 
   Future<void> _rescheduleReminders() async {
@@ -1690,7 +2111,9 @@ class NotificationsManager {
     }
 
     if (prefs.dailyDuasOn) {
-      await NotificationsService.scheduleDailyDuas(l10n: l10n);
+      await NotificationsService.scheduleDailyDuas(prefs: prefs, l10n: l10n);
+    } else {
+      await NotificationsService.cancelDailyDuas();
     }
 
     await NotificationsService.scheduleSpecialReminders(

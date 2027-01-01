@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer' as developer;
 import 'dart:io';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
@@ -164,6 +165,8 @@ abstract class SupabaseService {
 
   Future<void> upsertKhatmaSession(Map<String, dynamic> session);
 
+  Future<void> deleteKhatmaSession(String id);
+
   Future<List<Map<String, dynamic>>> getKhatmaSessions();
 
   // ─────────────── FAMILY / COMMUNITY CIRCLES ───────────────
@@ -244,6 +247,51 @@ class CircleOperationException implements Exception {
   String toString() => 'CircleOperationException($code)';
 }
 
+/// How many absent `user_settings` columns one push may skip before the error
+/// is allowed to surface. A real migration gap costs one; beyond that the
+/// payload is wrong in some other way and silence would hide it.
+const _kMaxMissingColumnsDropped = 3;
+
+/// The [settings] key PostgREST is rejecting because no column backs it, or
+/// null when the error is not that kind.
+///
+/// [PostgrestException] reports a missing column two ways depending on the
+/// route: `PGRST204` "Could not find the 'x' column of 'user_settings' in the
+/// schema cache" from the schema cache, and Postgres `42703` "column ... does
+/// not exist". Only a quoted name that is actually in [pushedKeys] is returned,
+/// so no other failure — RLS, a constraint, a bad value type — can make a
+/// setting get dropped.
+@visibleForTesting
+String? undefinedUserSettingsColumn(
+  PostgrestException error,
+  Iterable<String> pushedKeys,
+) {
+  final code = error.code;
+  if (code != 'PGRST204' && code != '42703') return null;
+  for (final match in _quotedNames.allMatches(error.message)) {
+    final name = match.group(1);
+    if (name != null && pushedKeys.contains(name)) return name;
+  }
+  return null;
+}
+
+final _quotedNames = RegExp(r'''['"]([A-Za-z_][A-Za-z0-9_]*)['"]''');
+
+/// Thrown by the write methods below when there is no authenticated session.
+///
+/// The distinction matters for [SyncManager]: it clears a `SyncOutbox` entry
+/// only after a push returns successfully. When these methods returned
+/// normally for a signed-out user, an entry was deleted for data that was
+/// never sent — a session that ends between the `currentUserProvider` check
+/// and the push silently dropped those rows for good. Throwing keeps the entry
+/// pending so the next signed-in pass retries it.
+class NotAuthenticatedException implements Exception {
+  const NotAuthenticatedException();
+
+  @override
+  String toString() => 'NotAuthenticatedException: no Supabase session';
+}
+
 /// Real implementation, talking to an injected [SupabaseClient].
 class SupabaseClientService implements SupabaseService {
   SupabaseClientService(this._db);
@@ -251,6 +299,10 @@ class SupabaseClientService implements SupabaseService {
   final SupabaseClient _db;
 
   String? get _uid => _db.auth.currentUser?.id;
+
+  /// [uid] for a write that must not be silently skipped — see
+  /// [NotAuthenticatedException].
+  String get _requireUid => _uid ?? (throw const NotAuthenticatedException());
 
   /// Helper لإجراء الطلبات مع إعادة المحاولة في حال فشل الشبكة
   Future<T> _safeRequest<T>(Future<T> Function() request) async {
@@ -420,8 +472,7 @@ class SupabaseClientService implements SupabaseService {
 
   @override
   Future<void> updateProfile(Map<String, dynamic> data) async {
-    final uid = _uid;
-    if (uid == null) throw 'User not logged in';
+    final uid = _requireUid;
 
     await _safeRequest(() => _db.from('profiles').update(data).eq('id', uid));
   }
@@ -429,8 +480,7 @@ class SupabaseClientService implements SupabaseService {
   // ─────────────── DATA ───────────────
   @override
   Future<void> upsertDailyRecord(Map<String, dynamic> record) async {
-    final uid = _uid;
-    if (uid == null) return;
+    final uid = _requireUid;
 
     await _safeRequest(
       () => _db.from('daily_records').upsert({
@@ -481,9 +531,32 @@ class SupabaseClientService implements SupabaseService {
       'updated_at': DateTime.now().toIso8601String(),
     };
 
-    await _safeRequest(
-      () => _db.from('user_settings').upsert(payload, onConflict: 'user_id'),
-    );
+    // PostgREST rejects the *whole* upsert when the payload carries one key the
+    // table has no column for, so a preference that ships ahead of its
+    // migration silently freezes every other setting — twice in this table's
+    // history (supabase/migrations/20260912130000_...). Sending the rest and
+    // logging the gap keeps the row current; the pull side already ignores
+    // unknown columns, so nothing here is lost once the migration lands.
+    for (var dropped = 0; ; dropped++) {
+      try {
+        await _safeRequest(
+          () =>
+              _db.from('user_settings').upsert(payload, onConflict: 'user_id'),
+        );
+        return;
+      } on PostgrestException catch (e) {
+        final column = dropped < _kMaxMissingColumnsDropped
+            ? undefinedUserSettingsColumn(e, payload.keys)
+            : null;
+        if (column == null) rethrow;
+        payload.remove(column);
+        developer.log(
+          'user_settings has no column "$column" — pushed the other settings '
+          'without it; add a migration for it',
+          name: 'SupabaseService',
+        );
+      }
+    }
   }
 
   @override
@@ -511,8 +584,7 @@ class SupabaseClientService implements SupabaseService {
   // ─────────────── PROHIBITIONS ───────────────
   @override
   Future<void> upsertProhibitionLog(Map<String, dynamic> log) async {
-    final uid = _uid;
-    if (uid == null) return;
+    final uid = _requireUid;
 
     await _safeRequest(
       () => _db.from('prohibitions_log').upsert({
@@ -542,8 +614,7 @@ class SupabaseClientService implements SupabaseService {
   // ─────────────── CUSTOM IBADAH ───────────────
   @override
   Future<void> upsertCustomIbadah(Map<String, dynamic> ibadah) async {
-    final uid = _uid;
-    if (uid == null) return;
+    final uid = _requireUid;
 
     await _safeRequest(
       () => _db.from('custom_ibadah').upsert({...ibadah, 'user_id': uid}),
@@ -561,8 +632,7 @@ class SupabaseClientService implements SupabaseService {
 
   @override
   Future<void> upsertCustomIbadahLog(Map<String, dynamic> log) async {
-    final uid = _uid;
-    if (uid == null) return;
+    final uid = _requireUid;
 
     await _safeRequest(
       () => _db.from('custom_ibadah_log').upsert({...log, 'user_id': uid}),
@@ -599,8 +669,7 @@ class SupabaseClientService implements SupabaseService {
   // ─────────────── ACHIEVEMENTS ───────────────
   @override
   Future<void> upsertAchievement(Map<String, dynamic> achievement) async {
-    final uid = _uid;
-    if (uid == null) return;
+    final uid = _requireUid;
 
     await _db.from('achievements').upsert({
       ...achievement,
@@ -718,10 +787,7 @@ class SupabaseClientService implements SupabaseService {
     // needed an RLS policy broad enough to let any signed-in user UPDATE
     // any column on any row. The function only ever touches `likes`, only
     // on already-approved rows, atomically.
-    await _db.rpc(
-      'increment_community_adhkar_likes',
-      params: {'row_id': id},
-    );
+    await _db.rpc('increment_community_adhkar_likes', params: {'row_id': id});
   }
 
   @override
@@ -1018,25 +1084,28 @@ class SupabaseClientService implements SupabaseService {
     final userId = _uid;
     if (userId == null) return;
 
+    // `session` is a KhatmaSessionEx.toRemoteRow() — the model owns the
+    // column mapping, so the payload's keys can't drift from the table.
     await _safeRequest(
       () async => await _db.from('khatma_sessions').upsert({
         'user_id': userId,
-        'id': session['id'],
-        'label': session['label'],
-        'type': session['type'],
-        'start_date': session['start_date'],
-        'end_date': session['end_date'],
-        'completed_date': session['completed_date'],
-        'cancelled_date': session['cancelled_date'],
-        'start_page': session['start_page'],
-        'current_page': session['current_page'],
-        'pages_read': session['pages_read'],
-        'notifications_enabled': session['notifications_enabled'],
-        'daily_pages': session['daily_pages'],
-        'total_reading_seconds': session['total_reading_seconds'],
-        'reading_sessions_count': session['reading_sessions_count'],
+        ...session,
         'updated_at': DateTime.now().toIso8601String(),
       }, onConflict: 'user_id,id'),
+    );
+  }
+
+  @override
+  Future<void> deleteKhatmaSession(String id) async {
+    final userId = _uid;
+    if (userId == null) return;
+
+    await _safeRequest(
+      () async => await _db
+          .from('khatma_sessions')
+          .delete()
+          .eq('user_id', userId)
+          .eq('id', id),
     );
   }
 
@@ -1046,10 +1115,10 @@ class SupabaseClientService implements SupabaseService {
     if (userId == null) return [];
 
     return _safeRequest<List<Map<String, dynamic>>>(() async {
-      final data = await _db.from('khatma_sessions').select().eq(
-        'user_id',
-        userId,
-      );
+      final data = await _db
+          .from('khatma_sessions')
+          .select()
+          .eq('user_id', userId);
       return List<Map<String, dynamic>>.from(data);
     });
   }
@@ -1161,10 +1230,10 @@ class SupabaseClientService implements SupabaseService {
   }) async {
     try {
       await _safeRequest(
-        () => _db.rpc('rename_circle', params: {
-          'circle_id': circleId,
-          'new_name': newName,
-        }),
+        () => _db.rpc(
+          'rename_circle',
+          params: {'circle_id': circleId, 'new_name': newName},
+        ),
       );
     } on PostgrestException catch (e) {
       throw CircleOperationException(e.message);
@@ -1175,7 +1244,7 @@ class SupabaseClientService implements SupabaseService {
   Future<void> deleteCircle(String circleId) async {
     try {
       await _safeRequest(
-        () => _db.rpc('delete_circle', params: {'circle_id': circleId}),
+        () => _db.rpc('delete_circle', params: {'p_circle_id': circleId}),
       );
     } on PostgrestException catch (e) {
       throw CircleOperationException(e.message);
@@ -1189,10 +1258,10 @@ class SupabaseClientService implements SupabaseService {
   }) async {
     try {
       await _safeRequest(
-        () => _db.rpc('remove_circle_member', params: {
-          'circle_id': circleId,
-          'member_user_id': userId,
-        }),
+        () => _db.rpc(
+          'remove_circle_member',
+          params: {'p_circle_id': circleId, 'p_member_user_id': userId},
+        ),
       );
     } on PostgrestException catch (e) {
       throw CircleOperationException(e.message);

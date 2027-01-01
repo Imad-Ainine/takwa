@@ -53,6 +53,9 @@ migrate_working_dir/
 *.env
 **/.env
 **/*.env
+.env.local
+**.env.local
+
 
 # Keystore and signing
 *.jks

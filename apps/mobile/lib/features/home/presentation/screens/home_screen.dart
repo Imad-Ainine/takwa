@@ -15,6 +15,7 @@ import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/utils/hijri_display.dart';
 import 'package:takwa/core/utils/prayer_display.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
@@ -114,7 +115,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context); // required by AutomaticKeepAliveClientMixin
-    final isRamadan = ref.watch(ramadanModeProvider).value ?? false;
+    final isRamadan = ref.watch(ramadanModeProvider).valueOrNull ?? false;
     final todayAsync = ref.watch(todayRecordProvider);
     final streakAsync = ref.watch(currentStreakProvider);
     final prayerState = ref.watch(prayerScreenProvider);
@@ -150,10 +151,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 pinned: true,
                 elevation: 0,
                 surfaceTintColor: Colors.transparent,
-                leading: const Padding(
-                  padding: EdgeInsets.all(AppSpacing.sm),
-                  child: DrawerMenuButton(),
-                ),
+                leading: const DrawerMenuButton(),
                 flexibleSpace: FlexibleSpaceBar(
                   collapseMode: CollapseMode.pin,
                   background: _anim(
@@ -223,7 +221,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                           prayerState: prayerState,
                         ),
                       ),
-                    if (prayerState.next != null) const SizedBox(height: 14),
+                    if (prayerState.next != null) const SizedBox(height: 22),
 
                     // ③ Prayer Times Mosque Section
                     if (prayerState.prayers.isNotEmpty)
@@ -236,7 +234,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         ),
                       ),
                     if (prayerState.prayers.isNotEmpty)
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 22),
 
                     // ④ Taqwa Ring
                     _anim(
@@ -254,7 +252,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         ),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 22),
 
                     // ⑤ Quick Ibadah Grid
                     _anim(
@@ -269,22 +267,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                             _QuickIbadahGridMerged(record: r, style: style),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 22),
 
                     // ⑥ Features Row
                     _anim(5, _FeatureRow(style: style)),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 22),
 
                     // ⑦ Books Section
                     _anim(6, _BooksSection(style: style)),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 22),
 
                     // ⑧ Verse Card
                     _anim(
                       7,
                       _VerseCardMerged(style: style, isRamadan: isRamadan),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 22),
 
                     // ⑨ Ramadan Iftar
                     if (isRamadan)
@@ -467,7 +465,7 @@ class _RamadanBannerState extends State<_RamadanBanner>
         ),
         child: Row(
           children: [
-            Text('🌙', style: TextStyle(fontSize: 28, color: s.goldLight)),
+            const IslamicGlyph('🌙', size: 28),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
@@ -553,17 +551,6 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
     final s = widget.style;
     final l10n = AppLocalizations.of(context)!;
     final next = widget.prayerState.next!;
-    final diff = widget.prayerState.remaining ?? const Duration();
-    String countdown;
-    if (diff.isNegative || diff.inSeconds == 0) {
-      countdown = l10n.homeCountdownNow;
-    } else {
-      final h = diff.inHours;
-      final m = diff.inMinutes % 60;
-      countdown = h > 0
-          ? l10n.homeCountdownHoursMinutes(h, m)
-          : l10n.homeCountdownMinutesOnly(m);
-    }
 
     return AnimatedBuilder(
       animation: _pulse,
@@ -609,10 +596,7 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                 ],
               ),
               child: Center(
-                child: Text(
-                  prayerEmoji(next.name),
-                  style: const TextStyle(fontSize: 24),
-                ),
+                child: IslamicGlyph(prayerEmoji(next.name), size: 24),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -654,15 +638,37 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                   borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(color: s.gold.withValues(alpha: 0.25)),
                 ),
-                child: Text(
-                  countdown,
-                  style: s.naskh(
-                    11,
-                    color: widget.prayerState.isIqamaPhase
-                        ? Colors.redAccent
-                        : s.goldLight,
-                    weight: FontWeight.w600,
-                  ),
+                // Countdown-only 1 Hz consumer: the card itself no longer
+                // rebuilds every second (P1 #3 split the ticker out of
+                // prayerScreenProvider).
+                child: Consumer(
+                  builder: (context, ref, _) {
+                    ref.watch(prayerClockTickProvider);
+                    final st = widget.prayerState;
+                    final now = DateTime.now();
+                    final target = (st.isIqamaPhase && st.iqamaTime != null)
+                        ? st.iqamaTime!
+                        : next.time;
+                    final diff = target.difference(now);
+                    final String countdown;
+                    if (diff.isNegative || diff.inSeconds == 0) {
+                      countdown = l10n.homeCountdownNow;
+                    } else {
+                      final h = diff.inHours;
+                      final m = diff.inMinutes % 60;
+                      countdown = h > 0
+                          ? l10n.homeCountdownHoursMinutes(h, m)
+                          : l10n.homeCountdownMinutesOnly(m);
+                    }
+                    return Text(
+                      countdown,
+                      style: s.naskh(
+                        11,
+                        color: st.isIqamaPhase ? Colors.redAccent : s.goldLight,
+                        weight: FontWeight.w600,
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
@@ -858,7 +864,7 @@ class _MihrabPrayerChip extends StatelessWidget {
             AnimatedScale(
               scale: isActive ? 1.2 : 1.0,
               duration: const Duration(milliseconds: 300),
-              child: Text(emoji, style: const TextStyle(fontSize: 22)),
+              child: IslamicGlyph(emoji, size: 22),
             ),
             const Spacer(),
             Text(
@@ -1033,7 +1039,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Text('🔥', style: TextStyle(fontSize: 12)),
+                              const IslamicGlyph('🔥', size: 12),
                               const SizedBox(width: AppSpacing.xs),
                               Text(
                                 l10n.homeStreakDaysLabel(n),
@@ -1363,7 +1369,7 @@ class _IbadahChipMerged extends ConsumerWidget {
               clipBehavior: Clip.none,
               alignment: Alignment.topRight,
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 24)),
+                IslamicGlyph(emoji, size: 24),
                 if (done)
                   Positioned(
                     top: -2,
@@ -1419,26 +1425,38 @@ class _FeatureRow extends StatelessWidget {
   final AdaptiveStyle style;
   const _FeatureRow({required this.style});
 
-  static List<(String, String, String)> _features(AppLocalizations l10n) => [
-    ('🕌', l10n.homeFeaturePrayerTimes, '/prayer'),
-    ('📖', l10n.labelQuran, '/quran'),
-    ('🧭', l10n.homeFeatureQibla, '/qibla'),
-    ('📿', l10n.labelAdhkar, '/adhkar'),
-    ('🤲', l10n.homeFeatureDuas, '/duas'),
-    ('✨', l10n.homeFeatureMisbaha, '/misbaha'),
-    ('🕋', l10n.homeFeatureMosques, '/mosques'),
-    ('📊', l10n.homeFeatureStatistics, '/statistics'),
-    ('🏆', l10n.homeFeatureAchievements, '/achievements'),
-    ('🔔', l10n.homeFeatureReminders, '/reminders'),
-    ('💰', l10n.homeFeatureZakat, Routes.zakatCalculator),
-    ('👨‍👩‍👧‍👦', l10n.homeFeatureCircles, Routes.circles),
-    ('🔁', l10n.homeFeatureQada, Routes.qadaTracker),
-    ('💧', l10n.homeFeatureSadaqah, Routes.sadaqahTracker),
-    ('📅', l10n.homeFeatureOccasions, Routes.islamicOccasions),
-    // Only surfaced during the Hijri month of Ramadan — same `hMonth == 9`
-    // check statistics_screen.dart uses for its own Ramadan-only UI.
-    if (HijriCalendar.now().hMonth == 9)
-      ('🌙', l10n.homeFeatureRamadan, Routes.ramadanTracker),
+  // Muslim Pro renders these tiles as the platform color emoji, stacking a
+  // second smaller emoji on top for composites (mosque+pin, kaaba+compass,
+  // book+beads). Tuple: (emoji, badge overlay, label, route).
+  static List<(String, (String, AlignmentGeometry)?, String, String)> _features(
+    AppLocalizations l10n,
+  ) => [
+    ('🕌', null, l10n.homeFeaturePrayerTimes, '/prayer'),
+    ('📖', null, l10n.labelQuran, '/quran'),
+    (
+      '🕋',
+      ('🧭', AlignmentDirectional.topStart),
+      l10n.homeFeatureQibla,
+      '/qibla',
+    ),
+    ('📿', null, l10n.labelAdhkar, '/adhkar'),
+    ('🤲', null, l10n.homeFeatureDuas, '/duas'),
+    ('📖', ('📿', Alignment.topCenter), l10n.homeFeatureMisbaha, '/misbaha'),
+    (
+      '🕌',
+      ('📍', AlignmentDirectional.topStart),
+      l10n.homeFeatureMosques,
+      '/mosques',
+    ),
+    ('📊', null, l10n.homeFeatureStatistics, Routes.statistics),
+    ('🏆', null, l10n.homeFeatureAchievements, Routes.achievements),
+    ('🔔', null, l10n.homeFeatureReminders, Routes.reminders),
+    ('💰', null, l10n.homeFeatureZakat, Routes.zakatCalculator),
+    ('👨‍👩‍👧‍👦', null, l10n.homeFeatureCircles, Routes.circles),
+    ('🔁', null, l10n.homeFeatureQada, Routes.qadaTracker),
+    ('💧', null, l10n.homeFeatureSadaqah, Routes.sadaqahTracker),
+    ('📅', null, l10n.homeFeatureOccasions, Routes.islamicOccasions),
+    ('🌙', null, l10n.homeFeatureRamadan, Routes.ramadanTracker),
   ];
 
   @override
@@ -1478,7 +1496,7 @@ class _FeatureRow extends StatelessWidget {
 }
 
 class _FeatureItem extends StatelessWidget {
-  final (String, String, String) f;
+  final (String, (String, AlignmentGeometry)?, String, String) f;
   final AdaptiveStyle style;
   const _FeatureItem({required this.f, required this.style});
 
@@ -1488,7 +1506,7 @@ class _FeatureItem extends StatelessWidget {
     return TakwaTappable(
       onTap: () {
         HapticFeedback.selectionClick();
-        Navigator.pushNamed(context, f.$3);
+        Navigator.pushNamed(context, f.$4);
       },
       borderRadius: BorderRadius.circular(AppRadius.xl),
       child: AnimatedContainer(
@@ -1517,19 +1535,12 @@ class _FeatureItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: s.gold.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
-              ),
-              child: Text(f.$1, style: const TextStyle(fontSize: 20)),
-            ),
+            IslamicGlyph(f.$1, size: 28, badge: f.$2),
             const SizedBox(height: 6),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: Text(
-                f.$2,
+                f.$3,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -1654,33 +1665,6 @@ class _RamadanIftar extends ConsumerStatefulWidget {
 }
 
 class _RamadanIftarState extends ConsumerState<_RamadanIftar> {
-  // Kept as raw Durations rather than pre-formatted strings: formatting
-  // needs AppLocalizations, and that can't be looked up from initState()
-  // (no Localizations ancestor is wired up for dependency tracking yet at
-  // that point) — so the l10n-aware text is built once, in build().
-  Duration _iftarRemaining = Duration.zero;
-  Duration _suhoorRemaining = Duration.zero;
-
-  @override
-  void initState() {
-    super.initState();
-    _tick();
-  }
-
-  void _tick() {
-    if (!mounted) return;
-    final now = DateTime.now();
-    // In a real app, use actual prayer times
-    final iftar = DateTime(now.year, now.month, now.day, 18, 30);
-    final suhoor = DateTime(now.year, now.month, now.day + 1, 4, 15);
-
-    setState(() {
-      _iftarRemaining = iftar.difference(now);
-      _suhoorRemaining = suhoor.difference(now);
-    });
-    Future.delayed(const Duration(seconds: 1), _tick);
-  }
-
   String _fmt(AppLocalizations l10n, Duration d) {
     if (d.isNegative) return l10n.homeCountdownPassed;
     final h = d.inHours.toString().padLeft(2, '0');
@@ -1693,8 +1677,16 @@ class _RamadanIftarState extends ConsumerState<_RamadanIftar> {
   Widget build(BuildContext context) {
     final s = widget.style;
     final l10n = AppLocalizations.of(context)!;
-    final iftarCountdown = _fmt(l10n, _iftarRemaining);
-    final suhoorCountdown = _fmt(l10n, _suhoorRemaining);
+    // Shared 1 Hz clock (P1 #3) — used to be an uncancellable
+    // Future.delayed(1s) recursion that kept ticking after the tab was
+    // disposed and called setState unconditionally.
+    ref.watch(prayerClockTickProvider);
+    final now = DateTime.now();
+    // In a real app, use actual prayer times
+    final iftar = DateTime(now.year, now.month, now.day, 18, 30);
+    final suhoor = DateTime(now.year, now.month, now.day + 1, 4, 15);
+    final iftarCountdown = _fmt(l10n, iftar.difference(now));
+    final suhoorCountdown = _fmt(l10n, suhoor.difference(now));
     return Column(
       children: [
         Padding(
@@ -1738,7 +1730,7 @@ class _RamadanIftarState extends ConsumerState<_RamadanIftar> {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 22),
       ],
     );
   }
@@ -1774,7 +1766,7 @@ class _IftarCard extends StatelessWidget {
     ),
     child: Column(
       children: [
-        Text(icon, style: const TextStyle(fontSize: 24)),
+        IslamicGlyph(icon, size: 24),
         const SizedBox(height: 6),
         Text(label, style: style.naskh(11, color: style.textSec)),
         const SizedBox(height: AppSpacing.xs),
@@ -1817,7 +1809,7 @@ class _DailyDhikrCard extends StatelessWidget {
         decoration: s.cardDeco,
         child: Row(
           children: [
-            const Text('📿', style: TextStyle(fontSize: 22)),
+            const IslamicGlyph('📿', size: 22),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -1889,7 +1881,7 @@ class _BooksSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.only(start: 8, bottom: 12),
+          padding: const EdgeInsetsDirectional.only(bottom: 12),
           child: Row(
             children: [
               Text(
@@ -1916,15 +1908,17 @@ class _BooksSection extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: AppSpacing.xxl),
+        const SizedBox(height: AppSpacing.xxl),
         SizedBox(
-          height: 200,
+          height: 216,
           child: booksAsync.when(
             loading: () => ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
               itemCount: 3,
               separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
-              itemBuilder: (_, __) => _Skeleton(style: s, height: 190),
+              itemBuilder: (_, __) => _Skeleton(style: s, height: 206),
             ),
             error: (_, __) => TakwaErrorState(
               compact: true,
@@ -1953,14 +1947,14 @@ class _BookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = style;
-    final color = Color(int.parse(book.coverColor));
+    final color = book.accentColor;
 
     return TakwaTappable(
       onTap: () =>
           Navigator.pushNamed(context, '/books/chapter', arguments: book),
       borderRadius: BorderRadius.circular(AppRadius.xl),
       child: Container(
-        width: 130,
+        width: 138,
         decoration: BoxDecoration(
           color: s.card,
           borderRadius: BorderRadius.circular(AppRadius.xl),
@@ -1989,7 +1983,7 @@ class _BookCard extends StatelessWidget {
                     end: Alignment.bottomRight,
                     colors: [
                       color.withValues(alpha: 0.8),
-                      Color(int.parse(book.coverColor2)).withValues(alpha: 0.6),
+                      book.secondaryColor.withValues(alpha: 0.6),
                     ],
                   ),
                 ),
@@ -2010,12 +2004,7 @@ class _BookCard extends StatelessWidget {
                       ),
                     // Glassmorphism Overlay for Emoji info if no cover
                     if (book.coverUrl == null)
-                      Center(
-                        child: Text(
-                          book.emoji,
-                          style: const TextStyle(fontSize: 40),
-                        ),
-                      ),
+                      Center(child: IslamicGlyph(book.emoji, size: 40)),
                     Positioned(
                       bottom: 8,
                       right: 8,
@@ -2047,7 +2036,7 @@ class _BookCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
-                  vertical: 7,
+                  vertical: 10,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2061,7 +2050,7 @@ class _BookCard extends StatelessWidget {
                         weight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 4),
                     Text(
                       book.authorAr,
                       maxLines: 1,

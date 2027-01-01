@@ -120,7 +120,9 @@ class AdhanAudioPlayer {
       try {
         await SoundMode.setSoundMode(RingerModeStatus.silent);
         // Requirement 2.10: emit a log line confirming flip-to-silence executed.
-        debugPrint('🤫 Flip-to-silence triggered for ${_currentPrayerNameAr ?? 'الصلاة'}');
+        debugPrint(
+          '🤫 Flip-to-silence triggered for ${_currentPrayerNameAr ?? 'الصلاة'}',
+        );
       } catch (e) {
         debugPrint('❌ Flip-to-silence: could not set silent mode: $e');
       }
@@ -203,6 +205,70 @@ class AdhanAutoTrigger {
   /// works even when the overlay screen never mounts (background trigger path).
   static Timer? _vibrationTimer;
 
+  /// Set once the vibration timer has observed the Adhan audio actually
+  /// playing; from then on, audio stopping (natural completion) ends the
+  /// vibration. See [_armVibrationWithAdhan].
+  static bool _vibrationAudioSeen = false;
+
+  /// Remaining 2s ticks the vibration timer waits for playback to start
+  /// before giving up (covers the window between arming and the overlay
+  /// screen calling [AdhanAudioPlayer.play]).
+  static int _vibrationGraceTicks = 0;
+
+  /// Whether the permanent silenced-listener guard is registered. Registered
+  /// lazily once instead of per trigger — the old code added a new anonymous
+  /// listener to the static [AdhanAudioPlayer.silenced] on every prayer.
+  static bool _vibrationStopListenerInstalled = false;
+
+  static const _vibrationAudioStartGraceTicks = 30; // 60s
+
+  /// Starts vibration alongside the Adhan audio and keeps it bounded:
+  /// stops when the audio completes or is silenced (flip-to-silence), and
+  /// gives up if playback never starts. The previous inline block cancelled
+  /// only on flip-to-silence, so an adhan that ended naturally left the phone
+  /// vibrating every 2s until process death.
+  static void _armVibrationWithAdhan() {
+    _vibrationTimer?.cancel();
+    if (!_vibrationStopListenerInstalled) {
+      _vibrationStopListenerInstalled = true;
+      AdhanAudioPlayer.silenced.addListener(_stopVibrationIfSilenced);
+    }
+    _vibrationAudioSeen = false;
+    _vibrationGraceTicks = _vibrationAudioStartGraceTicks;
+    _vibrationTimer = Timer.periodic(const Duration(seconds: 2), (_) {
+      if (AdhanAudioPlayer.silenced.value) {
+        _stopVibration();
+        return;
+      }
+      if (AdhanAudioPlayer.isPlaying) {
+        _vibrationAudioSeen = true;
+      } else if (_vibrationAudioSeen) {
+        // Audio ended since the last tick.
+        _stopVibration();
+        return;
+      } else {
+        _vibrationGraceTicks--;
+        if (_vibrationGraceTicks <= 0) {
+          _stopVibration();
+          return;
+        }
+      }
+      HapticFeedback.vibrate();
+      onVibrationTickForTesting?.call();
+    });
+  }
+
+  static void _stopVibrationIfSilenced() {
+    if (AdhanAudioPlayer.silenced.value) _stopVibration();
+  }
+
+  static void _stopVibration() {
+    _vibrationTimer?.cancel();
+    _vibrationTimer = null;
+    _vibrationAudioSeen = false;
+    _vibrationGraceTicks = 0;
+  }
+
   /// Testing hook: called whenever [FlutterForegroundTask.launchApp] is about
   /// to be invoked. Null in production (default), set by tests to track calls.
   @visibleForTesting
@@ -227,8 +293,7 @@ class AdhanAutoTrigger {
   static void resetForTesting() {
     _lastTriggeredPrayer = null;
     _checking = false;
-    _vibrationTimer?.cancel();
-    _vibrationTimer = null;
+    _stopVibration();
     onLaunchAppForTesting = null;
     onWakeUpScreenForTesting = null;
     onVibrationTickForTesting = null;
@@ -293,19 +358,172 @@ class AdhanAutoTrigger {
     }
   }
 
+  /// Written by `OverlayBackgroundService` right before it starts the app for
+  /// a prayer — see [_resumeServiceLaunch].
+  static const pendingAdhanKey = 'pending_adhan';
+
+  /// A marker older than this is treated as abandoned: a launch that never
+  /// landed must not replay the Adhan later in the day, and a real one is
+  /// read within seconds of being written.
+  static const pendingAdhanTtl = Duration(minutes: 3);
+
+  /// Serialises the "open the Adhan screen for this prayer" hand-off between
+  /// the background isolate ([OverlayBackgroundService]) and the process it
+  /// starts. Both sides go through these two functions — the marker crosses a
+  /// process boundary as a raw string, so a format change on one side alone
+  /// would fail silently.
+  static String pendingAdhanMarker({
+    required String key,
+    required String nameAr,
+    required DateTime at,
+  }) => '$key|$nameAr|${at.millisecondsSinceEpoch}';
+
+  /// The inverse of [pendingAdhanMarker]; null if [raw] is absent, malformed,
+  /// or older than [pendingAdhanTtl] relative to [now].
+  static ({String key, String nameAr})? parsePendingAdhanMarker(
+    String? raw, {
+    required DateTime now,
+  }) {
+    if (raw == null || raw.isEmpty) return null;
+    final parts = raw.split('|');
+    if (parts.length != 3 || parts.first.isEmpty) return null;
+    final at = int.tryParse(parts[2]);
+    if (at == null) return null;
+    final age = now.difference(DateTime.fromMillisecondsSinceEpoch(at));
+    if (age > pendingAdhanTtl || age.isNegative) return null;
+    return (key: parts.first, nameAr: parts[1]);
+  }
+
+  /// The prayer a service-initiated launch was for, or null.
+  ///
+  /// `sendDataToMain` — how this isolate normally hears about a prayer, see
+  /// [handleForegroundData] — reaches only a live main isolate. When the app
+  /// has been swiped away the Flutter engine is gone and the message is
+  /// dropped, so the service leaves this marker and starts the activity
+  /// itself; the process it starts reads the marker here.
+  static Future<({String key, String nameAr})?> _takePendingAdhan() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(pendingAdhanKey);
+      if (raw == null) return null;
+      await prefs.remove(pendingAdhanKey);
+      return parsePendingAdhanMarker(raw, now: DateTime.now());
+    } catch (e) {
+      debugPrint('AdhanAutoTrigger: pending adhan read failed: $e');
+      return null;
+    }
+  }
+
+  /// Drops the hand-off marker for [prayerKey] when this process handled the
+  /// prayer itself.
+  ///
+  /// The service writes the marker and calls `launchApp()` in the same breath
+  /// as `sendDataToMain`, so a live isolate that got the message here has no
+  /// use for it — and neither does whatever cold start comes later.
+  static Future<void> _discardPendingAdhan(String? prayerKey) async {
+    if (prayerKey == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(pendingAdhanKey);
+      if (raw == null) return;
+      final pending = parsePendingAdhanMarker(raw, now: DateTime.now());
+      if (pending?.key == prayerKey) await prefs.remove(pendingAdhanKey);
+    } catch (e) {
+      debugPrint('AdhanAutoTrigger: pending adhan discard failed: $e');
+    }
+  }
+
+  /// Undoes [_markTriggeredSharedly] for [prayerName].
+  ///
+  /// Needed because the service marks the prayer triggered *before* launching
+  /// the app, and [_check] defers to that mark (R7) — without this, the
+  /// process the launch starts would suppress the very Adhan screen it was
+  /// started to show.
+  static Future<void> _releaseSharedClaim(String prayerName) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if ((prefs.getString(_kTriggeredPrayersDateKey) ?? '') ==
+          _sharedDateKey(DateTime.now())) {
+        final triggered = (prefs.getString(_kTriggeredPrayersKey) ?? '')
+            .split(',')
+            .where((p) => p.isNotEmpty && p != prayerName)
+            .join(',');
+        await prefs.setString(_kTriggeredPrayersKey, triggered);
+      }
+      final key = _dailyKey(prayerName, DateTime.now());
+      if (_lastTriggeredPrayer == key) _lastTriggeredPrayer = null;
+    } catch (e) {
+      debugPrint('AdhanAutoTrigger: shared dedupe release failed: $e');
+    }
+  }
+
   /// يبدأ مراقبة أوقات الصلاة كل ثانية بدقة عالية
   static void start(WidgetRef ref, GlobalKey<NavigatorState> navigatorKey) {
     _checkTimer?.cancel();
     _checkTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       _check(ref, navigatorKey);
     });
+    unawaited(_resumeServiceLaunch(ref, navigatorKey));
+  }
+
+  /// Show the Adhan screen for a launch `OverlayBackgroundService` started by
+  /// itself because the app had been swiped away — the case
+  /// [handleForegroundData] cannot serve, since `sendDataToMain` reaches only
+  /// a live main isolate.
+  ///
+  /// This deliberately does not wait for [_check]'s normal loop: that reads
+  /// [prayerTimesProvider], which after a cold start is still resolving
+  /// location and computing times for many seconds, and the service has
+  /// already claimed the prayer for the day, which [_check] defers to. So the
+  /// prayer comes from the marker, and the claim is released on the way
+  /// through so no second screen follows.
+  static Future<void> _resumeServiceLaunch(
+    WidgetRef ref,
+    GlobalKey<NavigatorState> navigatorKey,
+  ) async {
+    final pending = await _takePendingAdhan();
+    if (pending == null) return;
+
+    final UserPreferences prefs =
+        ref.read(userPreferencesProvider).valueOrNull ??
+        await ref.read(userPreferencesProvider.future);
+    if (!prefs.adhanScreenEnabled) return;
+
+    bool adhanAlreadyVisible = false;
+    navigatorKey.currentState?.popUntil((route) {
+      if (route.settings.name == Routes.adhan) adhanAlreadyVisible = true;
+      return true;
+    });
+    // Something else already shows this prayer — keep the service's claim, so
+    // [_check] doesn't reopen the screen for the same prayer later.
+    if (adhanAlreadyVisible) return;
+
+    // Only now release the claim: the service marked this prayer triggered
+    // before launching, and [_check] defers to that mark.
+    await _releaseSharedClaim(pending.key);
+    _lastTriggeredPrayer = _dailyKey(pending.key, DateTime.now());
+    if (prefs.wakeScreenEnabled) {
+      FlutterForegroundTask.wakeUpScreen();
+      onWakeUpScreenForTesting?.call();
+    }
+    await _waitForNavigatorReady(navigatorKey);
+    NotificationRouter.claimAdhanRoute(pending.key);
+    navigatorKey.currentState?.pushNamed(
+      Routes.adhan,
+      arguments: pending.nameAr,
+    );
+    AdhanAudioPlayer.ensureFlipArmed(
+      prefs.flipToSilenceEnabled,
+      flipSilencePhone: prefs.autoSilentAfterAdhan,
+      prayerNameAr: pending.nameAr,
+    );
+    debugPrint('🕌 Adhan screen for service-launched ${pending.nameAr}');
   }
 
   static void stop() {
     _checkTimer?.cancel();
     _checkTimer = null;
-    _vibrationTimer?.cancel();
-    _vibrationTimer = null;
+    _stopVibration();
     AdhanAudioPlayer.stop();
   }
 
@@ -401,6 +619,11 @@ class AdhanAutoTrigger {
           // Adhan screen for that prayer for the rest of the day. Poll
           // instead of taking one snapshot.
           await _waitForNavigatorReady(navigatorKey);
+          // Publish the claim so the notification path — which fires at this
+          // same instant when the prayer arrived while the app was
+          // backgrounded — doesn't stack a second Adhan screen on top of this
+          // one. See NotificationRouter.claimAdhanRoute.
+          NotificationRouter.claimAdhanRoute(prayer.name, now: now);
           navigatorKey.currentState?.pushNamed(
             Routes.adhan,
             arguments: prayer.nameAr,
@@ -429,18 +652,7 @@ class AdhanAutoTrigger {
         // HapticFeedback.vibrate() fires even when the overlay screen never
         // mounts (e.g. background trigger, adhanScreenEnabled=false).
         if (prefs.vibrateWithAdhan && prefs.adhanMode == 'sound') {
-          _vibrationTimer?.cancel();
-          _vibrationTimer = Timer.periodic(const Duration(seconds: 2), (_) {
-            HapticFeedback.vibrate();
-            onVibrationTickForTesting?.call();
-          });
-          // Cancel the timer when audio stops (player silenced or stopped).
-          AdhanAudioPlayer.silenced.addListener(() {
-            if (AdhanAudioPlayer.silenced.value) {
-              _vibrationTimer?.cancel();
-              _vibrationTimer = null;
-            }
-          });
+          _armVibrationWithAdhan();
         }
 
         break;
@@ -489,6 +701,7 @@ class AdhanAutoTrigger {
       final key = _dailyKey(prayerKey, DateTime.now());
       if (_lastTriggeredPrayer == key) return;
       _lastTriggeredPrayer = key;
+      unawaited(_discardPendingAdhan(prayerKey));
     }
 
     final prayerName = (data['prayer'] as String?) ?? 'الصلاة';
@@ -528,6 +741,11 @@ class AdhanAutoTrigger {
         // exist yet. Poll instead of guessing a fixed delay.
         await _waitForNavigatorReady(navigatorKey);
         try {
+          // Same shared claim as _check() — see
+          // NotificationRouter.claimAdhanRoute.
+          if (prayerKey != null) {
+            NotificationRouter.claimAdhanRoute(prayerKey);
+          }
           navigatorKey.currentState?.pushNamed(
             Routes.adhan,
             arguments: prayerName,
@@ -553,17 +771,7 @@ class AdhanAutoTrigger {
     // Requirement 2.17: start vibration from the foreground-data path too
     // so HapticFeedback fires even when adhanScreen=false.
     if (prefs.vibrateWithAdhan && prefs.adhanMode == 'sound') {
-      _vibrationTimer?.cancel();
-      _vibrationTimer = Timer.periodic(const Duration(seconds: 2), (_) {
-        HapticFeedback.vibrate();
-        onVibrationTickForTesting?.call();
-      });
-      AdhanAudioPlayer.silenced.addListener(() {
-        if (AdhanAudioPlayer.silenced.value) {
-          _vibrationTimer?.cancel();
-          _vibrationTimer = null;
-        }
-      });
+      _armVibrationWithAdhan();
     }
   }
 
@@ -617,25 +825,5 @@ class AdhanScreenController {
   Future<void> stopAdhan() async {
     isAdhanPlaying.value = false;
     await AdhanAudioPlayer.stop();
-  }
-}
-
-mixin AdhanAutoMixin<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  void initAdhanAuto(GlobalKey<NavigatorState> navigatorKey) {
-    AdhanAutoTrigger.start(ref, navigatorKey);
-  }
-
-  @override
-  void dispose() {
-    AdhanAutoTrigger.stop();
-    super.dispose();
-  }
-
-  /// استدعِ هذا من _onAdhanData في TakwaApp
-  Future<void> handleAdhanData(
-    Map data,
-    GlobalKey<NavigatorState> navigatorKey,
-  ) async {
-    await AdhanAutoTrigger.handleForegroundData(data, navigatorKey, ref);
   }
 }

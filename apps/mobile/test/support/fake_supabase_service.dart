@@ -5,9 +5,7 @@
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:takwa/core/supabase/supabase_service.dart'
-    show
-        SupabaseService,
-        CircleOperationException;
+    show SupabaseService, CircleOperationException, NotAuthenticatedException;
 
 class FakeSupabaseService implements SupabaseService {
   // Keyed storage, mirroring each table's real unique constraint.
@@ -36,6 +34,20 @@ class FakeSupabaseService implements SupabaseService {
   /// called for 2026-01-01 with fajr_status performed?").
   final List<String> callLog = [];
 
+  /// When true, the Quran/Khatma *push* methods throw instead of storing,
+  /// simulating an offline or failing backend so the callers' outbox
+  /// retry/delete-journal paths can be exercised.
+  bool failQuranPushes = false;
+
+  /// When true, `upsertDailyRecord` throws the same way the real service does
+  /// for a session that ended after SyncManager's signed-in check — which is
+  /// exactly the moment the outbox entry must NOT be cleared.
+  bool signedOutDuringPush = false;
+
+  void _maybeFailQuranPush() {
+    if (failQuranPushes) throw Exception('fake offline');
+  }
+
   static String _dateStr(DateTime dt) =>
       '${dt.year.toString().padLeft(4, '0')}-'
       '${dt.month.toString().padLeft(2, '0')}-'
@@ -50,8 +62,10 @@ class FakeSupabaseService implements SupabaseService {
   }) => throw UnimplementedError('not used by these tests');
 
   @override
-  Future<AuthResponse> signIn({required String email, required String password}) =>
-      throw UnimplementedError('not used by these tests');
+  Future<AuthResponse> signIn({
+    required String email,
+    required String password,
+  }) => throw UnimplementedError('not used by these tests');
 
   @override
   Future<AuthResponse?> signInWithGoogle() =>
@@ -68,6 +82,7 @@ class FakeSupabaseService implements SupabaseService {
   // ─────────────── DATA ───────────────
   @override
   Future<void> upsertDailyRecord(Map<String, dynamic> record) async {
+    if (signedOutDuringPush) throw const NotAuthenticatedException();
     callLog.add('upsertDailyRecord:${record['date']}');
     dailyRecordsByDate[record['date'] as String] = Map.of(record);
   }
@@ -80,7 +95,9 @@ class FakeSupabaseService implements SupabaseService {
     final fromStr = _dateStr(from);
     final toStr = _dateStr(to);
     return dailyRecordsByDate.entries
-        .where((e) => e.key.compareTo(fromStr) >= 0 && e.key.compareTo(toStr) <= 0)
+        .where(
+          (e) => e.key.compareTo(fromStr) >= 0 && e.key.compareTo(toStr) <= 0,
+        )
         .map((e) => e.value)
         .toList();
   }
@@ -115,7 +132,9 @@ class FakeSupabaseService implements SupabaseService {
   Future<void> upsertProhibitionLog(Map<String, dynamic> log) async {
     callLog.add('upsertProhibitionLog');
     prohibitionLogs.removeWhere(
-      (l) => l['record_id'] == log['record_id'] && l['category'] == log['category'],
+      (l) =>
+          l['record_id'] == log['record_id'] &&
+          l['category'] == log['category'],
     );
     prohibitionLogs.add(Map.of(log));
   }
@@ -247,7 +266,8 @@ class FakeSupabaseService implements SupabaseService {
 
   // ─────────────── COMMUNITY ADHKAR / DUAS ───────────────
   @override
-  Future<List<Map<String, dynamic>>> getCommunityAdhkar() async => communityAdhkar;
+  Future<List<Map<String, dynamic>>> getCommunityAdhkar() async =>
+      communityAdhkar;
 
   @override
   Future<void> likeAdhkar(String id) async {}
@@ -283,7 +303,10 @@ class FakeSupabaseService implements SupabaseService {
   Future<List<Map<String, dynamic>>> getBooks() async => books;
 
   @override
-  Future<void> upsertBookProgress(String bookId, Map<String, dynamic> data) async {
+  Future<void> upsertBookProgress(
+    String bookId,
+    Map<String, dynamic> data,
+  ) async {
     bookProgressByBookId[bookId] = {...?bookProgressByBookId[bookId], ...data};
   }
 
@@ -330,6 +353,7 @@ class FakeSupabaseService implements SupabaseService {
   // ─────────────── QURAN (bookmarks, last read, khatma sessions) ───────────────
   @override
   Future<void> upsertQuranBookmark(Map<String, dynamic> bookmark) async {
+    _maybeFailQuranPush();
     callLog.add('upsertQuranBookmark');
     final key = '${bookmark['surah_num']}:${bookmark['ayah_num']}';
     quranBookmarksByKey[key] = Map.of(bookmark);
@@ -337,6 +361,7 @@ class FakeSupabaseService implements SupabaseService {
 
   @override
   Future<void> deleteQuranBookmark(int surahNum, int ayahNum) async {
+    _maybeFailQuranPush();
     callLog.add('deleteQuranBookmark');
     quranBookmarksByKey.remove('$surahNum:$ayahNum');
   }
@@ -347,6 +372,7 @@ class FakeSupabaseService implements SupabaseService {
 
   @override
   Future<void> upsertQuranLastRead(Map<String, dynamic> lastRead) async {
+    _maybeFailQuranPush();
     callLog.add('upsertQuranLastRead');
     quranLastRead = Map.of(lastRead);
   }
@@ -356,8 +382,16 @@ class FakeSupabaseService implements SupabaseService {
 
   @override
   Future<void> upsertKhatmaSession(Map<String, dynamic> session) async {
+    _maybeFailQuranPush();
     callLog.add('upsertKhatmaSession:${session['id']}');
     khatmaSessionsById[session['id'] as String] = Map.of(session);
+  }
+
+  @override
+  Future<void> deleteKhatmaSession(String id) async {
+    _maybeFailQuranPush();
+    callLog.add('deleteKhatmaSession:$id');
+    khatmaSessionsById.remove(id);
   }
 
   @override

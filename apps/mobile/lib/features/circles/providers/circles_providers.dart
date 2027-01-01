@@ -3,10 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/providers/auth_providers.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/utils/app_logger.dart';
 import 'package:takwa/features/circles/domain/circle_models.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
 // ── My circles ──────────────────────────────────────────────────
+/// Every circles screen answers a failure with the same generic Arabic
+/// snackbar, so a server-side rejection is otherwise invisible: this is how
+/// `remove_circle_member` shipped failing on every call. Logs, then rethrows
+/// so the UI keeps its (correct) generic message.
+Future<T> _orLog<T>(String operation, Future<T> Function() body) async {
+  try {
+    return await body();
+  } catch (e, st) {
+    AppLogger.error('$operation failed', e, st);
+    rethrow;
+  }
+}
+
 class MyCirclesNotifier extends AsyncNotifier<List<CircleSummary>> {
   @override
   Future<List<CircleSummary>> build() async {
@@ -38,35 +52,48 @@ class MyCirclesNotifier extends AsyncNotifier<List<CircleSummary>> {
   }
 
   Future<CircleSummary> create(String name) async {
-    final map = await ref.read(supabaseServiceProvider).createCircle(name);
+    final map = await _orLog(
+      'createCircle',
+      () => ref.read(supabaseServiceProvider).createCircle(name),
+    );
     await refresh();
     await _grantCircleJoinedAchievement();
     return CircleSummary.fromMap(map);
   }
 
   Future<CircleSummary> join(String inviteCode) async {
-    final map = await ref
-        .read(supabaseServiceProvider)
-        .joinCircleByCode(inviteCode);
+    final map = await _orLog(
+      'joinCircleByCode',
+      () => ref.read(supabaseServiceProvider).joinCircleByCode(inviteCode),
+    );
     await refresh();
     await _grantCircleJoinedAchievement();
     return CircleSummary.fromMap(map);
   }
 
   Future<void> leave(String circleId) async {
-    await ref.read(supabaseServiceProvider).leaveCircle(circleId);
+    await _orLog(
+      'leaveCircle',
+      () => ref.read(supabaseServiceProvider).leaveCircle(circleId),
+    );
     await refresh();
   }
 
   Future<void> rename(String circleId, String newName) async {
-    await ref
-        .read(supabaseServiceProvider)
-        .renameCircle(circleId: circleId, newName: newName);
+    await _orLog(
+      'renameCircle',
+      () => ref
+          .read(supabaseServiceProvider)
+          .renameCircle(circleId: circleId, newName: newName),
+    );
     await refresh();
   }
 
   Future<void> delete(String circleId) async {
-    await ref.read(supabaseServiceProvider).deleteCircle(circleId);
+    await _orLog(
+      'deleteCircle',
+      () => ref.read(supabaseServiceProvider).deleteCircle(circleId),
+    );
     await refresh();
   }
 }
@@ -84,7 +111,42 @@ class CircleLeaderboardNotifier
     final raw = await ref
         .read(supabaseServiceProvider)
         .getCircleLeaderboard(circleId);
-    return raw.map(CircleMemberRow.fromMap).toList();
+    final rows = raw.map(CircleMemberRow.fromMap).toList();
+    await _grantStreakMatchAchievement(rows);
+    return rows;
+  }
+
+  /// 'circle_streak_match' — docs/specs/family-community-features.md's data
+  /// model names it alongside 'circle_joined'. The leaderboard is the only
+  /// place a user's peers appear with their streaks, so this is where the
+  /// comparison can happen; it reads the *local* streak because
+  /// `get_circle_leaderboard` NULLs the caller's own row unless they opted
+  /// into sharing, which would silently disable the achievement for
+  /// non-sharing users. Peers still only appear with a streak when they
+  /// opted in (R4), so nothing unshared is ever compared.
+  Future<void> _grantStreakMatchAchievement(List<CircleMemberRow> rows) async {
+    try {
+      final myId = ref.read(supabaseUserProvider).value?.id;
+      if (myId == null) return;
+
+      final myStreak = await ref.read(statsDaoProvider).getCurrentStreak();
+      if (!matchesSharedStreak(rows, myUserId: myId, myStreak: myStreak)) {
+        return;
+      }
+
+      final l10n = lookupAppLocalizations(const Locale('ar'));
+      await ref
+          .read(statsDaoProvider)
+          .tryGrantAchievement(
+            'circle_streak_match',
+            l10n.achievementCircleStreakMatchTitle,
+            l10n.achievementCircleStreakMatchDesc,
+            '🤝',
+            40,
+          );
+    } catch (_) {
+      // A failed achievement check must not blank the leaderboard.
+    }
   }
 
   Future<void> refresh() async {
@@ -93,9 +155,12 @@ class CircleLeaderboardNotifier
   }
 
   Future<void> removeMember(String circleId, String userId) async {
-    await ref
-        .read(supabaseServiceProvider)
-        .removeCircleMember(circleId: circleId, userId: userId);
+    await _orLog(
+      'removeCircleMember',
+      () => ref
+          .read(supabaseServiceProvider)
+          .removeCircleMember(circleId: circleId, userId: userId),
+    );
     ref.invalidateSelf();
     await future;
   }

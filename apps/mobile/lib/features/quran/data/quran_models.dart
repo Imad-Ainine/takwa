@@ -118,28 +118,43 @@ const kDefaultReciters = <QuranReciter>[
 // ─── Audio State ─────────────────────────────────────────────
 class QuranAudioState {
   final bool isPlaying, isLoading;
-  // Set when the last playAyah() attempt failed (e.g. no network) so the UI
+  // Set when the last play attempt failed (e.g. no network) so the UI
   // can surface it instead of looking like a silent no-op; cleared as soon
   // as a new play attempt starts.
   final bool hasError;
+
+  /// Where the audio is: [surah]/[ayah] are 0 when nothing is loaded, so the
+  /// UI can tell "no session" apart from "playing Al-Fatihah".
   final int surah, ayah;
+
+  /// The surah loaded as a whole-surah sequence (0 for a single-ayah play or
+  /// no session). [surah] follows the ayah currently being recited, which
+  /// only reaches the next surah once its first ayah starts — this is what
+  /// lets a play button know whether it controls the session in progress.
+  final int sessionSurah;
+
   final double speed;
   final String reciterId;
   const QuranAudioState({
     this.isPlaying = false,
     this.isLoading = false,
     this.hasError = false,
-    this.surah = 1,
-    this.ayah = 1,
+    this.surah = 0,
+    this.ayah = 0,
+    this.sessionSurah = 0,
     this.speed = 1.0,
     this.reciterId = 'ar.alafasy',
   });
+
+  bool get hasSession => surah != 0 || sessionSurah != 0;
+
   QuranAudioState copyWith({
     bool? isPlaying,
     bool? isLoading,
     bool? hasError,
     int? surah,
     int? ayah,
+    int? sessionSurah,
     double? speed,
     String? reciterId,
   }) => QuranAudioState(
@@ -148,6 +163,7 @@ class QuranAudioState {
     hasError: hasError ?? this.hasError,
     surah: surah ?? this.surah,
     ayah: ayah ?? this.ayah,
+    sessionSurah: sessionSurah ?? this.sessionSurah,
     speed: speed ?? this.speed,
     reciterId: reciterId ?? this.reciterId,
   );
@@ -304,6 +320,56 @@ class KhatmaSessionEx {
     totalReadingSeconds: j['totalReadingSeconds'] as int? ?? 0,
     readingSessionsCount: j['readingSessionsCount'] as int? ?? 0,
   );
+
+  /// The `khatma_sessions` Supabase row shape (snake_case, with the
+  /// client-generated [id] kept stable across devices). Single source of
+  /// truth for the push side and the field names `fromRemoteRow` reads
+  /// back on the pull side, so the two can't drift apart.
+  Map<String, dynamic> toRemoteRow() => {
+    'id': id,
+    'label': label,
+    'type': type.name,
+    'start_date': startDate.toIso8601String(),
+    'end_date': endDate?.toIso8601String(),
+    'completed_date': completedDate?.toIso8601String(),
+    'cancelled_date': cancelledDate?.toIso8601String(),
+    'start_page': startPage,
+    'current_page': currentPage,
+    'pages_read': pagesRead,
+    'notifications_enabled': notificationsEnabled,
+    'daily_pages': dailyPages,
+    'total_reading_seconds': totalReadingSeconds,
+    'reading_sessions_count': readingSessionsCount,
+  };
+
+  factory KhatmaSessionEx.fromRemoteRow(Map<String, dynamic> r) =>
+      KhatmaSessionEx(
+        id: r['id'] as String,
+        label: r['label'] as String? ?? 'ختمة',
+        type: KhatmaType.values.firstWhere(
+          (t) => t.name == r['type'],
+          orElse: () => KhatmaType.muyassara,
+        ),
+        startDate:
+            DateTime.tryParse(r['start_date']?.toString() ?? '') ??
+            DateTime.now(),
+        endDate: r['end_date'] != null
+            ? DateTime.tryParse(r['end_date'].toString())
+            : null,
+        completedDate: r['completed_date'] != null
+            ? DateTime.tryParse(r['completed_date'].toString())
+            : null,
+        cancelledDate: r['cancelled_date'] != null
+            ? DateTime.tryParse(r['cancelled_date'].toString())
+            : null,
+        startPage: r['start_page'] as int? ?? 1,
+        currentPage: r['current_page'] as int? ?? 1,
+        pagesRead: r['pages_read'] as int? ?? 0,
+        notificationsEnabled: r['notifications_enabled'] as bool? ?? false,
+        dailyPages: r['daily_pages'] as int?,
+        totalReadingSeconds: r['total_reading_seconds'] as int? ?? 0,
+        readingSessionsCount: r['reading_sessions_count'] as int? ?? 0,
+      );
 }
 
 // ─── Daily Reading Log ───────────────────────────────────────

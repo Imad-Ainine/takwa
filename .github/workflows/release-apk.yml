@@ -57,6 +57,17 @@ jobs:
             echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
           fi
 
+      # ── Validate version ────────────────────────────────────────────
+      - name: Validate Version
+        run: |
+          VERSION="${{ steps.get_version.outputs.VERSION }}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version format: $VERSION"
+            echo "::error::Expected format: MAJOR.MINOR.PATCH (e.g., 1.0.0)"
+            exit 1
+          fi
+          echo "Version validated: $VERSION"
+
       # ── Flutter setup ────────────────────────────────────────────────
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -74,18 +85,28 @@ jobs:
       - name: Install Flutter dependencies
         run: flutter pub get
 
-      # ── Environment ───────────────────────────────────────────────────
+      # ── Environment ──────────────────────────────────────────────────
       - name: Create .env for Flutter build
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_WEB_CLIENT_ID: ${{ secrets.SUPABASE_WEB_CLIENT_ID }}
+          SUPABASE_IOS_CLIENT_ID: ${{ secrets.SUPABASE_IOS_CLIENT_ID }}
         run: |
-          if [ -z "${{ secrets.SUPABASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_ANON_KEY }}" ]; then
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
             echo "::error::Secrets SUPABASE_URL or SUPABASE_ANON_KEY are missing in GitHub Actions Secrets! Email and Google Auth will not work without them."
             exit 1
           fi
-          cat > .env <<'EOF'
-          SUPABASE_URL=${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
-          SUPABASE_WEB_CLIENT_ID=${{ secrets.SUPABASE_WEB_CLIENT_ID }}
-          SUPABASE_IOS_CLIENT_ID=${{ secrets.SUPABASE_IOS_CLIENT_ID }}
+          # Chargily payments go through the web app's checkout proxy
+          # (apps/web /api/payments/checkout) — the secret key lives in the
+          # Netlify env, never in the APK.
+          # Secrets travel as env vars, not heredoc literals, so no credential
+          # value ever appears in the expanded step script.
+          cat > .env <<EOF
+          SUPABASE_URL=$SUPABASE_URL
+          SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
+          SUPABASE_WEB_CLIENT_ID=$SUPABASE_WEB_CLIENT_ID
+          SUPABASE_IOS_CLIENT_ID=$SUPABASE_IOS_CLIENT_ID
           EOF
 
       # ── Signing keystore ──────────────────────────────────────────────
@@ -160,7 +181,7 @@ jobs:
             ## 🕌 Takwa v${{ steps.get_version.outputs.VERSION }}
 
             ### Download
-            Download the APK directly from the Assets section below or from the [Takwa website](https://takwa-web.vercel.app/#download).
+            Download the APK directly from the Assets section below or from the [Takwa website](https://takwadz.netlify.app/#download).
 
             ### Verification
             | Algorithm | Hash |
@@ -180,7 +201,7 @@ jobs:
 
       # ── Publish manifest.json to Supabase (metadata only, <1 KB) ─────
       #    The landing page & dashboard read this file at request time,
-      #    so no Vercel redeploy is needed after each release.
+      #    so no Netlify redeploy is needed after each release.
       - name: Publish release manifest to Supabase
         run: |
           VERSION="${{ steps.get_version.outputs.VERSION }}"
@@ -223,20 +244,27 @@ jobs:
           echo "Publishing manifest.json to Supabase (${BUCKET})..."
           echo "$MANIFEST"
 
+          # Supabase's storage API rejects a v2 `sb_secret_` key sent only as
+          # `Authorization: Bearer` on writes (400 / "Invalid Compact JWS");
+          # it must also be presented as the `apikey` header.
           HTTP_CODE=$(echo "$MANIFEST" | curl -s -o response.json -w "%{http_code}" \
             -X POST "${SUPABASE_URL}/storage/v1/object/${BUCKET}/manifest.json" \
             -H "Authorization: Bearer ${SERVICE_KEY}" \
+            -H "apikey: ${SERVICE_KEY}" \
             -H "Content-Type: application/json" \
             -H "x-upsert: true" \
             --data-binary @-)
 
           if [ "$HTTP_CODE" -ne 200 ] && [ "$HTTP_CODE" -ne 201 ]; then
-            echo "⚠️ Supabase manifest upload failed (HTTP $HTTP_CODE):"
+            # Fail the job: a silent publish error leaves the website pinned to
+            # whatever version manifest.json last held, with no signal at all.
+            echo "::error::Supabase manifest upload failed (HTTP $HTTP_CODE) — the website will keep advertising the previous release."
             cat response.json
-          else
-            echo "✅ manifest.json published successfully!"
-            echo "   Public URL: ${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/manifest.json"
+            exit 1
           fi
+
+          echo "✅ manifest.json published successfully!"
+          echo "   Public URL: ${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/manifest.json"
         working-directory: apps/mobile
 
       # ── Push notification: new release available ──────────────────────
@@ -299,7 +327,7 @@ jobs:
         id: gcp_auth
         if: steps.fcm_check.outputs.has_secret == 'true'
         continue-on-error: true
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@v3
         with:
           credentials_json: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
 
@@ -313,7 +341,7 @@ jobs:
           # apps/mobile/lib/core/updates/update_check_service.dart —
           # both notification paths (this CI push and the in-app
           # update check) must send the user to the same place.
-          DOWNLOAD_URL="https://takwa-web.vercel.app/#download"
+          DOWNLOAD_URL="https://takwadz.netlify.app/#download"
 
           HTTP_CODE=$(curl -s -o response.json -w "%{http_code}" \
             -X POST "https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send" \

@@ -1,13 +1,15 @@
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/takwa_transparent_bg.png"
+  # Takwa launcher: dark-mode background gradient + gold تقوى wordmark
+  image_path: "assets/images/launch_icons/takwa_icon_master.png"
   min_sdk_android: 21
+  remove_alpha_ios: true
 
-  # For modern Android adaptive icons:
-  #adaptive_icon_background: "#FFFFFF" # Or your brand color e.g. "#1B4D3E"
-  adaptive_icon_foreground: "assets/images/takwa_transparent_bg.png"
-
+  # No adaptive_icon_* keys here on purpose: the art (repo-root vibes.png) is one
+  # composed image, so assets/images/launch_icons/_gen_from_vibes.ps1 writes the
+  # adaptive layers + mipmap-anydpi-v26/ic_launcher.xml itself. The plugin skips
+  # those files entirely while the keys are absent, so they survive a regeneration.
   web:
     generate: false
   windows:

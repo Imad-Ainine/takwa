@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:takwa/core/database/daos.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/core/updates/release_info.dart';
 import 'package:takwa/core/updates/version_compare.dart';
 import 'package:takwa/core/utils/app_logger.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -15,7 +16,15 @@ import 'package:takwa/l10n/app_localizations.dart';
 /// in .github/workflows/release-apk.yml (search for "release_update") —
 /// there is no single source of truth shareable between Dart and YAML
 /// across this monorepo, so both were set by hand to the same value.
-const String kReleaseDownloadUrl = 'https://takwa-web.vercel.app/#download';
+const String kReleaseDownloadUrl = 'https://takwadz.netlify.app/#download';
+
+/// The JSON behind that page, served by apps/web's route handler
+/// (`src/app/api/releases/latest/route.ts`) as `{version, apkUrl, …}`. This
+/// used to point at github.com/…/releases/latest, which is an HTML page that
+/// answers 200 — so `jsonDecode` threw on `<!DOCTYPE html>` and the check
+/// never ran.
+const String _kLatestReleaseUrl =
+    'https://takwadz.netlify.app/api/releases/latest';
 
 const String _kLastNotifiedVersionKey = 'last_notified_release_version';
 
@@ -40,14 +49,9 @@ class UpdateCheckService {
       // runs right at app launch, exactly when that race is most likely.
       final installedVersion = (await PackageInfo.fromPlatform()).version;
 
-      final response = await _client
-          .get(Uri.parse('https://github.com/Imad-Ainine/takwa/releases/latest'))
-          .timeout(const Duration(seconds: 8));
-      if (response.statusCode != 200) return;
-
-      final body = jsonDecode(response.body) as Map<String, dynamic>;
-      final latestVersion = body['version'] as String?;
-      if (latestVersion == null || latestVersion.isEmpty) return;
+      final release = await fetchLatestRelease();
+      if (release == null) return;
+      final latestVersion = release.version;
 
       if (!isNewerVersion(latestVersion, installedVersion)) return;
 
@@ -68,5 +72,22 @@ class UpdateCheckService {
       // best-effort courtesy check, not a critical path.
       AppLogger.warning('Update check failed', e, st);
     }
+  }
+
+  /// The newest published build, or null when the endpoint is unreachable,
+  /// answers non-200, or sends a manifest missing a version or a URL.
+  ///
+  /// Exposed separately from [checkForUpdate] because the in-app update sheet
+  /// needs the download URL and checksum, and must be able to re-resolve them
+  /// when it opens — a notification tap can arrive after a cold start, when
+  /// nothing has run this check yet.
+  Future<ReleaseInfo?> fetchLatestRelease() async {
+    final response = await _client
+        .get(Uri.parse(_kLatestReleaseUrl))
+        .timeout(const Duration(seconds: 8));
+    if (response.statusCode != 200) return null;
+    return ReleaseInfo.tryParse(
+      jsonDecode(response.body) as Map<String, dynamic>,
+    );
   }
 }

@@ -128,6 +128,14 @@
   "@achievementCircleJoinedDesc": {
     "description": "Achievement description: joined or created a family/community accountability circle"
   },
+  "achievementCircleStreakMatchTitle": "Streak Match",
+  "@achievementCircleStreakMatchTitle": {
+    "description": "Achievement title: matched another circle member's current streak"
+  },
+  "achievementCircleStreakMatchDesc": "You matched a circle member's current streak",
+  "@achievementCircleStreakMatchDesc": {
+    "description": "Achievement description: matched another circle member's current streak"
+  },
   "achievementPoints100Title": "A Hundred Steps",
   "@achievementPoints100Title": {
     "description": "Achievement title: reached 100 lifetime Taqwa points"
@@ -264,6 +272,7 @@
   "checklistFastingLabel": "Fasting",
   "fastingTypeFard": "Obligatory",
   "fastingTypeNafl": "Voluntary",
+  "fastingTypeMakruh": "Excused",
   "fastingTypeNone": "Not fasting",
   "checklistQuranPageSuffix": "/page",
   "semanticsSeparator": ", ",
@@ -288,9 +297,11 @@
   "settingsWakeBeforeFajrSublabel": "Alert with the adhan sound at the set time",
   "settingsWakeTimeLabel": "Wake-up time",
   "settingsMorningAdhkarLabel": "Morning Adhkar",
-  "settingsMorningAdhkarSublabel": "Daily reminder at 6:30 AM",
+  "settingsMorningAdhkarSublabel": "Reminder at the set time or after Fajr",
   "settingsEveningAdhkarLabel": "Evening Adhkar",
-  "settingsEveningAdhkarSublabel": "Daily reminder at 5:00 PM",
+  "settingsEveningAdhkarSublabel": "Reminder at the set time or after Asr",
+  "settingsSleepAdhkarLabel": "Sleep Adhkar",
+  "settingsSleepAdhkarSublabel": "Reminder before bed at the set time",
   "settingsMuhasabaLabel": "Evening self-accountability",
   "settingsMuhasabaSublabel": "Daily reminder for self-accountability",
   "settingsDailyDuasLabel": "Daily Duas",
@@ -300,8 +311,11 @@
   "settingsFastingRemindersLabel": "Fasting reminders",
   "settingsFastingRemindersSublabel": "Mondays, Thursdays, and the White Days",
   "settingsMuhasabaTimeLabel": "Accountability time",
+  "settingsDuaTimeLabel": "Daily dua time",
   "settingsAppearanceSectionTitle": "Appearance",
   "settingsThemeModeLabel": "Theme mode",
+  "settingsDesignSystemLabel": "Design system",
+  "settingsDesignSystemSublabel": "Color palette and component gallery",
   "themeModeSystem": "Automatic (system)",
   "themeModeLight": "Light mode",
   "themeModeDark": "Dark mode",
@@ -660,6 +674,10 @@
   "duaCategoryMosque": "Mosque",
   "duaCategoryKnowledge": "Seeking Knowledge",
   "duaCategoryAfterPrayer": "After Prayer",
+  "duaCategoryHome": "Home",
+  "duaCategoryFood": "Food",
+  "duaCategoryAnger": "Anger",
+  "duaCategoryClothing": "Clothing",
   "duaCategoryGeneral": "General",
   "duaCategoryOther": "Other",
   "duaCategoryAllFilter": "🤲 All",
@@ -704,6 +722,16 @@
   "adhanSoundYusufIslam": "Yusuf Islam",
   "notifPermissionWarningTitle": "Adhan notifications and times may not fire on time",
   "notifPermissionWarningBody": "Grant the notifications and exact-alarm permissions so the adhan reminder and screen fire exactly when they should.",
+  "adhanFullScreenIntentLabel": "Open the Adhan screen over other apps",
+  "adhanFullScreenIntentSublabel": "On Android 14+ the system may revoke this permission, leaving the Adhan screen as a plain notification. Tap to check and grant it.",
+  "adhanFullScreenIntentGranted": "Full-screen intent is enabled ✓",
+  "adhanFullScreenIntentDenied": "Not enabled — please allow it in system settings",
+  "adhanFullScreenIntentWarningTitle": "Android blocked the automatic Adhan screen",
+  "adhanFullScreenIntentWarningBody": "On Android 14+ the system withdraws this permission from apps it does not classify as alarms, so the Adhan screen cannot open when Takwa is fully closed. Re-enable it in system settings.",
+  "batteryOptimizationWarningTitle": "Adhan may be delayed by battery optimization",
+  "batteryOptimizationWarningBody": "Let the app run in the background without restrictions, so the Adhan screen reaches you on time while you're asleep.",
+  "adhanOverlayLaunchTitle": "The Adhan screen only opens when you launch Takwa",
+  "adhanOverlayLaunchBody": "Allow Takwa to display over other apps so the Adhan screen can open by itself at prayer time, even after you closed the app.",
   "adhanSettingsAccountSectionTitle": "Account Settings",
   "adhanMadhabLabel": "Madhab",
   "madhabShafi": "Shafi'i, Maliki, Hanbali",
@@ -853,7 +881,7 @@
   "@updateAvailableNotifTitle": {
     "description": "Local notification title shown when a newer app version is detected"
   },
-  "updateAvailableNotifBody": "Version {version} is ready — tap to download",
+  "updateAvailableNotifBody": "Version {version} is ready — tap to install",
   "@updateAvailableNotifBody": {
     "description": "Local notification body shown when a newer app version is detected",
     "placeholders": {
@@ -861,6 +889,75 @@
         "type": "String"
       }
     }
+  },
+  "updateSheetTitle": "Update Takwa",
+  "@updateSheetTitle": {
+    "description": "Title of the in-app updater sheet"
+  },
+  "updateSheetBody": "Version {version} is ready to install — {size}.",
+  "@updateSheetBody": {
+    "description": "Body of the in-app updater sheet",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateSheetCellularNote": "This is a large download. Wi-Fi is recommended.",
+  "@updateSheetCellularNote": {
+    "description": "Warning that the APK download is large"
+  },
+  "updateSheetInstall": "Download & install",
+  "@updateSheetInstall": {
+    "description": "Primary button on the in-app updater sheet"
+  },
+  "updateSheetDownloading": "Downloading… {percent}%",
+  "@updateSheetDownloading": {
+    "description": "Progress line under the download progress bar",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateSheetDownloadingLabel": "Downloading…",
+  "@updateSheetDownloadingLabel": {
+    "description": "Button label while the download is in flight"
+  },
+  "updateSheetInstallerHint": "Finish in the Android installer that just opened.",
+  "@updateSheetInstallerHint": {
+    "description": "Shown after the APK is handed to the system package installer"
+  },
+  "updateSheetFailed": "Couldn't download the update. Check your connection and try again.",
+  "@updateSheetFailed": {
+    "description": "Generic download failure message"
+  },
+  "updateSheetFailedChecksum": "The file didn't match the published checksum, so Takwa refused to install it. Try again.",
+  "@updateSheetFailedChecksum": {
+    "description": "Shown when the downloaded APK's SHA-256 does not match the manifest"
+  },
+  "updateSheetUnavailable": "Couldn't load the update info right now.",
+  "@updateSheetUnavailable": {
+    "description": "Shown when /api/releases/latest cannot be reached"
+  },
+  "updateSheetRetry": "Try again",
+  "@updateSheetRetry": {
+    "description": "Retry button after a failed download"
+  },
+  "updateSheetClose": "Close",
+  "@updateSheetClose": {
+    "description": "Dismiss button on the in-app updater sheet"
+  },
+  "updateSheetOpenSite": "Open the download page instead",
+  "@updateSheetOpenSite": {
+    "description": "Fallback link to the website download page"
+  },
+  "settingsCheckUpdateHint": "Tap to check for updates",
+  "@settingsCheckUpdateHint": {
+    "description": "Hint under the app version row in Settings"
   },
   "overlayServiceChannelDesc": "Keeps the adhan and adhkar service active",
   "overlayServiceLoadingPrayerTimes": "Loading prayer times...",
@@ -1108,7 +1205,10 @@
   "adhkarTabAfterPrayer": "After Prayer",
   "adhkarTabSleep": "Sleep",
   "adhkarTabWakingUp": "Waking Up",
+  "adhkarTabHome": "Home",
+  "adhkarTabTravel": "Travel",
   "adhkarTabFood": "Food",
+  "adhkarTabGathering": "Gathering",
   "adhkarTabMisc": "Misc",
   "adhkarTabMine": "My Adhkar",
   "adhkarTabCommunity": "Community",
@@ -1128,6 +1228,26 @@
   "adhkarNotifSleepLabel": "Sleep Adhkar",
   "adhkarNotifAfterFajrLabel": "After Fajr Prayer",
   "adhkarNotifAfterAsrLabel": "After Asr Prayer",
+  "adhkarNotifDailySection": "Reminder at a set time",
+  "adhkarNotifPrayerSection": "Reminder tied to the prayer",
+  "adhkarNotifDelayLabel": "Delay after the prayer",
+  "adhkarNotifDelayMinutes": "{mins} min",
+  "@adhkarNotifDelayMinutes": {
+    "placeholders": {
+      "mins": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarNotifAfterPrayerHint": "{mins} min after the prayer",
+  "@adhkarNotifAfterPrayerHint": {
+    "placeholders": {
+      "mins": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarNotifAnchorNote": "When the after-prayer reminder is on, it fires at the prayer time for your location and replaces the set time, so the same adhkar never arrives twice.",
   "qiblaScreenTitle": "Qibla Direction",
   "qiblaScreenSubtitle": "Towards the Holy Kaaba 🕋",
   "qiblaCompassLabelAligned": "Qibla compass, you are now facing the Qibla",
@@ -1160,23 +1280,6 @@
   "khatmaReciterLabel": "Reciter",
   "khatmaReciterDefaultValue": "Sheikh Al-Minshawi",
   "khatmaDailyReminderLabel": "Daily Reminder",
-  "overlayAdhkarMorning": "Morning Adhkar",
-  "overlayAdhkarEvening": "Evening Adhkar",
-  "overlayAdhkarAfterPrayer": "After-Prayer Adhkar",
-  "overlayAdhkarSleep": "Sleep Adhkar",
-  "overlayAdhkarMisc": "Miscellaneous Adhkar",
-  "overlayAdhkarWakingUp": "Waking Up",
-  "overlayAdhkarFood": "Food Adhkar",
-  "overlayDuaMorning": "Morning Dua",
-  "overlayDuaDistress": "Dua for Distress",
-  "overlayDuaGuidance": "Dua for Guidance",
-  "overlayDuaForgiveness": "Dua for Forgiveness",
-  "overlayDuaRizq": "Dua for Provision",
-  "overlayDuaHealth": "Dua for Health",
-  "overlayDuaParents": "Dua for Parents",
-  "overlayDuaTravel": "Dua for Travel",
-  "overlayDuaRain": "Dua for Rain",
-  "overlayDuaGeneral": "General Dua",
   "overlayTypeDua": "Dua",
   "overlayTypeDhikr": "Dhikr",
   "overlayTypePrayer": "Adhan",
@@ -1203,6 +1306,15 @@
   "forgotPasswordSendCode": "Send Code",
   "forgotPasswordResendCountdown": "Resend in {seconds} seconds",
   "forgotPasswordResendCode": "Resend Code",
+  "authOtpSentTo": "Enter the 6-digit code sent to {email}, or open the link in the email",
+  "otpAutoVerifyNote": "The code is verified automatically once complete",
+  "otpUseAnotherEmail": "Use another email",
+  "otpEnterAllDigits": "Please enter the full 6-digit code",
+  "otpNoneEntered": "Empty",
+  "authWelcomeBack": "Welcome back",
+  "authBackTooltip": "Back",
+  "emailConfirmationSpamHint": "Didn't get the email? Check your spam folder.",
+  "updatePasswordCancelButton": "Cancel and return to sign in",
   "timePeriodAm": "AM",
   "timePeriodPm": "PM",
   "wakeUpOverlayTitle": "It's time to wake up",
@@ -1395,6 +1507,23 @@
   "bookReaderPrevButton": "Previous",
   "bookReaderPageProgress": "{done} of {total}",
   "bookReaderPageLabel": "Page",
+  "bookReaderThemeSectionLabel": "Page appearance",
+  "bookReaderBookmarksTitle": "Bookmarks",
+  "bookReaderBookmarksEmpty": "No bookmarks yet. Tap the page marker at the top to save a spot.",
+  "bookReaderBookmarkAddTooltip": "Add bookmark",
+  "bookReaderBookmarkRemoveTooltip": "Remove bookmark",
+  "bookReaderBookmarkSavedToast": "Bookmark saved",
+  "bookReaderBookmarkRemovedToast": "Bookmark removed",
+  "bookReaderContentUnavailable": "This book has no text to read inside the app",
+  "booksSortMenuLabel": "Sort",
+  "booksSortByTitle": "By title",
+  "booksSortByAuthor": "By author",
+  "booksSortByYear": "By year",
+  "booksSortByRecent": "Recently read",
+  "booksContinueReadingTitle": "Continue reading",
+  "booksClearSearchTooltip": "Clear search",
+  "booksNoResultsHint": "Try another word or clear the filter",
+  "booksResetFiltersButton": "Reset filters",
   "favoriteAdhkarScreenTitle": "My Favorite Adhkar",
   "favoriteAdhkarCountLabel": "{count, plural, one{1 saved dhikr} other{{count} saved adhkar}}",
   "@favoriteAdhkarCountLabel": {
@@ -1539,6 +1668,8 @@
   "notifAdhkarMorningTitle": "Time for Morning Adhkar",
   "notifAdhkarEveningTitle": "Time for Evening Adhkar",
   "notifAdhkarSleepTitle": "Time for Sleep Adhkar",
+  "notifAdhkarAfterFajrTitle": "Morning adhkar after Fajr",
+  "notifAdhkarAfterAsrTitle": "Evening adhkar after Asr",
   "notifAdhkarMorningChannelName": "Morning Adhkar",
   "notifAdhkarEveningChannelName": "Evening Adhkar",
   "notifAdhkarSleepChannelName": "Sleep Adhkar",
@@ -1741,9 +1872,82 @@
   "paymentMethodEdahabiaTitle": "Edahabia / CIB",
   "paymentMethodVisaTitle": "Visa / Mastercard",
   "paymentSupportTitle": "Ongoing Charity",
-  "paymentSupportMessage": "With your small contribution, you help make \"Takwa\" available to millions of Muslims as an ongoing charity (sadaqah jariyah) on your behalf and your parents'. 100 DZD or €10 a month ensures this work continues and keeps improving.",
+  "paymentSupportMessage": "With your small contribution, you help make \"Takwa\" available to millions of Muslims as an ongoing charity (sadaqah jariyah) on your behalf and your parents'. 200 DZD or €10 a month ensures this work continues and keeps improving.",
   "paymentContinueButton": "Continue to Payment",
   "paymentComingSoonMessage": "Payment will be enabled soon, insha'Allah",
+  "paymentChooseCardSheetTitle": "Choose your card network",
+  "paymentMethodEdahabiaOnly": "Edahabia",
+  "paymentChargilyCibTitle": "CIB",
+  "paymentChargilyDescription": "Takwa — monthly support",
+  "paymentStillPending": "The payment is not confirmed yet. We keep checking while you finish it in the browser.",
+  "paymentCreatingCheckout": "Preparing the checkout…",
+  "paymentCreatingCheckoutSubtitle": "Creating a secure payment session with Chargily.",
+  "paymentAwaitingTitle": "Complete your payment",
+  "paymentAwaitingSubtitle": "Pay in the opened browser page. We confirm the payment here automatically once Chargily reports it.",
+  "paymentVerifyingTitle": "Verifying the payment…",
+  "paymentSuccessTitle": "Payment received",
+  "paymentSuccessSubtitle": "Jazakum Allahu khayran — your support keeps Takwa free for everyone.",
+  "paymentFailedTitle": "Payment failed",
+  "paymentFailedSubtitle": "The transaction could not be completed. You can try again.",
+  "paymentCanceledTitle": "Payment canceled",
+  "paymentCanceledSubtitle": "No charge was made. Come back whenever you are ready.",
+  "paymentErrorTitle": "Something went wrong",
+  "paymentErrorSubtitle": "The payment session could not be prepared. Please try again.",
+  "paymentNetworkError": "Could not reach the payment service. Check your connection and try again.",
+  "paymentOpenCheckoutAgain": "Open the payment page again",
+  "paymentIAmDone": "I have completed the payment",
+  "paymentDoneButton": "Done",
+  "paymentRetryButton": "Try again",
+  "paymentFreemiusSignInTitle": "Sign in to subscribe",
+  "paymentFreemiusSignInSubtitle": "Card subscriptions are tied to your account so your support is confirmed automatically. Please sign in to continue.",
+  "paymentCreatingFreemiusSubtitle": "Creating a secure payment session with Freemius.",
+  "paymentAwaitingFreemiusSubtitle": "Complete the payment in the opened page. We confirm it here automatically once Freemius reports it — this can take a minute.",
+  "paymentRecommendedBadge": "Recommended",
+  "paymentSignInButton": "Sign in",
+  "paymentRegionLabel": "Where do you want to pay from?",
+  "paymentRegionAuto": "Auto ({detected})",
+  "@paymentRegionAuto": {
+    "placeholders": {
+      "detected": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRegionAlgeria": "Algeria — Edahabia / CIB",
+  "paymentRegionInternational": "International — Visa / Mastercard",
+  "paymentRegionDetectedDz": "Algeria",
+  "paymentRegionDetectedIntl": "international",
+  "subscriptionStatusActive": "Premium is active — jazakum Allahu khayran!",
+  "subscriptionStatusRenews": "Renews on {date}",
+  "@subscriptionStatusRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionStatusTrialUntil": "Free trial until {date}",
+  "@subscriptionStatusTrialUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionStatusPastDue": "The renewal payment did not go through. Update your card in \"Manage subscription\" to keep premium.",
+  "subscriptionStatusCancelingUntil": "Subscription canceled — premium stays active until {date}.",
+  "@subscriptionStatusCancelingUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionStatusExpired": "Your subscription has ended. You can resubscribe whenever you are ready.",
+  "subscriptionStatusRefunded": "The last payment was refunded, so premium has been paused. Resubscribe anytime.",
+  "subscriptionManageButton": "Manage subscription",
+  "subscriptionPortalLoading": "Opening the subscription portal…",
+  "subscriptionPortalError": "The subscription portal could not be opened. Please try again.",
   "qiyamOnboardingTitle": "Welcome to Qiyam al-Layl",
   "qiyamOnboardingDescription": "A calm spiritual journey in the depth of the night — beginning with dhikr, passing through the Quran, and completed with prayer and istighfar.",
   "qiyamOnboardingStep1": "Prepare with dhikr and praise",
@@ -1754,7 +1958,7 @@
   "subscriptionScreenTitle": "Subscription",
   "subscriptionIntroText": "Subscriptions help keep the project going.",
   "subscriptionFreeAccessNote": "Anyone who can't afford the subscription is welcome to use the app for free.",
-  "subscriptionHonorSystemNote": "Unless stated otherwise, we don't verify that a user has paid the subscription fee — this is intentionally left to the user's discretion.",
+  "subscriptionHonorSystemNote": "International card payments are verified automatically and unlock premium on all your devices. Contributions from Algeria (Edahabia/CIB) remain on the honor system.",
   "subscriptionPayMonthlyButton": "I can pay monthly",
   "subscriptionUseFreeButton": "I want to use the app for free",
   "aiMemorizeScreenTitle": "Smart Memorization",
@@ -2116,21 +2320,9 @@
   "@ramadanFastingStatusTitle": {
     "description": "Section title for today's fasting status on the Ramadan tracker"
   },
-  "ramadanFastingDoneFard": "You fasted today (obligatory) ✅",
-  "@ramadanFastingDoneFard": {
-    "description": "Shown when today's fasting type is logged as obligatory (fard)"
-  },
-  "ramadanFastingDoneNafl": "You fasted today (voluntary) ✅",
-  "@ramadanFastingDoneNafl": {
-    "description": "Shown when today's fasting type is logged as voluntary (nafl)"
-  },
-  "ramadanFastingNotLogged": "You haven't logged today's fast yet",
-  "@ramadanFastingNotLogged": {
-    "description": "Shown when today has no fasting type logged yet"
-  },
-  "ramadanLogFastingButton": "Log your fast",
-  "@ramadanLogFastingButton": {
-    "description": "Button on the Ramadan tracker that opens the daily checklist to log today's fast"
+  "ramadanFastingLogHint": "Log today's fast — an excused break still counts as a day not fasted.",
+  "@ramadanFastingLogHint": {
+    "description": "Hint under the Ramadan tracker's fasting log; explains that makruh (excused) does not count toward 30/30"
   },
   "ramadanProgressStripTitle": "Ramadan Days Progress",
   "@ramadanProgressStripTitle": {
@@ -2167,6 +2359,18 @@
   "zakatGoldPriceLabel": "Today's Gold Price per Gram",
   "@zakatGoldPriceLabel": {
     "description": "Input label: user-supplied current gold price per gram"
+  },
+  "zakatGoldValueLabel": "Gold Value (if weight unknown)",
+  "@zakatGoldValueLabel": {
+    "description": "Input label: direct money value of gold holdings, an alternative to weight x price"
+  },
+  "zakatSilverValueLabel": "Silver Value (if weight unknown)",
+  "@zakatSilverValueLabel": {
+    "description": "Input label: direct money value of silver holdings, an alternative to weight x price"
+  },
+  "zakatMetalValueHelperText": "Weight × price is used when both are filled in; otherwise this value counts as your holding.",
+  "@zakatMetalValueHelperText": {
+    "description": "Helper text explaining precedence between weight x price and the direct value field"
   },
   "zakatSilverGramsLabel": "Silver Weight (grams)",
   "@zakatSilverGramsLabel": {
@@ -2614,6 +2818,22 @@
   "@sadaqahLoggedNoAmount": {
     "description": "Shown for a history entry logged without an amount, distinct from a real zero"
   },
+  "sadaqahCurrencyNotSet": "Set currency",
+  "@sadaqahCurrencyNotSet": {
+    "description": "Label on the Sadaqah tracker's currency button before the user has picked one"
+  },
+  "sadaqahCurrencyDialogTitle": "Currency",
+  "@sadaqahCurrencyDialogTitle": {
+    "description": "Title of the Sadaqah tracker's currency dialog"
+  },
+  "sadaqahCurrencyFieldHint": "e.g. DZD, €, $ (optional)",
+  "@sadaqahCurrencyFieldHint": {
+    "description": "Hint for the free-text currency field on the Sadaqah tracker"
+  },
+  "sadaqahCurrencyNote": "For display only — amounts are never converted.",
+  "@sadaqahCurrencyNote": {
+    "description": "Note under the Sadaqah currency field: the label is display-only, no conversion happens"
+  },
   "homeFeatureOccasions": "Islamic\nOccasions",
   "@homeFeatureOccasions": {
     "description": "Home feature-grid label for the Islamic occasions screen"
@@ -2706,5 +2926,29 @@
   "sadaqahLogErrorText": "Failed to save. Please try again.",
   "@sadaqahLogErrorText": {
     "description": "Inline error shown in the log-sadaqah sheet when the DAO write fails"
+  },
+  "bootAutostartLabel": "Auto-start after the phone restarts",
+  "@bootAutostartLabel": {
+    "description": "Row label in Adhan & notification settings for restarting the background service on device boot"
+  },
+  "bootAutostartStatusChecking": "Checking the background service…",
+  "@bootAutostartStatusChecking": {
+    "description": "Sublabel shown while the app reads the device's boot-autostart state"
+  },
+  "bootAutostartStatusActive": "Running now, and it will come back on its own after the phone boots or the app updates",
+  "@bootAutostartStatusActive": {
+    "description": "Sublabel when the background service is running and armed to restart after boot"
+  },
+  "bootAutostartStatusArmedIdle": "It will come back on its own after boot, but the service is stopped now — tap to start it",
+  "@bootAutostartStatusArmedIdle": {
+    "description": "Sublabel when boot restart is armed but the service is not currently running"
+  },
+  "bootAutostartStatusOff": "Not armed — keep the ongoing notification on so Takwa can start by itself after the phone restarts",
+  "@bootAutostartStatusOff": {
+    "description": "Sublabel when the ongoing notification is disabled, so the app cannot restart itself after boot"
+  },
+  "bootAutostartRearmedToast": "Background auto-start re-armed",
+  "@bootAutostartRearmedToast": {
+    "description": "SnackBar shown after the user taps the auto-start row to re-arm the background service"
   }
 }

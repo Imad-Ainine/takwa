@@ -9,24 +9,15 @@ import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/core/notifications/location_prayer_update.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
-import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
-import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
+import 'package:takwa/core/widgets/primary_button.dart';
+import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/core/utils/prayer_display.dart';
+import 'package:takwa/core/utils/prayer_schedule_params.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/settings/presentation/widgets/location_picker_sheet.dart';
-
-// ─────────────────────────────────────────
-//  IQAMA OFFSETS (minutes after adhan)
-// ─────────────────────────────────────────
-const Map<String, int> _kIqamaOffsets = {
-  'fajr': 20,
-  'dhuhr': 15,
-  'asr': 15,
-  'maghrib': 5,
-  'isha': 15,
-};
 
 // ─────────────────────────────────────────
 //  PRAYER VISUAL DATA – Refined Islamic Palette
@@ -96,9 +87,7 @@ const _kPrayerVisuals = {
 class PrayerScreenState {
   final List<PrayerTimeInfo> prayers;
   final PrayerTimeInfo? next;
-  final Duration? remaining;
   final DateTime? iqamaTime;
-  final Duration? remainingIqama;
   final bool isIqamaPhase;
   final String cityName;
   final bool loading;
@@ -108,9 +97,7 @@ class PrayerScreenState {
   const PrayerScreenState({
     this.prayers = const [],
     this.next,
-    this.remaining,
     this.iqamaTime,
-    this.remainingIqama,
     this.isIqamaPhase = false,
     this.cityName = '',
     this.loading = true,
@@ -121,9 +108,7 @@ class PrayerScreenState {
   PrayerScreenState copyWith({
     List<PrayerTimeInfo>? prayers,
     PrayerTimeInfo? next,
-    Duration? remaining,
     DateTime? iqamaTime,
-    Duration? remainingIqama,
     bool? isIqamaPhase,
     String? cityName,
     bool? loading,
@@ -132,9 +117,7 @@ class PrayerScreenState {
   }) => PrayerScreenState(
     prayers: prayers ?? this.prayers,
     next: next ?? this.next,
-    remaining: remaining ?? this.remaining,
     iqamaTime: iqamaTime ?? this.iqamaTime,
-    remainingIqama: remainingIqama ?? this.remainingIqama,
     isIqamaPhase: isIqamaPhase ?? this.isIqamaPhase,
     cityName: cityName ?? this.cityName,
     loading: loading ?? this.loading,
@@ -153,6 +136,9 @@ class PrayerNotifier extends StateNotifier<PrayerScreenState> {
 
   final Ref _ref;
   Timer? _ticker;
+  List<PrayerTimeInfo> _tomorrowPrayers = const [];
+  bool _loadingTomorrow = false;
+  String _dateKey = '';
 
   Future<void> _init() async {
     _listenToPrayers();
@@ -210,6 +196,9 @@ class PrayerNotifier extends StateNotifier<PrayerScreenState> {
     ) {
       next.whenData((prayers) {
         state = state.copyWith(prayers: prayers);
+        // Settings or location changed — tomorrow's cached list was computed
+        // with the old ones, so drop it and let the next tick reload it.
+        _tomorrowPrayers = const [];
         _tick(); // تحديث فوري للحسابات عند تغير الأوقات
       });
     }, fireImmediately: false);
@@ -274,24 +263,61 @@ class PrayerNotifier extends StateNotifier<PrayerScreenState> {
   void _tick() {
     if (state.prayers.isEmpty) return;
     final now = DateTime.now();
-    final next = PrayerTimesService.nextPrayer(state.prayers);
+    final dateKey = '${now.year}-${now.month}-${now.day}';
+    if (_dateKey.isNotEmpty && _dateKey != dateKey) {
+      // Past midnight: state.prayers is yesterday's list. Force both day
+      // lists to recompute, then let the provider listener re-tick.
+      _dateKey = dateKey;
+      _tomorrowPrayers = const [];
+      _ref.invalidate(prayerTimesProvider);
+      _ref.invalidate(tomorrowPrayerTimesProvider);
+      return;
+    }
+    _dateKey = dateKey;
+
+    var next = PrayerTimesService.nextPrayer(state.prayers, now: now);
+    if (next == null) {
+      // Isha has passed — the countdown rolls into tomorrow's Fajr, the
+      // same resolution the foreground notification uses.
+      _ensureTomorrowPrayers();
+      next = _tomorrowPrayers.isEmpty ? null : _tomorrowPrayers.first;
+    }
     if (next == null) return;
 
-    final iqamaOffset = _kIqamaOffsets[next.name] ?? 15;
+    final iqamaOffset = PrayerScheduleParams.iqamaOffsetMinutes(next.name);
     final iqamaTime = next.time.add(Duration(minutes: iqamaOffset));
     final isIqamaPhase = now.isAfter(next.time) && now.isBefore(iqamaTime);
 
-    final remaining = isIqamaPhase
-        ? iqamaTime.difference(now)
-        : next.time.difference(now);
+    // Only push DISCRETE changes into state. The countdown seconds live in
+    // the widgets via prayerClockTickProvider (they derive the Duration
+    // from next.time/iqamaTime on each tick); assigning a fresh
+    // `remaining` here every second rebuilt the whole PrayerScreen and
+    // Home for the app's entire lifetime (P1 #3).
+    if (state.next?.name == next.name &&
+        state.next?.time == next.time &&
+        state.iqamaTime == iqamaTime &&
+        state.isIqamaPhase == isIqamaPhase) {
+      return;
+    }
 
     state = state.copyWith(
       next: next,
-      remaining: remaining,
       iqamaTime: iqamaTime,
-      remainingIqama: iqamaTime.difference(now),
       isIqamaPhase: isIqamaPhase,
     );
+  }
+
+  void _ensureTomorrowPrayers() {
+    if (_loadingTomorrow || _tomorrowPrayers.isNotEmpty) return;
+    _loadingTomorrow = true;
+    _ref.read(tomorrowPrayerTimesProvider.future).then((prayers) {
+      if (!mounted) return;
+      _tomorrowPrayers = prayers;
+      _loadingTomorrow = false;
+      _tick();
+    }).catchError((Object e) {
+      _loadingTomorrow = false;
+    });
   }
 
   @override
@@ -305,6 +331,16 @@ final prayerScreenProvider =
     StateNotifierProvider<PrayerNotifier, PrayerScreenState>(
       (ref) => PrayerNotifier(ref),
     );
+
+/// Shared 1 Hz clock for the few widgets that actually display a ticking
+/// countdown (PrayerScreen ring/clock banner, Home next-prayer chip, iftar
+/// card). autoDispose: the periodic Stream stops when no countdown widget
+/// is mounted. Countdowns derive their Duration from
+/// [PrayerScreenState.next]/iqamaTime at each tick instead of the notifier
+/// mutating state every second.
+final prayerClockTickProvider = StreamProvider.autoDispose<DateTime>((
+  ref,
+) => Stream.periodic(const Duration(seconds: 1), (_) => DateTime.now()));
 
 class PrayerScreen extends ConsumerStatefulWidget {
   const PrayerScreen({super.key});
@@ -475,7 +511,7 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen>
                   _DailyPrayersTable(
                     prayers: state.prayers,
                     currentKey: state.next?.name ?? '',
-                    iqamaOffsets: _kIqamaOffsets,
+                    iqamaOffsets: PrayerScheduleParams.iqamaOffsets,
                     entryCtrl: _entryCtrl,
                     style: style,
                   ),
@@ -770,7 +806,6 @@ class _PrayerHeader extends StatelessWidget {
                                       height: 18,
                                       child: TakwaLoadingIndicator(
                                         color: style.gold,
-                                        strokeWidth: 2,
                                         size: 18,
                                       ),
                                     )
@@ -840,7 +875,6 @@ class _MainPrayerCard extends StatelessWidget {
     final next = state.next;
     if (next == null) return const SizedBox();
 
-    final remaining = state.remaining ?? Duration.zero;
     final iqamaTime = state.iqamaTime;
     final isIqama = state.isIqamaPhase;
 
@@ -892,12 +926,25 @@ class _MainPrayerCard extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xxxl),
 
                 // ── Countdown Ring ──
-                _CountdownRing(
-                  remaining: remaining,
-                  visual: visual,
-                  isIqama: isIqama,
-                  pulseAnim: pulseAnim,
-                  style: style,
+                // The only per-second subtree on this screen: it watches the
+                // shared clock tick and derives the countdown from the
+                // discrete state times, instead of the notifier mutating
+                // state every second.
+                Consumer(
+                  builder: (context, ref, _) {
+                    ref.watch(prayerClockTickProvider);
+                    final now = DateTime.now();
+                    final remaining = (isIqama && iqamaTime != null)
+                        ? iqamaTime.difference(now)
+                        : next.time.difference(now);
+                    return _CountdownRing(
+                      remaining: remaining,
+                      visual: visual,
+                      isIqama: isIqama,
+                      pulseAnim: pulseAnim,
+                      style: style,
+                    );
+                  },
                 ),
                 const SizedBox(height: AppSpacing.xxxl),
 
@@ -905,7 +952,7 @@ class _MainPrayerCard extends StatelessWidget {
                 _AdhanIqamaRow(
                   adhanTime: next.time,
                   iqamaTime: iqamaTime,
-                  iqamaOffset: _kIqamaOffsets[next.name] ?? 15,
+                  iqamaOffset: PrayerScheduleParams.iqamaOffsetMinutes(next.name),
                   isIqamaPhase: isIqama,
                   style: style,
                 ),
@@ -961,9 +1008,7 @@ class _PrayerNameBadge extends StatelessWidget {
                 ),
               ],
             ),
-            child: Center(
-              child: Text(visual.emoji, style: const TextStyle(fontSize: 30)),
-            ),
+            child: Center(child: IslamicGlyph(visual.emoji, size: 30)),
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -1194,11 +1239,7 @@ class _CountdownArcPainter extends CustomPainter {
           endAngle: 3 * math.pi / 2,
           colors: isIqama
               ? [successColor, tealColor, successColor]
-              : [
-                  primaryColor,
-                  goldColor.withValues(alpha: 0.95),
-                  primaryColor,
-                ],
+              : [primaryColor, goldColor.withValues(alpha: 0.95), primaryColor],
         ).createShader(rect)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 17
@@ -1357,7 +1398,7 @@ class _TimeCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(icon, style: const TextStyle(fontSize: 21)),
+          IslamicGlyph(icon, size: 21),
           const SizedBox(height: 6),
           Text(
             label,
@@ -1528,7 +1569,7 @@ class _DailyPrayersTable extends StatelessWidget {
                 final isNext = p.name == currentKey;
                 final isPast = DateTime.now().isAfter(p.time);
                 final iqama = p.time.add(
-                  Duration(minutes: _kIqamaOffsets[p.name] ?? 15),
+                  Duration(minutes: PrayerScheduleParams.iqamaOffsetMinutes(p.name)),
                 );
 
                 return _PrayerTableRow(
@@ -1590,7 +1631,7 @@ class _PrayerTableRow extends StatelessWidget {
             child: Row(
               children: [
                 // أيقونة + اسم
-                Text(prayer.emoji, style: const TextStyle(fontSize: 18)),
+                IslamicGlyph(prayer.emoji, size: 18),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -1752,45 +1793,27 @@ class _MihrabPrayerChip extends StatelessWidget {
   }
 }
 
-class _LiveClockBanner extends StatefulWidget {
+class _LiveClockBanner extends ConsumerWidget {
   final AdaptiveStyle style;
   final AnimationController entryCtrl;
   const _LiveClockBanner({required this.style, required this.entryCtrl});
 
   @override
-  State<_LiveClockBanner> createState() => _LiveClockBannerState();
-}
-
-class _LiveClockBannerState extends State<_LiveClockBanner> {
-  late Timer _timer;
-  DateTime _now = DateTime.now();
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() => _now = DateTime.now());
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final h = _now.hour % 12 == 0 ? 12 : _now.hour % 12;
-    final m = _now.minute.toString().padLeft(2, '0');
-    final s = _now.second.toString().padLeft(2, '0');
-    final ampm = _now.hour < 12 ? 'AM' : 'PM';
-    final weekday = DateFormat('EEEE', 'ar').format(_now);
-    final date = DateFormat('d MMMM yyyy', 'ar').format(_now);
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Shared 1 Hz clock instead of a private Timer.periodic (P1 #3) —
+    // the banner rebuilds once per second either way; now it costs no
+    // extra timer.
+    final now = ref.watch(prayerClockTickProvider).value ?? DateTime.now();
+    final h = now.hour % 12 == 0 ? 12 : now.hour % 12;
+    final m = now.minute.toString().padLeft(2, '0');
+    final s = now.second.toString().padLeft(2, '0');
+    final ampm = now.hour < 12 ? 'AM' : 'PM';
+    final weekday = DateFormat('EEEE', 'ar').format(now);
+    final date = DateFormat('d MMMM yyyy', 'ar').format(now);
 
     return FadeTransition(
       opacity: CurvedAnimation(
-        parent: widget.entryCtrl,
+        parent: entryCtrl,
         curve: const Interval(0.0, 0.55),
       ),
       child: Padding(
@@ -1801,10 +1824,10 @@ class _LiveClockBannerState extends State<_LiveClockBanner> {
             vertical: 15,
           ),
           decoration: BoxDecoration(
-            color: widget.style.text.withValues(alpha: 0.05),
+            color: style.text.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: widget.style.gold.withValues(alpha: 0.15),
+              color: style.gold.withValues(alpha: 0.15),
               width: 1.1,
             ),
             boxShadow: [
@@ -1830,7 +1853,7 @@ class _LiveClockBannerState extends State<_LiveClockBanner> {
                           fontFamily: 'NotoNaskhArabic',
                           fontSize: 40,
                           fontWeight: FontWeight.w700,
-                          color: widget.style.text,
+                          color: style.text,
                           height: 1.0,
                         ),
                       ),
@@ -1840,7 +1863,7 @@ class _LiveClockBannerState extends State<_LiveClockBanner> {
                           fontFamily: 'NotoNaskhArabic',
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: widget.style.gold,
+                          color: style.gold,
                         ),
                       ),
                     ],
@@ -1857,7 +1880,7 @@ class _LiveClockBannerState extends State<_LiveClockBanner> {
                     fontFamily: 'NotoNaskhArabic',
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: widget.style.textDim,
+                    color: style.textDim,
                   ),
                 ),
               ),
@@ -1872,7 +1895,7 @@ class _LiveClockBannerState extends State<_LiveClockBanner> {
                       fontFamily: 'Amiri',
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: widget.style.gold,
+                      color: style.gold,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -1881,7 +1904,7 @@ class _LiveClockBannerState extends State<_LiveClockBanner> {
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
                       fontSize: 11,
-                      color: widget.style.textDim,
+                      color: style.textDim,
                     ),
                   ),
                 ],
@@ -1988,7 +2011,7 @@ class _SunChip extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(icon, style: const TextStyle(fontSize: 20)),
+          IslamicGlyph(icon, size: 20),
           const SizedBox(height: AppSpacing.xs),
           Text(
             label,
@@ -2117,9 +2140,7 @@ class _LoadingOverlayState extends State<_LoadingOverlay>
                 decoration: BoxDecoration(
                   color: style.bg,
                   borderRadius: BorderRadius.circular(36),
-                  border: Border.all(
-                    color: style.gold.withValues(alpha: 0.15),
-                  ),
+                  border: Border.all(color: style.gold.withValues(alpha: 0.15)),
                 ),
                 child: Column(
                   children: [
@@ -2163,9 +2184,7 @@ class _LoadingOverlayState extends State<_LoadingOverlay>
                 decoration: BoxDecoration(
                   color: style.bg,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    color: style.gold.withValues(alpha: 0.12),
-                  ),
+                  border: Border.all(color: style.gold.withValues(alpha: 0.12)),
                 ),
                 child: Column(
                   children: [
@@ -2223,7 +2242,7 @@ class _ErrorView extends StatelessWidget {
               ),
             ),
             child: const Center(
-              child: Text('📍', style: TextStyle(fontSize: 32)),
+              child: IslamicGlyph('📍', size: 32),
             ),
           ),
           const SizedBox(height: AppSpacing.md),

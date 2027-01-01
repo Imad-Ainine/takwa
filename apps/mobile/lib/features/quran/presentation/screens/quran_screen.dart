@@ -12,7 +12,6 @@ import '../../utils/quran_helpers.dart';
 import 'create_khatma_screen.dart';
 import 'khatma_history_screen.dart';
 import 'khatma_progress_screen.dart';
-// import 'khatma_settings_screen.dart';
 import 'ai_memorize_screen.dart';
 import 'quran_reader_screen.dart';
 import 'free_reading_screen.dart';
@@ -151,22 +150,6 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
       ),
     );
   }
-
-  Widget _iconBtn(IconData icon, VoidCallback onTap, AdaptiveStyle style) =>
-      TakwaTappable(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: style.text.withValues(alpha: 0.07),
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(color: style.border),
-          ),
-          child: Icon(icon, color: style.textSec, size: 22),
-        ),
-      );
 
   Widget _buildDatePill(AdaptiveStyle style) {
     return Center(
@@ -529,7 +512,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         subtitle: l10n.quranScreenHistoryGridSubtitle,
         color: style.isRamadan
             ? style.gold.withValues(alpha: 0.7)
-            : const Color(0xFF7A6833),
+            : kOlive,
         onTap: () => _push(const KhatmaHistoryScreen()),
       ),
       _GridItem(
@@ -538,7 +521,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         subtitle: l10n.quranScreenProgressGridSubtitle,
         color: style.isRamadan
             ? style.goldDark.withValues(alpha: 0.7)
-            : const Color(0xFF1A5C3A),
+            : AppPalette.teal800,
         onTap: () => _push(const KhatmaProgressScreen()),
       ),
       // _GridItem(
@@ -547,7 +530,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
       //   subtitle: l10n.quranScreenSettingsGridSubtitle,
       //   color: style.isRamadan
       //       ? style.gold.withValues(alpha: 0.7)
-      //       : const Color(0xFF7A6833),
+      //       : kOlive,
       //   onTap: () => _push(const KhatmaSettingsScreen()),
       // ),
       _GridItem(
@@ -649,7 +632,17 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
       );
       return;
     }
-    _push(QuranReaderScreen(initialPage: lastRead.page));
+    _push(
+      QuranReaderScreen(
+        initialPage: lastRead.page,
+        // Highlight the exact verse reading stopped at, not just its page
+        // (null-safe: rows saved by older builds may lack a real ayah).
+        initialAyahUQNumber: ayahUqNumberFor(
+          lastRead.surahNum,
+          lastRead.ayahNum,
+        ),
+      ),
+    );
   }
 
   void _shareVerse(Map<String, dynamic> verse) {

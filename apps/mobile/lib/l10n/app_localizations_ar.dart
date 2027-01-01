@@ -108,6 +108,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achievementCircleJoinedDesc => 'انضممت إلى أول دائرة محاسبة لك';
 
   @override
+  String get achievementCircleStreakMatchTitle => 'مضاهاة السلسلة';
+
+  @override
+  String get achievementCircleStreakMatchDesc =>
+      'ساوت سلسلتك الحالية سلسلة أحد أفراد دائرتك';
+
+  @override
   String get achievementPoints100Title => 'مئة خطوة';
 
   @override
@@ -334,6 +341,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fastingTypeNafl => 'نافلة';
 
   @override
+  String get fastingTypeMakruh => 'بعذر';
+
+  @override
   String get fastingTypeNone => 'لم أصم';
 
   @override
@@ -381,13 +391,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsMorningAdhkarLabel => 'أذكار الصباح';
 
   @override
-  String get settingsMorningAdhkarSublabel => 'تذكير يومي الساعة ٦:٣٠ ص';
+  String get settingsMorningAdhkarSublabel =>
+      'تذكير في الوقت المحدد أو بعد الفجر';
 
   @override
   String get settingsEveningAdhkarLabel => 'أذكار المساء';
 
   @override
-  String get settingsEveningAdhkarSublabel => 'تذكير يومي الساعة ٥:٠٠ م';
+  String get settingsEveningAdhkarSublabel =>
+      'تذكير في الوقت المحدد أو بعد العصر';
+
+  @override
+  String get settingsSleepAdhkarLabel => 'أذكار النوم';
+
+  @override
+  String get settingsSleepAdhkarSublabel => 'تذكير قبل النوم في الوقت المحدد';
 
   @override
   String get settingsMuhasabaLabel => 'محاسبة مسائية';
@@ -418,10 +436,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsMuhasabaTimeLabel => 'وقت المحاسبة';
 
   @override
+  String get settingsDuaTimeLabel => 'وقت دعاء اليوم';
+
+  @override
   String get settingsAppearanceSectionTitle => 'المظهر';
 
   @override
   String get settingsThemeModeLabel => 'وضع المظهر';
+
+  @override
+  String get settingsDesignSystemLabel => 'نظام التصميم';
+
+  @override
+  String get settingsDesignSystemSublabel => 'لوحة الألوان والمكوّنات';
 
   @override
   String get themeModeSystem => 'تلقائي (حسب النظام)';
@@ -1019,6 +1046,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duaCategoryAfterPrayer => 'بعد الصلاة';
 
   @override
+  String get duaCategoryHome => 'المنزل';
+
+  @override
+  String get duaCategoryFood => 'الطعام';
+
+  @override
+  String get duaCategoryAnger => 'الغضب';
+
+  @override
+  String get duaCategoryClothing => 'اللباس';
+
+  @override
   String get duaCategoryGeneral => 'عامة';
 
   @override
@@ -1152,6 +1191,44 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notifPermissionWarningBody =>
       'امنح إذن الإشعارات والمنبهات الدقيقة ليعمل تذكير الأذان وشاشته في وقتهما بالضبط.';
+
+  @override
+  String get adhanFullScreenIntentLabel => 'فتح شاشة الأذان فوق التطبيقات';
+
+  @override
+  String get adhanFullScreenIntentSublabel =>
+      'في أندرويد 14 وما بعده قد يلغي النظام هذا الإذن تلقائياً، فتصبح شاشة الأذان مجرد إشعار عادي. اضغط للتأكد منه ومنحه.';
+
+  @override
+  String get adhanFullScreenIntentGranted => 'النافذة الكاملة مفعّلة ✓';
+
+  @override
+  String get adhanFullScreenIntentDenied =>
+      'لم يُفعَّل الإذن — فعّله من إعدادات النظام';
+
+  @override
+  String get adhanFullScreenIntentWarningTitle =>
+      'النظام منع فتح شاشة الأذان تلقائياً';
+
+  @override
+  String get adhanFullScreenIntentWarningBody =>
+      'في أندرويد 14 وما بعده يسحب النظام هذا الإذن تلقائياً عن التطبيقات التي لا يصنّفها كمنبّه، فلا تُفتح شاشة الأذان إذا كان التطبيق مغلقاً بالكامل. أعد تفعيله من إعدادات النظام.';
+
+  @override
+  String get batteryOptimizationWarningTitle =>
+      'قد يتأخر الأذان بسبب توفير البطارية';
+
+  @override
+  String get batteryOptimizationWarningBody =>
+      'اسمح للتطبيق بالعمل في الخلفية دون قيود، حتى تصل شاشة الأذان في وقتها وأنت نائم.';
+
+  @override
+  String get adhanOverlayLaunchTitle =>
+      'شاشة الأذان لا تظهر إلا عند فتح التطبيق';
+
+  @override
+  String get adhanOverlayLaunchBody =>
+      'اسمح للتطبيق بالظهور فوق التطبيقات الأخرى حتى تُفتح شاشة الأذان وحدها في وقت الصلاة، ولو كان التطبيق مغلقاً.';
 
   @override
   String get adhanSettingsAccountSectionTitle => 'إعدادات الحساب';
@@ -1608,8 +1685,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String updateAvailableNotifBody(String version) {
-    return 'الإصدار $version متوفر الآن — اضغط للتحميل';
+    return 'الإصدار $version متوفر الآن — اضغط للتثبيت';
   }
+
+  @override
+  String get updateSheetTitle => 'تحديث تقوى';
+
+  @override
+  String updateSheetBody(String version, String size) {
+    return 'الإصدار $version جاهز للتثبيت — حجمه $size.';
+  }
+
+  @override
+  String get updateSheetCellularNote => 'التنزيل كبير؛ يُفضّل استخدام واي فاي.';
+
+  @override
+  String get updateSheetInstall => 'تنزيل وتثبيت';
+
+  @override
+  String updateSheetDownloading(int percent) {
+    return 'جارٍ التنزيل… $percent٪';
+  }
+
+  @override
+  String get updateSheetDownloadingLabel => 'جارٍ التنزيل…';
+
+  @override
+  String get updateSheetInstallerHint =>
+      'أكمل التثبيت من نافذة أندرويد التي فُتحت الآن.';
+
+  @override
+  String get updateSheetFailed =>
+      'تعذّر تنزيل التحديث. تحقّق من اتصالك ثم أعد المحاولة.';
+
+  @override
+  String get updateSheetFailedChecksum =>
+      'لم تطابق بصمة الملف النسخة المنشورة، لذا رفض تقوى تثبيته. أعد المحاولة.';
+
+  @override
+  String get updateSheetUnavailable => 'تعذّر جلب معلومات التحديث الآن.';
+
+  @override
+  String get updateSheetRetry => 'إعادة المحاولة';
+
+  @override
+  String get updateSheetClose => 'إغلاق';
+
+  @override
+  String get updateSheetOpenSite => 'فتح صفحة التحميل بدلاً من ذلك';
+
+  @override
+  String get settingsCheckUpdateHint => 'اضغط للتحقق من التحديثات';
 
   @override
   String get overlayServiceChannelDesc => 'يُبقي خدمة الأذان والأذكار نشطة';
@@ -2472,7 +2598,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhkarTabWakingUp => 'الاستيقاظ من النوم';
 
   @override
+  String get adhkarTabHome => 'المنزل';
+
+  @override
+  String get adhkarTabTravel => 'السفر';
+
+  @override
   String get adhkarTabFood => 'الطعام';
+
+  @override
+  String get adhkarTabGathering => 'المجلس';
 
   @override
   String get adhkarTabMisc => 'متنوعة';
@@ -2536,6 +2671,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhkarNotifAfterAsrLabel => 'بعد صلاة العصر';
+
+  @override
+  String get adhkarNotifDailySection => 'تذكير في وقت محدد';
+
+  @override
+  String get adhkarNotifPrayerSection => 'تذكير مرتبط بالصلاة';
+
+  @override
+  String get adhkarNotifDelayLabel => 'التأخير بعد الصلاة';
+
+  @override
+  String adhkarNotifDelayMinutes(int mins) {
+    return '$mins دقيقة';
+  }
+
+  @override
+  String adhkarNotifAfterPrayerHint(int mins) {
+    return 'بعد الصلاة بـ $mins دقيقة';
+  }
+
+  @override
+  String get adhkarNotifAnchorNote =>
+      'يُرسل التذكير بعد وقت الصلاة في موقعك ويحلّ محل الوقت المحدد، فلا يصلك تنبيهان للأذكار نفسها.';
 
   @override
   String get qiblaScreenTitle => 'اتجاه القبلة';
@@ -2641,57 +2799,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get khatmaDailyReminderLabel => 'تذكير يومي';
 
   @override
-  String get overlayAdhkarMorning => 'أذكار الصباح';
-
-  @override
-  String get overlayAdhkarEvening => 'أذكار المساء';
-
-  @override
-  String get overlayAdhkarAfterPrayer => 'أذكار بعد الصلاة';
-
-  @override
-  String get overlayAdhkarSleep => 'أذكار النوم';
-
-  @override
-  String get overlayAdhkarMisc => 'أذكار متنوعة';
-
-  @override
-  String get overlayAdhkarWakingUp => 'الاستيقاظ من النوم';
-
-  @override
-  String get overlayAdhkarFood => 'أذكار الطعام';
-
-  @override
-  String get overlayDuaMorning => 'دعاء الصباح';
-
-  @override
-  String get overlayDuaDistress => 'دعاء الكرب';
-
-  @override
-  String get overlayDuaGuidance => 'دعاء الهداية';
-
-  @override
-  String get overlayDuaForgiveness => 'دعاء المغفرة';
-
-  @override
-  String get overlayDuaRizq => 'دعاء الرزق';
-
-  @override
-  String get overlayDuaHealth => 'دعاء الصحة';
-
-  @override
-  String get overlayDuaParents => 'دعاء الوالدين';
-
-  @override
-  String get overlayDuaTravel => 'دعاء السفر';
-
-  @override
-  String get overlayDuaRain => 'دعاء الاستسقاء';
-
-  @override
-  String get overlayDuaGeneral => 'دعاء عام';
-
-  @override
   String get overlayTypeDua => 'دعاء';
 
   @override
@@ -2783,6 +2890,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get forgotPasswordResendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String authOtpSentTo(String email) {
+    return 'أدخل الرمز المكون من 6 أرقام المرسل إلى $email، أو افتح الرابط في البريد الإلكتروني';
+  }
+
+  @override
+  String get otpAutoVerifyNote => 'سيتم التحقق من الرمز تلقائياً بمجرد اكتماله';
+
+  @override
+  String get otpUseAnotherEmail => 'استخدام بريد إلكتروني آخر';
+
+  @override
+  String get otpEnterAllDigits => 'يرجى إدخال الرقم السداسي المكون من 6 أرقام';
+
+  @override
+  String get otpNoneEntered => 'لا شيء';
+
+  @override
+  String get authWelcomeBack => 'مرحباً بعودتك';
+
+  @override
+  String get authBackTooltip => 'رجوع';
+
+  @override
+  String get emailConfirmationSpamHint =>
+      'لم يصلك البريد؟ تحقق من مجلد الرسائل غير المرغوبة.';
+
+  @override
+  String get updatePasswordCancelButton => 'إلغاء والعودة لتسجيل الدخول';
 
   @override
   String get timePeriodAm => 'ص';
@@ -3439,6 +3576,59 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookReaderPageLabel => 'صفحة';
 
   @override
+  String get bookReaderThemeSectionLabel => 'مظهر الصفحة';
+
+  @override
+  String get bookReaderBookmarksTitle => 'الإشارات المرجعية';
+
+  @override
+  String get bookReaderBookmarksEmpty =>
+      'لا توجد إشارات مرجعية بعد. اضغط على علامة الصفحة في الأعلى لحفظ موضع.';
+
+  @override
+  String get bookReaderBookmarkAddTooltip => 'إضافة إشارة مرجعية';
+
+  @override
+  String get bookReaderBookmarkRemoveTooltip => 'إزالة الإشارة المرجعية';
+
+  @override
+  String get bookReaderBookmarkSavedToast => 'تم حفظ الإشارة المرجعية';
+
+  @override
+  String get bookReaderBookmarkRemovedToast => 'تم حذف الإشارة المرجعية';
+
+  @override
+  String get bookReaderContentUnavailable =>
+      'لا يحتوي هذا الكتاب على نص للقراءة داخل التطبيق';
+
+  @override
+  String get booksSortMenuLabel => 'ترتيب';
+
+  @override
+  String get booksSortByTitle => 'حسب العنوان';
+
+  @override
+  String get booksSortByAuthor => 'حسب المؤلف';
+
+  @override
+  String get booksSortByYear => 'حسب السنة';
+
+  @override
+  String get booksSortByRecent => 'الأكثر قراءة';
+
+  @override
+  String get booksContinueReadingTitle => 'متابعة القراءة';
+
+  @override
+  String get booksClearSearchTooltip => 'مسح البحث';
+
+  @override
+  String get booksNoResultsHint => 'جرّب كلمة أخرى أو أزل التصفية';
+
+  @override
+  String get booksResetFiltersButton => 'إعادة ضبط التصفية';
+
+  @override
   String get favoriteAdhkarScreenTitle => 'أذكاري المفضلة';
 
   @override
@@ -3673,6 +3863,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifAdhkarSleepTitle => 'حان وقت أذكار النوم';
+
+  @override
+  String get notifAdhkarAfterFajrTitle => 'أذكار الصباح بعد صلاة الفجر';
+
+  @override
+  String get notifAdhkarAfterAsrTitle => 'أذكار المساء بعد صلاة العصر';
 
   @override
   String get notifAdhkarMorningChannelName => 'أذكار الصباح';
@@ -4054,13 +4250,171 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paymentSupportMessage =>
-      'بمساهمتك البسيطة، تجعل \"تقوى\" متاحاً لملايين المسلمين كصدقة جارية عنك وعن والديك. 100دج أو 10€  شهرياً تضمن استمرار هذا العمل وتطويره الدائم.';
+      'بمساهمتك البسيطة، تجعل \"تقوى\" متاحاً لملايين المسلمين كصدقة جارية عنك وعن والديك. 200 دج أو 10 يورو شهرياً تضمن استمرار هذا العمل وتطويره الدائم.';
 
   @override
   String get paymentContinueButton => 'المتابعة للدفع';
 
   @override
   String get paymentComingSoonMessage => 'سيتم تفعيل الدفع قريباً إن شاء الله';
+
+  @override
+  String get paymentChooseCardSheetTitle => 'اختر شبكة بطاقتك';
+
+  @override
+  String get paymentMethodEdahabiaOnly => 'الذهبية';
+
+  @override
+  String get paymentChargilyCibTitle => 'CIB';
+
+  @override
+  String get paymentChargilyDescription => 'تقوى — دعم شهري';
+
+  @override
+  String get paymentStillPending =>
+      'لم يتم تأكيد الدفع بعد. نواصل التحقق بينما تُكمّل العملية في المتصفح.';
+
+  @override
+  String get paymentCreatingCheckout => 'جارٍ تحضير صفحة الدفع…';
+
+  @override
+  String get paymentCreatingCheckoutSubtitle =>
+      'إنشاء جلسة دفع آمنة مع Chargily.';
+
+  @override
+  String get paymentAwaitingTitle => 'أكمل عملية الدفع';
+
+  @override
+  String get paymentAwaitingSubtitle =>
+      'ادفع في الصفحة التي فُتحت في المتصفح. نؤكد الدفع هنا تلقائياً بمجرد إشعار Chargily.';
+
+  @override
+  String get paymentVerifyingTitle => 'جارٍ التحقق من الدفع…';
+
+  @override
+  String get paymentSuccessTitle => 'تم استلام الدفع';
+
+  @override
+  String get paymentSuccessSubtitle =>
+      'جزاكم الله خيراً — دعمكم يبقي تقوى مجانياً للجميع.';
+
+  @override
+  String get paymentFailedTitle => 'فشل الدفع';
+
+  @override
+  String get paymentFailedSubtitle => 'لم يكتمل الدفع. يمكنك المحاولة مجدداً.';
+
+  @override
+  String get paymentCanceledTitle => 'تم إلغاء الدفع';
+
+  @override
+  String get paymentCanceledSubtitle =>
+      'لم يتم خصم أي مبلغ. عُد متى كنت مستعداً.';
+
+  @override
+  String get paymentErrorTitle => 'حدث خطأ ما';
+
+  @override
+  String get paymentErrorSubtitle =>
+      'تعذر تجهيز جلسة الدفع. حاول مجدداً من فضلك.';
+
+  @override
+  String get paymentNetworkError =>
+      'تعذر الاتصال بخدمة الدفع. تحقق من الشبكة ثم أعد المحاولة.';
+
+  @override
+  String get paymentOpenCheckoutAgain => 'فتح صفحة الدفع مجدداً';
+
+  @override
+  String get paymentIAmDone => 'لقد أكملت الدفع';
+
+  @override
+  String get paymentDoneButton => 'تم';
+
+  @override
+  String get paymentRetryButton => 'إعادة المحاولة';
+
+  @override
+  String get paymentFreemiusSignInTitle => 'سجّل الدخول للاشتراك';
+
+  @override
+  String get paymentFreemiusSignInSubtitle =>
+      'الاشتراكات بالبطاقة ترتبط بحسابك ليتم تأكيد دعمك تلقائياً. سجّل الدخول للمتابعة.';
+
+  @override
+  String get paymentCreatingFreemiusSubtitle =>
+      'جارٍ إنشاء جلسة دفع آمنة عبر Freemius.';
+
+  @override
+  String get paymentAwaitingFreemiusSubtitle =>
+      'أكمل الدفع في الصفحة المفتوحة. سنؤكد الدفع هنا تلقائياً فور وصول إشعار من Freemius — قد يستغرق ذلك دقيقة.';
+
+  @override
+  String get paymentRecommendedBadge => 'موصى به';
+
+  @override
+  String get paymentSignInButton => 'تسجيل الدخول';
+
+  @override
+  String get paymentRegionLabel => 'من أين تريد الدفع؟';
+
+  @override
+  String paymentRegionAuto(String detected) {
+    return 'تلقائي ($detected)';
+  }
+
+  @override
+  String get paymentRegionAlgeria => 'الجزائر — الذهبية / سي بي';
+
+  @override
+  String get paymentRegionInternational => 'دولي — فيزا / ماستركارد';
+
+  @override
+  String get paymentRegionDetectedDz => 'الجزائر';
+
+  @override
+  String get paymentRegionDetectedIntl => 'دولي';
+
+  @override
+  String get subscriptionStatusActive =>
+      'الاشتراك المميز نشط — جزاكم الله خيراً!';
+
+  @override
+  String subscriptionStatusRenews(String date) {
+    return 'يتجدد في $date';
+  }
+
+  @override
+  String subscriptionStatusTrialUntil(String date) {
+    return 'التجربة المجانية حتى $date';
+  }
+
+  @override
+  String get subscriptionStatusPastDue =>
+      'لم ينجح دفع التجديد. حدّث بطاقتك من «إدارة الاشتراك» للاحتفاظ بالاشتراك المميز.';
+
+  @override
+  String subscriptionStatusCancelingUntil(String date) {
+    return 'تم إلغاء الاشتراك — يبقى المميز فعّالاً حتى $date.';
+  }
+
+  @override
+  String get subscriptionStatusExpired =>
+      'انتهى اشتراكك. يمكنك إعادة الاشتراك متى شئت.';
+
+  @override
+  String get subscriptionStatusRefunded =>
+      'تم استرداد آخر دفعة، لذلك أُوقف الاشتراك المميز. اشترك مجدداً متى شئت.';
+
+  @override
+  String get subscriptionManageButton => 'إدارة الاشتراك';
+
+  @override
+  String get subscriptionPortalLoading => 'جارٍ فتح بوابة الاشتراك…';
+
+  @override
+  String get subscriptionPortalError =>
+      'تعذّر فتح بوابة الاشتراك. حاول مجدداً من فضلك.';
 
   @override
   String get qiyamOnboardingTitle => 'مرحباً بك في قيام الليل';
@@ -4096,7 +4450,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscriptionHonorSystemNote =>
-      'ما لم نعلن على خلاف ذلك، لا نقوم بالتأكد من سداد المستخدم لرسوم الاشتراك. ونقصد ترك ذلك لرغبة المستخدم.';
+      'المدفوعات بالبطاقة من خارج الجزائر يتم التحقق منها تلقائياً وتفتح الاشتراك المميز على جميع أجهزتك. أما الدعم من داخل الجزائر (الذهبية/سي بي) فيبقى على أساس الأمانة.';
 
   @override
   String get subscriptionPayMonthlyButton => 'بإمكاني الدفع شهرياً';
@@ -4596,16 +4950,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ramadanFastingStatusTitle => 'صيام اليوم';
 
   @override
-  String get ramadanFastingDoneFard => 'صمت اليوم (فرض) ✅';
-
-  @override
-  String get ramadanFastingDoneNafl => 'صمت اليوم (نافلة) ✅';
-
-  @override
-  String get ramadanFastingNotLogged => 'لم تسجل صيامك اليوم بعد';
-
-  @override
-  String get ramadanLogFastingButton => 'سجّل صيامك';
+  String get ramadanFastingLogHint =>
+      'سجّل صيامك اليوم؛ الإفطار بعذر يظل يومًا غير مصوم.';
 
   @override
   String get ramadanProgressStripTitle => 'متابعة أيام رمضان';
@@ -4634,6 +4980,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatGoldPriceLabel => 'سعر جرام الذهب اليوم';
+
+  @override
+  String get zakatGoldValueLabel => 'قيمة الذهب (إن لم تعرف الوزن)';
+
+  @override
+  String get zakatSilverValueLabel => 'قيمة الفضة (إن لم تعرف الوزن)';
+
+  @override
+  String get zakatMetalValueHelperText =>
+      'يُستخدم الوزن × السعر عند تعبئتهما معًا، وإلا تُحتسب هذه القيمة كممتلكاتك.';
 
   @override
   String get zakatSilverGramsLabel => 'وزن الفضة (جرام)';
@@ -4970,6 +5326,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sadaqahLoggedNoAmount => 'صدقة (بدون مبلغ)';
 
   @override
+  String get sadaqahCurrencyNotSet => 'حدّد العملة';
+
+  @override
+  String get sadaqahCurrencyDialogTitle => 'العملة';
+
+  @override
+  String get sadaqahCurrencyFieldHint => 'مثال: دج، €، \$ (اختياري)';
+
+  @override
+  String get sadaqahCurrencyNote =>
+      'للعرض فقط — لا تُحوَّل المبالغ بين العملات.';
+
+  @override
   String get homeFeatureOccasions => 'مناسبات\nإسلامية';
 
   @override
@@ -5037,4 +5406,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sadaqahLogErrorText => 'فشل الحفظ. يرجى المحاولة مجدداً.';
+
+  @override
+  String get bootAutostartLabel => 'تشغيل تلقائي بعد إعادة تشغيل الهاتف';
+
+  @override
+  String get bootAutostartStatusChecking =>
+      'جارٍ التحقق من حالة التشغيل في الخلفية…';
+
+  @override
+  String get bootAutostartStatusActive =>
+      'الخدمة تعمل الآن، وستعود وحدها بعد إقلاع الهاتف أو تحديث التطبيق';
+
+  @override
+  String get bootAutostartStatusArmedIdle =>
+      'ستعود الخدمة وحدها بعد الإقلاع، لكنها متوقفة الآن — اضغط لإعادة تشغيلها';
+
+  @override
+  String get bootAutostartStatusOff =>
+      'غير مُهيّأ — أبقِ «إشعار الوقت الحالي» مفعلاً ليشتغل تقوى وحده بعد إعادة تشغيل الهاتف';
+
+  @override
+  String get bootAutostartRearmedToast =>
+      'أُعيد تهيئة التشغيل التلقائي في الخلفية';
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,9 +8,9 @@ import 'package:takwa/core/providers/locale_provider.dart';
 import 'package:takwa/core/providers/app_info_provider.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/app/animated_drawer.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
-import 'package:takwa/app/animated_drawer.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/notifications/overlays/adhan_overlay_screen.dart';
@@ -17,6 +18,7 @@ import 'package:takwa/core/supabase/supabase_config.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/providers/auth_providers.dart';
 import 'package:takwa/core/routes/app_routes.dart';
+import 'package:takwa/core/updates/app_update_sheet.dart';
 import 'package:takwa/core/notifications/overlay_settings_tile.dart';
 import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
 import 'package:takwa/features/settings/presentation/widgets/settings_widgets.dart';
@@ -59,7 +61,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       // AppBarWidget instead of a one-off SliverAppBar — consistent with
       // the rest of the app's app bars (audit item 29).
       appBar: AppBarWidget(
-        leading: const DrawerMenuButton(),
+        // The bar sits on its own gradient, so the button must contrast
+        // with that surface rather than the screen background.
+        leading: DrawerMenuButton(
+          foregroundColor: AppBarWidget.foregroundColorFor(context),
+        ),
         title: l10n.settingsScreenTitle,
         actions: [
           Center(
@@ -156,8 +162,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                 label: l10n.settingsMorningAdhkarLabel,
                                 sublabel: l10n.settingsMorningAdhkarSublabel,
                                 value: prefs.morningAdhkarReminder,
-                                onChanged: (v) =>
-                                    _updatePref('morning_adhkar_reminder', v),
+                                onChanged: (v) => _updatePref(
+                                  'morning_adhkar_reminder',
+                                  v,
+                                  category: NotificationCategory.adhkar,
+                                ),
                               ),
                               const SettingsDivider(),
                               ToggleSetting(
@@ -165,8 +174,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                 label: l10n.settingsEveningAdhkarLabel,
                                 sublabel: l10n.settingsEveningAdhkarSublabel,
                                 value: prefs.eveningAdhkarReminder,
-                                onChanged: (v) =>
-                                    _updatePref('evening_adhkar_reminder', v),
+                                onChanged: (v) => _updatePref(
+                                  'evening_adhkar_reminder',
+                                  v,
+                                  category: NotificationCategory.adhkar,
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ToggleSetting(
+                                icon: '🌙',
+                                label: l10n.settingsSleepAdhkarLabel,
+                                sublabel: l10n.settingsSleepAdhkarSublabel,
+                                value: prefs.sleepAdhkarReminder,
+                                onChanged: (v) => _updatePref(
+                                  'sleep_adhkar_reminder',
+                                  v,
+                                  category: NotificationCategory.adhkar,
+                                ),
                               ),
                               const SettingsDivider(),
                               ToggleSetting(
@@ -186,8 +210,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                 label: l10n.settingsDailyDuasLabel,
                                 sublabel: l10n.settingsDailyDuasSublabel,
                                 value: prefs.dailyDuasOn,
-                                onChanged: (v) =>
-                                    _updatePref('daily_duas_on', v),
+                                onChanged: (v) => _updatePref(
+                                  'daily_duas_on',
+                                  v,
+                                  category: NotificationCategory.reminders,
+                                ),
                               ),
                               const SettingsDivider(),
                               ToggleSetting(
@@ -207,6 +234,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                 onChanged: (v) =>
                                     _updatePref('fasting_reminders_on', v),
                               ),
+                              if (prefs.dailyDuasOn) ...[
+                                const SettingsDivider(),
+                                TimeSetting(
+                                  icon: '🤲',
+                                  label: l10n.settingsDuaTimeLabel,
+                                  time: prefs.duaReminderTime,
+                                  onChanged: (t) async {
+                                    final str =
+                                        '${t.hour.toString().padLeft(2, "0")}:${t.minute.toString().padLeft(2, "0")}';
+                                    await _updatePref(
+                                      'dua_reminder_time',
+                                      str,
+                                      category: NotificationCategory.reminders,
+                                    );
+                                  },
+                                ),
+                              ],
                               if (prefs.muhasabaReminder) ...[
                                 const SettingsDivider(),
                                 TimeSetting(
@@ -268,6 +312,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                       .setLocale(Locale(v));
                                 },
                               ),
+                              if (kDebugMode) ...[
+                                const SettingsDivider(),
+                                ActionSetting(
+                                  icon: '🎨',
+                                  label: l10n.settingsDesignSystemLabel,
+                                  sublabel: l10n.settingsDesignSystemSublabel,
+                                  onTap: () => Navigator.pushNamed(
+                                    context,
+                                    Routes.designSystem,
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                           const SizedBox(height: AppSpacing.lg),
@@ -302,13 +358,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     ),
                     SettingsCard(
                       children: [
-                        ActionSetting(
-                          icon: '🔔',
-                          label: l10n.settingsTestNotifLabel,
-                          sublabel: l10n.settingsTestNotifSublabel,
-                          onTap: _showTestMenu,
-                        ),
-                        const SettingsDivider(),
+                        // Test-menu entry stays hidden in release builds for
+                        // everyone except the owner account.
+                        if (kDebugMode ||
+                            ref.watch(supabaseUserProvider).value?.email ==
+                                'imad.ainine11@gmail.com') ...[
+                          ActionSetting(
+                            icon: '🔔',
+                            label: l10n.settingsTestNotifLabel,
+                            sublabel: l10n.settingsTestNotifSublabel,
+                            onTap: _showTestMenu,
+                          ),
+                          const SettingsDivider(),
+                        ],
                         ActionSetting(
                           icon: '💎',
                           label: l10n.settingsSubscriptionLabel,
@@ -356,11 +418,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            '${l10n.appName} — v${ref.watch(appVersionProvider)}',
-                            style: context.typography.caption.copyWith(
-                              fontSize: 11,
-                              color: context.colors.textDim,
+                          // Tapping the version opens the in-app updater. Needed
+                          // because checkForUpdate notifies only once per
+                          // version — dismiss that notification and the release
+                          // is otherwise unreachable without the website.
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => showAppUpdateSheet(context),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  '${l10n.appName} — v${ref.watch(appVersionProvider)}',
+                                  style: context.typography.caption.copyWith(
+                                    fontSize: 11,
+                                    color: context.colors.textDim,
+                                  ),
+                                ),
+                                Text(
+                                  l10n.settingsCheckUpdateHint,
+                                  style: context.typography.caption.copyWith(
+                                    fontSize: 10,
+                                    color: context.colors.goldDim,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -444,57 +526,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
         ),
       ),
     );
-  }
-
-  Future<void> _resetSettings() async {
-    final l10n = AppLocalizations.of(context)!;
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (_) => AlertDialog(
-        backgroundColor: context.colors.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-          side: BorderSide(color: context.colors.border),
-        ),
-        title: Text(
-          l10n.settingsResetTitle,
-          style: context.typography.headingMedium.copyWith(
-            fontSize: 18,
-            color: context.colors.danger,
-          ),
-        ),
-        content: Text(
-          l10n.settingsResetConfirm,
-          style: context.typography.bodyMedium.copyWith(
-            fontSize: 13,
-            color: context.colors.textSecondary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(
-              l10n.commonCancel,
-              style: context.typography.labelMedium.copyWith(
-                fontSize: 13,
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(
-              l10n.commonDelete,
-              style: context.typography.labelMedium.copyWith(
-                fontSize: 13,
-                color: context.colors.danger,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-    if (confirm == true) await NotificationsService.cancelAll();
   }
 
   Future<void> _handleLogout() async {

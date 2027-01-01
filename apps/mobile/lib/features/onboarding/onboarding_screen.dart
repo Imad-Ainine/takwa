@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:lottie/lottie.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/primary_button.dart';
@@ -275,13 +277,6 @@ class OnboardingScreen extends ConsumerWidget {
             ref.invalidate(onboardingDoneProvider);
           },
         );
-      // case OnboardStep.plan:
-      //   return _PlanStep(
-      //     onStart: () async {
-      //       await ref.read(settingsDaoProvider).set('onboardingDone', 'true');
-      //       ref.invalidate(onboardingDoneProvider);
-      //     },
-      //   );
     }
   }
 }
@@ -349,7 +344,9 @@ class _IntroStep extends StatelessWidget {
           const SizedBox(height: 60),
           Expanded(
             child: Center(
-              child: Text(data.emoji, style: const TextStyle(fontSize: 100)),
+              child: data.animation == null
+                  ? IslamicGlyph(data.emoji, size: 100)
+                  : _IntroAnimation(page: data),
             ),
           ),
           _InfoCard(
@@ -366,10 +363,62 @@ class _IntroStep extends StatelessWidget {
   }
 }
 
+class _IntroAnimation extends StatefulWidget {
+  final _OnboardingPage page;
+  const _IntroAnimation({required this.page});
+
+  @override
+  State<_IntroAnimation> createState() => _IntroAnimationState();
+}
+
+class _IntroAnimationState extends State<_IntroAnimation>
+    with SingleTickerProviderStateMixin {
+  /// Under reduce-motion this controller is handed to Lottie and never started,
+  /// so the composition renders its completed final frame instead of looping.
+  late final AnimationController _staticCtrl = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 1),
+    value: 1,
+  );
+
+  @override
+  void dispose() {
+    _staticCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = prefersReducedMotion(context);
+    return SizedBox(
+      width: 240,
+      height: 240,
+      child: Lottie.asset(
+        widget.page.animation!,
+        repeat: widget.page.loop && !reduced,
+        controller: reduced ? _staticCtrl : null,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => IslamicGlyph(widget.page.emoji, size: 100),
+      ),
+    );
+  }
+}
+
 class _OnboardingPage {
   final String Function(AppLocalizations) title, subtitle;
   final String emoji;
-  const _OnboardingPage(this.title, this.subtitle, this.emoji);
+  final String? animation;
+
+  /// False for animations that start from an empty canvas: they play once and
+  /// hold the finished frame instead of restarting from nothing.
+  final bool loop;
+  const _OnboardingPage(
+    this.title,
+    this.subtitle,
+    this.emoji, {
+    this.animation,
+    this.loop = true,
+  });
 }
 
 final _onboardPages = [
@@ -377,16 +426,20 @@ final _onboardPages = [
     (l10n) => l10n.onboardingIntro1Title,
     (l10n) => l10n.onboardingIntro1Subtitle,
     '🌙',
+    animation: 'assets/lottie/onboarding_moon.json',
   ),
   _OnboardingPage(
     (l10n) => l10n.onboardingIntro2Title,
     (l10n) => l10n.onboardingIntro2Subtitle,
     '✅',
+    animation: 'assets/lottie/onboarding_check.json',
+    loop: false,
   ),
   _OnboardingPage(
     (l10n) => l10n.onboardingIntro3Title,
     (l10n) => l10n.onboardingIntro3Subtitle,
     '📊',
+    animation: 'assets/lottie/onboarding_chart.json',
   ),
 ];
 
@@ -732,12 +785,7 @@ class _GenderCardState extends State<_GenderCard>
                     width: widget.selected ? 2.5 : 1.5,
                   ),
                 ),
-                child: Center(
-                  child: Text(
-                    widget.emoji,
-                    style: const TextStyle(fontSize: 36),
-                  ),
-                ),
+                child: Center(child: IslamicGlyph(widget.emoji, size: 36)),
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
@@ -875,9 +923,7 @@ class _AuthStepState extends State<_AuthStep>
                       ),
                     ],
                   ),
-                  child: const Center(
-                    child: Text('🌙', style: TextStyle(fontSize: 38)),
-                  ),
+                  child: const Center(child: IslamicGlyph('🌙', size: 38)),
                 ),
               ),
             ),
@@ -963,7 +1009,7 @@ class _BenefitRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Text(icon, style: const TextStyle(fontSize: 16)),
+      IslamicGlyph(icon, size: 16),
       const SizedBox(width: 10),
       Text(
         label,
@@ -974,11 +1020,7 @@ class _BenefitRow extends StatelessWidget {
         ),
       ),
       const Spacer(),
-      Icon(
-        Icons.check_circle_rounded,
-        size: 16,
-        color: context.colors.success,
-      ),
+      Icon(Icons.check_circle_rounded, size: 16, color: context.colors.success),
     ],
   );
 }
@@ -1199,7 +1241,9 @@ class _PlanCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: selected ? context.colors.gold : Colors.transparent,
                     border: Border.all(
-                      color: selected ? context.colors.gold : context.colors.border,
+                      color: selected
+                          ? context.colors.gold
+                          : context.colors.border,
                       width: 2,
                     ),
                   ),
@@ -1232,10 +1276,14 @@ class _PlanCard extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: (badgeColor ?? context.colors.gold).withValues(alpha: 0.15),
+                      color: (badgeColor ?? context.colors.gold).withValues(
+                        alpha: 0.15,
+                      ),
                       borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(
-                        color: (badgeColor ?? context.colors.gold).withValues(alpha: 0.3),
+                        color: (badgeColor ?? context.colors.gold).withValues(
+                          alpha: 0.3,
+                        ),
                       ),
                     ),
                     child: Text(
@@ -1307,9 +1355,7 @@ class _InfoCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.card.withValues(alpha: 0.95),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border(
-          top: BorderSide(color: context.colors.border, width: 1),
-        ),
+        border: Border(top: BorderSide(color: context.colors.border, width: 1)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
@@ -1438,67 +1484,6 @@ class _BottomActions extends StatelessWidget {
 // mode. Each painter below now takes the resolved `AppColorsExtension` from
 // its caller's `context.colors` instead, so onboarding matches whichever
 // theme is active like the rest of the app.
-class _OnboardBgPainter extends CustomPainter {
-  final double t;
-  final AppColorsExtension colors;
-  _OnboardBgPainter({required this.t, required this.colors});
-
-  static final _rng = math.Random(42);
-  static List<Offset>? _stars;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Paint()..color = colors.night,
-    );
-
-    _stars ??= List.generate(
-      80,
-      (_) => Offset(
-        _rng.nextDouble() * size.width,
-        _rng.nextDouble() * size.height,
-      ),
-    );
-
-    for (int i = 0; i < _stars!.length; i++) {
-      final op = 0.05 + 0.2 * ((math.sin(t * 2 * math.pi + i * 0.4) + 1) / 2);
-      canvas.drawCircle(
-        _stars![i],
-        0.8 + _rng.nextDouble(),
-        Paint()..color = colors.gold.withValues(alpha: op),
-      );
-    }
-
-    final cx = size.width * 0.84, cy = size.height * 0.08;
-    canvas.drawCircle(
-      Offset(cx, cy),
-      18,
-      Paint()..color = const Color(0xFFFFF3CC),
-    );
-    canvas.drawCircle(
-      Offset(cx + 10, cy - 4),
-      15,
-      Paint()..color = colors.night,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width / 2, -60),
-      200,
-      Paint()
-        ..shader =
-            RadialGradient(
-              colors: [colors.gold.withValues(alpha: 0.06), Colors.transparent],
-            ).createShader(
-              Rect.fromCircle(center: Offset(size.width / 2, -60), radius: 200),
-            ),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_OnboardBgPainter o) => o.t != t || o.colors != colors;
-}
-
 class _LocationIllustration extends CustomPainter {
   final AppColorsExtension colors;
   _LocationIllustration({required this.colors});
@@ -2048,7 +2033,8 @@ class _BackgroundIllustration extends CustomPainter {
         ),
         const Radius.circular(2),
       ),
-      batteryPaint..color = colors.teal.withValues(alpha: 0.5 + (0.5 * progress)),
+      batteryPaint
+        ..color = colors.teal.withValues(alpha: 0.5 + (0.5 * progress)),
     );
 
     // Gear icons around signifying background services

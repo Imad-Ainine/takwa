@@ -2,39 +2,88 @@ name: Web Deployment CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'apps/web/**'
-      - 'packages/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - ".github/workflows/deploy-web.yml"
+      - "netlify.toml"
+      - "apps/web/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'apps/web/**'
-      - 'packages/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - ".github/workflows/deploy-web.yml"
+      - "netlify.toml"
+      - "apps/web/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Use Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20.x'
-        cache: 'npm'
-        cache-dependency-path: 'package-lock.json'
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20.x"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
 
-    - name: Install dependencies
-      run: npm install
+      - name: Install dependencies
+        run: npm install
 
-    - name: Build web application
-      run: npm run web:build
+      - name: Type check web application
+        run: npm run type-check --workspace=@takwa/web
 
-    - name: Lint web application
-      run: npm run lint --workspace=@takwa/web
+      - name: Build web application
+        run: npm run web:build
+
+      - name: Lint web application
+        run: npm run lint --workspace=@takwa/web
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20.x"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Next.js app
+        run: npm run web:build
+
+      - name: Deploy to Netlify (Production)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          SECRETS_SCAN_ENABLED: false
+        run: |
+          npx netlify-cli deploy --build --prod \
+            --message "Production Deploy - Commit ${{ github.sha }}"
+
+      - name: Deploy to Netlify (Preview)
+        if: github.event_name == 'pull_request'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          SECRETS_SCAN_ENABLED: false
+        run: |
+          npx netlify-cli deploy --build \
+            --alias "pr-${{ github.event.pull_request.number }}" \
+            --message "Preview Deploy - PR #${{ github.event.pull_request.number }} - Commit ${{ github.sha }}"
