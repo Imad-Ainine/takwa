@@ -199,7 +199,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xl),
                             _SectionTitle(
-                              icon: Icons.volunteer_activism_rounded,
+                              icon: 'sadaqah',
                               label: l10n.mosqueDonationInfoLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -223,7 +223,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xl),
                             _SectionTitle(
-                              icon: Icons.event_rounded,
+                              icon: 'mosque-announcements',
                               label: l10n.mosqueUpcomingEventsLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -237,7 +237,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.lg),
                             _SectionTitle(
-                              icon: Icons.menu_book_rounded,
+                              icon: 'mushaf',
                               label: l10n.mosqueWeeklyClassesLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -251,7 +251,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.lg),
                             _SectionTitle(
-                              icon: Icons.people_rounded,
+                              icon: 'jamaah',
                               label: l10n.mosqueVolunteerNeedsLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -276,7 +276,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                               children: [
                                 Expanded(
                                   child: _SectionTitle(
-                                    icon: Icons.star_rounded,
+                                    icon: 'geometric-star',
                                     label: l10n.mosqueReviewsLabel,
                                   ),
                                 ),
@@ -318,14 +318,14 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
 class _SectionTitle extends StatelessWidget {
   const _SectionTitle({required this.icon, required this.label});
 
-  final IconData icon;
+  final String icon;
   final String label;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: context.colors.goldText),
+        Salah3DIcon(icon, size: 20),
         const SizedBox(width: AppSpacing.sm),
         Text(
           label,
