@@ -65,21 +65,21 @@ void main() {
   group('Weekly Reminder Day Mapping', () {
     test('Friday Kahf maps to Friday', () {
       // Friday reminders should fire on Friday (day 5 in DateTime)
-      expect(DateTime.friday.weekday, equals(5));
+      expect(DateTime.friday, equals(5));
     });
 
     test('Friday Salawat maps to Friday', () {
-      expect(DateTime.friday.weekday, equals(5));
+      expect(DateTime.friday, equals(5));
     });
 
     test('Fasting Monday reminder fires Sunday (day before Monday)', () {
       // Monday fasting reminder should remind on Sunday evening
-      expect(DateTime.sunday.weekday, equals(7));
+      expect(DateTime.sunday, equals(7));
     });
 
     test('Fasting Thursday reminder fires Wednesday (day before Thursday)', () {
       // Thursday fasting reminder should remind on Wednesday evening
-      expect(DateTime.wednesday.weekday, equals(3));
+      expect(DateTime.wednesday, equals(3));
     });
   });
 
@@ -120,7 +120,7 @@ void main() {
   });
 }
 
-class Fake l10n {
+class FakeL10n {
   String get notifFridayKahfTitle => '📖 قراءة الكهف';
   String get notifFridayKahfBody => 'اقرأSurah الكهف اليوم';
   String get notifFridaySalawatTitle => '💛 صلاة السلام';

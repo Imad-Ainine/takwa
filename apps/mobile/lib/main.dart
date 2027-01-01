@@ -24,6 +24,7 @@ import 'package:takwa/core/providers/theme_provider.dart';
 import 'package:takwa/core/providers/locale_provider.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/providers/shared_preferences_provider.dart';
+import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
