@@ -57,6 +57,17 @@ jobs:
             echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
           fi
 
+      # ── Validate version ────────────────────────────────────────────
+      - name: Validate Version
+        run: |
+          VERSION="${{ steps.get_version.outputs.VERSION }}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version format: $VERSION"
+            echo "::error::Expected format: MAJOR.MINOR.PATCH (e.g., 1.0.0)"
+            exit 1
+          fi
+          echo "Version validated: $VERSION"
+
       # ── Flutter setup ────────────────────────────────────────────────
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -316,7 +327,7 @@ jobs:
         id: gcp_auth
         if: steps.fcm_check.outputs.has_secret == 'true'
         continue-on-error: true
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@v3
         with:
           credentials_json: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
 
