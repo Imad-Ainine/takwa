@@ -14,6 +14,7 @@ import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../core/supabase/supabase_config.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -224,17 +225,21 @@ class ProfileScreen extends ConsumerWidget {
     return Column(
       children: [
         _MenuTile(
-          icon: Icons.emoji_events_outlined,
+          icon: const Salah3DIcon('suhoor-badge', size: 22),
           title: l10n.profileAchievementsMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/achievements'),
         ),
         _MenuTile(
-          icon: Icons.history_rounded,
+          icon: const Salah3DIcon('khatm', size: 22),
           title: l10n.profileAccountingLogMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/checklist'),
         ),
         _MenuTile(
-          icon: Icons.settings_outlined,
+          icon: Icon(
+            Icons.settings_outlined,
+            color: context.colors.gold,
+            size: 22,
+          ),
           title: l10n.profileAccountSettingsMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/account-settings'),
         ),
@@ -322,7 +327,7 @@ class _StatCard extends StatelessWidget {
 }
 
 class _MenuTile extends StatelessWidget {
-  final IconData icon;
+  final Widget icon;
   final String title;
   final VoidCallback onTap;
 
@@ -346,7 +351,7 @@ class _MenuTile extends StatelessWidget {
         child: ListTile(
           onTap: onTap,
           dense: true,
-          leading: Icon(icon, color: context.colors.gold, size: 22),
+          leading: icon,
           title: Text(title, style: context.typography.labelLarge),
           trailing: Icon(
             Icons.arrow_forward_ios_rounded,
