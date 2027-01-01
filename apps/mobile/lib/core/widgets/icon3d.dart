@@ -136,6 +136,16 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.star_border: 'assets/icons3d/star_border.png',
   Icons.public_rounded: 'assets/icons3d/public_rounded.png',
   Icons.book: 'assets/icons3d/book.png',
+  Icons.lightbulb: 'assets/icons3d/lightbulb.png',
+  Icons.lightbulb_rounded: 'assets/icons3d/lightbulb_rounded.png',
+  Icons.more_vert: 'assets/icons3d/more_vert.png',
+  Icons.credit_card: 'assets/icons3d/credit_card.png',
+  Icons.credit_card_rounded: 'assets/icons3d/credit_card_rounded.png',
+  Icons.circle: 'assets/icons3d/circle.png',
+  Icons.circle_outlined: 'assets/icons3d/circle_outlined.png',
+  Icons.arrow_drop_down: 'assets/icons3d/arrow_drop_down.png',
+  Icons.arrow_back_ios_new: 'assets/icons3d/arrow_back_ios_new.png',
+  Icons.arrow_back_ios_rounded: 'assets/icons3d/arrow_back_ios_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:
