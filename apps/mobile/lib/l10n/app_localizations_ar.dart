@@ -4020,6 +4020,225 @@ class AppLocalizationsAr extends AppLocalizations {
   /// الترجمة المحلية لـ 30 دقيقة.
   String get reminderBundlingWindow30Min => '30 دقيقة';
 
+  /// الترجمة المحلية لعنوان إعدادات الصوت المتقدم.
+  String get advancedSoundSettingsTitle => 'إعدادات الصوت المتقدمة';
+
+  /// الترجمة المحلية لعنوان جودة الصوت.
+  String get soundQualityTitle => 'جودة الصوت';
+
+  /// الترجمة المحلية لوصف جودة الصوت.
+  String get soundQualityDescription => 'أصوات أذان عالية الجودة لتجربة أفضل';
+
+  /// الترجمة المحلية لعنوان معاينة الصوت.
+  String get soundPreviewTitle => 'معاينة الصوت';
+
+  /// الترجمة المحلية لوصف معاينة الصوت.
+  String get soundPreviewDescription => 'معاينة أصوات الأذان قبل الاختيار';
+
+  /// الترجمة المحلية لتشغيل المعاينة.
+  String get playPreview => 'تشغيل المعاينة';
+
+  /// الترجمة المحلية لإيقاف المعاينة.
+  String get stopPreview => 'إيقاف المعاينة';
+
+  /// الترجمة المحلية لعنوان دمج عدم الإزعاج.
+  String get dndIntegrationTitle => 'دمج وضع عدم الإزعاج';
+
+  /// الترجمة المحلية لتسمية تفعيل دمج DND.
+  String get dndIntegrationEnableLabel => 'تفعيل دمج DND';
+
+  /// الترجمة المحلية لوصف دمج DND.
+  String get dndIntegrationDescription => 'السماح لإشعارات الصلاة بتجاوز وضع عدم الإزعاج';
+
+  /// الترجمة المحلية لتسمية تجاوز DND للإشعارات.
+  String get dndBypassNotificationsLabel => 'تجاوز DND للإشعارات';
+
+  /// الترجمة المحلية لوصف تجاوز DND للإشعارات.
+  String get dndBypassNotificationsDescription => 'السماح بإشعارات التذكير أثناء DND';
+
+  /// الترجمة المحلية لتسمية تجاوز DND للأذان.
+  String get dndBypassAdhanLabel => 'تجاوز DND للأذان';
+
+  /// الترجمة المحلية لوصف تجاوز DND للأذان.
+  String get dndBypassAdhanDescription => 'السماح بأصوات الأذان أثناء DND';
+
+  /// الترجمة المحلية لتسمية وضع DND.
+  String get dndModeLabel => 'وضع DND';
+
+  /// الترجمة المحلية لوصف وضع DND.
+  String get dndModeDescription => 'كيفية التعامل مع وضع DND';
+
+  /// الترجمة المحلية لوضع DND التلقائي.
+  String get dndModeAuto => 'تلقائي';
+
+  /// الترجمة المحلية لوضع DND السماح بكل شيء.
+  String get dndModeAllowAll => 'سماح بكل شيء';
+
+  /// الترجمة المحلية لوضع DND السماح بالمهم.
+  String get dndModeAllowPriority => 'سماح بالمهام المهمة';
+
+  /// الترجمة المحلية لوضع DND عدم السماح.
+  String get dndModeAllowNone => 'لا سماح';
+
+  /// الترجمة المحلية لعنوان الصمت المجدول.
+  String get scheduledSilenceTitle => 'الصمت المجدول';
+
+  /// الترجمة المحلية لتسمية تفعيل الصمت المجدول.
+  String get scheduledSilenceEnableLabel => 'تفعيل الصمت المجدول';
+
+  /// الترجمة المحلية لوصف الصمت المجدول.
+  String get scheduledSilenceDescription => 'كتم الهاتف تلقائياً أثناء أوقات الصلاة';
+
+  /// الترجمة المحلية لتسمية استخدام وضع الاهتزاز.
+  String get scheduledSilenceVibrateLabel => 'استخدام وضع الاهتزاز';
+
+  /// الترجمة المحلية لوصف استخدام الاهتزاز.
+  String get scheduledSilenceVibrateDescription => 'استخدام الاهتزاز بدلاً من الصمت أثناء الصلاة';
+
+  /// الترجمة المحلية لتسمية مدة الصمت.
+  String get scheduledSilenceDurationLabel => 'مدة الصمت';
+
+  /// الترجمة المحلية لوصف مدة الصمت.
+  String get scheduledSilenceDurationDescription => 'المدة التي يبقى فيها الهاتف صامتاً بعد بدء الصلاة';
+
+  /// الترجمة المحلية لمدة الصمت بالدقائق.
+  String scheduledSilenceDurationMinutes(int minutes) => '$minutes دقائق';
+
+  /// الترجمة المحلية لعنوان الأصوات المخصصة.
+  String get customSoundsTitle => 'الأصوات المخصصة';
+
+  /// الترجمة المحلية لتسمية تفعيل الأصوات المخصصة.
+  String get customSoundsEnableLabel => 'تفعيل الأصوات المخصصة';
+
+  /// الترجمة المحلية لوصف الأصوات المخصصة.
+  String get customSoundsDescription => 'استخدام أصوات الأذان الخاصة بك';
+
+  /// الترجمة المحلية لتسمية إضافة صوت مخصص.
+  String get customSoundsAddLabel => 'إضافة صوت مخصص';
+
+  /// الترجمة المحلية لوصف إضافة صوت مخصص.
+  String get customSoundsAddDescription => 'رفع ملف صوت الأذان الخاص بك';
+
+  /// الترجمة المحلية لإضافة الأصوات المخصصة قادمة قريباً.
+  String get customSoundsAddComingSoon => 'رفع الأصوات المخصصة قادم قريباً';
+
+  /// الترجمة المحلية لعنوان لا توجد أصوات مخصصة.
+  String get customSoundsInfoTitle => 'لا توجد أصوات مخصصة';
+
+  /// الترجمة المحلية لوصف لا توجد أصوات مخصصة.
+  String get customSoundsInfoSubtitle => 'ارفع أصوات الأذان الخاصة بك لاستخدامها بدلاً من الأصوات الافتراضية';
+
+  /// الترجمة المحلية لحذف الصوت المخصص.
+  String get customSoundsDelete => 'حذف';
+
+  /// الترجمة المحلية لملف الصوت المخصص.
+  String customSoundsFile(String filename) => 'ملف: $filename';
+
+  /// الترجمة المحلية لعنوان قائمة الأصوات.
+  String get soundQueueTitle => 'قائمة الأصوات';
+
+  /// الترجمة المحلية لتسمية تفعيل قائمة الأصوات.
+  String get soundQueueEnableLabel => 'تفعيل قائمة الأصوات';
+
+  /// الترجمة المحلية لوصف قائمة الأصوات.
+  String get soundQueueDescription => 'ترتيب الأصوات لأحداث مختلفة';
+
+  /// الترجمة المحلية لقائمة الأصوات فارغة.
+  String get soundQueueEmpty => 'قائمة الأصوات فارغة';
+
+  /// الترجمة المحلية لتنظيف قائمة الأصوات.
+  String get soundQueueClear => 'تنظيف القائمة';
+
+  /// الترجمة المحلية لعنوان أصوات الأحداث.
+  String get eventSoundsTitle => 'أصوات الأحداث';
+
+  /// الترجمة المحلية لوصف أصوات الأحداث.
+  String get eventSoundsDescription => 'تخصيص أصوات مختلفة لأحداث مختلفة';
+
+  /// الترجمة المحلية لعنوان الإمكانية.
+  String get accessibilityTitle => 'الإمكانية';
+
+  /// الترجمة المحلية لتسمية تفعيل ميزات الإمكانية.
+  String get accessibilityEnableLabel => 'تفعيل ميزات الإمكانية';
+
+  /// الترجمة المحلية لوصف الإمكانية.
+  String get accessibilityDescription => 'ميزات للمستخدمين الذين يعانون من صعوبة السمع';
+
+  /// الترجمة المحلية لتسمية وضع الإشعار البصري.
+  String get visualNotificationModeLabel => 'وضع الإشعار البصري';
+
+  /// الترجمة المحلية لوصف وضع الإشعار البصري.
+  String get visualNotificationModeDescription => 'كيفية إظهار الإشعارات البصرية';
+
+  /// الترجمة المحلية لوضع الإشعار البصري - لا شيء.
+  String get visualNotificationModeNone => 'لا شيء';
+
+  /// الترجمة المحلية لوضع الإشعار البصري - فلاش الشاشة.
+  String get visualNotificationModeFlash => 'فلاش الشاشة';
+
+  /// الترجمة المحلية لوضع الإشعار البصري - إضاءة الحدود.
+  String get visualNotificationModeBorder => 'إضاءة الحدود';
+
+  /// الترجمة المحلية لوضع الإشعار البصري -_combined.
+  String get visualNotificationModeCombined => 'معاً';
+
+  /// الترجمة المحلية لتسمية نمط الاهتزاز.
+  String get vibrationPatternLabel => 'نمط الاهتزاز';
+
+  /// الترجمة المحلية لوصف نمط الاهتزاز.
+  String get vibrationPatternDescription => 'نمط الاهتزاز للإشعارات';
+
+  /// الترجمة المحلية لنمط الاهتزاز القياسي.
+  String get vibrationPatternStandard => 'قياسي';
+
+  /// الترجمة المحلية لنمط الاهتزاز الطويل.
+  String get vibrationPatternLong => 'طويل';
+
+  /// الترجمة المحلية لنمط الاهتزاز القصير.
+  String get vibrationPatternShort => 'قصير';
+
+  /// الترجمة المحلية لنمط الاهتزاز المتكرر.
+  String get vibrationPatternRepeated => 'متكرر';
+
+  /// الترجمة المحلية لنمط الاهتزاز مورس.
+  String get vibrationPatternMorse => 'مورس';
+
+  /// الترجمة المحلية لتسمية شدّة الاهتزاز.
+  String get hapticIntensityLabel => 'شدّة الاهتزاز';
+
+  /// الترجمة المحلية لوصف شدّة الاهتزاز.
+  String get hapticIntensityDescription => 'شدّة ردود الفعل الاهتزازية';
+
+  /// الترجمة المحلية لشدّة خفيفة.
+  String get hapticIntensityLight => 'خفيفة';
+
+  /// الترجمة المحلية لشدّة متوسطة.
+  String get hapticIntensityMedium => 'متوسطة';
+
+  /// الترجمة المحلية لشدّة ثقيلة.
+  String get hapticIntensityHeavy => 'ثقيلة';
+
+  /// الترجمة المحلية لشدّة chọn.
+  String get hapticIntensitySelection => 'اختيار';
+
+  /// الترجمة المحلية لتسمية عرض التعليقات.
+  String get showCaptionsLabel => 'عرض التعليقات';
+
+  /// الترجمة المحلية لوصف عرض التعليقات.
+  String get showCaptionsDescription => 'عرض التعليقات النصية للأصوات';
+
+  /// الترجمة المحلية لتسمية فلاش LED.
+  String get ledFlashLabel => 'فلاش LED';
+
+  /// الترجمة المحلية لوصف فلاش LED.
+  String get ledFlashDescription => 'استخدام فلاش LED للإشعارات';
+
+  /// الترجمة المحلية لفلاش LED مفعل.
+  String get ledFlashEnabled => 'فلاش LED مفعل';
+
+  /// الترجمة المحلية لفلاش LED معطل.
+  String get ledFlashDisabled => 'فلاش LED معطل';
+
   @override
   String get silentModeSettingsTitle => 'إعدادات الوضع الصامت';
 

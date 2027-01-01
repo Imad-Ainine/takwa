@@ -4062,6 +4062,444 @@ class AppLocalizationsEn extends AppLocalizations {
   /// Localized string for reminder bundling window 30 minutes.
   String get reminderBundlingWindow30Min => '30 minutes';
 
+  /// Localized string for advanced sound settings title.
+  String get advancedSoundSettingsTitle => 'Advanced Sound Settings';
+
+  /// Localized string for sound quality title.
+  String get soundQualityTitle => 'Sound Quality';
+
+  /// Localized string for sound quality description.
+  String get soundQualityDescription => 'High-quality adhan sounds for better experience';
+
+  /// Localized string for sound preview title.
+  String get soundPreviewTitle => 'Sound Preview';
+
+  /// Localized string for sound preview description.
+  String get soundPreviewDescription => 'Preview adhan sounds before selecting';
+
+  /// Localized string for play preview.
+  String get playPreview => 'Play Preview';
+
+  /// Localized string for stop preview.
+  String get stopPreview => 'Stop Preview';
+
+  /// Localized string for DND integration title.
+  String get dndIntegrationTitle => 'Do Not Disturb Integration';
+
+  /// Localized string for DND integration enable label.
+  String get dndIntegrationEnableLabel => 'Enable DND Integration';
+
+  /// Localized string for DND integration description.
+  String get dndIntegrationDescription => 'Allow prayer notifications to bypass Do Not Disturb mode';
+
+  /// Localized string for DND bypass notifications label.
+  String get dndBypassNotificationsLabel => 'Bypass DND for Notifications';
+
+  /// Localized string for DND bypass notifications description.
+  String get dndBypassNotificationsDescription => 'Allow reminder notifications during DND mode';
+
+  /// Localized string for DND bypass adhan label.
+  String get dndBypassAdhanLabel => 'Bypass DND for Adhan';
+
+  /// Localized string for DND bypass adhan description.
+  String get dndBypassAdhanDescription => 'Allow adhan sounds to play during DND mode';
+
+  /// Localized string for DND mode label.
+  String get dndModeLabel => 'DND Mode';
+
+  /// Localized string for DND mode description.
+  String get dndModeDescription => 'How to handle DND mode';
+
+  /// Localized string for DND mode auto.
+  String get dndModeAuto => 'Auto';
+
+  /// Localized string for DND mode allow all.
+  String get dndModeAllowAll => 'Allow All';
+
+  /// Localized string for DND mode allow priority.
+  String get dndModeAllowPriority => 'Allow Priority';
+
+  /// Localized string for DND mode allow none.
+  String get dndModeAllowNone => 'Allow None';
+
+  /// Localized string for scheduled silence title.
+  String get scheduledSilenceTitle => 'Scheduled Silence';
+
+  /// Localized string for scheduled silence enable label.
+  String get scheduledSilenceEnableLabel => 'Enable Scheduled Silence';
+
+  /// Localized string for scheduled silence description.
+  String get scheduledSilenceDescription => 'Automatically silence phone during prayer times';
+
+  /// Localized string for scheduled silence vibrate label.
+  String get scheduledSilenceVibrateLabel => 'Use Vibrate Mode';
+
+  /// Localized string for scheduled silence vibrate description.
+  String get scheduledSilenceVibrateDescription => 'Use vibration instead of silent during prayers';
+
+  /// Localized string for scheduled silence duration label.
+  String get scheduledSilenceDurationLabel => 'Silence Duration';
+
+  /// Localized string for scheduled silence duration description.
+  String get scheduledSilenceDurationDescription => 'How long to stay silent after prayer starts';
+
+  /// Localized string for scheduled silence duration minutes.
+  String scheduledSilenceDurationMinutes(int minutes) => '$minutes minutes';
+
+  /// Localized string for custom sounds title.
+  String get customSoundsTitle => 'Custom Sounds';
+
+  /// Localized string for custom sounds enable label.
+  String get customSoundsEnableLabel => 'Enable Custom Sounds';
+
+  /// Localized string for custom sounds description.
+  String get customSoundsDescription => 'Use your own adhan sounds';
+
+  /// Localized string for custom sounds add label.
+  String get customSoundsAddLabel => 'Add Custom Sound';
+
+  /// Localized string for custom sounds add description.
+  String get customSoundsAddDescription => 'Upload your own adhan sound file';
+
+  /// Localized string for custom sounds add coming soon.
+  String get customSoundsAddComingSoon => 'Custom sound upload coming soon';
+
+  /// Localized string for custom sounds info title.
+  String get customSoundsInfoTitle => 'No Custom Sounds';
+
+  /// Localized string for custom sounds info subtitle.
+  String get customSoundsInfoSubtitle => 'Upload your own adhan sounds to use them instead of default sounds';
+
+  /// Localized string for custom sounds delete.
+  String get customSoundsDelete => 'Delete';
+
+  /// Localized string for custom sounds file.
+  String customSoundsFile(String filename) => 'File: $filename';
+
+  /// Localized string for sound queue title.
+  String get soundQueueTitle => 'Sound Queue';
+
+  /// Localized string for sound queue enable label.
+  String get soundQueueEnableLabel => 'Enable Sound Queue';
+
+  /// Localized string for sound queue description.
+  String get soundQueueDescription => 'Queue sounds for different events';
+
+  /// Localized string for sound queue empty.
+  String get soundQueueEmpty => 'Sound queue is empty';
+
+  /// Localized string for sound queue clear.
+  String get soundQueueClear => 'Clear Queue';
+
+  /// Localized string for event sounds title.
+  String get eventSoundsTitle => 'Event Sounds';
+
+  /// Localized string for event sounds description.
+  String get eventSoundsDescription => 'Configure different sounds for different events';
+
+  /// Localized string for accessibility title.
+  String get accessibilityTitle => 'Accessibility';
+
+  /// Localized string for accessibility enable label.
+  String get accessibilityEnableLabel => 'Enable Accessibility Features';
+
+  /// Localized string for accessibility description.
+  String get accessibilityDescription => 'Features for hearing-impaired users';
+
+  /// Localized string for visual notification mode label.
+  String get visualNotificationModeLabel => 'Visual Notification Mode';
+
+  /// Localized string for visual notification mode description.
+  String get visualNotificationModeDescription => 'How to show visual notifications';
+
+  /// Localized string for visual notification mode none.
+  String get visualNotificationModeNone => 'None';
+
+  /// Localized string for visual notification mode flash.
+  String get visualNotificationModeFlash => 'Screen Flash';
+
+  /// Localized string for visual notification mode border.
+  String get visualNotificationModeBorder => 'Border Glow';
+
+  /// Localized string for visual notification mode combined.
+  String get visualNotificationModeCombined => 'Combined';
+
+  /// Localized string for vibration pattern label.
+  String get vibrationPatternLabel => 'Vibration Pattern';
+
+  /// Localized string for vibration pattern description.
+  String get vibrationPatternDescription => 'Vibration pattern for alerts';
+
+  /// Localized string for vibration pattern standard.
+  String get vibrationPatternStandard => 'Standard';
+
+  /// Localized string for vibration pattern long.
+  String get vibrationPatternLong => 'Long';
+
+  /// Localized string for vibration pattern short.
+  String get vibrationPatternShort => 'Short';
+
+  /// Localized string for vibration pattern repeated.
+  String get vibrationPatternRepeated => 'Repeated';
+
+  /// Localized string for vibration pattern morse.
+  String get vibrationPatternMorse => 'Morse Code';
+
+  /// Localized string for haptic intensity label.
+  String get hapticIntensityLabel => 'Haptic Intensity';
+
+  /// Localized string for haptic intensity description.
+  String get hapticIntensityDescription => 'Intensity of haptic feedback';
+
+  /// Localized string for haptic intensity light.
+  String get hapticIntensityLight => 'Light';
+
+  /// Localized string for haptic intensity medium.
+  String get hapticIntensityMedium => 'Medium';
+
+  /// Localized string for haptic intensity heavy.
+  String get hapticIntensityHeavy => 'Heavy';
+
+  /// Localized string for haptic intensity selection.
+  String get hapticIntensitySelection => 'Selection';
+
+  /// Localized string for show captions label.
+  String get showCaptionsLabel => 'Show Captions';
+
+  /// Localized string for show captions description.
+  String get showCaptionsDescription => 'Show text captions for sounds';
+
+  /// Localized string for LED flash label.
+  String get ledFlashLabel => 'LED Flash';
+
+  /// Localized string for LED flash description.
+  String get ledFlashDescription => 'Use LED flash for notifications';
+
+  /// Localized string for LED flash enabled.
+  String get ledFlashEnabled => 'LED flash enabled';
+
+  /// Localized string for LED flash disabled.
+  String get ledFlashDisabled => 'LED flash disabled';
+
+  /// Localized string for advanced sound settings title.
+  String get advancedSoundSettingsTitle => 'Advanced Sound Settings';
+
+  /// Localized string for sound quality title.
+  String get soundQualityTitle => 'Sound Quality';
+
+  /// Localized string for sound quality description.
+  String get soundQualityDescription => 'High-quality adhan sounds for better experience';
+
+  /// Localized string for sound preview title.
+  String get soundPreviewTitle => 'Sound Preview';
+
+  /// Localized string for sound preview description.
+  String get soundPreviewDescription => 'Preview adhan sounds before selecting';
+
+  /// Localized string for play preview.
+  String get playPreview => 'Play Preview';
+
+  /// Localized string for stop preview.
+  String get stopPreview => 'Stop Preview';
+
+  /// Localized string for DND integration title.
+  String get dndIntegrationTitle => 'Do Not Disturb Integration';
+
+  /// Localized string for DND integration enable label.
+  String get dndIntegrationEnableLabel => 'Enable DND Integration';
+
+  /// Localized string for DND integration description.
+  String get dndIntegrationDescription => 'Allow prayer notifications to bypass Do Not Disturb mode';
+
+  /// Localized string for DND bypass notifications label.
+  String get dndBypassNotificationsLabel => 'Bypass DND for Notifications';
+
+  /// Localized string for DND bypass notifications description.
+  String get dndBypassNotificationsDescription => 'Allow reminder notifications during DND mode';
+
+  /// Localized string for DND bypass adhan label.
+  String get dndBypassAdhanLabel => 'Bypass DND for Adhan';
+
+  /// Localized string for DND bypass adhan description.
+  String get dndBypassAdhanDescription => 'Allow adhan sounds to play during DND mode';
+
+  /// Localized string for DND mode label.
+  String get dndModeLabel => 'DND Mode';
+
+  /// Localized string for DND mode description.
+  String get dndModeDescription => 'How to handle DND mode';
+
+  /// Localized string for DND mode auto.
+  String get dndModeAuto => 'Auto';
+
+  /// Localized string for DND mode allow all.
+  String get dndModeAllowAll => 'Allow All';
+
+  /// Localized string for DND mode allow priority.
+  String get dndModeAllowPriority => 'Allow Priority';
+
+  /// Localized string for DND mode allow none.
+  String get dndModeAllowNone => 'Allow None';
+
+  /// Localized string for scheduled silence title.
+  String get scheduledSilenceTitle => 'Scheduled Silence';
+
+  /// Localized string for scheduled silence enable label.
+  String get scheduledSilenceEnableLabel => 'Enable Scheduled Silence';
+
+  /// Localized string for scheduled silence description.
+  String get scheduledSilenceDescription => 'Automatically silence phone during prayer times';
+
+  /// Localized string for scheduled silence vibrate label.
+  String get scheduledSilenceVibrateLabel => 'Use Vibrate Mode';
+
+  /// Localized string for scheduled silence vibrate description.
+  String get scheduledSilenceVibrateDescription => 'Use vibration instead of silent during prayers';
+
+  /// Localized string for scheduled silence duration label.
+  String get scheduledSilenceDurationLabel => 'Silence Duration';
+
+  /// Localized string for scheduled silence duration description.
+  String get scheduledSilenceDurationDescription => 'How long to stay silent after prayer starts';
+
+  /// Localized string for scheduled silence duration minutes.
+  String scheduledSilenceDurationMinutes(int minutes) => '$minutes minutes';
+
+  /// Localized string for custom sounds title.
+  String get customSoundsTitle => 'Custom Sounds';
+
+  /// Localized string for custom sounds enable label.
+  String get customSoundsEnableLabel => 'Enable Custom Sounds';
+
+  /// Localized string for custom sounds description.
+  String get customSoundsDescription => 'Use your own adhan sounds';
+
+  /// Localized string for custom sounds add label.
+  String get customSoundsAddLabel => 'Add Custom Sound';
+
+  /// Localized string for custom sounds add description.
+  String get customSoundsAddDescription => 'Upload your own adhan sound file';
+
+  /// Localized string for custom sounds add coming soon.
+  String get customSoundsAddComingSoon => 'Custom sound upload coming soon';
+
+  /// Localized string for custom sounds info title.
+  String get customSoundsInfoTitle => 'No Custom Sounds';
+
+  /// Localized string for custom sounds info subtitle.
+  String get customSoundsInfoSubtitle => 'Upload your own adhan sounds to use them instead of default sounds';
+
+  /// Localized string for custom sounds delete.
+  String get customSoundsDelete => 'Delete';
+
+  /// Localized string for custom sounds file.
+  String customSoundsFile(String filename) => 'File: $filename';
+
+  /// Localized string for sound queue title.
+  String get soundQueueTitle => 'Sound Queue';
+
+  /// Localized string for sound queue enable label.
+  String get soundQueueEnableLabel => 'Enable Sound Queue';
+
+  /// Localized string for sound queue description.
+  String get soundQueueDescription => 'Queue sounds for different events';
+
+  /// Localized string for sound queue empty.
+  String get soundQueueEmpty => 'Sound queue is empty';
+
+  /// Localized string for sound queue clear.
+  String get soundQueueClear => 'Clear Queue';
+
+  /// Localized string for event sounds title.
+  String get eventSoundsTitle => 'Event Sounds';
+
+  /// Localized string for event sounds description.
+  String get eventSoundsDescription => 'Configure different sounds for different events';
+
+  /// Localized string for accessibility title.
+  String get accessibilityTitle => 'Accessibility';
+
+  /// Localized string for accessibility enable label.
+  String get accessibilityEnableLabel => 'Enable Accessibility Features';
+
+  /// Localized string for accessibility description.
+  String get accessibilityDescription => 'Features for hearing-impaired users';
+
+  /// Localized string for visual notification mode label.
+  String get visualNotificationModeLabel => 'Visual Notification Mode';
+
+  /// Localized string for visual notification mode description.
+  String get visualNotificationModeDescription => 'How to show visual notifications';
+
+  /// Localized string for visual notification mode none.
+  String get visualNotificationModeNone => 'None';
+
+  /// Localized string for visual notification mode flash.
+  String get visualNotificationModeFlash => 'Screen Flash';
+
+  /// Localized string for visual notification mode border.
+  String get visualNotificationModeBorder => 'Border Glow';
+
+  /// Localized string for visual notification mode combined.
+  String get visualNotificationModeCombined => 'Combined';
+
+  /// Localized string for vibration pattern label.
+  String get vibrationPatternLabel => 'Vibration Pattern';
+
+  /// Localized string for vibration pattern description.
+  String get vibrationPatternDescription => 'Vibration pattern for alerts';
+
+  /// Localized string for vibration pattern standard.
+  String get vibrationPatternStandard => 'Standard';
+
+  /// Localized string for vibration pattern long.
+  String get vibrationPatternLong => 'Long';
+
+  /// Localized string for vibration pattern short.
+  String get vibrationPatternShort => 'Short';
+
+  /// Localized string for vibration pattern repeated.
+  String get vibrationPatternRepeated => 'Repeated';
+
+  /// Localized string for vibration pattern morse.
+  String get vibrationPatternMorse => 'Morse Code';
+
+  /// Localized string for haptic intensity label.
+  String get hapticIntensityLabel => 'Haptic Intensity';
+
+  /// Localized string for haptic intensity description.
+  String get hapticIntensityDescription => 'Intensity of haptic feedback';
+
+  /// Localized string for haptic intensity light.
+  String get hapticIntensityLight => 'Light';
+
+  /// Localized string for haptic intensity medium.
+  String get hapticIntensityMedium => 'Medium';
+
+  /// Localized string for haptic intensity heavy.
+  String get hapticIntensityHeavy => 'Heavy';
+
+  /// Localized string for haptic intensity selection.
+  String get hapticIntensitySelection => 'Selection';
+
+  /// Localized string for show captions label.
+  String get showCaptionsLabel => 'Show Captions';
+
+  /// Localized string for show captions description.
+  String get showCaptionsDescription => 'Show text captions for sounds';
+
+  /// Localized string for LED flash label.
+  String get ledFlashLabel => 'LED Flash';
+
+  /// Localized string for LED flash description.
+  String get ledFlashDescription => 'Use LED flash for notifications';
+
+  /// Localized string for LED flash enabled.
+  String get ledFlashEnabled => 'LED flash enabled';
+
+  /// Localized string for LED flash disabled.
+  String get ledFlashDisabled => 'LED flash disabled';
+
   @override
   String get silentModeSettingsTitle => 'Silent Mode Settings';
 
