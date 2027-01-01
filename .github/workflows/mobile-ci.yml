@@ -93,7 +93,10 @@ jobs:
         if: always() && steps.analyze.outputs.exit_code != '0'
         run: exit 1
 
+      # TEMP diagnostic (same rationale as the analyze step above):
+      # mirror the test output into a PR comment on failure.
       - name: Run tests
+        id: tests
         if: steps.analyze.outputs.exit_code == '0'
         # --reporter expanded prints one line per test unconditionally.
         # The default "compact" reporter redraws its progress line with
@@ -104,7 +107,38 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        run: |
+          flutter test --reporter expanded 2>&1 | tee test.log; code=${PIPESTATUS[0]}; echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Post test output to PR
+        if: github.event_name == 'pull_request' && steps.tests.outputs.exit_code == '1'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = fs.readFileSync('apps/mobile/test.log', 'utf8');
+            let out = log;
+            if (log.length > 60000) {
+              const lines = log.split('\n');
+              const keep = [];
+              lines.forEach((l, i) => {
+                if (l.includes('[E]')) {
+                  for (let j = Math.max(0, i - 1); j <= Math.min(lines.length - 1, i + 25); j++) keep.push(lines[j]);
+                  keep.push('...');
+                }
+              });
+              out = keep.join('\n') + '\n---TAIL---\n' + log.slice(-15000);
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '### Flutter test output (commit ' + context.sha + ')\n\n```\n' + out + '\n```',
+            });
+
+      - name: Fail if tests failed
+        if: always() && steps.tests.outputs.exit_code == '1'
+        run: exit 1
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
