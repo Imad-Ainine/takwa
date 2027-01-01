@@ -54,7 +54,11 @@ was never wired to any input or view.
   Zakat calculator makes (a single free-text currency label, no conversion).
 - Recipient tracking (who/where the charity went) — out of scope for v1.
 - Recurring/pledged giving reminders — could reuse the existing `Reminders` feature later
-  if requested; not built here.
+  if requested; not built here. (Shipped 2027-01-01: the tracker has a "Set weekly
+  reminder" shortcut opening the shared reminder sheet pre-filled for Friday with the
+  sadaqah icon. That work also fixed custom reminders never being scheduled at all —
+  they now program real daily/weekly alarms; see `ReminderTime` in
+  `features/reminders/domain/reminder_time.dart`.)
 
 ## Functional requirements (EARS)
 

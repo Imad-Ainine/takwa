@@ -4,6 +4,8 @@ import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/features/reminders/domain/reminder_time.dart';
 import 'package:takwa/core/database/app_database.dart';
 import 'package:takwa/core/widgets/custom_time_picker.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -28,7 +30,21 @@ class AddReminderBottomSheet extends ConsumerStatefulWidget {
   /// occasion's name (see docs/specs/islamic-occasions.md).
   final String? initialTitle;
 
-  const AddReminderBottomSheet({super.key, this.initialTitle});
+  /// Pre-selects a weekly recurrence on this Dart weekday (Mon=1 …
+  /// Sun=7); null (the default) means the reminder repeats every day.
+  /// Used by the Sadaqah tracker's weekly-reminder shortcut.
+  final int? initialWeekday;
+
+  /// Pre-selects the icon by its persisted key (see [kReminderIcons]);
+  /// defaults to the heart icon when null.
+  final String? initialIconKey;
+
+  const AddReminderBottomSheet({
+    super.key,
+    this.initialTitle,
+    this.initialWeekday,
+    this.initialIconKey,
+  });
 
   @override
   ConsumerState<AddReminderBottomSheet> createState() =>
@@ -42,7 +58,15 @@ class _AddReminderBottomSheetState
   );
   final _formKey = GlobalKey<FormState>();
   TimeOfDay _selectedTime = TimeOfDay.now();
-  String _selectedIconKey = 'favorite_rounded';
+  late String _selectedIconKey;
+  int? _selectedWeekday;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIconKey = widget.initialIconKey ?? 'favorite_rounded';
+    _selectedWeekday = widget.initialWeekday;
+  }
 
   @override
   void dispose() {
@@ -64,10 +88,11 @@ class _AddReminderBottomSheetState
     if (!_formKey.currentState!.validate()) return;
 
     final title = _titleController.text.trim();
-    // Store time as padded 24h "HH:mm"
-    final hour = _selectedTime.hour.toString().padLeft(2, '0');
-    final minute = _selectedTime.minute.toString().padLeft(2, '0');
-    final timeStr = '$hour:$minute';
+    final timeStr = ReminderTime(
+      hour: _selectedTime.hour,
+      minute: _selectedTime.minute,
+      weekday: _selectedWeekday,
+    ).format();
 
     try {
       final id = await ref
@@ -84,6 +109,17 @@ class _AddReminderBottomSheetState
         createdAt: DateTime.now(),
       );
       await ref.read(syncManagerProvider).syncReminder(reminder);
+
+      // Program (or reprogram) the actual alarm. Best-effort: the row
+      // above is already saved and synced, and the startup reschedule
+      // applies it on the next launch even if this call fails.
+      try {
+        await ref
+            .read(notificationsManagerProvider)
+            .rescheduleCustomReminders();
+      } catch (e) {
+        debugPrint('Failed to schedule reminder notification: $e');
+      }
 
       if (mounted) Navigator.pop(context);
     } catch (e) {
@@ -229,6 +265,54 @@ class _AddReminderBottomSheetState
                     ),
                   ),
                 ),
+                const SizedBox(height: AppSpacing.xxl),
+
+                // ── تكرار التذكير ──
+                Text(
+                  l10n.addReminderRepeatLabel,
+                  style: context.typography.labelLarge,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    ChoiceChip(
+                      label: Text(l10n.addReminderRepeatDaily),
+                      selected: _selectedWeekday == null,
+                      onSelected: (_) => setState(() {
+                        _selectedWeekday = null;
+                      }),
+                    ),
+                    ChoiceChip(
+                      label: Text(l10n.addReminderRepeatWeekly),
+                      selected: _selectedWeekday != null,
+                      onSelected: (_) => setState(() {
+                        _selectedWeekday ??= DateTime.now().weekday;
+                      }),
+                    ),
+                  ],
+                ),
+                if (_selectedWeekday != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      for (
+                        var day = DateTime.monday;
+                        day <= DateTime.sunday;
+                        day++
+                      )
+                        ChoiceChip(
+                          label: Text(reminderWeekdayName(l10n, day)),
+                          selected: _selectedWeekday == day,
+                          onSelected: (_) => setState(() {
+                            _selectedWeekday = day;
+                          }),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.xxl),
 
                 // ── اختر الأيقونة ──

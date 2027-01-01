@@ -1649,6 +1649,12 @@ class RemindersDao extends DatabaseAccessor<AppDatabase>
     )..orderBy([(r) => OrderingTerm.desc(r.createdAt)])).watch();
   }
 
+  /// One-shot read of every reminder — the notification scheduler's
+  /// view when (re)programming alarms from the full set.
+  Future<List<Reminder>> getAll() {
+    return select(reminders).get();
+  }
+
   /// Insert a new reminder
   Future<int> addReminder({
     required String title,

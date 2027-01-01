@@ -6,6 +6,8 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/features/reminders/domain/reminder_time.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/features/reminders/presentation/widgets/advice_card.dart';
 import 'package:takwa/features/reminders/presentation/widgets/reminder_card.dart';
@@ -241,6 +243,11 @@ class RemindersListScreen extends ConsumerWidget {
               onDismissed: (_) {
                 ref.read(remindersDaoProvider).deleteReminder(reminder.id);
                 ref.read(syncManagerProvider).deleteReminder(reminder.id);
+                // Reprogram the alarms so the deleted reminder's
+                // notification is cancelled too.
+                ref
+                    .read(notificationsManagerProvider)
+                    .rescheduleCustomReminders();
               },
               child: ReminderCard(
                 title: reminder.title,
@@ -255,6 +262,10 @@ class RemindersListScreen extends ConsumerWidget {
                   ref
                       .read(syncManagerProvider)
                       .syncReminder(reminder.copyWith(isEnabled: val));
+                  // Reprogram the alarm to match (schedule or cancel).
+                  ref
+                      .read(notificationsManagerProvider)
+                      .rescheduleCustomReminders();
                 },
               ),
             ),
@@ -264,18 +275,21 @@ class RemindersListScreen extends ConsumerWidget {
     );
   }
 
-  /// Convert 24h "HH:mm" stored time to a localized display string
-  String _formatTime(BuildContext context, String time24) {
+  /// Convert the stored reminder time ("HH:mm" daily, "HH:mm|d"
+  /// weekly — see ReminderTime) to a localized display string.
+  String _formatTime(BuildContext context, String stored) {
     try {
       final l10n = AppLocalizations.of(context)!;
-      final parts = time24.split(':');
-      final h = int.parse(parts[0]);
-      final m = int.parse(parts[1]);
-      final period = h >= 12 ? l10n.timePeriodPm : l10n.timePeriodAm;
-      final displayH = h % 12 == 0 ? 12 : h % 12;
-      return '$displayH:${m.toString().padLeft(2, '0')} $period';
+      final t = ReminderTime.parse(stored);
+      final period = t.hour >= 12 ? l10n.timePeriodPm : l10n.timePeriodAm;
+      final displayH = t.hour % 12 == 0 ? 12 : t.hour % 12;
+      final time =
+          '$displayH:${t.minute.toString().padLeft(2, '0')} $period';
+      return t.weekday == null
+          ? time
+          : '$time • ${reminderWeekdayName(l10n, t.weekday!)}';
     } catch (_) {
-      return time24;
+      return stored;
     }
   }
 }
