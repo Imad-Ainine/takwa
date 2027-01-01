@@ -16,6 +16,9 @@ import 'ai_memorize_screen.dart';
 import 'quran_reader_screen.dart';
 import 'free_reading_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/quran_search_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/quran_themes_screen.dart';
+import 'package:takwa/features/advanced_quran/presentation/screens/quran_reflections_screen.dart';
 
 // Styles are handled by AdaptiveStyle
 
@@ -541,6 +544,29 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
             ? style.teal.withValues(alpha: 0.7)
             : const Color(0xFF1A4060),
         onTap: () => _push(const AiMemorizeScreen()),
+      ),
+      _GridItem(
+        icon: Icons.search_rounded,
+        title: l10n.quranSearchTitle,
+        subtitle: l10n.quranScreenSearchGridSubtitle,
+        color: style.isRamadan ? style.gold : AppPalette.teal800,
+        onTap: () => _push(const QuranSearchScreen()),
+      ),
+      _GridItem(
+        icon: Icons.lightbulb_rounded,
+        title: l10n.quranThemesTitle,
+        subtitle: l10n.quranScreenThemesGridSubtitle,
+        color: style.isRamadan
+            ? style.gold.withValues(alpha: 0.7)
+            : kOlive,
+        onTap: () => _push(const QuranThemesScreen()),
+      ),
+      _GridItem(
+        icon: Icons.wb_sunny_outlined,
+        title: l10n.quranReflectionsTitle,
+        subtitle: l10n.quranScreenReflectionsGridSubtitle,
+        color: style.isRamadan ? style.goldDark : const Color(0xFF7A5C00),
+        onTap: () => _push(const QuranReflectionsScreen()),
       ),
     ];
 

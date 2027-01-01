@@ -330,6 +330,84 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'الفجر'**
+  String get advancedQuranFactsSubtitle;
+
+  String get advancedQuranReflectionsSubtitle;
+
+  String get advancedQuranSearchSubtitle;
+
+  String get advancedQuranSubtitle;
+
+  String get advancedQuranThemesSubtitle;
+
+  String get advancedQuranTitle;
+
+  String get askScholarAnswered;
+
+  String get askScholarCategoryLabel;
+
+  String get askScholarDelete;
+
+  String get askScholarEmptyMine;
+
+  String get askScholarNameLabel;
+
+  String get askScholarPanelTitle;
+
+  String get askScholarPending;
+
+  String get askScholarQuestionHint;
+
+  String get askScholarQuestionLabel;
+
+  String get askScholarSent;
+
+  String get askScholarSubmit;
+
+  String get askScholarSubtitle;
+
+  String get askScholarTabAsk;
+
+  String get askScholarTabFaq;
+
+  String get askScholarTabMine;
+
+  String get askScholarTitle;
+
+  String get askScholarTooShort;
+
+  String get drawerNavAdvancedQuran;
+
+  String get drawerNavIslamicEducation;
+
+  String get fiqhDisclaimer;
+
+  String get fiqhEncyclopediaSubtitle;
+
+  String get fiqhEncyclopediaTitle;
+
+  String get fiqhKeyRulingsLabel;
+
+  String get fiqhNoResults;
+
+  String get fiqhNoteLabel;
+
+  String get fiqhSearchHint;
+
+  String get islamicEducationSubtitle;
+
+  String get islamicEducationTitle;
+
+  String get islamicHistorySubtitle;
+
+  String get islamicHistoryTitle;
+
+  String get numericalFactsAllLabel;
+
+  String get numericalFactsSubtitle;
+
+  String get numericalFactsTitle;
+
   String get prayerFajr;
 
   /// No description provided for @prayerDhuhr.
@@ -762,6 +840,52 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'، '**
+  String get quranReflectionsTitle;
+
+  String get quranScreenReflectionsGridSubtitle;
+
+  String get quranScreenSearchGridSubtitle;
+
+  String get quranScreenThemesGridSubtitle;
+
+  String get quranSearchEmpty;
+
+  String get quranSearchHint;
+
+  String get quranSearchLoading;
+
+  String get quranSearchModeSurahs;
+
+  String get quranSearchModeThemes;
+
+  String get quranSearchModeVerses;
+
+  String get quranSearchNoResults;
+
+  String get quranSearchResultsLabel;
+
+  String get quranSearchTitle;
+
+  String get quranThemesNoResults;
+
+  String get quranThemesSearchHint;
+
+  String get quranThemesSubtitle;
+
+  String get quranThemesTitle;
+
+  String get readInQuranButton;
+
+  String get reflectionActionLabel;
+
+  String get reflectionBrowseTitle;
+
+  String get reflectionOfTheDay;
+
+  String get seerahTimelineSubtitle;
+
+  String get seerahTimelineTitle;
+
   String get semanticsSeparator;
 
   /// No description provided for @appTitle.
@@ -2838,6 +2962,8 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'الأحد'**
+  String get timelineAllErasLabel;
+
   String get weekdayFullSunday;
 
   /// Two-letter weekday abbreviation: Sunday
