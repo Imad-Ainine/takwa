@@ -286,10 +286,10 @@ const Map<String, IslamicGlyphEntry> islamicGlyphCatalog = {
   '۞': _rubElHizb,
 };
 
-/// Emoji that render as the 3D artwork in `assets/salah3d/` (religious
-/// subjects, SalahIcons 3D) or `assets/tamcon3d/` (general subjects, TamCon
-/// 3D). Keys are emoji without U+FE0F. Checked before the Noto renders, so
-/// these win. Any emoji not listed keeps its Noto render.
+/// Emoji that render as SalahIcons 3D artwork in `assets/salah3d/`. Keys are
+/// emoji without U+FE0F. Checked before the Noto renders, so these win. The
+/// settings gear is the one exception. It uses `assets/tamcon3d/settings.webp`
+/// because SalahIcons has no gear.
 const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
   '🕌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mosque.png', fallbackEmoji: '🕌', followsTextSize: true)),
   '🕋': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/kaaba.png', fallbackEmoji: '🕋', followsTextSize: true)),

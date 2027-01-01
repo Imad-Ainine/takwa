@@ -72,14 +72,17 @@ void main() {
       expect(viaEmoji.source.emoji, '🕌');
     });
 
-    test('mapped emoji resolve to SalahIcons and TamCon artwork', () {
+    test('mapped emoji resolve to SalahIcons artwork', () {
       final mosque = resolveIslamicGlyph('🕌')!.source;
       expect(mosque.asset, 'assets/salah3d/mosque.png');
       expect(mosque.followsTextSize, isTrue);
       final sparkle = resolveIslamicGlyph('✨')!.source;
-      expect(sparkle.asset, 'assets/tamcon3d/star.webp');
+      expect(sparkle.asset, 'assets/salah3d/geometric-star.png');
       // A variation selector does not change which artwork is used.
-      expect(resolveIslamicGlyph('☀️')!.source.asset, 'assets/tamcon3d/sun.webp');
+      expect(
+        resolveIslamicGlyph('☀️')!.source.asset,
+        'assets/salah3d/waking-up-dua.png',
+      );
     });
 
     test('the catalogue maps every kind it claims to', () {

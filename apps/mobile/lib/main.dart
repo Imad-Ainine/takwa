@@ -80,13 +80,7 @@ void main() async {
     yield const LicenseEntryWithLineBreaks(
       ['TamCon 3D Icons'],
       'Icons by TamCon \u2014 CC BY 4.0. https://hancontam.qd.je/\n'
-      'Code MIT.',
-    );
-    yield const LicenseEntryWithLineBreaks(
-      ['Fluent Emoji 3D'],
-      'Copyright (c) Microsoft Corporation. MIT License.\n'
-      'Packaged by LobeHub (@lobehub/fluent-emoji-3d), MIT License.\n'
-      'Source: https://github.com/microsoft/fluentui-emoji',
+      'Code MIT. Used for the settings icon.',
     );
   });
 
