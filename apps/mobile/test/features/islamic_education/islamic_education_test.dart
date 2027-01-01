@@ -18,7 +18,7 @@ void main() {
 
   group('Seerah dataset', () {
     test('era ids and event era references are consistent', () {
-      final eraIds = [for (final e in kSeerahEras) e.id].toSet();
+      final eraIds = {for (final e in kSeerahEras) e.id};
       for (final event in kSeerahEvents) {
         expect(eraIds.contains(event.eraId), isTrue, reason: event.id);
       }
@@ -47,14 +47,14 @@ void main() {
 
   group('Islamic history dataset', () {
     test('events reference known eras and are sorted', () {
-      final eraIds = [for (final e in kIslamicHistoryEras) e.id].toSet();
-      for (final event in kIslamicHistoryEvents) {
+      final eraIds = {for (final e in kHistoryEras) e.id};
+      for (final event in kHistoryEvents) {
         expect(eraIds.contains(event.eraId), isTrue, reason: event.id);
       }
-      final years = [for (final e in kIslamicHistoryEvents) e.sortYear];
+      final years = [for (final e in kHistoryEvents) e.sortYear];
       // Service output is chronologically sorted even though the dataset
       // is grouped by era (e.g. Andalus entries precede Ottoman ones by era).
-      for (final era in kIslamicHistoryEras) {
+      for (final era in kHistoryEras) {
         final sorted = education.historyEvents(eraId: era.id);
         final eraYears = [for (final e in sorted) e.sortYear];
         expect(eraYears, [...eraYears]..sort(), reason: era.id);
@@ -63,12 +63,12 @@ void main() {
         for (final e in education.historyEvents()) e.sortYear,
       ];
       expect(allServiceYears, [...allServiceYears]..sort());
-      expect(kIslamicHistoryEvents.length, greaterThanOrEqualTo(12));
+      expect(kHistoryEvents.length, greaterThanOrEqualTo(12));
     });
 
     test('era filter composes with the full list', () {
-      expect(education.historyEvents(), hasLength(kIslamicHistoryEvents.length));
-      for (final era in kIslamicHistoryEras) {
+      expect(education.historyEvents(), hasLength(kHistoryEvents.length));
+      for (final era in kHistoryEras) {
         final filtered = education.historyEvents(eraId: era.id);
         expect(filtered, isNotEmpty, reason: era.id);
         expect(
@@ -145,8 +145,8 @@ void main() {
         status: ScholarQuestionStatus.answered,
         answer: 'Yes, when needed.',
       );
-      final decoded = ScholarQuestion.decode(
-        jsonDecode(jsonEncode(question.toJson())),
+      final decoded = ScholarQuestion.fromJson(
+        jsonDecode(jsonEncode(question.toJson())) as Map<String, dynamic>,
       );
       expect(decoded.id, question.id);
       expect(decoded.question, question.question);

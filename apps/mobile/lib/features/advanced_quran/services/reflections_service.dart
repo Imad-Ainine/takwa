@@ -26,7 +26,7 @@ class ReflectionsService {
 
   /// The reflection for [date]: `dayOfYear % count` indexes the cycle.
   QuranReflection reflectionForDate(DateTime date) {
-    final list = kQuranReflections;
+    const list = kQuranReflections;
     return list[dayOfYear(date) % list.length];
   }
 
