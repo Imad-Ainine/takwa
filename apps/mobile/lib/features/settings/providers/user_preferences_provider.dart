@@ -8,10 +8,9 @@ import '../../../core/providers/shared_preferences_provider.dart';
 import '../../../core/supabase/sync_manager.dart';
 import '../../../core/notifications/notifications_service.dart';
 import '../../../core/notifications/overlay_background_service.dart';
+import '../../../core/notifications/notification_category.dart';
 import '../data/settings_prefs_bridge.dart';
 import '../data/user_preferences.dart';
-
-enum NotificationCategory { prayer, adhkar, reminders, all, none }
 
 /// Settings that feed [PrayerTimesService.calculate] — when one of these
 /// changes, the background isolate must recompute its prayer lists too, or

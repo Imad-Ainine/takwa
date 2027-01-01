@@ -263,7 +263,7 @@ void main() {
       // Night prayer is stored as a boolean, not via updatePrayerStatus
       await (db.into(db.dailyRecords)
             .insertOnConflictUpdate(DailyRecordsCompanion(
-          id: const Value(record.id),
+          id: Value(record.id),
           nightPrayer: const Value(true),
           witr: const Value(true),
           rawatib: const Value(6),
@@ -284,12 +284,12 @@ void main() {
 
       await db.into(db.prohibitionsLog).insert(
             ProhibitionsLogCompanion.insert(
-          recordId: Value(record.id),
-          date: Value(DateTime.now()),
-          category: Value(ProhibitionCategory.gossip),
-          committed: const Value(true),
-          timesCount: const Value(1),
-          deductPoints: const Value(10),
+              recordId: record.id,
+              date: DateTime.now(),
+              category: ProhibitionCategory.gheeba,
+              committed: const Value(true),
+              timesCount: const Value(1),
+              deductPoints: const Value(10),
         ),
       );
 
@@ -313,9 +313,9 @@ void main() {
       for (int i = 0; i < 3; i++) {
         await db.into(db.prohibitionsLog).insert(
               ProhibitionsLogCompanion.insert(
-                recordId: Value(record.id),
-                date: Value(DateTime.now()),
-                category: Value(ProhibitionCategory.gossip),
+                recordId: record.id,
+                date: DateTime.now(),
+                category: ProhibitionCategory.gheeba,
                 committed: const Value(true),
                 timesCount: const Value(1),
                 deductPoints: const Value(10),
@@ -341,21 +341,22 @@ void main() {
       // First create a custom ibadah definition
       await db.into(db.customIbadah).insert(
             CustomIbadahCompanion.insert(
-              nameAr: const Value('التطوع'),
-              emoji: const Value('⭐'),
-              isPositive: const Value(true),
-              points: const Value(5),
+                nameAr: 'التطوع',
+                emoji: const Value('⭐'),
+                isPositive: const Value(true),
+                points: const Value(5),
             ),
           );
 
-      final ibadahId = await db.customIbadah.select().getSingle().id;
+      final ibadah = await db.customIbadah.select().getSingle();
+      final ibadahId = ibadah.id;
       final record = await db.dailyRecordDao.getOrCreateToday();
 
       await db.into(db.customIbadahLog).insert(
             CustomIbadahLogCompanion.insert(
-              ibadahId: Value(ibadahId),
-              recordId: Value(record.id),
-              date: Value(DateTime.now()),
+                ibadahId: ibadahId,
+                recordId: record.id,
+                date: DateTime.now(),
               done: const Value(true),
               count: const Value(2), // 2 times = 10 points
             ),
@@ -377,21 +378,22 @@ void main() {
       // Create a negative custom ibadah
       await db.into(db.customIbadah).insert(
             CustomIbadahCompanion.insert(
-              nameAr: const Value('الGhibah'),
-              emoji: const Value('🗣️'),
-              isPositive: const Value(false),
-              points: const Value(-10),
+                nameAr: 'الGhibah',
+                emoji: const Value('🗣️'),
+                isPositive: const Value(false),
+                points: const Value(-10),
             ),
           );
 
-      final ibadahId = await db.customIbadah.select().getSingle().id;
+      final ibadah = await db.customIbadah.select().getSingle();
+      final ibadahId = ibadah.id;
       final record = await db.dailyRecordDao.getOrCreateToday();
 
       await db.into(db.customIbadahLog).insert(
             CustomIbadahLogCompanion.insert(
-              ibadahId: Value(ibadahId),
-              recordId: Value(record.id),
-              date: Value(DateTime.now()),
+                ibadahId: ibadahId,
+                recordId: record.id,
+                date: DateTime.now(),
               done: const Value(true),
               count: const Value(1),
             ),

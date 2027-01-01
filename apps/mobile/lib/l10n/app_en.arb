@@ -1784,8 +1784,6 @@
   "reminderBundlingWindow10Min": "10 minutes",
   "reminderBundlingWindow15Min": "15 minutes",
   "reminderBundlingWindow30Min": "30 minutes",
-
-  // Advanced Sound Settings
   "advancedSoundSettingsTitle": "Advanced Sound Settings",
   "soundQualityTitle": "Sound Quality",
   "soundQualityDescription": "High-quality adhan sounds for better experience",
@@ -1793,8 +1791,6 @@
   "soundPreviewDescription": "Preview adhan sounds before selecting",
   "playPreview": "Play Preview",
   "stopPreview": "Stop Preview",
-
-  // DND Integration
   "dndIntegrationTitle": "Do Not Disturb Integration",
   "dndIntegrationEnableLabel": "Enable DND Integration",
   "dndIntegrationDescription": "Allow prayer notifications to bypass Do Not Disturb mode",
@@ -1808,8 +1804,6 @@
   "dndModeAllowAll": "Allow All",
   "dndModeAllowPriority": "Allow Priority",
   "dndModeAllowNone": "Allow None",
-
-  // Scheduled Silence
   "scheduledSilenceTitle": "Scheduled Silence",
   "scheduledSilenceEnableLabel": "Enable Scheduled Silence",
   "scheduledSilenceDescription": "Automatically silence phone during prayer times",
@@ -1818,8 +1812,6 @@
   "scheduledSilenceDurationLabel": "Silence Duration",
   "scheduledSilenceDurationDescription": "How long to stay silent after prayer starts",
   "scheduledSilenceDurationMinutes": "{minutes} minutes",
-
-  // Custom Sounds
   "customSoundsTitle": "Custom Sounds",
   "customSoundsEnableLabel": "Enable Custom Sounds",
   "customSoundsDescription": "Use your own adhan sounds",
@@ -1830,8 +1822,6 @@
   "customSoundsInfoSubtitle": "Upload your own adhan sounds to use them instead of default sounds",
   "customSoundsDelete": "Delete",
   "customSoundsFile": "File: {filename}",
-
-  // Sound Queue
   "soundQueueTitle": "Sound Queue",
   "soundQueueEnableLabel": "Enable Sound Queue",
   "soundQueueDescription": "Queue sounds for different events",
@@ -1839,8 +1829,6 @@
   "soundQueueClear": "Clear Queue",
   "eventSoundsTitle": "Event Sounds",
   "eventSoundsDescription": "Configure different sounds for different events",
-
-  // Accessibility
   "accessibilityTitle": "Accessibility",
   "accessibilityEnableLabel": "Enable Accessibility Features",
   "accessibilityDescription": "Features for hearing-impaired users",
@@ -1868,7 +1856,7 @@
   "ledFlashLabel": "LED Flash",
   "ledFlashDescription": "Use LED flash for notifications",
   "ledFlashEnabled": "LED flash enabled",
-  "ledFlashDisabled": "LED flash disabled"
+  "ledFlashDisabled": "LED flash disabled",
 
   "silentModeSettingsTitle": "Silent Mode Settings",
   "silentModeEnableLabel": "Enable silent mode",

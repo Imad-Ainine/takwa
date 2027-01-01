@@ -126,6 +126,10 @@ class UserPreferences {
     this.duaReminderTime = const TimeOfDay(hour: 12, minute: 0),
     this.specialRemindersOn = true,
     this.fastingRemindersOn = true,
+    this.fridayKahfReminderTime =
+        const TimeOfDay(hour: 9, minute: 0),
+    this.fridaySalawatReminderTime =
+        const TimeOfDay(hour: 13, minute: 0),
     this.ramadanMode = false,
     this.themeMode = 'system',
     this.adhanSound = 'Adhan-Makkah.mp3',
@@ -187,6 +191,8 @@ class UserPreferences {
     TimeOfDay? duaReminderTime,
     bool? specialRemindersOn,
     bool? fastingRemindersOn,
+    TimeOfDay? fridayKahfReminderTime,
+    TimeOfDay? fridaySalawatReminderTime,
     bool? ramadanMode,
     String? themeMode,
     String? adhanSound,
