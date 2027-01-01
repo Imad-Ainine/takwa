@@ -5016,6 +5016,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addReminderTimeLabel => 'Reminder Time';
+  String get addReminderRepeatLabel => 'Repeat';
+  String get addReminderRepeatDaily => 'Every day';
+  String get addReminderRepeatWeekly => 'Weekly';
+  String get customReminderNotificationBody => 'Time for your reminder';
 
   @override
   String get addReminderIconLabel => 'Reminder Icon';
@@ -6102,6 +6106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get circleShareChecklistLabel => 'Today\'s Checklist Done';
 
   @override
+  String get circleShareFastingLabel => 'Fasting';
   String get circleShareQuranLabel => 'Quran Pages';
 
   @override
@@ -6237,6 +6242,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sadaqahTrackerAppBarTitle => 'Sadaqah Tracker';
+  String get sadaqahReminderDefaultTitle => 'Weekly sadaqah';
+  String get sadaqahSetReminderButton => 'Set weekly reminder';
 
   @override
   String get sadaqahTotalsWeekLabel => 'This Week';

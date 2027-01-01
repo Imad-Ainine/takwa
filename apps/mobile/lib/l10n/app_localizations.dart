@@ -8143,6 +8143,29 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وقت التذكير'**
   String get addReminderTimeLabel;
+  /// No description provided for @addReminderRepeatLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار'**
+  String get addReminderRepeatLabel;
+
+  /// No description provided for @addReminderRepeatDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم'**
+  String get addReminderRepeatDaily;
+
+  /// No description provided for @addReminderRepeatWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعيًا'**
+  String get addReminderRepeatWeekly;
+
+  /// No description provided for @customReminderNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت تذكيرك'**
+  String get customReminderNotificationBody;
 
   /// No description provided for @addReminderIconLabel.
   ///
@@ -10050,6 +10073,12 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'صفحات القرآن'**
+  /// No description provided for @circleShareFastingLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام'**
+  String get circleShareFastingLabel;
+
   String get circleShareQuranLabel;
 
   /// Section title for the member leaderboard
@@ -10297,6 +10326,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متابعة الصدقات'**
   String get sadaqahTrackerAppBarTitle;
+
+  /// No description provided for @sadaqahReminderDefaultTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدقة أسبوعية'**
+  String get sadaqahReminderDefaultTitle;
+
+  /// No description provided for @sadaqahSetReminderButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تذكير أسبوعي'**
+  String get sadaqahSetReminderButton;
 
   /// Sadaqah total label: this week
   ///

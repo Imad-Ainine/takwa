@@ -2127,6 +2127,10 @@
   "addReminderTitleRequired": "Please enter a title for the reminder",
   "addReminderTitleHint": "e.g. Duha prayer, daily wird reading...",
   "addReminderTimeLabel": "Reminder Time",
+  "addReminderRepeatLabel": "Repeat",
+  "addReminderRepeatDaily": "Every day",
+  "addReminderRepeatWeekly": "Weekly",
+  "customReminderNotificationBody": "Time for your reminder",
   "addReminderIconLabel": "Reminder Icon",
   "addReminderSaveError": "An error occurred while saving: {error}",
   "@addReminderSaveError": {
@@ -2971,6 +2975,7 @@
   "@circleShareChecklistLabel": {
     "description": "Sharing toggle: whether today's checklist was completed"
   },
+  "circleShareFastingLabel": "Fasting",
   "circleShareQuranLabel": "Quran Pages",
   "@circleShareQuranLabel": {
     "description": "Sharing toggle: Quran pages read"
@@ -3151,6 +3156,8 @@
     "description": "Home feature-grid label for the Sadaqah tracker"
   },
   "sadaqahTrackerAppBarTitle": "Sadaqah Tracker",
+  "sadaqahReminderDefaultTitle": "Weekly sadaqah",
+  "sadaqahSetReminderButton": "Set weekly reminder",
   "@sadaqahTrackerAppBarTitle": {
     "description": "App bar title of the Sadaqah tracker screen"
   },

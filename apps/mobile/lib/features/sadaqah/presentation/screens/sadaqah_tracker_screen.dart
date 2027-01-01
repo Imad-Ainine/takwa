@@ -10,6 +10,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/core/widgets/icon3d.dart';
+import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
 
 /// Totals + history for Sadaqah logged via the daily checklist. See
 /// docs/specs/sadaqah-tracker.md — this is a read-only view over
@@ -52,6 +53,25 @@ class SadaqahTrackerScreen extends ConsumerWidget {
                         _CurrencyRow(l10n: l10n),
                         const SizedBox(height: AppSpacing.md),
                         _TotalsRow(l10n: l10n),
+                        const SizedBox(height: AppSpacing.sm),
+                        // Weekly sadaqah reminder shortcut — opens the
+                        // shared reminder sheet pre-filled (Friday,
+                        // sadaqah icon); the user picks the time.
+                        TextButton.icon(
+                          onPressed: () => showModalBottomSheet<void>(
+                            context: context,
+                            isScrollControlled: true,
+                            builder: (_) => AddReminderBottomSheet(
+                              initialTitle: l10n.sadaqahReminderDefaultTitle,
+                              initialWeekday: DateTime.friday,
+                              initialIconKey: 'volunteer_activism_rounded',
+                            ),
+                          ),
+                          icon: const Icon3D(
+                            Icons.notifications_active_outlined,
+                          ),
+                          label: Text(l10n.sadaqahSetReminderButton),
+                        ),
                         const SizedBox(height: AppSpacing.xl),
                         Text(
                           l10n.sadaqahHistoryTitle,

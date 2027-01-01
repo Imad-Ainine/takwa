@@ -175,7 +175,11 @@ class Reminders extends Table {
   TextColumn get title => text().withLength(max: 200)();
   TextColumn get iconName =>
       text().withDefault(const Constant('favorite_rounded'))();
-  TextColumn get time => text()(); // stored as "HH:mm" 24h
+  // Stored as "HH:mm" 24h for a daily reminder, or "HH:mm|d" (d = Dart
+  // weekday Mon=1…Sun=7) for a weekly one — see ReminderTime in
+  // features/reminders/domain/reminder_time.dart, the only place that
+  // knows this encoding.
+  TextColumn get time => text()();
   BoolColumn get isEnabled => boolean().withDefault(const Constant(true))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }

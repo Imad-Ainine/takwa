@@ -4981,6 +4981,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addReminderTimeLabel => 'وقت التذكير';
+  String get addReminderRepeatLabel => 'التكرار';
+  String get addReminderRepeatDaily => 'كل يوم';
+  String get addReminderRepeatWeekly => 'أسبوعيًا';
+  String get customReminderNotificationBody => 'حان وقت تذكيرك';
 
   @override
   String get addReminderIconLabel => 'أيقونة التذكير';
@@ -6053,6 +6057,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get circleShareChecklistLabel => 'إنجاز اليوم';
 
   @override
+  String get circleShareFastingLabel => 'الصيام';
   String get circleShareQuranLabel => 'صفحات القرآن';
 
   @override
@@ -6187,6 +6192,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sadaqahTrackerAppBarTitle => 'متابعة الصدقات';
+  String get sadaqahReminderDefaultTitle => 'صدقة أسبوعية';
+  String get sadaqahSetReminderButton => 'إضافة تذكير أسبوعي';
 
   @override
   String get sadaqahTotalsWeekLabel => 'هذا الأسبوع';
