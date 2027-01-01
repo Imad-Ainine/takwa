@@ -77,6 +77,17 @@ void main() async {
       ['SalahIcons 3D'],
       'Icons by SalahIcons.com \u2014 CC BY 4.0. https://salahicons.com/3d',
     );
+    yield const LicenseEntryWithLineBreaks(
+      ['TamCon 3D Icons'],
+      'Icons by TamCon \u2014 CC BY 4.0. https://hancontam.qd.je/\n'
+      'Code MIT.',
+    );
+    yield const LicenseEntryWithLineBreaks(
+      ['Fluent Emoji 3D'],
+      'Copyright (c) Microsoft Corporation. MIT License.\n'
+      'Packaged by LobeHub (@lobehub/fluent-emoji-3d), MIT License.\n'
+      'Source: https://github.com/microsoft/fluentui-emoji',
+    );
   });
 
   try {
