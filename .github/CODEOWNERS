@@ -1,0 +1,39 @@
+# CODEOWNERS
+#
+# This file defines who owns different parts of the codebase for review
+# purposes. See GitHub's CODEOWNERS documentation for details:
+# https://help.github.com/en/github/creating-cloning-and-archiving-repositories/about-codeowners
+#
+# When a PR is opened, the owners listed here will be automatically
+# requested for review.
+
+# Global owners - receive PRs for anything not matched below
+# Remove or comment out if not using
+# * @Imad-Ainine
+
+# CI/CD workflows
+.github/workflows/ @Imad-Ainine
+
+# Mobile app (Flutter)
+apps/mobile/
+apps/mobile/lib/core/ @Imad-Ainine
+apps/mobile/lib/features/ @Imad-Ainine
+
+# Web app (Next.js)
+apps/web/
+apps/web/src/ @Imad-Ainine
+
+# Shared packages
+packages/takwa_core/ @Imad-Aininine
+packages/takwa_ui/ @Imad-Ainine
+
+# Documentation
+docs/ @Imad-Ainine
+README.md @Imad-Ainine
+CONTRIBUTING.md @Imad-Ainine
+
+# Configuration files
+package.json @Imad-Aininine
+package-lock.json @Imad-Ainine
+melos.yaml @Imad-Ainine
+netlify.toml @Imad-Ainine
