@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:takwa/core/notifications/adhan_auto_trigger.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
@@ -91,7 +92,7 @@ class _AdhanSoundSettingsScreenState
         actions: [
           // Preview play/stop button
           IconButton(
-            icon: Icon(_isPlaying ? Icons.stop : Icons.play_arrow),
+            icon: Icon3D(_isPlaying ? Icons.stop : Icons.play_arrow, size: 22),
             onPressed: _isPlaying ? _stopPreview : null,
             tooltip: _isPlaying ? 'Stop preview' : 'Play preview',
           ),
@@ -141,7 +142,7 @@ class _AdhanSoundSettingsScreenState
                     : Colors.transparent,
               ),
               child: IconButton(
-                icon: Icon(isSelected ? Icons.check_circle : Icons.check_circle_outline),
+                icon: Icon3D(isSelected ? Icons.check_circle : Icons.check_circle_outline, size: 22),
                 color: isSelected
                     ? Theme.of(context).colorScheme.primary
                     : Colors.grey,
@@ -163,7 +164,7 @@ class _AdhanSoundSettingsScreenState
             ),
             title: Text(_getSoundDisplayName(sound)),
             trailing: isSelected
-                ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary)
+                ? const Icon3D(Icons.check, size: 22)
                 : null,
             onTap: () async {
               await _stopPreview();
@@ -275,7 +276,7 @@ class _SoundPreviewCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
+                Icon3D(
                   isPlaying ? Icons.music_note : Icons.music_off,
                   color: isPlaying ? Colors.green : Colors.grey,
                 ),
@@ -305,7 +306,7 @@ class _SoundPreviewCard extends StatelessWidget {
               children: [
                 ElevatedButton.icon(
                   onPressed: isPlaying ? onStop : onPlay,
-                  icon: Icon(isPlaying ? Icons.stop : Icons.play_arrow),
+                  icon: Icon3D(isPlaying ? Icons.stop : Icons.play_arrow, size: 22),
                   label: Text(isPlaying ? 'Stop' : 'Play Preview'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: isPlaying ? Colors.red : theme.colorScheme.primary,
@@ -333,7 +334,7 @@ class _VolumeSlider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Icon(Icons.volume_up, size: 24),
+        const Icon3D(Icons.volume_up, size: 26),
         Expanded(
           child: Slider(
             value: value,
@@ -342,7 +343,7 @@ class _VolumeSlider extends StatelessWidget {
             onChanged: onChanged,
           ),
         ),
-        const Icon(Icons.volume_down, size: 24),
+        const Icon3D(Icons.volume_down, size: 26),
         const SizedBox(width: 8),
         Text(
           '${(value * 100).toInt()}%',
@@ -464,7 +465,7 @@ class _OptionTile extends StatelessWidget {
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: Text(subtitle, style: theme.textTheme.bodySmall),
-      trailing: value ? Icon(Icons.check, color: theme.colorScheme.primary) : null,
+      trailing: value ? const Icon3D(Icons.check, size: 22) : null,
       onTap: onTap,
     );
   }
@@ -498,7 +499,7 @@ class _TestSoundCard extends StatelessWidget {
                   color: theme.colorScheme.primary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
-                  child: Icon(Icons.notifications, size: 20),
+                  child: const Icon3D(Icons.notifications, size: 22),
                 ),
               ),
               title: const Text('Test Notification Sound'),
@@ -518,7 +519,7 @@ class _TestSoundCard extends StatelessWidget {
                   color: theme.colorScheme.tertiary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
-                  child: Icon(Icons.music_note, size: 20),
+                  child: const Icon3D(Icons.music_note, size: 22),
                 ),
               ),
               title: const Text('Test Adhan Sound'),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/features/qiyam/domain/models/qiyam_session.dart';
@@ -400,7 +401,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
         children: [
           // Next
           _buildCircleButton(
-            icon: Icons.skip_next,
+            icon: const Icon3D(Icons.skip_next, size: 20),
             onPressed: () =>
                 ref.read(qiyamSessionProvider.notifier).nextStage(),
           ),
@@ -432,7 +433,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                   ),
                 ],
               ),
-              child: Icon(
+              child: Icon3D(
                 isRunning ? Icons.pause : Icons.play_arrow_rounded,
                 color: Colors.white,
                 size: 40,
@@ -442,7 +443,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
 
           // Previous
           _buildCircleButton(
-            icon: Icons.skip_previous,
+            icon: const Icon3D(Icons.skip_previous, size: 20),
             onPressed: () =>
                 ref.read(qiyamSessionProvider.notifier).previousStage(),
           ),
@@ -463,7 +464,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
           shape: BoxShape.circle,
           border: Border.all(color: context.colors.border),
         ),
-        child: Icon(icon, color: context.colors.textPrimary),
+        child: Icon3D(icon, color: context.colors.textPrimary),
       ),
     );
   }
@@ -540,11 +541,10 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                           ],
                         ),
                       ),
-                      Icon(
+                      Icon3D(
                         Directionality.of(context) == TextDirection.rtl
                             ? Icons.chevron_left
                             : Icons.chevron_right,
-                        color: context.colors.gold,
                       ),
                     ],
                   ),
@@ -805,8 +805,7 @@ class _IntroBannerNotificationState extends State<_IntroBannerNotification>
                   ),
                   IconButton(
                     onPressed: _handleDismiss,
-                    icon: Icon(
-                      Icons.close,
+                    icon: const Icon3D(Icons.close,
                       color: context.colors.background,
                       size: 20,
                     ),
