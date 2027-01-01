@@ -691,6 +691,12 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
       '/islamic-education',
       10,
     ),
+    _NavItem(
+      Icons.auto_stories_rounded,
+      l.drawerNavQuranMemorization,
+      '/quran/memorization',
+      11,
+    ),
   ];
 
   @override

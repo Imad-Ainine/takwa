@@ -342,6 +342,15 @@ abstract class AppLocalizations {
 
   String get advancedQuranTitle;
 
+  String get quranMemorizationTitle;
+  String get quranMemorizationSubtitle;
+  String get quranMemorizationHifzSubtitle;
+  String get quranMemorizationAudioSubtitle;
+  String get quranMemorizationTajweedSubtitle;
+  String get quranMemorizationVerseSubtitle;
+  String get quranScreenMemorizationGridSubtitle;
+  String get drawerNavQuranMemorization;
+
   String get askScholarAnswered;
 
   String get askScholarCategoryLabel;

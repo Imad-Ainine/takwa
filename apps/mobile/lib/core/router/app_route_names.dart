@@ -59,6 +59,7 @@ abstract class AppRouteNames {
   static const islamicEducation = '/islamic-education';
 
   // Quran memorization
+  static const quranMemorization = '/quran/memorization';
   static const hifzTracker = '/quran/hifz';
   static const audioComparison = '/quran/audio-comparison';
   static const tajweedLearning = '/quran/tajweed';
