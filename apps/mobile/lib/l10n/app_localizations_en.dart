@@ -6047,4 +6047,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bootAutostartRearmedToast => 'Background auto-start re-armed';
+
+  // Quran Memorization Features
+  @override
+  String get hifzTrackerTitle => 'Hifz Tracker';
+  @override
+  String get myMemorizationProgress => 'My Memorization Progress';
+  @override
+  String get myGoals => 'My Goals';
+  @override
+  String get recentSessions => 'Recent Sessions';
+  @override
+  String get sectionAdded => 'Section added successfully';
+  @override
+  String get sectionName => 'Section Name';
+  @override
+  String get surahName => 'Surah Name';
+  @override
+  String get startPage => 'Start Page';
+  @override
+  String get endPage => 'End Page';
+  @override
+  String get memorizationType => 'Type';
+  @override
+  String get surah => 'Surah';
+  @override
+  String get juz => 'Juz';
+  @override
+  String get dailyPages => 'Daily Pages';
+  @override
+  String get startDate => 'Start Date';
+  @override
+  String get targetDate => 'Target Date';
+  @override
+  String get audioComparisonTitle => 'Audio Comparison';
+  @override
+  String get selectQari => 'Select Qari';
+  @override
+  String get selectSurah => 'Select Surah';
+  @override
+  String get recordRecitation => 'Record Recitation';
+  @override
+  String get compareRecitation => 'Compare Recitation';
+  @override
+  String get recordingStarted => 'Recording started';
+  @override
+  String get recordingSaved => 'Recording saved';
+  @override
+  String get recordingCancelled => 'Recording cancelled';
+  @override
+  String get playQariAudio => 'Play Qari Audio';
+  @override
+  String get playYourRecording => 'Play Your Recording';
+  @override
+  String get stopAll => 'Stop All';
+  @override
+  String get tajweedLearningTitle => 'Tajweed Learning';
+  @override
+  String get takeQuiz => 'Take Quiz';
+  @override
+  String get categoryDescription => 'Learn {category}';
+  @override
+  String get ruleTitle => '{title}';
+  @override
+  String get ruleDescription => 'Description';
+  @override
+  String get ruleDetails => 'Details';
+  @override
+  String get ruleExamples => 'Examples';
+  @override
+  String get playAudio => 'Play Audio';
+  @override
+  String get markImportant => 'Mark Important';
+  @override
+  String get markNotImportant => 'Mark Not Important';
+  @override
+  String get verseByVerseTitle => 'Verse by Verse Memorization';
+  @override
+  String get selectLevel => 'Select Level';
+  @override
+  String get beginnerLevel => 'Beginner';
+  @override
+  String get intermediateLevel => 'Intermediate';
+  @override
+  String get advancedLevel => 'Advanced';
+  @override
+  String get selectAyahs => 'Select Ayahs';
+  @override
+  String get startMemorization => 'Start Memorization';
+  @override
+  String get needsReview => 'Mark for Review';
+  @override
+  String get memorized => 'Mark as Memorized';
+  @override
+  String get memorizationTips => 'Memorization Tips';
+  @override
+  String get previous => 'Previous';
+  @override
+  String get next => 'Next';
+  @override
+  String get play => 'Play';
+  @override
+  String get pause => 'Pause';
+  @override
+  String get resume => 'Resume';
+  @override
+  String get memorizationTip1 => 'Listen to the verse multiple times before memorizing';
+  @override
+  String get memorizationTip2 => 'Understand the meaning to help memorization';
+  @override
+  String get memorizationTip3 => 'Break long verses into smaller parts';
 }
