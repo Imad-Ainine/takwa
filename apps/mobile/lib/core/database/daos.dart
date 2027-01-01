@@ -597,10 +597,9 @@ class DailyRecordDao extends DatabaseAccessor<AppDatabase>
       fastingType: Value(_parseFastingType(data['fasting_type'])),
       sadaqah: Value(_toBool(data['sadaqah'])),
       sadaqahAmount: Value(_toDouble(data['sadaqah_amount'])),
-      // ghadh_basar isn't pulled back here on purpose — it isn't pushed
-      // either (see SyncManager.syncDailyRecord), since the remote table
-      // doesn't have that column yet. Leaving the local value untouched
-      // (Value.absent()) is correct until that migration lands.
+      // Remote column added by 20260908153000_add_ghadh_basar_to_daily_records
+      // (applied live 2027-01-01); pulled here like every other field.
+      ghadhBasar: Value(_toBool(data['ghadh_basar'])),
       netPoints: Value(_toInt(data['net_points'])),
       taqwaPoints: Value(_toInt(data['taqwa_points'])),
       deductedPoints: Value(_toInt(data['deducted_points'])),

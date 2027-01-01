@@ -428,13 +428,11 @@ class SyncManager {
         'tasbeeh_count': record.tasbeehCount,
         'fasting_type': record.fastingType.name,
         'sadaqah': record.sadaqah,
-        // 'ghadh_basar' is intentionally still omitted: unlike the other
-        // fields uncommented above (which docs/schema.sql confirms already
-        // exist on the remote `daily_records` table), `ghadh_basar` is not
-        // in that remote schema yet — sending it would throw "column does
-        // not exist". Needs an actual Supabase migration before it can be
-        // pushed (see achievements-statistics-db-persistence-fix.md R4).
-        // 'ghadh_basar': record.ghadhBasar,
+        // The remote column landed in migration
+        // 20260908153000_add_ghadh_basar_to_daily_records.sql (applied to
+        // the live project 2027-01-01), so this now syncs like every other
+        // field (achievements-statistics-db-persistence-fix.md R4).
+        'ghadh_basar': record.ghadhBasar,
         'sadaqah_amount': record.sadaqahAmount,
         'net_points': record.netPoints,
         'taqwa_points': record.taqwaPoints,

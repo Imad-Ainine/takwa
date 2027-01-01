@@ -2853,6 +2853,12 @@ abstract class AppLocalizations {
   /// **'صوت الأذان'**
   String get adhanSoundSectionTitle;
 
+  /// No description provided for @adhanSoundSettingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر صوت الأذان ومستوى الصوت'**
+  String get adhanSoundSettingsSubtitle;
+
   /// No description provided for @adhanModeLabel.
   ///
   /// In ar, this message translates to:
@@ -7580,6 +7586,12 @@ abstract class AppLocalizations {
   /// Localized string for advanced sound settings title.
   String get advancedSoundSettingsTitle;
 
+  /// No description provided for @advancedSoundSettingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة الصوت وتكامل وضع عدم الإزعاج'**
+  String get advancedSoundSettingsSubtitle;
+
   /// Localized string for sound quality title.
   String get soundQualityTitle;
 
@@ -10641,6 +10653,12 @@ abstract class AppLocalizations {
 
   /// Localized string for notificationStatusTitle.
   String get notificationStatusTitle;
+
+  /// No description provided for @notificationStatusSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الإشعارات المجدولة ومواعيد إطلاقها'**
+  String get notificationStatusSubtitle;
 
   /// Localized string for otherRemindersTitle.
   String get otherRemindersTitle;
