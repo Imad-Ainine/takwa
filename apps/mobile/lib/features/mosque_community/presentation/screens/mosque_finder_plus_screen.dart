@@ -140,7 +140,7 @@ class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen>
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon3D(Icons.search_off_rounded,
+                                Icon3D(Icons.search_off_rounded,
                                   size: 48,
                                   color: context.colors.goldText,
                                 ),
@@ -261,7 +261,7 @@ class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen>
                                         const SizedBox(height: AppSpacing.sm),
                                         Row(
                                           children: [
-                                            const Icon3D(Icons.event_rounded,
+                                            Icon3D(Icons.event_rounded,
                                               size: 16,
                                               color: context.colors.goldText,
                                             ),

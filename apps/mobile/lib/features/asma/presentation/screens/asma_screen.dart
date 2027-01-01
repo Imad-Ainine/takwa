@@ -158,7 +158,7 @@ class _AsmaTopBar extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: l10n.asmaSearchHint,
                   hintStyle: s.naskh(12, color: s.textSec),
-                  prefixIcon: const Icon3D(Icons.search_rounded,
+                  prefixIcon: Icon3D(Icons.search_rounded,
                     color: s.textSec,
                     size: 20,
                   ),
@@ -404,7 +404,7 @@ class _AsmaCard extends StatelessWidget {
                 child: AnimatedRotation(
                   turns: isExpanded ? 0.5 : 0,
                   duration: const Duration(milliseconds: 250),
-                  child: const Icon3D(Icons.keyboard_arrow_down_rounded,
+                  child: Icon3D(Icons.keyboard_arrow_down_rounded,
                     size: 18,
                     color: s.textSec,
                   ),
