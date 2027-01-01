@@ -558,7 +558,7 @@ class _NotificationsStepState extends State<_NotificationsStep>
             subtitle: l10n.onboardingNotificationsSubtitle,
             hint: l10n.onboardingNotificationsHint,
             primaryLabel: l10n.onboardingNotificationsAllowButton,
-            primaryIcon: Icons.notifications_active_rounded,
+            primaryGlyph: '🔔',
             onPrimary: widget.onAllow,
             skipLabel: l10n.onboardingSkipButton,
             onSkip: widget.onSkip,
@@ -1335,7 +1335,7 @@ class _InfoCard extends StatelessWidget {
   final Future<void> Function() onPrimary;
   final String? skipLabel;
   final VoidCallback? onSkip;
-  final IconData? primaryIcon;
+  final String? primaryGlyph;
 
   const _InfoCard({
     required this.title,
@@ -1346,7 +1346,7 @@ class _InfoCard extends StatelessWidget {
     required this.titleColor,
     this.skipLabel,
     this.onSkip,
-    this.primaryIcon,
+    this.primaryGlyph,
   });
 
   @override
@@ -1413,7 +1413,7 @@ class _InfoCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           PrimaryButton(
             label: primaryLabel,
-            icon: primaryIcon,
+            iconGlyph: primaryGlyph,
             onTap: onPrimary,
           ),
           if (skipLabel != null && onSkip != null) ...[
@@ -1779,7 +1779,7 @@ class _OverlayStepState extends State<_OverlayStep>
             primaryLabel: AppLocalizations.of(
               context,
             )!.onboardingOverlayAllowButton,
-            primaryIcon: Icons.layers_outlined,
+            primaryGlyph: '🪟',
             onPrimary: widget.onAllow,
             skipLabel: AppLocalizations.of(context)!.onboardingSkipButton,
             onSkip: widget.onSkip,
@@ -1939,7 +1939,7 @@ class _BackgroundStepState extends State<_BackgroundStep>
             primaryLabel: AppLocalizations.of(
               context,
             )!.onboardingBackgroundAllowButton,
-            primaryIcon: Icons.battery_saver_rounded,
+            primaryGlyph: '🔋',
             onPrimary: widget.onAllow,
             skipLabel: AppLocalizations.of(context)!.onboardingSkipButton,
             onSkip: widget.onSkip,

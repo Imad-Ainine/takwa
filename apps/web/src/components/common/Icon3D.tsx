@@ -28,7 +28,23 @@ export type Icon3DName =
   | 'lock'
   | 'moon'
   | 'sun'
-  | 'ask-a-scholar';
+  | 'ask-a-scholar'
+  | 'robot'
+  | 'convenience-store'
+  | 'globe'
+  | 'shield'
+  | 'balance-scale'
+  | 'warning';
+
+/** Fluent Emoji 3D files (MIT), named by code point. See /public/icons/3d/fluent/ATTRIBUTION.md. */
+const FLUENT_FILES: Partial<Record<Icon3DName, string>> = {
+  robot: '1f916',
+  'convenience-store': '1f3ea',
+  globe: '1f310',
+  shield: '1f6e1-fe0f',
+  'balance-scale': '2696-fe0f',
+  warning: '26a0-fe0f',
+};
 
 const SALAH_ICONS = new Set<Icon3DName>([
   'mosque',
@@ -48,8 +64,13 @@ interface Icon3DProps {
 }
 
 export function Icon3D({ name, className, style }: Icon3DProps) {
+  const fluentFile = FLUENT_FILES[name];
   const isSalah = SALAH_ICONS.has(name);
-  const base = isSalah ? `/icons/3d/salah/${name}` : `/icons/3d/tamcon/clay/${name}`;
+  const base = fluentFile
+    ? `/icons/3d/fluent/${fluentFile}`
+    : isSalah
+      ? `/icons/3d/salah/${name}`
+      : `/icons/3d/tamcon/clay/${name}`;
   const src = isSalah ? `${base}@2x.webp` : `${base}.webp`;
   const srcSet = isSalah ? `${base}@2x.webp 2x, ${base}@3x.webp 3x` : undefined;
 
@@ -74,9 +95,9 @@ export function Icon3D({ name, className, style }: Icon3DProps) {
 }
 
 /**
- * Emoji that have a 3D replacement. Anything not listed here (for example
- * ⚠️, ⬇️, 🤖, ❓, 🛡️ and ⚖️) keeps its text glyph, because no matching 3D
- * icon exists in either set.
+ * Emoji that have a 3D replacement. Anything not listed here keeps its text
+ * glyph. Control glyphs such as ⬇️, ✓ and ✕ are not content icons, so they are
+ * not mapped.
  */
 const EMOJI_TO_ICON3D: Record<string, Icon3DName> = {
   '🕌': 'mosque',
@@ -98,6 +119,15 @@ const EMOJI_TO_ICON3D: Record<string, Icon3DName> = {
   '💬': 'chat',
   '🔒': 'lock',
   '❓': 'ask-a-scholar',
+  '🤖': 'robot',
+  '🏪': 'convenience-store',
+  '🌐': 'globe',
+  '🛡️': 'shield',
+  '🛡': 'shield',
+  '⚖️': 'balance-scale',
+  '⚖': 'balance-scale',
+  '⚠️': 'warning',
+  '⚠': 'warning',
 };
 
 /** Renders a 3D icon for a mapped emoji, or the original text otherwise. */
