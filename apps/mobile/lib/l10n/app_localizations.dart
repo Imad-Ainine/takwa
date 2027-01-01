@@ -7100,6 +7100,138 @@ abstract class AppLocalizations {
   /// **'فتح الأذكار'**
   String get notifAdhkarActionOpen;
 
+  /// Localized string for notification digest title.
+  String get notificationDigestTitle;
+
+  /// Localized string for notification digest description.
+  String get notificationDigestDescription;
+
+  /// Localized string for notification digest prayer times header.
+  String get notificationDigestPrayerTimes;
+
+  /// Localized string for notification digest Fajr.
+  String get notificationDigestFajr;
+
+  /// Localized string for notification digest Dhuhr.
+  String get notificationDigestDhuhr;
+
+  /// Localized string for notification digest Asr.
+  String get notificationDigestAsr;
+
+  /// Localized string for notification digest Maghrib.
+  String get notificationDigestMaghrib;
+
+  /// Localized string for notification digest Isha.
+  String get notificationDigestIsha;
+
+  /// Localized string for notification digest special reminders header.
+  String get notificationDigestSpecialReminders;
+
+  /// Localized string for notification digest Friday Kahf.
+  String get notificationDigestFridayKahf;
+
+  /// Localized string for notification digest Friday Salawat.
+  String get notificationDigestFridaySalawat;
+
+  /// Localized string for notification digest Monday fasting.
+  String get notificationDigestMondayFasting;
+
+  /// Localized string for notification digest Thursday fasting.
+  String get notificationDigestThursdayFasting;
+
+  /// Localized string for notification digest White Days.
+  String get notificationDigestWhiteDays;
+
+  /// Localized string for notification digest adhkar header.
+  String get notificationDigestAdhkar;
+
+  /// Localized string for notification digest morning adhkar.
+  String get notificationDigestMorningAdhkar;
+
+  /// Localized string for notification digest evening adhkar.
+  String get notificationDigestEveningAdhkar;
+
+  /// Localized string for notification digest no prayer data.
+  String get notificationDigestNoPrayerData;
+
+  /// Localized string for notification digest scheduled confirmation.
+  String notificationDigestDigestScheduled(String time);
+
+  /// Localized string for smart notifications settings title.
+  String get smartNotificationsTitle;
+
+  /// Localized string for smart notifications summary title.
+  String get smartNotificationsSummaryTitle;
+
+  /// Localized string for smart notifications summary description.
+  String get smartNotificationsSummaryDescription;
+
+  /// Localized string for smart notifications enabled label.
+  String get smartNotificationsEnabledLabel;
+
+  /// Localized string for smart notifications disabled label.
+  String get smartNotificationsDisabledLabel;
+
+  /// Localized string for smart silencing title.
+  String get smartSilencingTitle;
+
+  /// Localized string for smart silencing description.
+  String get smartSilencingDescription;
+
+  /// Localized string for smart silencing enabled.
+  String get smartSilencingEnabled;
+
+  /// Localized string for smart silencing disabled.
+  String get smartSilencingDisabled;
+
+  /// Localized string for smart silencing activated notification.
+  String smartSilencingActivated(String prayer);
+
+  /// Localized string for smart silencing deactivated notification.
+  String smartSilencingDeactivated(String prayer);
+
+  /// Localized string for contextual reminders title.
+  String get contextualRemindersTitle;
+
+  /// Localized string for contextual reminders description.
+  String get contextualRemindersDescription;
+
+  /// Localized string for contextual reminders at location.
+  String contextualRemindersAtLocation(String location);
+
+  /// Localized string for reminder bundling title.
+  String get reminderBundlingTitle;
+
+  /// Localized string for reminder bundling description.
+  String get reminderBundlingDescription;
+
+  /// Localized string for reminder bundling enabled.
+  String get reminderBundlingEnabled;
+
+  /// Localized string for reminder bundling grouped notification.
+  String reminderBundlingGrouped(int count);
+
+  /// Localized string for reminder bundling disabled.
+  String get reminderBundlingDisabled;
+
+  /// Localized string for reminder bundling window settings.
+  String get reminderBundlingWindow;
+
+  /// Localized string for reminder bundling window hint.
+  String get reminderBundlingWindowHint;
+
+  /// Localized string for reminder bundling window 5 minutes.
+  String get reminderBundlingWindow5Min;
+
+  /// Localized string for reminder bundling window 10 minutes.
+  String get reminderBundlingWindow10Min;
+
+  /// Localized string for reminder bundling window 15 minutes.
+  String get reminderBundlingWindow15Min;
+
+  /// Localized string for reminder bundling window 30 minutes.
+  String get reminderBundlingWindow30Min;
+
   /// No description provided for @silentModeSettingsTitle.
   ///
   /// In ar, this message translates to:

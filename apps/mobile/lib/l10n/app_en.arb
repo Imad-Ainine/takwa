@@ -1676,6 +1676,120 @@
   "notifAdhkarChannelDesc": "Adhkar and duas from Hisn al-Muslim",
   "notifAdhkarActionRead": "I've read it ✓",
   "notifAdhkarActionOpen": "Open Adhkar",
+
+  // Smart Notification Features - Notification Digest
+  "notificationDigestTitle": "Your Daily Summary",
+  "notificationDigestNoData": "Your daily summary is ready",
+  "notificationDigestTodayHeader": "Today's Reminders",
+  "notificationDigestPrayer": "{prayer}",
+  "@notificationDigestPrayer": {
+    "description": "Prayer name in digest notification",
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationDigestPrayerTimes": "Prayer Times",
+  "notificationDigestFajr": "Fajr",
+  "notificationDigestDhuhr": "Dhuhr",
+  "notificationDigestAsr": "Asr",
+  "notificationDigestMaghrib": "Maghrib",
+  "notificationDigestIsha": "Isha",
+  "notificationDigestSpecialRemindersHeader": "Special Reminders",
+  "notificationDigestFridayKahf": "Surah Al-Kahf (Friday Sunnah)",
+  "notificationDigestFridaySalawat": "Salawat on the Prophet ﷺ (Friday)",
+  "notificationDigestMondayFasting": "Monday Fasting (Nafl)",
+  "notificationDigestThursdayFasting": "Thursday Fasting (Nafl)",
+  "notificationDigestWhiteDays": "White Days Fasting (13th-15th)",
+  "notificationDigestAdhkarHeader": "Adhkar",
+  "notificationDigestAdhkar": "Daily Adhkar Reminders",
+  "notificationDigestMorningAdhkar": "Morning Adhkar (after Fajr)",
+  "notificationDigestEveningAdhkar": "Evening Adhkar (after Asr)",
+  "notificationDigestNoPrayerData": "Prayer times are not available",
+  "notificationDigestTomorrowPreview": "Tomorrow's preview coming soon",
+  "notificationDigestDigestScheduled": "Daily summary notification scheduled for {time}",
+  "@notificationDigestDigestScheduled": {
+    "description": "Confirmation when digest notification is scheduled",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  // Smart Notifications Settings Screen
+  "smartNotificationsTitle": "Smart Notifications",
+  "smartNotificationsSummaryTitle": "Summary",
+  "smartNotificationsSummaryDescription": "Current status of all smart notification features",
+  "smartNotificationsEnabledLabel": "Enabled",
+  "smartNotificationsDisabledLabel": "Disabled"
+
+  // Smart Silencing
+  "smartSilencingTitle": "Smart Silencing",
+  "smartSilencingDescription": "Automatically silence notifications during prayer times",
+  "smartSilencingEnabled": "Smart silencing is active",
+  "smartSilencingDisabled": "Smart silencing is disabled",
+  "smartSilencingActivated": "Notifications silenced during {prayer} prayer",
+  "@smartSilencingActivated": {
+    "description": "Notification shown when smart silencing activates",
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "smartSilencingDeactivated": "Notifications re-enabled after {prayer} prayer",
+  "@smartSilencingDeactivated": {
+    "description": "Notification shown when smart silencing deactivates",
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+
+  // Contextual Reminders
+  "contextualRemindersTitle": "Contextual Reminders",
+  "contextualRemindersDescription": "Location-based reminder triggers",
+  "contextualRemindersAtLocation": "You're at {location} — reminder triggered",
+  "@contextualRemindersAtLocation": {
+    "description": "Notification for location-based reminder trigger",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "contextualRemindersNearby": "Nearby reminders",
+  "contextualRemindersAddLocation": "Add location-based reminder",
+  "contextualRemindersLocationName": "Location name",
+  "contextualRemindersTriggerOnArrive": "Trigger when arriving",
+  "contextualRemindersTriggerOnLeave": "Trigger when leaving",
+  "contextualRemindersNoLocations": "No location-based reminders set",
+
+  // Reminder Bundling
+  "reminderBundlingTitle": "Reminder Bundling",
+  "reminderBundlingDescription": "Group related reminders to reduce notification spam",
+  "reminderBundlingEnabled": "Reminder bundling is active",
+  "reminderBundlingGrouped": "{count} reminders grouped into one notification",
+  "@reminderBundlingGrouped": {
+    "description": "Notification shown when reminders are bundled",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderBundlingDisabled": "Reminder bundling is disabled",
+  "reminderBundlingSettingsTitle": "Bundle Settings",
+  "reminderBundlingWindow": "Bundling window",
+  "reminderBundlingWindowHint": "Reminders within this time will be grouped",
+  "reminderBundlingWindow5Min": "5 minutes",
+  "reminderBundlingWindow10Min": "10 minutes",
+  "reminderBundlingWindow15Min": "15 minutes",
+  "reminderBundlingWindow30Min": "30 minutes"
+
   "silentModeSettingsTitle": "Silent Mode Settings",
   "silentModeEnableLabel": "Enable silent mode",
   "silentModeEnableSublabel": "We recommend enabling this if the adhan doesn’t play reliably on your phone",

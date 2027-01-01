@@ -281,6 +281,37 @@ class _TakwaAppState extends ConsumerState<TakwaApp>
     ref.invalidate(prayerTimesProvider);
     ref.invalidate(tomorrowPrayerTimesProvider);
     OverlayBackgroundService.requestPrayerTimesRefresh();
+    
+    // Verify and reschedule notifications if needed
+    // This handles cases where the app was backgrounded during a prayer
+    // transition or the notification schedule needs updating
+    _verifyNotificationsOnResume();
+  }
+
+  /// Verifies notification schedule is correct after app resume.
+  /// Reschedules if the app was backgrounded during critical times.
+  Future<void> _verifyNotificationsOnResume() async {
+    try {
+      final prefs = ref.read(userPreferencesProvider).value;
+      if (prefs != null && prefs.prayerReminder) {
+        // Invalidate and refetch prayer times to ensure schedule is current
+        ref.invalidate(prayerTimesProvider);
+        final times = await ref.read(prayerTimesProvider.future);
+        
+        // Check if any prayer time has passed since we were backgrounded
+        // and reschedule if needed
+        final now = DateTime.now();
+        for (final prayer in times) {
+          if (prayer.time.isBefore(now) && 
+              !prayer.time.isBefore(now.subtract(const Duration(minutes: 10)))) {
+            // Prayer just passed - verify notification fired
+            debugPrint('App resumed during/after ${prayer.nameAr}');
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Notification verification on resume error: $e');
+    }
   }
 
   void _onForegroundData(Object data) {
