@@ -1,3 +1,5 @@
+import 'dart:async' show StreamSubscription, unawaited;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -15,7 +17,6 @@ import 'package:takwa/l10n/app_localizations.dart';
 
 import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/core/notifications/push_notification_service.dart';
-import 'package:takwa/core/notifications/adhan_foreground_service.dart';
 import 'package:takwa/core/notifications/adhan_auto_trigger.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
@@ -111,12 +112,6 @@ Future<void> _runApp() async {
   }
 
   try {
-    AdhanForegroundService.initForegroundTask();
-  } catch (e, st) {
-    AppLogger.error('AdhanForegroundService error', e, st);
-  }
-
-  try {
     OverlayBackgroundService.init();
   } catch (e, st) {
     AppLogger.error('OverlayBackgroundService error', e, st);
@@ -155,15 +150,6 @@ Future<void> _runApp() async {
   }
 
   try {
-    // Registers "التفسير الميسر" as a selectable tafsir — quran_library
-    // doesn't bundle it, so this must run after QuranLibrary.init() (which
-    // sets up TafsirCtrl) and before the reader screen can be opened.
-    await MuyassarTafsirLoader.register();
-  } catch (e, st) {
-    AppLogger.warning('Muyassar tafsir registration error', e, st);
-  }
-
-  try {
     // Makes the reciter picker's 7 reciters (the app's own list, e.g.
     // Alafasy/Saad Al-Ghamdi/Al-Shatri) actually selectable — quran_library's
     // own reader list is missing 3 of them. Synchronous; just needs to run
@@ -181,6 +167,12 @@ Future<void> _runApp() async {
       child: const TakwaApp(),
     ),
   );
+
+  // P1 #6: Al-Muyassar registration decodes a 2.6 MB asset into 6236
+  // objects — off the startup critical path now. register() is idempotent
+  // and swallows its own errors; the reader screen awaits it before
+  // opening the tafsir sheet, so the first tap can't lose a race.
+  unawaited(MuyassarTafsirLoader.register());
 }
 
 // ─────────────────────────────────────────
@@ -190,10 +182,12 @@ class TakwaApp extends ConsumerStatefulWidget {
   ConsumerState<TakwaApp> createState() => _TakwaAppState();
 }
 
-class _TakwaAppState extends ConsumerState<TakwaApp> {
+class _TakwaAppState extends ConsumerState<TakwaApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     FlutterForegroundTask.addTaskDataCallback(_onForegroundData);
     // بدء مراقبة أوقات الصلاة لتشغيل الأذان تلقائياً
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -232,28 +226,61 @@ class _TakwaAppState extends ConsumerState<TakwaApp> {
 
   void _setupAuthListener() {
     try {
-      Supabase.instance.client.auth.onAuthStateChange.listen((data) {
-        final event = data.event;
-        if (event == AuthChangeEvent.passwordRecovery) {
-          debugPrint('Auth: Password Recovery mode detected');
-          NotificationRouter.navigatorKey.currentState?.pushNamed(
-            Routes.updatePassword,
-          );
-        } else if (event == AuthChangeEvent.signedIn) {
-          debugPrint('Auth: User signed in. Triggering fullSync...');
-          ref.read(syncManagerProvider).fullSync();
-        }
-      });
+      // Kept so dispose() can cancel it: this used to be a fire-and-forget
+      // listen() on a broadcast auth stream, so the subscription outlived
+      // nothing and its callback kept firing against a disposed widget (and
+      // a dead ProviderScope) after the app shell went away.
+      _authSub = SupabaseConfig.client.auth.onAuthStateChange.listen(
+        (data) {
+          final event = data.event;
+          if (event == AuthChangeEvent.passwordRecovery) {
+            debugPrint('Auth: Password Recovery mode detected');
+            NotificationRouter.navigatorKey.currentState?.pushNamed(
+              Routes.updatePassword,
+            );
+          } else if (event == AuthChangeEvent.signedIn) {
+            debugPrint('Auth: User signed in. Triggering fullSync...');
+            ref.read(syncManagerProvider).fullSync();
+          }
+        },
+        // Without this an auth-stream failure (token refresh rejected,
+        // GoTrue error) reaches the zone's error handler as an uncaught
+        // error instead of a log line, and the app keeps a session it can
+        // no longer refresh without saying so.
+        onError: (Object error, StackTrace _) {
+          debugPrint('Auth: onAuthStateChange error: $error');
+        },
+        cancelOnError: false,
+      );
     } catch (e) {
       debugPrint('Auth listener setup error: $e');
     }
   }
 
+  StreamSubscription<AuthState>? _authSub;
+
   @override
   void dispose() {
+    unawaited(_authSub?.cancel());
+    _authSub = null;
+    WidgetsBinding.instance.removeObserver(this);
     FlutterForegroundTask.removeTaskDataCallback(_onForegroundData);
     AdhanAutoTrigger.stop();
     super.dispose();
+  }
+
+  /// A paused-then-resumed process can have slept through a prayer
+  /// transition, a midnight date change, or a device timezone/DST shift —
+  /// and the background isolate may have been killed while suspended.
+  /// Recompute both sides' prayer lists on resume so the screen countdown
+  /// and the ongoing notification re-sync immediately instead of waiting
+  /// for the next settings change or midnight refresh.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    ref.invalidate(prayerTimesProvider);
+    ref.invalidate(tomorrowPrayerTimesProvider);
+    OverlayBackgroundService.requestPrayerTimesRefresh();
   }
 
   void _onForegroundData(Object data) {
@@ -296,7 +323,11 @@ class _TakwaAppState extends ConsumerState<TakwaApp> {
 
   @override
   Widget build(BuildContext context) {
-    final isRamadan = ref.watch(ramadanModeProvider).value ?? false;
+    // valueOrNull, not .value: on an AsyncError Riverpod's `.value` getter
+    // *rethrows*, and this is the root widget — a failed settings read used to
+    // replace the whole app with release mode's gray error box, with no way
+    // out. Falling back to the default theme keeps the app usable.
+    final isRamadan = ref.watch(ramadanModeProvider).valueOrNull ?? false;
     // Driven by the language switcher in Settings (persisted via
     // localeProvider); defaults to Arabic, matching today's behavior. Also
     // picks the theme's font — Amiri/NotoNaskhArabic for Arabic (unchanged),
@@ -316,7 +347,7 @@ class _TakwaAppState extends ConsumerState<TakwaApp> {
       );
     });
     ref.listen(localeProvider, (_, nextLocale) {
-      final prayers = ref.read(prayerTimesProvider).value;
+      final prayers = ref.read(prayerTimesProvider).valueOrNull;
       if (prayers != null) {
         PrayerHomeWidgetService.update(prayers: prayers, locale: nextLocale);
       }

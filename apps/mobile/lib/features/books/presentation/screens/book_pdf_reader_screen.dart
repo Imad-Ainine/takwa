@@ -27,7 +27,7 @@ class BookPdfReaderScreen extends ConsumerStatefulWidget {
 }
 
 class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
-    with SingleTickerProviderStateMixin {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   // ── PDF viewer ────────────────────────────
   final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
   final PdfViewerController _pdfController = PdfViewerController();
@@ -47,6 +47,12 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
   bool _showUI = true;
   late AnimationController _uiAnim;
 
+  // ── Reconstructed tap (see _trackTapUp) ───
+  int _pointers = 0;
+  Offset? _tapDownPos;
+  Duration? _tapDownTime;
+  Duration? _lastTapUpTime;
+
   // ── Session Notifier ──────────────────────
   late PdfSessionNotifier _sessionNotifier;
 
@@ -63,6 +69,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
       value: 1.0,
     );
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    WidgetsBinding.instance.addObserver(this);
 
     // Load persisted session (page + timer)
     _sessionNotifier = ref.read(pdfSessionProvider(_bookId).notifier);
@@ -80,11 +87,30 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _uiAnim.dispose();
     _pdfController.dispose();
     _progressCtrl?.close();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
+  }
+
+  /// The reading timer is wall-clock, so it has to stop with the screen:
+  /// left running it billed a locked phone as reading time and pushed the
+  /// inflated total to Supabase every 30 s.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!mounted || _localFile == null) return;
+    switch (state) {
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+        _sessionNotifier.pause();
+      case AppLifecycleState.resumed:
+        _sessionNotifier.start();
+      default:
+        break;
+    }
   }
 
   // ── PDF Download ──────────────────────────
@@ -129,6 +155,49 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 
   // ── UI helpers ────────────────────────────
 
+  /// Pointer events are observed rather than claimed, so a tap has to be
+  /// rebuilt from its down/up pair: everything else the viewer does with a
+  /// finger — flicking through pages, long-pressing to select, pinching to
+  /// zoom — moves, holds, or arrives as two pointers.
+  void _trackTapDown(PointerDownEvent event) {
+    if (++_pointers > 1) {
+      _tapDownPos = null;
+      return;
+    }
+    _tapDownPos = event.position;
+    _tapDownTime = event.timeStamp;
+  }
+
+  void _trackTapUp(PointerUpEvent event) {
+    if (_pointers > 0) _pointers--;
+    final downPos = _tapDownPos;
+    final downTime = _tapDownTime;
+    _tapDownPos = null;
+    _tapDownTime = null;
+    if (downPos == null || downTime == null) return;
+    if ((event.position - downPos).distance > 20) return;
+    if (event.timeStamp - downTime > const Duration(milliseconds: 300)) return;
+    // Double-tap zoom arrives as two ups a few ms apart; honouring both would
+    // flash the chrome off and back on.
+    final lastUp = _lastTapUpTime;
+    if (lastUp != null &&
+        event.timeStamp - lastUp < const Duration(milliseconds: 400)) {
+      return;
+    }
+    _lastTapUpTime = event.timeStamp;
+    if (_isTextSelected) {
+      _clearSelection();
+    } else {
+      _toggleUI();
+    }
+  }
+
+  void _dropTap(PointerCancelEvent event) {
+    if (_pointers > 0) _pointers--;
+    _tapDownPos = null;
+    _tapDownTime = null;
+  }
+
   void _toggleUI() {
     setState(() => _showUI = !_showUI);
     if (_showUI) {
@@ -139,26 +208,15 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
   }
 
   void _clearSelection() {
+    // Runs on every page change; without this guard each scroll step rebuilt
+    // the whole viewer for a selection that was never there.
+    if (!_isTextSelected && _selectedText.isEmpty) return;
     _pdfController.clearSelection();
-    if (mounted) {
-      setState(() {
-        _isTextSelected = false;
-        _selectedText = '';
-      });
-    }
-  }
-
-  Color _parseColor(String? hex) {
-    if (hex == null) return const Color(0xFFC8A96E);
-    try {
-      if (hex.startsWith('0x')) return Color(int.parse(hex));
-      if (hex.startsWith('#')) {
-        return Color(int.parse('0xFF${hex.substring(1)}'));
-      }
-      return Color(int.parse('0xFF$hex'));
-    } catch (_) {
-      return const Color(0xFFC8A96E);
-    }
+    if (!mounted) return;
+    setState(() {
+      _isTextSelected = false;
+      _selectedText = '';
+    });
   }
 
   // ─────────────────────────────────────────
@@ -170,7 +228,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
     final l10n = AppLocalizations.of(context)!;
     final colors = context.colors;
     final typography = context.typography;
-    final accentColor = _parseColor(widget.book.coverColor);
+    final accentColor = widget.book.accentColor;
     final session = ref.watch(pdfSessionProvider(_bookId));
 
     // No PDF URL fallback
@@ -212,20 +270,18 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
           else if (_isLoading || _localFile == null)
             _buildLoadingView(accentColor)
           else
-            // Wrap with GestureDetector for tap-to-toggle-UI.
-            // Text selection gestures are handled entirely by SfPdfViewer
-            // and must not be intercepted, so we only react to single taps
-            // when no text is selected.
-            GestureDetector(
+            // Tap-to-toggle-UI. SfPdfViewer's page canvas registers its own
+            // TapGestureRecognizer, and the innermost recognizer wins the
+            // arena, so a GestureDetector wrapped around the viewer never
+            // fires over page content. A Listener sits outside the arena and
+            // still sees every pointer event, so the tap is reconstructed from
+            // the down/up pair here — leaving selection, scrolling and pinch
+            // zoom to the viewer.
+            Listener(
               behavior: HitTestBehavior.translucent,
-              onTap: () {
-                if (_isTextSelected) {
-                  _clearSelection();
-                } else {
-                  _toggleUI();
-                }
-              },
-              // Pass all child events through so selection handles still work
+              onPointerDown: _trackTapDown,
+              onPointerUp: _trackTapUp,
+              onPointerCancel: _dropTap,
               child: SfPdfViewer.file(
                 _localFile!,
                 key: _pdfViewerKey,
@@ -242,7 +298,10 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 
                 // Misc viewer options
                 canShowPageLoadingIndicator: true,
-                canShowScrollHead: true,
+                // The page-number badge is chrome like the bars above and below
+                // it, so it goes away with them instead of floating over the
+                // page after a tap.
+                canShowScrollHead: _showUI,
                 enableDoubleTapZooming: true,
 
                 onTextSelectionChanged:
@@ -263,7 +322,13 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                     _sessionNotifier.start();
                   });
 
-                  final savedPage = session.currentPage;
+                  // Read the session live: `session` is this build's snapshot,
+                  // written before the async loadSession() reply landed, so it
+                  // could still say page 1 and drop the reader back to the
+                  // start of a book they were halfway through.
+                  final savedPage = ref
+                      .read(pdfSessionProvider(_bookId))
+                      .currentPage;
                   if (savedPage > 1 && savedPage <= total) {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
                       _pdfController.jumpToPage(savedPage);
@@ -275,6 +340,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                   _sessionNotifier.setPage(details.newPageNumber);
                 },
                 onDocumentLoadFailed: (details) {
+                  if (!mounted) return;
                   setState(() {
                     _error = details.error;
                   });
@@ -345,34 +411,20 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
   Widget _buildLoadingView(Color accentColor) {
     final l10n = AppLocalizations.of(context)!;
     final pct = (_downloadProgress * 100).toInt();
-    return Center(
-      child: Container(
-        width: 240,
-        padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.xxxl,
-          horizontal: AppSpacing.xxl,
-        ),
-        decoration: BoxDecoration(
-          color: const Color(0xFF2C2C2C),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white12),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black54,
-              blurRadius: 20,
-              offset: Offset(0, 10),
-            ),
-          ],
-        ),
+    return Positioned.fill(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxxl),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TakwaLoadingIndicator(color: accentColor, strokeWidth: 2.5),
+            Center(child: TakwaLoadingIndicator(color: accentColor)),
             const SizedBox(height: AppSpacing.xl),
             Text(
               _downloadProgress > 0
                   ? l10n.bookPdfDownloadingPercentLabel(pct)
                   : l10n.bookPdfDownloadingLabel,
+              textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Colors.white70,
                 fontSize: 14,
@@ -380,7 +432,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(

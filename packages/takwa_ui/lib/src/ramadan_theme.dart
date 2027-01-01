@@ -73,13 +73,16 @@ class RamadanTheme {
 
   /// [locale] defaults to Arabic, matching this app's default UI language.
   static ThemeData dark([Locale locale = const Locale('ar')]) {
+    const bg = RamadanColors.deepLapis;
+    const dp = RamadanColors.lapis;
+    const nt = RamadanColors.deepLapis;
     final colors = AppColorsExtension(
-      background: RamadanColors.deepLapis,
-      deep: RamadanColors.lapis,
+      background: bg,
+      deep: dp,
       card: RamadanColors.lapisCard,
       card2: RamadanColors.lapisCard,
       border: RamadanColors.border,
-      night: RamadanColors.deepLapis,
+      night: nt,
       gold: RamadanColors.goldenAura,
       goldLight: RamadanColors.goldenLight,
       goldDark: RamadanColors.goldenDeep,
@@ -91,6 +94,9 @@ class RamadanTheme {
       danger: RamadanColors.rubyLight,
       dangerDim: RamadanColors.rubyLight.withValues(alpha: 0.1),
       warning: RamadanColors.goldenAura,
+      info: const Color(0xFF7FA7D9), // moonlit lapis
+      infoDim: const Color(0x1F7FA7D9),
+      infoText: const Color(0xFF9FC0E8),
       // On-surface accent ramp — see AppColorsExtension. On deep lapis the
       // gold/emerald fills already clear AA as foregrounds; rubyLight does
       // not (2.89:1), so error text gets a lifted tint.
@@ -103,7 +109,36 @@ class RamadanTheme {
       textSecondary: RamadanColors.ivoryDim,
       // 0.5 opacity landed at 3.49:1 on deepLapis; 0.72 clears AA.
       textDim: RamadanColors.ivoryDim.withValues(alpha: 0.72),
-      backgroundGradient: RamadanColors.nightSky,
+      onGold: const Color(0xFF3A2A05), // 6.3:1 on goldenAura
+      onTeal: const Color(0xFF062B1D), // 4.6:1 on emeraldLight
+      onSuccess: const Color(0xFF062B1D),
+      onDanger: Colors.white, // 6.3:1 on rubyLight
+      onWarning: const Color(0xFF3A2A05),
+      onInfo: const Color(0xFF0B1B30),
+      primaryHover: RamadanColors.goldenLight,
+      primaryPressed: RamadanColors.goldenDeep,
+      primaryDisabled: const Color(0xFF2A3A5C),
+      onPrimaryDisabled: const Color(0xFF6B7A99),
+      secondaryHover: const Color(0xFF3BB488),
+      secondaryPressed: RamadanColors.emerald,
+      surfaceSubdued: const Color(0xFF0C1B3C),
+      surfaceHovered: const Color(0xFF122042),
+      surfacePressed: const Color(0xFF101C38),
+      surfaceInverse: RamadanColors.ivory,
+      onSurfaceInverse: RamadanColors.deepLapis,
+      borderSubdued: const Color(0x24D4A843),
+      borderHover: const Color(0x60D4A843),
+      borderStrong: const Color(0x80D4A843),
+      focusRing: RamadanColors.goldenLight,
+      overlay: const Color(0xB3000000),
+      disabledBackground: const Color(0xFF101A32),
+      disabledContent: const Color(0xFF5A6684),
+      backgroundGradient: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [nt, bg, dp],
+        stops: [0.0, 0.5, 1.0],
+      ),
       cardGradient: RamadanColors.cardGlow,
       goldGradient: AppColorsExtension.dark.goldGradient,
       tealGoldGradient: AppColorsExtension.dark.tealGoldGradient,
@@ -135,13 +170,16 @@ class RamadanTheme {
   }
 
   static ThemeData light([Locale locale = const Locale('ar')]) {
+    const bg = RamadanColors.ivoryLight;
+    const dp = RamadanColors.ivory;
+    const nt = RamadanColors.deepLapis;
     final colors = AppColorsExtension(
-      background: RamadanColors.ivoryLight,
-      deep: RamadanColors.ivory,
+      background: bg,
+      deep: dp,
       card: Colors.white,
       card2: RamadanColors.ivoryLight,
       border: RamadanColors.border,
-      night: RamadanColors.deepLapis,
+      night: nt,
       gold: RamadanColors.goldenAura,
       goldLight: RamadanColors.goldenLight,
       goldDark: RamadanColors.goldenDeep,
@@ -153,6 +191,9 @@ class RamadanTheme {
       danger: RamadanColors.ruby,
       dangerDim: RamadanColors.ruby.withValues(alpha: 0.1),
       warning: RamadanColors.goldenAura,
+      info: const Color(0xFF2456A6), // daylit lapis
+      infoDim: const Color(0x1F2456A6),
+      infoText: const Color(0xFF1C3F7A), // 8.9:1 on ivoryLight
       // goldenDeep (#A07820) is only 3.84:1 on the ivory ground, so the
       // on-surface gold is darkened further; emerald and ruby already pass.
       goldText: const Color(0xFF6E5110), // 7.01:1 on ivoryLight
@@ -164,7 +205,36 @@ class RamadanTheme {
       textSecondary: RamadanColors.deepLapis.withValues(alpha: 0.7),
       // 0.4 opacity landed at 2.56:1 on the ivory ground; 0.65 clears AA.
       textDim: RamadanColors.deepLapis.withValues(alpha: 0.65),
-      backgroundGradient: RamadanColors.daySky,
+      onGold: const Color(0xFF3A2A05), // 6.3:1 on goldenAura
+      onTeal: Colors.white, // 6.5:1 on emerald
+      onSuccess: Colors.white,
+      onDanger: Colors.white, // 8.7:1 on ruby
+      onWarning: const Color(0xFF3A2A05),
+      onInfo: Colors.white, // 7.1:1 on lapis
+      primaryHover: const Color(0xFFB8922E),
+      primaryPressed: RamadanColors.goldenDeep,
+      primaryDisabled: const Color(0xFFE8DFC8),
+      onPrimaryDisabled: const Color(0xFFA89A78),
+      secondaryHover: const Color(0xFF14563F),
+      secondaryPressed: const Color(0xFF0F4531),
+      surfaceSubdued: const Color(0xFFF8F3E7),
+      surfaceHovered: const Color(0xFFF1EADB),
+      surfacePressed: const Color(0xFFECE2CD),
+      surfaceInverse: RamadanColors.deepLapis,
+      onSurfaceInverse: RamadanColors.ivoryLight,
+      borderSubdued: const Color(0x30D4A843),
+      borderHover: const Color(0x60D4A843),
+      borderStrong: const Color(0x80D4A843),
+      focusRing: RamadanColors.goldenDeep, // 3.8:1 on ivoryLight
+      overlay: const Color(0x80000000),
+      disabledBackground: const Color(0xFFEFE7D2),
+      disabledContent: const Color(0xFFA89A78),
+      backgroundGradient: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [bg, dp, Color(0xFFE8DDC3)],
+        stops: [0.0, 0.55, 1.0],
+      ),
       cardGradient: RamadanColors.cardGlowLight,
       goldGradient: AppColorsExtension.light.goldGradient,
       tealGoldGradient: AppColorsExtension.light.tealGoldGradient,
@@ -342,7 +412,9 @@ class RamadanBgPainter extends CustomPainter {
       ..strokeWidth = 1.0;
 
     final glowP = Paint()
-      ..color = RamadanColors.goldenLight.withValues(alpha: isDark ? 0.3 * flicker : 0.15 * flicker)
+      ..color = RamadanColors.goldenLight.withValues(
+        alpha: isDark ? 0.3 * flicker : 0.15 * flicker,
+      )
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12);
 
     canvas.drawCircle(pos + const Offset(0, 15), 15 * scale, glowP);
@@ -377,7 +449,9 @@ class RamadanBgPainter extends CustomPainter {
 
     // Inner light
     final innerP = Paint()
-      ..color = RamadanColors.goldenLight.withValues(alpha: isDark ? 0.5 * flicker : 0.3 * flicker)
+      ..color = RamadanColors.goldenLight.withValues(
+        alpha: isDark ? 0.5 * flicker : 0.3 * flicker,
+      )
       ..style = PaintingStyle.fill;
     canvas.drawRect(
       Rect.fromCenter(
@@ -623,7 +697,11 @@ class AdaptiveStyle {
     double? height,
     bool bodyFont = false,
   }) {
-    final withColor = style.copyWith(color: color, fontWeight: weight, height: height);
+    final withColor = style.copyWith(
+      color: color,
+      fontWeight: weight,
+      height: height,
+    );
     if (!bodyFont) return withColor;
     // AppTypographyExtension.fromColors bakes appFontFamily (the display/
     // heading face — Amiri for Arabic) into every role, since that's what
@@ -640,42 +718,127 @@ class AdaptiveStyle {
   }
 
   TextStyle displayLarge({Color? color, FontWeight? weight, double? height}) =>
-      _override(_withRamadanGlow(_type.displayLarge, strong: true), color: color, weight: weight, height: height);
+      _override(
+        _withRamadanGlow(_type.displayLarge, strong: true),
+        color: color,
+        weight: weight,
+        height: height,
+      );
 
   TextStyle displayMedium({Color? color, FontWeight? weight, double? height}) =>
-      _override(_withRamadanGlow(_type.displayMedium, strong: true), color: color, weight: weight, height: height);
+      _override(
+        _withRamadanGlow(_type.displayMedium, strong: true),
+        color: color,
+        weight: weight,
+        height: height,
+      );
 
   TextStyle headingLarge({Color? color, FontWeight? weight, double? height}) =>
-      _override(_withRamadanGlow(_type.headingLarge, strong: true), color: color, weight: weight, height: height);
+      _override(
+        _withRamadanGlow(_type.headingLarge, strong: true),
+        color: color,
+        weight: weight,
+        height: height,
+      );
 
   TextStyle headingMedium({Color? color, FontWeight? weight, double? height}) =>
-      _override(_withRamadanGlow(_type.headingMedium, strong: false), color: color, weight: weight, height: height);
+      _override(
+        _withRamadanGlow(_type.headingMedium, strong: false),
+        color: color,
+        weight: weight,
+        height: height,
+      );
 
   /// [bodyFont]: use the body face (NotoNaskhArabic for Arabic) instead of
   /// this role's baked-in display face — pass this when migrating a
   /// `naskh(N)` call site, so the rendered font doesn't change along with
   /// the size. Leave it false when migrating an `amiri(N)` call site,
   /// which already used the display face this role defaults to.
-  TextStyle bodyLarge({Color? color, FontWeight? weight, double? height, bool bodyFont = false}) =>
-      _override(_type.bodyLarge, color: color, weight: weight, height: height, bodyFont: bodyFont);
+  TextStyle bodyLarge({
+    Color? color,
+    FontWeight? weight,
+    double? height,
+    bool bodyFont = false,
+  }) => _override(
+    _type.bodyLarge,
+    color: color,
+    weight: weight,
+    height: height,
+    bodyFont: bodyFont,
+  );
 
-  TextStyle bodyMedium({Color? color, FontWeight? weight, double? height, bool bodyFont = false}) =>
-      _override(_type.bodyMedium, color: color, weight: weight, height: height, bodyFont: bodyFont);
+  TextStyle bodyMedium({
+    Color? color,
+    FontWeight? weight,
+    double? height,
+    bool bodyFont = false,
+  }) => _override(
+    _type.bodyMedium,
+    color: color,
+    weight: weight,
+    height: height,
+    bodyFont: bodyFont,
+  );
 
-  TextStyle bodySmall({Color? color, FontWeight? weight, double? height, bool bodyFont = false}) =>
-      _override(_type.bodySmall, color: color, weight: weight, height: height, bodyFont: bodyFont);
+  TextStyle bodySmall({
+    Color? color,
+    FontWeight? weight,
+    double? height,
+    bool bodyFont = false,
+  }) => _override(
+    _type.bodySmall,
+    color: color,
+    weight: weight,
+    height: height,
+    bodyFont: bodyFont,
+  );
 
-  TextStyle labelLarge({Color? color, FontWeight? weight, double? height, bool bodyFont = false}) =>
-      _override(_type.labelLarge, color: color, weight: weight, height: height, bodyFont: bodyFont);
+  TextStyle labelLarge({
+    Color? color,
+    FontWeight? weight,
+    double? height,
+    bool bodyFont = false,
+  }) => _override(
+    _type.labelLarge,
+    color: color,
+    weight: weight,
+    height: height,
+    bodyFont: bodyFont,
+  );
 
-  TextStyle labelMedium({Color? color, FontWeight? weight, double? height, bool bodyFont = false}) =>
-      _override(_type.labelMedium, color: color, weight: weight, height: height, bodyFont: bodyFont);
+  TextStyle labelMedium({
+    Color? color,
+    FontWeight? weight,
+    double? height,
+    bool bodyFont = false,
+  }) => _override(
+    _type.labelMedium,
+    color: color,
+    weight: weight,
+    height: height,
+    bodyFont: bodyFont,
+  );
 
-  TextStyle caption({Color? color, FontWeight? weight, double? height, bool bodyFont = false}) =>
-      _override(_type.caption, color: color, weight: weight, height: height, bodyFont: bodyFont);
+  TextStyle caption({
+    Color? color,
+    FontWeight? weight,
+    double? height,
+    bool bodyFont = false,
+  }) => _override(
+    _type.caption,
+    color: color,
+    weight: weight,
+    height: height,
+    bodyFont: bodyFont,
+  );
 
   TextStyle quranicVerse({Color? color, FontWeight? weight, double? height}) =>
-      _override(_type.quranicVerse, color: color, weight: weight, height: height);
+      _override(
+        _type.quranicVerse,
+        color: color,
+        weight: weight,
+        height: height,
+      );
 
   TextStyle taqwaScore({Color? color, FontWeight? weight, double? height}) =>
       _override(_type.taqwaScore, color: color, weight: weight, height: height);

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/features/checklist/screens/checklist_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/widgets/takwa_error_state.dart';
+import '../core/widgets/takwa_loading_indicator.dart';
 import '../core/providers/database_providers.dart';
 import '../core/notifications/notifications_service.dart';
 import '../features/home/presentation/screens/home_screen.dart';
@@ -15,9 +17,11 @@ import '../features/qiyam/presentation/screens/qiyam_dashboard_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../app/animated_drawer.dart';
 import '../core/providers/auth_providers.dart';
+import '../core/supabase/supabase_providers.dart';
 import '../features/auth/presentation/pages/auth_choice_screen.dart';
 import '../core/widgets/custom_pattern_background.dart';
 import '../core/notifications/overlay_background_service.dart';
+import '../features/quran/presentation/widgets/quran_now_playing_bar.dart';
 
 // ─────────────────────────────────────────
 //  CURRENT TAB PROVIDER
@@ -51,17 +55,28 @@ class _MainShellState extends ConsumerState<MainShell>
   // platform/OS version. Outlined for unselected, filled for selected —
   // the standard Material way to show selection without relying on color
   // in the (rare but real) case an icon renders in grayscale.
+  // Home/Qiyam/Muhasaba take that same outline→solid convention from
+  // flutter_islamic_icons: a mosque for the prayer-times dashboard and a
+  // crescent for night prayer say what the tab is, where Material's
+  // home/nightlight were generic. The package has no chart or gear glyph, so
+  // Statistics and Settings stay Material rather than stretch a religious
+  // icon over a utility screen.
   static List<_TabInfo> _getTabs(AppLocalizations l10n) => [
-    _TabInfo(Icons.home_outlined, Icons.home_rounded, l10n.bottomNavHome, 0),
     _TabInfo(
-      Icons.nightlight_outlined,
-      Icons.nightlight_rounded,
+      FlutterIslamicIcons.mosque,
+      FlutterIslamicIcons.solidMosque,
+      l10n.bottomNavHome,
+      0,
+    ),
+    _TabInfo(
+      FlutterIslamicIcons.crescentMoon,
+      FlutterIslamicIcons.solidCrescentMoon,
       l10n.bottomNavQiyam,
       1,
     ),
     _TabInfo(
-      Icons.checklist_outlined,
-      Icons.checklist_rounded,
+      FlutterIslamicIcons.prayer,
+      FlutterIslamicIcons.solidPrayer,
       l10n.bottomNavMuhasaba,
       2,
     ),
@@ -191,9 +206,25 @@ class _MainShellState extends ConsumerState<MainShell>
         }
 
         // Check Auth Status
-        final authStatus = ref.watch(authStatusProvider);
-        if (authStatus == AuthStatus.unauthenticated) {
-          return const AuthChoiceScreen();
+        switch (ref.watch(authStatusProvider)) {
+          case AuthStatus.error:
+            // An auth-stream failure is not "signed out" — the session may be
+            // perfectly good — but it will not resolve on its own either, so
+            // this retries the subscription instead of reporting no user. It
+            // matches the escape above uses for a failed onboarding read.
+            return _SplashErrorScreen(
+              onRetry: () => ref.invalidate(authStateProvider),
+            );
+          case AuthStatus.pending:
+            // Same splash the onboarding read uses: until the auth stream has
+            // resolved there is no basis for either the shell or the sign-in
+            // screen, and guessing bounced users between the two.
+            return const _SplashScreen();
+          case AuthStatus.unauthenticated:
+            return const AuthChoiceScreen();
+          case AuthStatus.authenticated:
+          case AuthStatus.guest:
+            break;
         }
 
         return _buildShell();
@@ -247,11 +278,19 @@ class _MainShellState extends ConsumerState<MainShell>
             }
           },
         ),
-        bottomNavigationBar: _BottomNav(
-          currentIndex: currentIdx,
-          tabs: _getTabs(AppLocalizations.of(context)!),
-          onTap: _switchTab,
-          tabAnims: _tabAnims,
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Recitation keeps running while the reader is closed, so its
+            // transport lives here rather than only in the reader's audio row.
+            const QuranNowPlayingBar(),
+            _BottomNav(
+              currentIndex: currentIdx,
+              tabs: _getTabs(AppLocalizations.of(context)!),
+              onTap: _switchTab,
+              tabAnims: _tabAnims,
+            ),
+          ],
         ),
       ),
     );
@@ -274,142 +313,131 @@ class _BottomNav extends StatelessWidget {
     required this.tabAnims,
   });
 
+  static const double _barHeight = 64;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.colors.card.withValues(alpha: 0.95),
-        border: Border(
-          top: BorderSide(color: context.colors.border, width: 0.5),
+    final colors = context.colors;
+    final radius = BorderRadius.circular(AppRadius.xxl);
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.md,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
-            blurRadius: 20,
-            offset: const Offset(0, -4),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Subtle pattern background for BottomNav
-          const Positioned.fill(
-            child: ClipRect(
-              child: CustomPatternBackground(pattern: BackgroundPattern.adhkar),
-            ),
-          ),
-
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-              child: Row(
-                children: List.generate(tabs.length, (i) {
-                  final tab = tabs[i];
-                  final isActive = currentIndex == i;
-                  return Expanded(
-                    // One coherent "button, label, selected" stop for a
-                    // screen reader instead of the animated indicator,
-                    // emoji, and label each being a separate stop.
-                    child: Semantics(
-                      label: tab.label,
-                      button: true,
-                      selected: isActive,
-                      onTap: () => onTap(i),
-                      excludeSemantics: true,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => onTap(i),
-                        child: AnimatedBuilder(
-                          animation: tabAnims[i],
-                          builder: (_, _) {
-                            final t = tabAnims[i].value;
-                            return Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                // Improved Active indicator with glow
-                                AnimatedContainer(
-                                  duration: const Duration(milliseconds: 250),
-                                  width: isActive ? 24 : 0,
-                                  height: 3,
-                                  margin: const EdgeInsets.only(bottom: 4),
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        context.colors.gold,
-                                        context.colors.teal,
-                                      ],
-                                    ),
-                                    borderRadius: BorderRadius.circular(1.5),
-                                    boxShadow: isActive
-                                        ? [
-                                            BoxShadow(
-                                              color: context.colors.gold
-                                                  .withValues(alpha: 0.3),
-                                              blurRadius: 8,
-                                            ),
-                                          ]
-                                        : null,
-                                  ),
-                                ),
-
-                                // Icon with scale bounce
-                                Transform.scale(
-                                  scale: isActive ? 1.0 + 0.15 * t : 1.0,
-                                  child: Icon(
-                                    isActive ? tab.activeIcon : tab.icon,
-                                    size: 22,
-                                    color: isActive
-                                        ? context.colors.gold
-                                        : context.colors.textDim,
-                                    shadows: isActive
-                                        ? [
-                                            Shadow(
-                                              color: context.colors.gold
-                                                  .withValues(alpha: 0.6 * t),
-                                              blurRadius: 10,
-                                            ),
-                                          ]
-                                        : null,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-
-                                // Label
-                                AnimatedDefaultTextStyle(
-                                  duration: const Duration(milliseconds: 200),
-                                  style: context.typography.caption.copyWith(
-                                    // 11 is Material's smallest label size /
-                                    // the iOS HIG floor — this used to be
-                                    // 9.5, below both platforms' minimums.
-                                    fontSize: 11,
-                                    color: isActive
-                                        ? context.colors.gold
-                                        : context.colors.textDim,
-                                    fontWeight: isActive
-                                        ? FontWeight.w700
-                                        : FontWeight.w400,
-                                    letterSpacing: isActive ? 0.2 : 0,
-                                  ),
-                                  child: Text(
-                                    tab.label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                  );
-                }),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.card.withValues(alpha: 0.95),
+            borderRadius: radius,
+            border: Border.all(color: colors.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.28),
+                blurRadius: 24,
+                offset: const Offset(0, 8),
               ),
+            ],
+          ),
+          // Still needed with no sliding pill: the pattern background below is
+          // a plain fill, and this clip is what gives it capsule corners.
+          child: ClipRRect(
+            key: const Key('bottomNavCapsule'),
+            borderRadius: radius,
+            child: Stack(
+              children: [
+                const Positioned.fill(
+                  child: CustomPatternBackground(
+                    pattern: BackgroundPattern.adhkar,
+                  ),
+                ),
+                SizedBox(
+                  height: _barHeight,
+                  child: Row(
+                    children: List.generate(tabs.length, (i) {
+                      final tab = tabs[i];
+                      final isActive = currentIndex == i;
+                      // goldText is the token built for gold sitting on a
+                      // surface rather than a surface sitting on gold: 7.18:1
+                      // on the dark bar, 7.28:1 on the light one. `gold`
+                      // itself only reaches 2.24:1 in light mode, so it stays
+                      // an accent fill and never a foreground.
+                      final foreground = isActive
+                          ? colors.goldText
+                          : colors.textDim;
+                      return Expanded(
+                        // One coherent "button, label, selected" stop for
+                        // a screen reader instead of the icon and label each
+                        // being a separate stop.
+                        child: Semantics(
+                          label: tab.label,
+                          button: true,
+                          selected: isActive,
+                          onTap: () => onTap(i),
+                          excludeSemantics: true,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => onTap(i),
+                            child: AnimatedBuilder(
+                              animation: tabAnims[i],
+                              builder: (_, _) {
+                                final t = tabAnims[i].value;
+                                return Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Transform.scale(
+                                      scale: isActive ? 1.0 + 0.12 * t : 1.0,
+                                      child: Icon(
+                                        isActive
+                                            ? tab.activeIcon
+                                            : tab.icon,
+                                        size: 22,
+                                        color: foreground,
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpacing.xxs),
+                                    AnimatedDefaultTextStyle(
+                                      duration: AppMotion.fast,
+                                      style: context.typography.caption
+                                          .copyWith(
+                                            // 11 is Material's smallest
+                                            // label size / the iOS HIG
+                                            // floor — this used to be
+                                            // 9.5, below both platforms'
+                                            // minimums.
+                                            fontSize: 11,
+                                            color: foreground,
+                                            fontWeight: isActive
+                                                ? FontWeight.w700
+                                                : FontWeight.w500,
+                                            letterSpacing: isActive
+                                                ? 0.2
+                                                : 0,
+                                          ),
+                                      child: Text(
+                                        tab.label,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -486,41 +514,10 @@ class _SplashScreenState extends State<_SplashScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Logo ring
-                SizedBox(
-                  width: 100,
-                  height: 100,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      ...List.generate(
-                        3,
-                        (i) => Container(
-                          width: 100 - i * 20.0,
-                          height: 100 - i * 20.0,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: context.colors.gold.withValues(alpha: 0.3 - i * 0.08),
-                              width: 1,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const Text('🌙', style: TextStyle(fontSize: 32)),
-                    ],
-                  ),
-                ),
+                // Hand-off from the native splash: the same wordmark, now
+                // breathing, while auth and the database finish warming up.
+                const TakwaLoadingIndicator(size: 176),
                 const SizedBox(height: AppSpacing.xxl),
-                Text(
-                  l10n.authChoiceAppName,
-                  style: context.typography.displayMedium.copyWith(
-                    fontSize: 32,
-                    color: context.colors.gold,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
                 Text(
                   l10n.splashQuote,
                   style: context.typography.quranicVerse.copyWith(

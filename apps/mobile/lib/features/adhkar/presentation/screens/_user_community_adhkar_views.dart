@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/providers/user_content_providers.dart';
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
+import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_refresh_indicator.dart';
-import 'package:takwa/core/providers/user_content_providers.dart';
-import 'package:takwa/core/theme/app_theme.dart';
-import 'package:takwa/core/supabase/supabase_config.dart';
-import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
@@ -48,7 +49,7 @@ class UserAdhkarTabView extends ConsumerWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('✨', style: TextStyle(fontSize: 64)),
+                    const IslamicGlyph('✨', size: 64),
                     const SizedBox(height: AppSpacing.lg),
                     Text(
                       l10n.userAdhkarEmptyTitle,
@@ -172,9 +173,7 @@ class _UserAdhkarCardState extends ConsumerState<_UserAdhkarCard>
                       color: context.colors.gold.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Center(
-                      child: Text('📿', style: TextStyle(fontSize: 18)),
-                    ),
+                    child: const Center(child: IslamicGlyph('📿', size: 18)),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -383,7 +382,7 @@ class _ShareToCommunitySheetState
               shape: BoxShape.circle,
             ),
             child: const Center(
-              child: Text('🌍', style: TextStyle(fontSize: 28)),
+              child: IslamicGlyph('🌍', size: 28),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -415,7 +414,9 @@ class _ShareToCommunitySheetState
             decoration: BoxDecoration(
               color: context.colors.gold.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: context.colors.gold.withValues(alpha: 0.2)),
+              border: Border.all(
+                color: context.colors.gold.withValues(alpha: 0.2),
+              ),
             ),
             child: Column(
               children: [
@@ -522,7 +523,7 @@ class CommunityAdhkarTabView extends ConsumerWidget {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('🌍', style: TextStyle(fontSize: 64)),
+                    const IslamicGlyph('🌍', size: 64),
                     const SizedBox(height: AppSpacing.lg),
                     Text(
                       l10n.communityAdhkarEmptyTitle,
@@ -644,7 +645,7 @@ class _CommunityAdhkarCard extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Center(
-                    child: Text('🤝', style: TextStyle(fontSize: 18)),
+                    child: IslamicGlyph('🤝', size: 18),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -960,7 +961,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
               ),
               child: Row(
                 children: [
-                  const Text('🌍', style: TextStyle(fontSize: 20)),
+                  const IslamicGlyph('🌍', size: 20),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -988,7 +989,9 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
                     value: _shareWithCommunity,
                     onChanged: (v) => setState(() => _shareWithCommunity = v),
                     activeThumbColor: context.colors.teal,
-                    activeTrackColor: context.colors.teal.withValues(alpha: 0.3),
+                    activeTrackColor: context.colors.teal.withValues(
+                      alpha: 0.3,
+                    ),
                     inactiveTrackColor: context.colors.border,
                     inactiveThumbColor: context.colors.textDim,
                   ),

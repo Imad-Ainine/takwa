@@ -121,6 +121,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'You joined your first accountability circle';
 
   @override
+  String get achievementCircleStreakMatchTitle => 'Streak Match';
+
+  @override
+  String get achievementCircleStreakMatchDesc =>
+      'You matched a circle member\'s current streak';
+
+  @override
   String get achievementPoints100Title => 'A Hundred Steps';
 
   @override
@@ -352,6 +359,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fastingTypeNafl => 'Voluntary';
 
   @override
+  String get fastingTypeMakruh => 'Excused';
+
+  @override
   String get fastingTypeNone => 'Not fasting';
 
   @override
@@ -399,13 +409,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMorningAdhkarLabel => 'Morning Adhkar';
 
   @override
-  String get settingsMorningAdhkarSublabel => 'Daily reminder at 6:30 AM';
+  String get settingsMorningAdhkarSublabel =>
+      'Reminder at the set time or after Fajr';
 
   @override
   String get settingsEveningAdhkarLabel => 'Evening Adhkar';
 
   @override
-  String get settingsEveningAdhkarSublabel => 'Daily reminder at 5:00 PM';
+  String get settingsEveningAdhkarSublabel =>
+      'Reminder at the set time or after Asr';
+
+  @override
+  String get settingsSleepAdhkarLabel => 'Sleep Adhkar';
+
+  @override
+  String get settingsSleepAdhkarSublabel =>
+      'Reminder before bed at the set time';
 
   @override
   String get settingsMuhasabaLabel => 'Evening self-accountability';
@@ -439,10 +458,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMuhasabaTimeLabel => 'Accountability time';
 
   @override
+  String get settingsDuaTimeLabel => 'Daily dua time';
+
+  @override
   String get settingsAppearanceSectionTitle => 'Appearance';
 
   @override
   String get settingsThemeModeLabel => 'Theme mode';
+
+  @override
+  String get settingsDesignSystemLabel => 'Design system';
+
+  @override
+  String get settingsDesignSystemSublabel =>
+      'Color palette and component gallery';
 
   @override
   String get themeModeSystem => 'Automatic (system)';
@@ -1044,6 +1073,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get duaCategoryAfterPrayer => 'After Prayer';
 
   @override
+  String get duaCategoryHome => 'Home';
+
+  @override
+  String get duaCategoryFood => 'Food';
+
+  @override
+  String get duaCategoryAnger => 'Anger';
+
+  @override
+  String get duaCategoryClothing => 'Clothing';
+
+  @override
   String get duaCategoryGeneral => 'General';
 
   @override
@@ -1178,6 +1219,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifPermissionWarningBody =>
       'Grant the notifications and exact-alarm permissions so the adhan reminder and screen fire exactly when they should.';
+
+  @override
+  String get adhanFullScreenIntentLabel =>
+      'Open the Adhan screen over other apps';
+
+  @override
+  String get adhanFullScreenIntentSublabel =>
+      'On Android 14+ the system may revoke this permission, leaving the Adhan screen as a plain notification. Tap to check and grant it.';
+
+  @override
+  String get adhanFullScreenIntentGranted => 'Full-screen intent is enabled ✓';
+
+  @override
+  String get adhanFullScreenIntentDenied =>
+      'Not enabled — please allow it in system settings';
+
+  @override
+  String get adhanFullScreenIntentWarningTitle =>
+      'Android blocked the automatic Adhan screen';
+
+  @override
+  String get adhanFullScreenIntentWarningBody =>
+      'On Android 14+ the system withdraws this permission from apps it does not classify as alarms, so the Adhan screen cannot open when Takwa is fully closed. Re-enable it in system settings.';
+
+  @override
+  String get batteryOptimizationWarningTitle =>
+      'Adhan may be delayed by battery optimization';
+
+  @override
+  String get batteryOptimizationWarningBody =>
+      'Let the app run in the background without restrictions, so the Adhan screen reaches you on time while you\'re asleep.';
+
+  @override
+  String get adhanOverlayLaunchTitle =>
+      'The Adhan screen only opens when you launch Takwa';
+
+  @override
+  String get adhanOverlayLaunchBody =>
+      'Allow Takwa to display over other apps so the Adhan screen can open by itself at prayer time, even after you closed the app.';
 
   @override
   String get adhanSettingsAccountSectionTitle => 'Account Settings';
@@ -1643,8 +1723,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String updateAvailableNotifBody(String version) {
-    return 'Version $version is ready — tap to download';
+    return 'Version $version is ready — tap to install';
   }
+
+  @override
+  String get updateSheetTitle => 'Update Takwa';
+
+  @override
+  String updateSheetBody(String version, String size) {
+    return 'Version $version is ready to install — $size.';
+  }
+
+  @override
+  String get updateSheetCellularNote =>
+      'This is a large download. Wi-Fi is recommended.';
+
+  @override
+  String get updateSheetInstall => 'Download & install';
+
+  @override
+  String updateSheetDownloading(int percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get updateSheetDownloadingLabel => 'Downloading…';
+
+  @override
+  String get updateSheetInstallerHint =>
+      'Finish in the Android installer that just opened.';
+
+  @override
+  String get updateSheetFailed =>
+      'Couldn\'t download the update. Check your connection and try again.';
+
+  @override
+  String get updateSheetFailedChecksum =>
+      'The file didn\'t match the published checksum, so Takwa refused to install it. Try again.';
+
+  @override
+  String get updateSheetUnavailable =>
+      'Couldn\'t load the update info right now.';
+
+  @override
+  String get updateSheetRetry => 'Try again';
+
+  @override
+  String get updateSheetClose => 'Close';
+
+  @override
+  String get updateSheetOpenSite => 'Open the download page instead';
+
+  @override
+  String get settingsCheckUpdateHint => 'Tap to check for updates';
 
   @override
   String get overlayServiceChannelDesc =>
@@ -2502,7 +2633,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhkarTabWakingUp => 'Waking Up';
 
   @override
+  String get adhkarTabHome => 'Home';
+
+  @override
+  String get adhkarTabTravel => 'Travel';
+
+  @override
   String get adhkarTabFood => 'Food';
+
+  @override
+  String get adhkarTabGathering => 'Gathering';
 
   @override
   String get adhkarTabMisc => 'Misc';
@@ -2566,6 +2706,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adhkarNotifAfterAsrLabel => 'After Asr Prayer';
+
+  @override
+  String get adhkarNotifDailySection => 'Reminder at a set time';
+
+  @override
+  String get adhkarNotifPrayerSection => 'Reminder tied to the prayer';
+
+  @override
+  String get adhkarNotifDelayLabel => 'Delay after the prayer';
+
+  @override
+  String adhkarNotifDelayMinutes(int mins) {
+    return '$mins min';
+  }
+
+  @override
+  String adhkarNotifAfterPrayerHint(int mins) {
+    return '$mins min after the prayer';
+  }
+
+  @override
+  String get adhkarNotifAnchorNote =>
+      'When the after-prayer reminder is on, it fires at the prayer time for your location and replaces the set time, so the same adhkar never arrives twice.';
 
   @override
   String get qiblaScreenTitle => 'Qibla Direction';
@@ -2674,57 +2837,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get khatmaDailyReminderLabel => 'Daily Reminder';
 
   @override
-  String get overlayAdhkarMorning => 'Morning Adhkar';
-
-  @override
-  String get overlayAdhkarEvening => 'Evening Adhkar';
-
-  @override
-  String get overlayAdhkarAfterPrayer => 'After-Prayer Adhkar';
-
-  @override
-  String get overlayAdhkarSleep => 'Sleep Adhkar';
-
-  @override
-  String get overlayAdhkarMisc => 'Miscellaneous Adhkar';
-
-  @override
-  String get overlayAdhkarWakingUp => 'Waking Up';
-
-  @override
-  String get overlayAdhkarFood => 'Food Adhkar';
-
-  @override
-  String get overlayDuaMorning => 'Morning Dua';
-
-  @override
-  String get overlayDuaDistress => 'Dua for Distress';
-
-  @override
-  String get overlayDuaGuidance => 'Dua for Guidance';
-
-  @override
-  String get overlayDuaForgiveness => 'Dua for Forgiveness';
-
-  @override
-  String get overlayDuaRizq => 'Dua for Provision';
-
-  @override
-  String get overlayDuaHealth => 'Dua for Health';
-
-  @override
-  String get overlayDuaParents => 'Dua for Parents';
-
-  @override
-  String get overlayDuaTravel => 'Dua for Travel';
-
-  @override
-  String get overlayDuaRain => 'Dua for Rain';
-
-  @override
-  String get overlayDuaGeneral => 'General Dua';
-
-  @override
   String get overlayTypeDua => 'Dua';
 
   @override
@@ -2816,6 +2928,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPasswordResendCode => 'Resend Code';
+
+  @override
+  String authOtpSentTo(String email) {
+    return 'Enter the 6-digit code sent to $email, or open the link in the email';
+  }
+
+  @override
+  String get otpAutoVerifyNote =>
+      'The code is verified automatically once complete';
+
+  @override
+  String get otpUseAnotherEmail => 'Use another email';
+
+  @override
+  String get otpEnterAllDigits => 'Please enter the full 6-digit code';
+
+  @override
+  String get otpNoneEntered => 'Empty';
+
+  @override
+  String get authWelcomeBack => 'Welcome back';
+
+  @override
+  String get authBackTooltip => 'Back';
+
+  @override
+  String get emailConfirmationSpamHint =>
+      'Didn\'t get the email? Check your spam folder.';
+
+  @override
+  String get updatePasswordCancelButton => 'Cancel and return to sign in';
 
   @override
   String get timePeriodAm => 'AM';
@@ -3474,6 +3617,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookReaderPageLabel => 'Page';
 
   @override
+  String get bookReaderThemeSectionLabel => 'Page appearance';
+
+  @override
+  String get bookReaderBookmarksTitle => 'Bookmarks';
+
+  @override
+  String get bookReaderBookmarksEmpty =>
+      'No bookmarks yet. Tap the page marker at the top to save a spot.';
+
+  @override
+  String get bookReaderBookmarkAddTooltip => 'Add bookmark';
+
+  @override
+  String get bookReaderBookmarkRemoveTooltip => 'Remove bookmark';
+
+  @override
+  String get bookReaderBookmarkSavedToast => 'Bookmark saved';
+
+  @override
+  String get bookReaderBookmarkRemovedToast => 'Bookmark removed';
+
+  @override
+  String get bookReaderContentUnavailable =>
+      'This book has no text to read inside the app';
+
+  @override
+  String get booksSortMenuLabel => 'Sort';
+
+  @override
+  String get booksSortByTitle => 'By title';
+
+  @override
+  String get booksSortByAuthor => 'By author';
+
+  @override
+  String get booksSortByYear => 'By year';
+
+  @override
+  String get booksSortByRecent => 'Recently read';
+
+  @override
+  String get booksContinueReadingTitle => 'Continue reading';
+
+  @override
+  String get booksClearSearchTooltip => 'Clear search';
+
+  @override
+  String get booksNoResultsHint => 'Try another word or clear the filter';
+
+  @override
+  String get booksResetFiltersButton => 'Reset filters';
+
+  @override
   String get favoriteAdhkarScreenTitle => 'My Favorite Adhkar';
 
   @override
@@ -3709,6 +3905,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifAdhkarSleepTitle => 'Time for Sleep Adhkar';
+
+  @override
+  String get notifAdhkarAfterFajrTitle => 'Morning adhkar after Fajr';
+
+  @override
+  String get notifAdhkarAfterAsrTitle => 'Evening adhkar after Asr';
 
   @override
   String get notifAdhkarMorningChannelName => 'Morning Adhkar';
@@ -4085,7 +4287,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentSupportMessage =>
-      'With your small contribution, you help make \"Takwa\" available to millions of Muslims as an ongoing charity (sadaqah jariyah) on your behalf and your parents\'. 100 DZD or €10 a month ensures this work continues and keeps improving.';
+      'With your small contribution, you help make \"Takwa\" available to millions of Muslims as an ongoing charity (sadaqah jariyah) on your behalf and your parents\'. 200 DZD or €10 a month ensures this work continues and keeps improving.';
 
   @override
   String get paymentContinueButton => 'Continue to Payment';
@@ -4093,6 +4295,165 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paymentComingSoonMessage =>
       'Payment will be enabled soon, insha\'Allah';
+
+  @override
+  String get paymentChooseCardSheetTitle => 'Choose your card network';
+
+  @override
+  String get paymentMethodEdahabiaOnly => 'Edahabia';
+
+  @override
+  String get paymentChargilyCibTitle => 'CIB';
+
+  @override
+  String get paymentChargilyDescription => 'Takwa — monthly support';
+
+  @override
+  String get paymentStillPending =>
+      'The payment is not confirmed yet. We keep checking while you finish it in the browser.';
+
+  @override
+  String get paymentCreatingCheckout => 'Preparing the checkout…';
+
+  @override
+  String get paymentCreatingCheckoutSubtitle =>
+      'Creating a secure payment session with Chargily.';
+
+  @override
+  String get paymentAwaitingTitle => 'Complete your payment';
+
+  @override
+  String get paymentAwaitingSubtitle =>
+      'Pay in the opened browser page. We confirm the payment here automatically once Chargily reports it.';
+
+  @override
+  String get paymentVerifyingTitle => 'Verifying the payment…';
+
+  @override
+  String get paymentSuccessTitle => 'Payment received';
+
+  @override
+  String get paymentSuccessSubtitle =>
+      'Jazakum Allahu khayran — your support keeps Takwa free for everyone.';
+
+  @override
+  String get paymentFailedTitle => 'Payment failed';
+
+  @override
+  String get paymentFailedSubtitle =>
+      'The transaction could not be completed. You can try again.';
+
+  @override
+  String get paymentCanceledTitle => 'Payment canceled';
+
+  @override
+  String get paymentCanceledSubtitle =>
+      'No charge was made. Come back whenever you are ready.';
+
+  @override
+  String get paymentErrorTitle => 'Something went wrong';
+
+  @override
+  String get paymentErrorSubtitle =>
+      'The payment session could not be prepared. Please try again.';
+
+  @override
+  String get paymentNetworkError =>
+      'Could not reach the payment service. Check your connection and try again.';
+
+  @override
+  String get paymentOpenCheckoutAgain => 'Open the payment page again';
+
+  @override
+  String get paymentIAmDone => 'I have completed the payment';
+
+  @override
+  String get paymentDoneButton => 'Done';
+
+  @override
+  String get paymentRetryButton => 'Try again';
+
+  @override
+  String get paymentFreemiusSignInTitle => 'Sign in to subscribe';
+
+  @override
+  String get paymentFreemiusSignInSubtitle =>
+      'Card subscriptions are tied to your account so your support is confirmed automatically. Please sign in to continue.';
+
+  @override
+  String get paymentCreatingFreemiusSubtitle =>
+      'Creating a secure payment session with Freemius.';
+
+  @override
+  String get paymentAwaitingFreemiusSubtitle =>
+      'Complete the payment in the opened page. We confirm it here automatically once Freemius reports it — this can take a minute.';
+
+  @override
+  String get paymentRecommendedBadge => 'Recommended';
+
+  @override
+  String get paymentSignInButton => 'Sign in';
+
+  @override
+  String get paymentRegionLabel => 'Where do you want to pay from?';
+
+  @override
+  String paymentRegionAuto(String detected) {
+    return 'Auto ($detected)';
+  }
+
+  @override
+  String get paymentRegionAlgeria => 'Algeria — Edahabia / CIB';
+
+  @override
+  String get paymentRegionInternational => 'International — Visa / Mastercard';
+
+  @override
+  String get paymentRegionDetectedDz => 'Algeria';
+
+  @override
+  String get paymentRegionDetectedIntl => 'international';
+
+  @override
+  String get subscriptionStatusActive =>
+      'Premium is active — jazakum Allahu khayran!';
+
+  @override
+  String subscriptionStatusRenews(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String subscriptionStatusTrialUntil(String date) {
+    return 'Free trial until $date';
+  }
+
+  @override
+  String get subscriptionStatusPastDue =>
+      'The renewal payment did not go through. Update your card in \"Manage subscription\" to keep premium.';
+
+  @override
+  String subscriptionStatusCancelingUntil(String date) {
+    return 'Subscription canceled — premium stays active until $date.';
+  }
+
+  @override
+  String get subscriptionStatusExpired =>
+      'Your subscription has ended. You can resubscribe whenever you are ready.';
+
+  @override
+  String get subscriptionStatusRefunded =>
+      'The last payment was refunded, so premium has been paused. Resubscribe anytime.';
+
+  @override
+  String get subscriptionManageButton => 'Manage subscription';
+
+  @override
+  String get subscriptionPortalLoading => 'Opening the subscription portal…';
+
+  @override
+  String get subscriptionPortalError =>
+      'The subscription portal could not be opened. Please try again.';
 
   @override
   String get qiyamOnboardingTitle => 'Welcome to Qiyam al-Layl';
@@ -4132,7 +4493,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptionHonorSystemNote =>
-      'Unless stated otherwise, we don\'t verify that a user has paid the subscription fee — this is intentionally left to the user\'s discretion.';
+      'International card payments are verified automatically and unlock premium on all your devices. Contributions from Algeria (Edahabia/CIB) remain on the honor system.';
 
   @override
   String get subscriptionPayMonthlyButton => 'I can pay monthly';
@@ -4635,16 +4996,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ramadanFastingStatusTitle => 'Today\'s Fast';
 
   @override
-  String get ramadanFastingDoneFard => 'You fasted today (obligatory) ✅';
-
-  @override
-  String get ramadanFastingDoneNafl => 'You fasted today (voluntary) ✅';
-
-  @override
-  String get ramadanFastingNotLogged => 'You haven\'t logged today\'s fast yet';
-
-  @override
-  String get ramadanLogFastingButton => 'Log your fast';
+  String get ramadanFastingLogHint =>
+      'Log today\'s fast — an excused break still counts as a day not fasted.';
 
   @override
   String get ramadanProgressStripTitle => 'Ramadan Days Progress';
@@ -4673,6 +5026,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatGoldPriceLabel => 'Today\'s Gold Price per Gram';
+
+  @override
+  String get zakatGoldValueLabel => 'Gold Value (if weight unknown)';
+
+  @override
+  String get zakatSilverValueLabel => 'Silver Value (if weight unknown)';
+
+  @override
+  String get zakatMetalValueHelperText =>
+      'Weight × price is used when both are filled in; otherwise this value counts as your holding.';
 
   @override
   String get zakatSilverGramsLabel => 'Silver Weight (grams)';
@@ -5013,6 +5376,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sadaqahLoggedNoAmount => 'Sadaqah (no amount)';
 
   @override
+  String get sadaqahCurrencyNotSet => 'Set currency';
+
+  @override
+  String get sadaqahCurrencyDialogTitle => 'Currency';
+
+  @override
+  String get sadaqahCurrencyFieldHint => 'e.g. DZD, €, \$ (optional)';
+
+  @override
+  String get sadaqahCurrencyNote =>
+      'For display only — amounts are never converted.';
+
+  @override
   String get homeFeatureOccasions => 'Islamic\nOccasions';
 
   @override
@@ -5080,4 +5456,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sadaqahLogErrorText => 'Failed to save. Please try again.';
+
+  @override
+  String get bootAutostartLabel => 'Auto-start after the phone restarts';
+
+  @override
+  String get bootAutostartStatusChecking => 'Checking the background service…';
+
+  @override
+  String get bootAutostartStatusActive =>
+      'Running now, and it will come back on its own after the phone boots or the app updates';
+
+  @override
+  String get bootAutostartStatusArmedIdle =>
+      'It will come back on its own after boot, but the service is stopped now — tap to start it';
+
+  @override
+  String get bootAutostartStatusOff =>
+      'Not armed — keep the ongoing notification on so Takwa can start by itself after the phone restarts';
+
+  @override
+  String get bootAutostartRearmedToast => 'Background auto-start re-armed';
 }

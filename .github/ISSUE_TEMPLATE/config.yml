@@ -1,0 +1,10 @@
+name: Issue
+description: File a bug report or feature request
+title: "[Type] "
+labels: ["triage"]
+assignees: ""
+teams: []
+# Allow issue to be created with one of the templates below
+blank_issues_enabled: true
+options:
+  layout: classic

@@ -68,7 +68,8 @@ class _OverlayPalette {
   });
 
   factory _OverlayPalette.of(BuildContext context) {
-    final isDark = (MediaQuery.maybePlatformBrightnessOf(context) ??
+    final isDark =
+        (MediaQuery.maybePlatformBrightnessOf(context) ??
             Theme.of(context).brightness) ==
         Brightness.dark;
 
@@ -160,58 +161,61 @@ class _PopupItem {
   });
 }
 
+/// The popup pool is built straight from the two data files and their category
+/// extensions, so a new category is included automatically. It used to be two
+/// literal maps keyed by category: the adhkar one read values with `!` (a new
+/// category crashed the overlay), and the dua one skipped missing keys (a new
+/// category's duas silently never appeared).
+///
+/// Tashkeel, tatweel and the Qur'anic annotation signs are dropped before
+/// comparing, so a text counts once whether or not it is fully vocalised.
+final _poolDiacritics = RegExp(
+  '[\u0610-\u061A\u064B-\u065F\u0640\u0670\u06D6-\u06ED\u08D3-\u08FF]',
+  unicode: true,
+);
+
+String _poolKey(String arabic) => arabic
+    .replaceAll(_poolDiacritics, '')
+    .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
+
 List<_PopupItem> _buildAllItems() {
   final items = <_PopupItem>[];
+  // Both data files repeat several texts (a morning dhikr is also a general
+  // du'a, etc). Roughly one slot in six used to be a repeat of something the
+  // user had already been shown, so the pool only offers distinct texts.
+  final seen = <String>{};
 
-  final catNames = {
-    AdhkarCategory.morning: ('🌅', _l10n.overlayAdhkarMorning),
-    AdhkarCategory.evening: ('🌆', _l10n.overlayAdhkarEvening),
-    AdhkarCategory.afterPrayer: ('🕌', _l10n.overlayAdhkarAfterPrayer),
-    AdhkarCategory.sleep: ('🌙', _l10n.overlayAdhkarSleep),
-    AdhkarCategory.misc: ('📿', _l10n.overlayAdhkarMisc),
-    AdhkarCategory.wakingUp: ('📿', _l10n.overlayAdhkarWakingUp),
-    AdhkarCategory.food: ('📿', _l10n.overlayAdhkarFood),
-  };
+  void add(_PopupItem item) {
+    if (item.arabic.trim().isEmpty) return;
+    if (seen.add(_poolKey(item.arabic))) items.add(item);
+  }
 
   for (final entry in kAdhkarData.entries) {
-    final meta = catNames[entry.key]!;
     for (final d in entry.value) {
-      items.add(
+      add(
         _PopupItem(
           arabic: d.arabic,
           fadl: d.fadl,
           source: d.source,
-          emoji: meta.$1,
-          categoryName: meta.$2,
+          emoji: entry.key.emoji,
+          categoryName: entry.key.arabicLabel,
           isDua: false,
         ),
       );
     }
   }
 
-  final duaCatNames = {
-    DuaCategory.morning: ('🌅', _l10n.overlayDuaMorning),
-    DuaCategory.distress: ('🌊', _l10n.overlayDuaDistress),
-    DuaCategory.guidance: ('🌟', _l10n.overlayDuaGuidance),
-    DuaCategory.forgiveness: ('🌿', _l10n.overlayDuaForgiveness),
-    DuaCategory.rizq: ('🌾', _l10n.overlayDuaRizq),
-    DuaCategory.health: ('🫀', _l10n.overlayDuaHealth),
-    DuaCategory.parents: ('❤️', _l10n.overlayDuaParents),
-    DuaCategory.travel: ('✈️', _l10n.overlayDuaTravel),
-    DuaCategory.rain: ('🌧️', _l10n.overlayDuaRain),
-    DuaCategory.general: ('🤲', _l10n.overlayDuaGeneral),
-  };
   for (final entry in kDuasData.entries) {
-    final meta = duaCatNames[entry.key];
-    if (meta == null) continue;
     for (final d in entry.value) {
-      items.add(
+      add(
         _PopupItem(
           arabic: d.arabic,
           meaning: d.meaning,
           source: d.source,
           emoji: d.emoji,
-          categoryName: meta.$2,
+          categoryName: entry.key.arabicLabel,
           isDua: true,
         ),
       );
@@ -223,7 +227,10 @@ List<_PopupItem> _buildAllItems() {
 class _IslamicPatternPainter extends CustomPainter {
   final double opacity;
   final Color color;
-  const _IslamicPatternPainter({this.opacity = 0.07, this.color = _IGold.gold1});
+  const _IslamicPatternPainter({
+    this.opacity = 0.07,
+    this.color = _IGold.gold1,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -512,6 +519,8 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
   Timer? _closeTimer;
   String? _filter;
   final Duration _displayDuration = const Duration(seconds: 15);
+  static const Duration _readingDuration = Duration(seconds: 45);
+  bool _reading = false;
   bool _copied = false;
 
   late final AnimationController _slideCtrl;
@@ -581,11 +590,23 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
     _glowCtrl.repeatUnlessReducedMotion(context, reverse: true);
   }
 
+  Duration get _closeDuration =>
+      _reading ? _readingDuration : _displayDuration;
+
   void _startCloseTimer() {
     _closeTimer?.cancel();
-    _closeTimer = Timer(_displayDuration, () {
+    _closeTimer = Timer(_closeDuration, () {
       if (mounted) _closeOverlay();
     });
+  }
+
+  /// المستخدم يقرأ فعلياً (تمرير أو لمس البطاقة): نمدّد مهلة الإغلاق
+  /// بدل أن تختفي الآية الوسطى أثناء القراءة.
+  void _onReadingInteraction() {
+    if (!_reading) {
+      setState(() => _reading = true);
+    }
+    _startCloseTimer();
   }
 
   void _closeOverlay() {
@@ -605,7 +626,10 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
     if (pool.isEmpty) pool = _allItems;
 
     final next = pool[_random.nextInt(pool.length)];
-    setState(() => _copied = false);
+    setState(() {
+      _copied = false;
+      _reading = false;
+    });
     if (animate) {
       _slideCtrl.reverse().then((_) {
         if (!mounted) return;
@@ -675,15 +699,25 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                   position: _slideAnim,
                   child: FadeTransition(
                     opacity: _fadeAnim,
-                    child: GestureDetector(
-                      onTap: () {},
-                      onHorizontalDragEnd: (details) {
-                        if (details.primaryVelocity != null &&
-                            details.primaryVelocity!.abs() > 80) {
-                          _pickRandom(animate: true);
-                        }
-                      },
-                      child: _buildCard(palette),
+                    child: ConstrainedBox(
+                      // البطاقة محدودة بارتفاع الشاشة حتى يتمرر المحتوى كله
+                      // بدل ما يُقصم آخرها تحت الحافة السفلية.
+                      constraints: BoxConstraints(
+                        maxHeight: math.max(
+                          320.0,
+                          MediaQuery.sizeOf(context).height - 244,
+                        ),
+                      ),
+                      child: GestureDetector(
+                        onTap: _onReadingInteraction,
+                        onHorizontalDragEnd: (details) {
+                          if (details.primaryVelocity != null &&
+                              details.primaryVelocity!.abs() > 80) {
+                            _pickRandom(animate: true);
+                          }
+                        },
+                        child: _buildCard(palette),
+                      ),
                     ),
                   ),
                 ),
@@ -770,10 +804,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: palette.outerBorder,
-                      width: 1.0,
-                    ),
+                    border: Border.all(color: palette.outerBorder, width: 1.0),
                   ),
                 ),
               ),
@@ -787,10 +818,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(17),
-                    border: Border.all(
-                      color: palette.innerBorder,
-                      width: 0.8,
-                    ),
+                    border: Border.all(color: palette.innerBorder, width: 0.8),
                   ),
                 ),
               ),
@@ -812,9 +840,11 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                     bottom: Radius.circular(20),
                   ),
                   child: _GoldProgressBar(
-                    duration: _displayDuration,
+                    duration: _closeDuration,
                     isDark: palette.isDark,
-                    barKey: ValueKey('progress_${item.arabic.hashCode}'),
+                    barKey: ValueKey(
+                      'progress_${item.arabic.hashCode}_${_closeDuration.inSeconds}',
+                    ),
                   ),
                 ),
               ),
@@ -829,7 +859,9 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                     const SizedBox(height: 10),
                     _GoldDivider(isDark: palette.isDark),
                     const SizedBox(height: AppSpacing.md),
-                    _buildArabicText(item, palette),
+                    // منطقة التمرير تأخذ كل المسافة المتبقية بدل سقف ثابت
+                    // 240px كان يقصّ الأدعية والأذكار الطويلة.
+                    Flexible(child: _buildArabicText(item, palette)),
                     const SizedBox(height: 10),
                     _GoldDivider(isDark: palette.isDark),
                     const SizedBox(height: AppSpacing.sm),
@@ -918,7 +950,9 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      item.isDua ? _l10n.overlayTypeDua : _l10n.overlayTypeDhikr,
+                      item.isDua
+                          ? _l10n.overlayTypeDua
+                          : _l10n.overlayTypeDhikr,
                       style: TextStyle(
                         fontFamily: 'Amiri',
                         fontSize: 11,
@@ -936,12 +970,16 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  Text(
-                    _l10n.overlayTapOutsideToClose,
-                    style: TextStyle(
-                      fontFamily: 'Amiri',
-                      fontSize: 10,
-                      color: palette.textSecondary,
+                  Flexible(
+                    child: Text(
+                      _l10n.overlayTapOutsideToClose,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Amiri',
+                        fontSize: 10,
+                        color: palette.textSecondary,
+                      ),
                     ),
                   ),
                 ],
@@ -1012,8 +1050,15 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
   //  ARABIC TEXT & MEANING
   // ─────────────────────────────
   Widget _buildArabicText(_PopupItem item, _OverlayPalette palette) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxHeight: 240),
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification is UserScrollNotification ||
+            (notification is ScrollUpdateNotification &&
+                notification.dragDetails != null)) {
+          _onReadingInteraction();
+        }
+        return false;
+      },
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Container(
@@ -1060,7 +1105,10 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                   decoration: BoxDecoration(
                     color: palette.meaningBg,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: palette.meaningBorder, width: 0.7),
+                    border: Border.all(
+                      color: palette.meaningBorder,
+                      width: 0.7,
+                    ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1117,8 +1165,9 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               color: _copied
-                  ? (palette.isDark ? _IGold.teal : _IGold.tealDark)
-                      .withValues(alpha: 0.2)
+                  ? (palette.isDark ? _IGold.teal : _IGold.tealDark).withValues(
+                      alpha: 0.2,
+                    )
                   : palette.btnBg,
               border: Border.all(
                 color: _copied

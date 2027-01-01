@@ -15,8 +15,19 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- In-app updates: lets Takwa hand a downloaded APK straight to the
+         system package installer. A browser can't do this at all (the
+         installer declares no CATEGORY_BROWSABLE), which is why returning
+         users update from inside the app instead of from the website. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application android:label="تقوى" android:name="${applicationName}" android:icon="@mipmap/ic_launcher" android:theme="@style/LaunchTheme">
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:taskAffinity="" android:theme="@style/LaunchTheme" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:hardwareAccelerated="true" android:windowSoftInputMode="adjustResize">
+        <!-- showWhenLocked + turnScreenOn: the adhan's full-screen-intent
+             notification is the one path that reaches a locked, asleep phone,
+             and without these two the PiP/overlay launch is refused while the
+             keyguard is up — the notification lights the screen but the Adhan
+             screen stays hidden behind it, which is the reported "nothing
+             happens until I open Takwa". -->
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:taskAffinity="" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@style/LaunchTheme" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:hardwareAccelerated="true" android:windowSoftInputMode="adjustResize">
             <!-- Specifies an Android theme to apply to this Activity as soon as
                  the Android process has started. This theme is visible to the user
                  while the Flutter UI initializes. After that, this theme continues
@@ -39,6 +50,15 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="io.supabase.takwa" />
             </intent-filter>
+            <!-- Chargily checkout redirects (success_url / failure_url) bring
+                 the user back to the app after the card attempt -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="takwa" android:host="payment-success" />
+                <data android:scheme="takwa" android:host="payment-failure" />
+            </intent-filter>
             <!-- home_widget: lets HomeWidgetLaunchIntent open the app when
                  the prayer-times widget is tapped (PrayerWidgetProvider.kt) -->
             <intent-filter>
@@ -53,6 +73,20 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <!-- Retry arm for the adhan background service after a reboot or an
+             app update, for the case the plugin's own RebootReceiver cannot
+             cover: its single start attempt is swallowed when the OEM launch
+             manager or Android's background-start rule refuses it, and the
+             service then stays dead until the app is opened by hand.
+             See TakwaBootReceiver.kt. -->
+        <receiver android:name=".TakwaBootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
         <!-- Home screen prayer-times widget -->
@@ -107,6 +141,50 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/verse_of_day_widget_info" />
+        </receiver>
+        <!-- Home screen 2×2 "next prayer hero" widget — reads the same
+             prayer data as the two prayer-size variants (see
+             NextPrayerHeroProvider.kt). -->
+        <receiver android:name=".NextPrayerHeroProvider"
+            android:label="تقوى - الصلاة القادمة"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/next_prayer_hero_widget_info" />
+        </receiver>
+        <!-- Home screen Hijri-date widget (see HijriDateProvider.kt) -->
+        <receiver android:name=".HijriDateProvider"
+            android:label="تقوى - التاريخ الهجري"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/hijri_date_widget_info" />
+        </receiver>
+        <!-- Home screen "Asma ul-Husna of the day" widget (see
+             AsmaOfDayWidgetProvider.kt) -->
+        <receiver android:name=".AsmaOfDayWidgetProvider"
+            android:label="تقوى - اسم الله الحسنى"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/asma_of_day_widget_info" />
+        </receiver>
+        <!-- Home screen Ayat al-Kursi widget, fully static (see
+             AyatAlKursiWidgetProvider.kt) -->
+        <receiver android:name=".AyatAlKursiWidgetProvider"
+            android:label="تقوى - آية الكرسي"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/ayat_al_kursi_widget_info" />
         </receiver>
         <!-- home_widget: re-arms the alarms PrayerHomeWidgetService and
              DailyQuoteWidgetService schedule via

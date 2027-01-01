@@ -290,6 +290,18 @@ abstract class AppLocalizations {
   /// **'انضممت إلى أول دائرة محاسبة لك'**
   String get achievementCircleJoinedDesc;
 
+  /// Achievement title: matched another circle member's current streak
+  ///
+  /// In ar, this message translates to:
+  /// **'مضاهاة السلسلة'**
+  String get achievementCircleStreakMatchTitle;
+
+  /// Achievement description: matched another circle member's current streak
+  ///
+  /// In ar, this message translates to:
+  /// **'ساوت سلسلتك الحالية سلسلة أحد أفراد دائرتك'**
+  String get achievementCircleStreakMatchDesc;
+
   /// Achievement title: reached 100 lifetime Taqwa points
   ///
   /// In ar, this message translates to:
@@ -728,6 +740,12 @@ abstract class AppLocalizations {
   /// **'نافلة'**
   String get fastingTypeNafl;
 
+  /// No description provided for @fastingTypeMakruh.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعذر'**
+  String get fastingTypeMakruh;
+
   /// No description provided for @fastingTypeNone.
   ///
   /// In ar, this message translates to:
@@ -821,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMorningAdhkarSublabel.
   ///
   /// In ar, this message translates to:
-  /// **'تذكير يومي الساعة ٦:٣٠ ص'**
+  /// **'تذكير في الوقت المحدد أو بعد الفجر'**
   String get settingsMorningAdhkarSublabel;
 
   /// No description provided for @settingsEveningAdhkarLabel.
@@ -833,8 +851,20 @@ abstract class AppLocalizations {
   /// No description provided for @settingsEveningAdhkarSublabel.
   ///
   /// In ar, this message translates to:
-  /// **'تذكير يومي الساعة ٥:٠٠ م'**
+  /// **'تذكير في الوقت المحدد أو بعد العصر'**
   String get settingsEveningAdhkarSublabel;
+
+  /// No description provided for @settingsSleepAdhkarLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم'**
+  String get settingsSleepAdhkarLabel;
+
+  /// No description provided for @settingsSleepAdhkarSublabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير قبل النوم في الوقت المحدد'**
+  String get settingsSleepAdhkarSublabel;
 
   /// No description provided for @settingsMuhasabaLabel.
   ///
@@ -890,6 +920,12 @@ abstract class AppLocalizations {
   /// **'وقت المحاسبة'**
   String get settingsMuhasabaTimeLabel;
 
+  /// No description provided for @settingsDuaTimeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت دعاء اليوم'**
+  String get settingsDuaTimeLabel;
+
   /// No description provided for @settingsAppearanceSectionTitle.
   ///
   /// In ar, this message translates to:
@@ -901,6 +937,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وضع المظهر'**
   String get settingsThemeModeLabel;
+
+  /// No description provided for @settingsDesignSystemLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام التصميم'**
+  String get settingsDesignSystemLabel;
+
+  /// No description provided for @settingsDesignSystemSublabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة الألوان والمكوّنات'**
+  String get settingsDesignSystemSublabel;
 
   /// No description provided for @themeModeSystem.
   ///
@@ -2000,6 +2048,30 @@ abstract class AppLocalizations {
   /// **'بعد الصلاة'**
   String get duaCategoryAfterPrayer;
 
+  /// No description provided for @duaCategoryHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنزل'**
+  String get duaCategoryHome;
+
+  /// No description provided for @duaCategoryFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطعام'**
+  String get duaCategoryFood;
+
+  /// No description provided for @duaCategoryAnger.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغضب'**
+  String get duaCategoryAnger;
+
+  /// No description provided for @duaCategoryClothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللباس'**
+  String get duaCategoryClothing;
+
   /// No description provided for @duaCategoryGeneral.
   ///
   /// In ar, this message translates to:
@@ -2263,6 +2335,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'امنح إذن الإشعارات والمنبهات الدقيقة ليعمل تذكير الأذان وشاشته في وقتهما بالضبط.'**
   String get notifPermissionWarningBody;
+
+  /// No description provided for @adhanFullScreenIntentLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح شاشة الأذان فوق التطبيقات'**
+  String get adhanFullScreenIntentLabel;
+
+  /// No description provided for @adhanFullScreenIntentSublabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'في أندرويد 14 وما بعده قد يلغي النظام هذا الإذن تلقائياً، فتصبح شاشة الأذان مجرد إشعار عادي. اضغط للتأكد منه ومنحه.'**
+  String get adhanFullScreenIntentSublabel;
+
+  /// No description provided for @adhanFullScreenIntentGranted.
+  ///
+  /// In ar, this message translates to:
+  /// **'النافذة الكاملة مفعّلة ✓'**
+  String get adhanFullScreenIntentGranted;
+
+  /// No description provided for @adhanFullScreenIntentDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفعَّل الإذن — فعّله من إعدادات النظام'**
+  String get adhanFullScreenIntentDenied;
+
+  /// No description provided for @adhanFullScreenIntentWarningTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النظام منع فتح شاشة الأذان تلقائياً'**
+  String get adhanFullScreenIntentWarningTitle;
+
+  /// No description provided for @adhanFullScreenIntentWarningBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'في أندرويد 14 وما بعده يسحب النظام هذا الإذن تلقائياً عن التطبيقات التي لا يصنّفها كمنبّه، فلا تُفتح شاشة الأذان إذا كان التطبيق مغلقاً بالكامل. أعد تفعيله من إعدادات النظام.'**
+  String get adhanFullScreenIntentWarningBody;
+
+  /// No description provided for @batteryOptimizationWarningTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يتأخر الأذان بسبب توفير البطارية'**
+  String get batteryOptimizationWarningTitle;
+
+  /// No description provided for @batteryOptimizationWarningBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمح للتطبيق بالعمل في الخلفية دون قيود، حتى تصل شاشة الأذان في وقتها وأنت نائم.'**
+  String get batteryOptimizationWarningBody;
+
+  /// No description provided for @adhanOverlayLaunchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاشة الأذان لا تظهر إلا عند فتح التطبيق'**
+  String get adhanOverlayLaunchTitle;
+
+  /// No description provided for @adhanOverlayLaunchBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمح للتطبيق بالظهور فوق التطبيقات الأخرى حتى تُفتح شاشة الأذان وحدها في وقت الصلاة، ولو كان التطبيق مغلقاً.'**
+  String get adhanOverlayLaunchBody;
 
   /// No description provided for @adhanSettingsAccountSectionTitle.
   ///
@@ -3143,8 +3275,92 @@ abstract class AppLocalizations {
   /// Local notification body shown when a newer app version is detected
   ///
   /// In ar, this message translates to:
-  /// **'الإصدار {version} متوفر الآن — اضغط للتحميل'**
+  /// **'الإصدار {version} متوفر الآن — اضغط للتثبيت'**
   String updateAvailableNotifBody(String version);
+
+  /// Title of the in-app updater sheet
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث تقوى'**
+  String get updateSheetTitle;
+
+  /// Body of the in-app updater sheet
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version} جاهز للتثبيت — حجمه {size}.'**
+  String updateSheetBody(String version, String size);
+
+  /// Warning that the APK download is large
+  ///
+  /// In ar, this message translates to:
+  /// **'التنزيل كبير؛ يُفضّل استخدام واي فاي.'**
+  String get updateSheetCellularNote;
+
+  /// Primary button on the in-app updater sheet
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل وتثبيت'**
+  String get updateSheetInstall;
+
+  /// Progress line under the download progress bar
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التنزيل… {percent}٪'**
+  String updateSheetDownloading(int percent);
+
+  /// Button label while the download is in flight
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التنزيل…'**
+  String get updateSheetDownloadingLabel;
+
+  /// Shown after the APK is handed to the system package installer
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل التثبيت من نافذة أندرويد التي فُتحت الآن.'**
+  String get updateSheetInstallerHint;
+
+  /// Generic download failure message
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تنزيل التحديث. تحقّق من اتصالك ثم أعد المحاولة.'**
+  String get updateSheetFailed;
+
+  /// Shown when the downloaded APK's SHA-256 does not match the manifest
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تطابق بصمة الملف النسخة المنشورة، لذا رفض تقوى تثبيته. أعد المحاولة.'**
+  String get updateSheetFailedChecksum;
+
+  /// Shown when /api/releases/latest cannot be reached
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر جلب معلومات التحديث الآن.'**
+  String get updateSheetUnavailable;
+
+  /// Retry button after a failed download
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get updateSheetRetry;
+
+  /// Dismiss button on the in-app updater sheet
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get updateSheetClose;
+
+  /// Fallback link to the website download page
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح صفحة التحميل بدلاً من ذلك'**
+  String get updateSheetOpenSite;
+
+  /// Hint under the app version row in Settings
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط للتحقق من التحديثات'**
+  String get settingsCheckUpdateHint;
 
   /// No description provided for @overlayServiceChannelDesc.
   ///
@@ -4622,11 +4838,29 @@ abstract class AppLocalizations {
   /// **'الاستيقاظ من النوم'**
   String get adhkarTabWakingUp;
 
+  /// No description provided for @adhkarTabHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنزل'**
+  String get adhkarTabHome;
+
+  /// No description provided for @adhkarTabTravel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السفر'**
+  String get adhkarTabTravel;
+
   /// No description provided for @adhkarTabFood.
   ///
   /// In ar, this message translates to:
   /// **'الطعام'**
   String get adhkarTabFood;
+
+  /// No description provided for @adhkarTabGathering.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجلس'**
+  String get adhkarTabGathering;
 
   /// No description provided for @adhkarTabMisc.
   ///
@@ -4741,6 +4975,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعد صلاة العصر'**
   String get adhkarNotifAfterAsrLabel;
+
+  /// No description provided for @adhkarNotifDailySection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير في وقت محدد'**
+  String get adhkarNotifDailySection;
+
+  /// No description provided for @adhkarNotifPrayerSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير مرتبط بالصلاة'**
+  String get adhkarNotifPrayerSection;
+
+  /// No description provided for @adhkarNotifDelayLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التأخير بعد الصلاة'**
+  String get adhkarNotifDelayLabel;
+
+  /// No description provided for @adhkarNotifDelayMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{mins} دقيقة'**
+  String adhkarNotifDelayMinutes(int mins);
+
+  /// No description provided for @adhkarNotifAfterPrayerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الصلاة بـ {mins} دقيقة'**
+  String adhkarNotifAfterPrayerHint(int mins);
+
+  /// No description provided for @adhkarNotifAnchorNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُرسل التذكير بعد وقت الصلاة في موقعك ويحلّ محل الوقت المحدد، فلا يصلك تنبيهان للأذكار نفسها.'**
+  String get adhkarNotifAnchorNote;
 
   /// No description provided for @qiblaScreenTitle.
   ///
@@ -4934,108 +5204,6 @@ abstract class AppLocalizations {
   /// **'تذكير يومي'**
   String get khatmaDailyReminderLabel;
 
-  /// No description provided for @overlayAdhkarMorning.
-  ///
-  /// In ar, this message translates to:
-  /// **'أذكار الصباح'**
-  String get overlayAdhkarMorning;
-
-  /// No description provided for @overlayAdhkarEvening.
-  ///
-  /// In ar, this message translates to:
-  /// **'أذكار المساء'**
-  String get overlayAdhkarEvening;
-
-  /// No description provided for @overlayAdhkarAfterPrayer.
-  ///
-  /// In ar, this message translates to:
-  /// **'أذكار بعد الصلاة'**
-  String get overlayAdhkarAfterPrayer;
-
-  /// No description provided for @overlayAdhkarSleep.
-  ///
-  /// In ar, this message translates to:
-  /// **'أذكار النوم'**
-  String get overlayAdhkarSleep;
-
-  /// No description provided for @overlayAdhkarMisc.
-  ///
-  /// In ar, this message translates to:
-  /// **'أذكار متنوعة'**
-  String get overlayAdhkarMisc;
-
-  /// No description provided for @overlayAdhkarWakingUp.
-  ///
-  /// In ar, this message translates to:
-  /// **'الاستيقاظ من النوم'**
-  String get overlayAdhkarWakingUp;
-
-  /// No description provided for @overlayAdhkarFood.
-  ///
-  /// In ar, this message translates to:
-  /// **'أذكار الطعام'**
-  String get overlayAdhkarFood;
-
-  /// No description provided for @overlayDuaMorning.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الصباح'**
-  String get overlayDuaMorning;
-
-  /// No description provided for @overlayDuaDistress.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الكرب'**
-  String get overlayDuaDistress;
-
-  /// No description provided for @overlayDuaGuidance.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الهداية'**
-  String get overlayDuaGuidance;
-
-  /// No description provided for @overlayDuaForgiveness.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء المغفرة'**
-  String get overlayDuaForgiveness;
-
-  /// No description provided for @overlayDuaRizq.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الرزق'**
-  String get overlayDuaRizq;
-
-  /// No description provided for @overlayDuaHealth.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الصحة'**
-  String get overlayDuaHealth;
-
-  /// No description provided for @overlayDuaParents.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الوالدين'**
-  String get overlayDuaParents;
-
-  /// No description provided for @overlayDuaTravel.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء السفر'**
-  String get overlayDuaTravel;
-
-  /// No description provided for @overlayDuaRain.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء الاستسقاء'**
-  String get overlayDuaRain;
-
-  /// No description provided for @overlayDuaGeneral.
-  ///
-  /// In ar, this message translates to:
-  /// **'دعاء عام'**
-  String get overlayDuaGeneral;
-
   /// No description provided for @overlayTypeDua.
   ///
   /// In ar, this message translates to:
@@ -5191,6 +5359,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إعادة إرسال الرمز'**
   String get forgotPasswordResendCode;
+
+  /// No description provided for @authOtpSentTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الرمز المكون من 6 أرقام المرسل إلى {email}، أو افتح الرابط في البريد الإلكتروني'**
+  String authOtpSentTo(String email);
+
+  /// No description provided for @otpAutoVerifyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم التحقق من الرمز تلقائياً بمجرد اكتماله'**
+  String get otpAutoVerifyNote;
+
+  /// No description provided for @otpUseAnotherEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدام بريد إلكتروني آخر'**
+  String get otpUseAnotherEmail;
+
+  /// No description provided for @otpEnterAllDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال الرقم السداسي المكون من 6 أرقام'**
+  String get otpEnterAllDigits;
+
+  /// No description provided for @otpNoneEntered.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء'**
+  String get otpNoneEntered;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً بعودتك'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authBackTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get authBackTooltip;
+
+  /// No description provided for @emailConfirmationSpamHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يصلك البريد؟ تحقق من مجلد الرسائل غير المرغوبة.'**
+  String get emailConfirmationSpamHint;
+
+  /// No description provided for @updatePasswordCancelButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء والعودة لتسجيل الدخول'**
+  String get updatePasswordCancelButton;
 
   /// No description provided for @timePeriodAm.
   ///
@@ -6344,6 +6566,108 @@ abstract class AppLocalizations {
   /// **'صفحة'**
   String get bookReaderPageLabel;
 
+  /// No description provided for @bookReaderThemeSectionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مظهر الصفحة'**
+  String get bookReaderThemeSectionLabel;
+
+  /// No description provided for @bookReaderBookmarksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشارات المرجعية'**
+  String get bookReaderBookmarksTitle;
+
+  /// No description provided for @bookReaderBookmarksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشارات مرجعية بعد. اضغط على علامة الصفحة في الأعلى لحفظ موضع.'**
+  String get bookReaderBookmarksEmpty;
+
+  /// No description provided for @bookReaderBookmarkAddTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة إشارة مرجعية'**
+  String get bookReaderBookmarkAddTooltip;
+
+  /// No description provided for @bookReaderBookmarkRemoveTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة الإشارة المرجعية'**
+  String get bookReaderBookmarkRemoveTooltip;
+
+  /// No description provided for @bookReaderBookmarkSavedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ الإشارة المرجعية'**
+  String get bookReaderBookmarkSavedToast;
+
+  /// No description provided for @bookReaderBookmarkRemovedToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الإشارة المرجعية'**
+  String get bookReaderBookmarkRemovedToast;
+
+  /// No description provided for @bookReaderContentUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يحتوي هذا الكتاب على نص للقراءة داخل التطبيق'**
+  String get bookReaderContentUnavailable;
+
+  /// No description provided for @booksSortMenuLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب'**
+  String get booksSortMenuLabel;
+
+  /// No description provided for @booksSortByTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب العنوان'**
+  String get booksSortByTitle;
+
+  /// No description provided for @booksSortByAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب المؤلف'**
+  String get booksSortByAuthor;
+
+  /// No description provided for @booksSortByYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب السنة'**
+  String get booksSortByYear;
+
+  /// No description provided for @booksSortByRecent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكثر قراءة'**
+  String get booksSortByRecent;
+
+  /// No description provided for @booksContinueReadingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة القراءة'**
+  String get booksContinueReadingTitle;
+
+  /// No description provided for @booksClearSearchTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح البحث'**
+  String get booksClearSearchTooltip;
+
+  /// No description provided for @booksNoResultsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كلمة أخرى أو أزل التصفية'**
+  String get booksNoResultsHint;
+
+  /// No description provided for @booksResetFiltersButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط التصفية'**
+  String get booksResetFiltersButton;
+
   /// No description provided for @favoriteAdhkarScreenTitle.
   ///
   /// In ar, this message translates to:
@@ -6727,6 +7051,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حان وقت أذكار النوم'**
   String get notifAdhkarSleepTitle;
+
+  /// No description provided for @notifAdhkarAfterFajrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح بعد صلاة الفجر'**
+  String get notifAdhkarAfterFajrTitle;
+
+  /// No description provided for @notifAdhkarAfterAsrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار المساء بعد صلاة العصر'**
+  String get notifAdhkarAfterAsrTitle;
 
   /// No description provided for @notifAdhkarMorningChannelName.
   ///
@@ -7367,7 +7703,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentSupportMessage.
   ///
   /// In ar, this message translates to:
-  /// **'بمساهمتك البسيطة، تجعل \"تقوى\" متاحاً لملايين المسلمين كصدقة جارية عنك وعن والديك. 100دج أو 10€  شهرياً تضمن استمرار هذا العمل وتطويره الدائم.'**
+  /// **'بمساهمتك البسيطة، تجعل \"تقوى\" متاحاً لملايين المسلمين كصدقة جارية عنك وعن والديك. 200 دج أو 10 يورو شهرياً تضمن استمرار هذا العمل وتطويره الدائم.'**
   String get paymentSupportMessage;
 
   /// No description provided for @paymentContinueButton.
@@ -7381,6 +7717,276 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سيتم تفعيل الدفع قريباً إن شاء الله'**
   String get paymentComingSoonMessage;
+
+  /// No description provided for @paymentChooseCardSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر شبكة بطاقتك'**
+  String get paymentChooseCardSheetTitle;
+
+  /// No description provided for @paymentMethodEdahabiaOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'الذهبية'**
+  String get paymentMethodEdahabiaOnly;
+
+  /// No description provided for @paymentChargilyCibTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'CIB'**
+  String get paymentChargilyCibTitle;
+
+  /// No description provided for @paymentChargilyDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقوى — دعم شهري'**
+  String get paymentChargilyDescription;
+
+  /// No description provided for @paymentStillPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم تأكيد الدفع بعد. نواصل التحقق بينما تُكمّل العملية في المتصفح.'**
+  String get paymentStillPending;
+
+  /// No description provided for @paymentCreatingCheckout.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحضير صفحة الدفع…'**
+  String get paymentCreatingCheckout;
+
+  /// No description provided for @paymentCreatingCheckoutSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء جلسة دفع آمنة مع Chargily.'**
+  String get paymentCreatingCheckoutSubtitle;
+
+  /// No description provided for @paymentAwaitingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل عملية الدفع'**
+  String get paymentAwaitingTitle;
+
+  /// No description provided for @paymentAwaitingSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادفع في الصفحة التي فُتحت في المتصفح. نؤكد الدفع هنا تلقائياً بمجرد إشعار Chargily.'**
+  String get paymentAwaitingSubtitle;
+
+  /// No description provided for @paymentVerifyingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحقق من الدفع…'**
+  String get paymentVerifyingTitle;
+
+  /// No description provided for @paymentSuccessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استلام الدفع'**
+  String get paymentSuccessTitle;
+
+  /// No description provided for @paymentSuccessSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزاكم الله خيراً — دعمكم يبقي تقوى مجانياً للجميع.'**
+  String get paymentSuccessSubtitle;
+
+  /// No description provided for @paymentFailedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل الدفع'**
+  String get paymentFailedTitle;
+
+  /// No description provided for @paymentFailedSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكتمل الدفع. يمكنك المحاولة مجدداً.'**
+  String get paymentFailedSubtitle;
+
+  /// No description provided for @paymentCanceledTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الدفع'**
+  String get paymentCanceledTitle;
+
+  /// No description provided for @paymentCanceledSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم خصم أي مبلغ. عُد متى كنت مستعداً.'**
+  String get paymentCanceledSubtitle;
+
+  /// No description provided for @paymentErrorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ ما'**
+  String get paymentErrorTitle;
+
+  /// No description provided for @paymentErrorSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تجهيز جلسة الدفع. حاول مجدداً من فضلك.'**
+  String get paymentErrorSubtitle;
+
+  /// No description provided for @paymentNetworkError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الاتصال بخدمة الدفع. تحقق من الشبكة ثم أعد المحاولة.'**
+  String get paymentNetworkError;
+
+  /// No description provided for @paymentOpenCheckoutAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح صفحة الدفع مجدداً'**
+  String get paymentOpenCheckoutAgain;
+
+  /// No description provided for @paymentIAmDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لقد أكملت الدفع'**
+  String get paymentIAmDone;
+
+  /// No description provided for @paymentDoneButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get paymentDoneButton;
+
+  /// No description provided for @paymentRetryButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get paymentRetryButton;
+
+  /// No description provided for @paymentFreemiusSignInTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول للاشتراك'**
+  String get paymentFreemiusSignInTitle;
+
+  /// No description provided for @paymentFreemiusSignInSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاشتراكات بالبطاقة ترتبط بحسابك ليتم تأكيد دعمك تلقائياً. سجّل الدخول للمتابعة.'**
+  String get paymentFreemiusSignInSubtitle;
+
+  /// No description provided for @paymentCreatingFreemiusSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ إنشاء جلسة دفع آمنة عبر Freemius.'**
+  String get paymentCreatingFreemiusSubtitle;
+
+  /// No description provided for @paymentAwaitingFreemiusSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الدفع في الصفحة المفتوحة. سنؤكد الدفع هنا تلقائياً فور وصول إشعار من Freemius — قد يستغرق ذلك دقيقة.'**
+  String get paymentAwaitingFreemiusSubtitle;
+
+  /// No description provided for @paymentRecommendedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'موصى به'**
+  String get paymentRecommendedBadge;
+
+  /// No description provided for @paymentSignInButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get paymentSignInButton;
+
+  /// No description provided for @paymentRegionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين تريد الدفع؟'**
+  String get paymentRegionLabel;
+
+  /// No description provided for @paymentRegionAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي ({detected})'**
+  String paymentRegionAuto(String detected);
+
+  /// No description provided for @paymentRegionAlgeria.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزائر — الذهبية / سي بي'**
+  String get paymentRegionAlgeria;
+
+  /// No description provided for @paymentRegionInternational.
+  ///
+  /// In ar, this message translates to:
+  /// **'دولي — فيزا / ماستركارد'**
+  String get paymentRegionInternational;
+
+  /// No description provided for @paymentRegionDetectedDz.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزائر'**
+  String get paymentRegionDetectedDz;
+
+  /// No description provided for @paymentRegionDetectedIntl.
+  ///
+  /// In ar, this message translates to:
+  /// **'دولي'**
+  String get paymentRegionDetectedIntl;
+
+  /// No description provided for @subscriptionStatusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاشتراك المميز نشط — جزاكم الله خيراً!'**
+  String get subscriptionStatusActive;
+
+  /// No description provided for @subscriptionStatusRenews.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتجدد في {date}'**
+  String subscriptionStatusRenews(String date);
+
+  /// No description provided for @subscriptionStatusTrialUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'التجربة المجانية حتى {date}'**
+  String subscriptionStatusTrialUntil(String date);
+
+  /// No description provided for @subscriptionStatusPastDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم ينجح دفع التجديد. حدّث بطاقتك من «إدارة الاشتراك» للاحتفاظ بالاشتراك المميز.'**
+  String get subscriptionStatusPastDue;
+
+  /// No description provided for @subscriptionStatusCancelingUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الاشتراك — يبقى المميز فعّالاً حتى {date}.'**
+  String subscriptionStatusCancelingUntil(String date);
+
+  /// No description provided for @subscriptionStatusExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى اشتراكك. يمكنك إعادة الاشتراك متى شئت.'**
+  String get subscriptionStatusExpired;
+
+  /// No description provided for @subscriptionStatusRefunded.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استرداد آخر دفعة، لذلك أُوقف الاشتراك المميز. اشترك مجدداً متى شئت.'**
+  String get subscriptionStatusRefunded;
+
+  /// No description provided for @subscriptionManageButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الاشتراك'**
+  String get subscriptionManageButton;
+
+  /// No description provided for @subscriptionPortalLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ فتح بوابة الاشتراك…'**
+  String get subscriptionPortalLoading;
+
+  /// No description provided for @subscriptionPortalError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح بوابة الاشتراك. حاول مجدداً من فضلك.'**
+  String get subscriptionPortalError;
 
   /// No description provided for @qiyamOnboardingTitle.
   ///
@@ -7445,7 +8051,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionHonorSystemNote.
   ///
   /// In ar, this message translates to:
-  /// **'ما لم نعلن على خلاف ذلك، لا نقوم بالتأكد من سداد المستخدم لرسوم الاشتراك. ونقصد ترك ذلك لرغبة المستخدم.'**
+  /// **'المدفوعات بالبطاقة من خارج الجزائر يتم التحقق منها تلقائياً وتفتح الاشتراك المميز على جميع أجهزتك. أما الدعم من داخل الجزائر (الذهبية/سي بي) فيبقى على أساس الأمانة.'**
   String get subscriptionHonorSystemNote;
 
   /// No description provided for @subscriptionPayMonthlyButton.
@@ -8318,29 +8924,11 @@ abstract class AppLocalizations {
   /// **'صيام اليوم'**
   String get ramadanFastingStatusTitle;
 
-  /// Shown when today's fasting type is logged as obligatory (fard)
+  /// Hint under the Ramadan tracker's fasting log; explains that makruh (excused) does not count toward 30/30
   ///
   /// In ar, this message translates to:
-  /// **'صمت اليوم (فرض) ✅'**
-  String get ramadanFastingDoneFard;
-
-  /// Shown when today's fasting type is logged as voluntary (nafl)
-  ///
-  /// In ar, this message translates to:
-  /// **'صمت اليوم (نافلة) ✅'**
-  String get ramadanFastingDoneNafl;
-
-  /// Shown when today has no fasting type logged yet
-  ///
-  /// In ar, this message translates to:
-  /// **'لم تسجل صيامك اليوم بعد'**
-  String get ramadanFastingNotLogged;
-
-  /// Button on the Ramadan tracker that opens the daily checklist to log today's fast
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّل صيامك'**
-  String get ramadanLogFastingButton;
+  /// **'سجّل صيامك اليوم؛ الإفطار بعذر يظل يومًا غير مصوم.'**
+  String get ramadanFastingLogHint;
 
   /// Section title for the 30-day Ramadan fasting progress strip
   ///
@@ -8395,6 +8983,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سعر جرام الذهب اليوم'**
   String get zakatGoldPriceLabel;
+
+  /// Input label: direct money value of gold holdings, an alternative to weight x price
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة الذهب (إن لم تعرف الوزن)'**
+  String get zakatGoldValueLabel;
+
+  /// Input label: direct money value of silver holdings, an alternative to weight x price
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة الفضة (إن لم تعرف الوزن)'**
+  String get zakatSilverValueLabel;
+
+  /// Helper text explaining precedence between weight x price and direct value
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم الوزن × السعر عند تعبئتهما معًا، وإلا تُحتسب هذه القيمة كممتلكاتك.'**
+  String get zakatMetalValueHelperText;
 
   /// Input label: silver weight in grams
   ///
@@ -9020,6 +9626,30 @@ abstract class AppLocalizations {
   /// **'صدقة (بدون مبلغ)'**
   String get sadaqahLoggedNoAmount;
 
+  /// Label on the Sadaqah tracker's currency button before the user has picked one
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد العملة'**
+  String get sadaqahCurrencyNotSet;
+
+  /// Title of the Sadaqah tracker's currency dialog
+  ///
+  /// In ar, this message translates to:
+  /// **'العملة'**
+  String get sadaqahCurrencyDialogTitle;
+
+  /// Hint for the free-text currency field on the Sadaqah tracker
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: دج، €، \$ (اختياري)'**
+  String get sadaqahCurrencyFieldHint;
+
+  /// Note under the Sadaqah currency field: the label is display-only, no conversion happens
+  ///
+  /// In ar, this message translates to:
+  /// **'للعرض فقط — لا تُحوَّل المبالغ بين العملات.'**
+  String get sadaqahCurrencyNote;
+
   /// Home feature-grid label for the Islamic occasions screen
   ///
   /// In ar, this message translates to:
@@ -9151,6 +9781,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فشل الحفظ. يرجى المحاولة مجدداً.'**
   String get sadaqahLogErrorText;
+
+  /// Row label in Adhan & notification settings for restarting the background service on device boot
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل تلقائي بعد إعادة تشغيل الهاتف'**
+  String get bootAutostartLabel;
+
+  /// Sublabel shown while the app reads the device's boot-autostart state
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحقق من حالة التشغيل في الخلفية…'**
+  String get bootAutostartStatusChecking;
+
+  /// Sublabel when the background service is running and armed to restart after boot
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمة تعمل الآن، وستعود وحدها بعد إقلاع الهاتف أو تحديث التطبيق'**
+  String get bootAutostartStatusActive;
+
+  /// Sublabel when boot restart is armed but the service is not currently running
+  ///
+  /// In ar, this message translates to:
+  /// **'ستعود الخدمة وحدها بعد الإقلاع، لكنها متوقفة الآن — اضغط لإعادة تشغيلها'**
+  String get bootAutostartStatusArmedIdle;
+
+  /// Sublabel when the ongoing notification is disabled, so the app cannot restart itself after boot
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مُهيّأ — أبقِ «إشعار الوقت الحالي» مفعلاً ليشتغل تقوى وحده بعد إعادة تشغيل الهاتف'**
+  String get bootAutostartStatusOff;
+
+  /// SnackBar shown after the user taps the auto-start row to re-arm the background service
+  ///
+  /// In ar, this message translates to:
+  /// **'أُعيد تهيئة التشغيل التلقائي في الخلفية'**
+  String get bootAutostartRearmedToast;
 }
 
 class _AppLocalizationsDelegate

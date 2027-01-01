@@ -82,6 +82,17 @@ jobs:
             echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
           fi
 
+      # ── Validate version ────────────────────────────────────────────
+      - name: Validate Version
+        run: |
+          VERSION="${{ steps.get_version.outputs.VERSION }}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version format: $VERSION"
+            echo "::error::Expected format: MAJOR.MINOR.PATCH (e.g., 1.0.0)"
+            exit 1
+          fi
+          echo "Version validated: $VERSION"
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -167,7 +178,7 @@ jobs:
 
       # ── Upload to TestFlight ────────────────────────────────────────────
       - name: Upload to TestFlight
-        uses: apple-actions/upload-testflight-build@v3
+        uses: apple-actions/upload-testflight-build@v5
         with:
           app-path: apps/mobile/${{ steps.locate_ipa.outputs.IPA_PATH }}
           issuer-id: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}

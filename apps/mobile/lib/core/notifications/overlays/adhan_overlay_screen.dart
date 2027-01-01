@@ -11,10 +11,10 @@ import 'package:sound_mode/utils/ringer_mode_statuses.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:takwa/core/notifications/adhan_auto_trigger.dart';
-import 'package:takwa/core/notifications/adhan_foreground_service.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/settings/data/user_preferences.dart';
 import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -350,7 +350,6 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
     AdhanAudioPlayer.stop();
     _vibrationTimer?.cancel();
     _accelSub?.cancel();
-    AdhanForegroundService.stopAdhanService();
   }
 
   // ─── Subtask 3.6: Fixed _applyAutoSilent ─────────────────────────────────
@@ -403,7 +402,6 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
     _restoreRingerTimer?.cancel();
     _accelSub?.cancel();
     AdhanAudioPlayer.stop();
-    AdhanForegroundService.stopAdhanService();
     _pulseCtrl.dispose();
     _starsCtrl.dispose();
     _entryCtrl.dispose();
@@ -539,7 +537,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Text('🕌', style: TextStyle(fontSize: 13)),
+                                  const IslamicGlyph('🕌', size: 13),
                                   const SizedBox(width: 6),
                                   Text(
                                     widget.prayerName ?? l10n.prayerGenericLabel,
@@ -880,7 +878,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text('🤲', style: TextStyle(fontSize: 13)),
+                                const IslamicGlyph('🤲', size: 13),
                                 const SizedBox(width: 6),
                                 Text(
                                   l10n.adhanOverlayDuaSectionLabel,

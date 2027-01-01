@@ -1,7 +1,27 @@
 # Spec: Sadaqah (Charity) Tracker
 
 ## Status
-Not implemented. Proposed.
+**Not implemented — roadmap spec.** The database column exists and syncs, but no UI lets
+users enter or view amounts.
+
+### What exists today
+- `DailyRecords.sadaqah` (bool) — toggle in checklist, fully functional
+- `DailyRecords.sadaqahAmount` (real) — column exists in schema and syncs to Supabase,
+  but **nothing in the app writes to it or displays it**
+
+### What's missing (this spec's goals)
+- Amount entry UI when toggling Sadaqah on
+- Tracker screen showing totals and history
+- Any display of amount values anywhere in the app
+
+Deviations from the draft, both deliberate (apply once implemented):
+- `DailyRecords.sadaqahAmount` stays `NOT NULL DEFAULT 0`. SQLite can only drop a NOT NULL
+  by rebuilding the table, and `daily_records` is under FKs; "logged with no amount" is a
+  display state (`sadaqahLoggedNoAmount`) rather than a schema one.
+- Currency is a local-only, display-only label (`sadaqah_currency` in `user_settings`,
+  edited from the tracker header). It is not in `UserPreferences.toMap()`, so it never
+  reaches Supabase sync, and amounts are never converted — same simplification the Zakat
+  calculator makes.
 
 ## Context
 

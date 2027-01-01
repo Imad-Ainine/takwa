@@ -12,6 +12,7 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/utils/taqwa_level_display.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/guest_mode_guard.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -791,7 +792,7 @@ class _StreakBadgeLarge extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text('🔥', style: TextStyle(fontSize: 14)),
+        const IslamicGlyph('🔥', size: 14),
         const SizedBox(width: 6),
         Text(
           AppLocalizations.of(context)!.homeStreakDaysLabel(days),
@@ -1163,7 +1164,7 @@ class _StatCardState extends State<_StatCard>
           children: [
             Row(
               children: [
-                Text(widget.data.emoji, style: const TextStyle(fontSize: 18)),
+                IslamicGlyph(widget.data.emoji, size: 18),
                 const Spacer(),
                 Container(
                   width: 6,
@@ -1226,7 +1227,7 @@ class _PrayerAttendanceCard extends ConsumerWidget {
             loading: () => const Center(
               child: Padding(
                 padding: EdgeInsets.all(AppSpacing.lg),
-                child: TakwaLoadingIndicator(strokeWidth: 2),
+                child: TakwaLoadingIndicator(),
               ),
             ),
             error: (_, _) => TakwaErrorState(
@@ -1303,7 +1304,7 @@ class _PrayerRateRowState extends State<_PrayerRateRow>
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Text(widget.emoji, style: const TextStyle(fontSize: 16)),
+          IslamicGlyph(widget.emoji, size: 16),
           const SizedBox(width: AppSpacing.sm),
           SizedBox(
             width: 44,
@@ -1413,7 +1414,6 @@ class _AchievementsSection extends ConsumerWidget {
             loading: () => Center(
               child: TakwaLoadingIndicator(
                 color: context.colors.gold,
-                strokeWidth: 2,
               ),
             ),
             error: (_, _) => TakwaErrorState(
@@ -1467,7 +1467,7 @@ class _AchievementBadge extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(achievement.emoji, style: const TextStyle(fontSize: 18)),
+            IslamicGlyph(achievement.emoji, size: 18),
             const SizedBox(width: 6),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1529,7 +1529,7 @@ class _AchievementDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(achievement.emoji, style: const TextStyle(fontSize: 48)),
+            IslamicGlyph(achievement.emoji, size: 48),
             const SizedBox(height: AppSpacing.md),
             Text(
               achievement.titleAr,
@@ -1589,7 +1589,7 @@ class _EmptyAchievements extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
     child: Column(
       children: [
-        const Text('🏆', style: TextStyle(fontSize: 32)),
+        const IslamicGlyph('🏆', size: 32),
         const SizedBox(height: AppSpacing.sm),
         Text(
           AppLocalizations.of(context)!.statsNoAchievementsYet,
@@ -1679,7 +1679,7 @@ class _LockedAchievementsRow extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('🔒', style: TextStyle(fontSize: 14)),
+                    const IslamicGlyph('🔒', size: 14),
                     const SizedBox(width: 6),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1795,10 +1795,7 @@ class _AchievementToastState extends ConsumerState<_AchievementToast>
             ),
             child: Row(
               children: [
-                Text(
-                  widget.achievement.emoji,
-                  style: const TextStyle(fontSize: 28),
-                ),
+                IslamicGlyph(widget.achievement.emoji, size: 28),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -1919,8 +1916,8 @@ class _StatSkeleton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.lg),
       border: Border.all(color: context.colors.border),
     ),
-    child: Center(
-      child: TakwaLoadingIndicator(color: context.colors.gold, strokeWidth: 2),
+    child: const Center(
+      child: TakwaLoadingIndicator(),
     ),
   );
 }

@@ -77,6 +77,7 @@ class _FreeReadingScreenState extends ConsumerState<FreeReadingScreen>
                     query: _query,
                     lastRead: ref.watch(quranLastReadProvider),
                     onTap: _goToPage,
+                    onResume: _goToLastRead,
                     style: style,
                   ),
                   _JuzTab(onTap: _goToJuz, style: style),
@@ -180,6 +181,23 @@ class _FreeReadingScreenState extends ConsumerState<FreeReadingScreen>
     );
   }
 
+  void _goToLastRead(QuranBookmark lastRead) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuranReaderScreen(
+          initialPage: lastRead.page,
+          // Resume at the exact verse, not just its page (null-safe for
+          // rows saved by older builds).
+          initialAyahUQNumber: ayahUqNumberFor(
+            lastRead.surahNum,
+            lastRead.ayahNum,
+          ),
+        ),
+      ),
+    );
+  }
+
   void _goToJuz(int juzNum) {
     final start = juzStarts[juzNum - 1];
     Navigator.push(
@@ -241,8 +259,8 @@ class _SurahRow extends StatelessWidget {
     final surahNum = s.number as int;
     final colors = [
       style.gold,
-      const Color(0xFF3AAFA9),
-      const Color(0xFF4CAF7D),
+      style.teal,
+      AppPalette.teal300,
       const Color(0xFF9B59B6),
     ];
     final c = colors[(surahNum - 1) % colors.length];
@@ -434,11 +452,13 @@ class _IndexTab extends StatelessWidget {
   final String query;
   final QuranBookmark? lastRead;
   final void Function(int) onTap;
+  final void Function(QuranBookmark)? onResume;
   final AdaptiveStyle style;
   const _IndexTab({
     required this.query,
     required this.lastRead,
     required this.onTap,
+    this.onResume,
     required this.style,
   });
 
@@ -455,12 +475,18 @@ class _IndexTab extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
           child: TakwaTappable(
-            onTap: lastRead != null ? () => onTap(lastRead!.page) : null,
+            onTap:
+                lastRead != null && onResume != null
+                    ? () => onResume!(lastRead!)
+                    : null,
             borderRadius: BorderRadius.circular(AppRadius.md),
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 14),
               decoration: BoxDecoration(
-                color: style.isRamadan ? style.gold : const Color(0xFFD07010),
+                color:
+                    style.isRamadan
+                        ? style.gold
+                        : AppPalette.teal700,
                 borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Center(
@@ -728,7 +754,6 @@ class _RubTab extends StatelessWidget {
                           children: [
                             TakwaLoadingIndicator(
                               size: 36,
-                              strokeWidth: 2.5,
                               color: idx == 0
                                   ? style.textDim
                                   : idx == 1

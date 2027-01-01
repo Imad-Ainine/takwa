@@ -17,6 +17,7 @@ import '../core/utils/taqwa_level_display.dart';
 import '../core/providers/app_info_provider.dart';
 import 'main_shell.dart' show currentTabProvider;
 import 'package:takwa/core/widgets/takwa_error_state.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
 // ─────────────────────────────────────────
@@ -46,6 +47,14 @@ class _DrawerScaffoldState extends ConsumerState<DrawerScaffold>
   late final Animation<BorderRadius?> _radius;
 
   static const _drawerWidth = 280.0;
+
+  /// Drawer-open used to fire a full 11-step sync (30-day pulls, per-row
+  /// pushes) on EVERY open — two quick opens could stack passes, and casual
+  /// drawer use hammered the backend. Throttled to one trigger per interval;
+  /// the timestamp is static because the throttle must survive the scaffold
+  /// being rebuilt.
+  static const _syncThrottle = Duration(minutes: 5);
+  static DateTime? _lastSyncTriggeredAt;
 
   @override
   void initState() {
@@ -91,7 +100,19 @@ class _DrawerScaffoldState extends ConsumerState<DrawerScaffold>
     HapticFeedback.mediumImpact();
     ref.read(drawerOpenProvider.notifier).state = true;
     _ctrl.forward();
-    ref.read(syncManagerProvider).fullSync(); // Trigger sync when opening
+    _triggerSyncIfStale();
+  }
+
+  /// Throttled drawer-open sync. Only counts as "triggered" when signed in —
+  /// a no-op while signed out must not burn the throttle window (sign-in
+  /// itself fires its own fullSync from main.dart).
+  void _triggerSyncIfStale() {
+    if (ref.read(currentUserProvider) == null) return;
+    final now = DateTime.now();
+    final last = _lastSyncTriggeredAt;
+    if (last != null && now.difference(last) < _syncThrottle) return;
+    _lastSyncTriggeredAt = now;
+    ref.read(syncManagerProvider).fullSync();
   }
 
   void _close() {
@@ -467,7 +488,7 @@ class _DrawerHeader extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                const Text('📅', style: TextStyle(fontSize: 14)),
+                const IslamicGlyph('📅', size: 14),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   '${hijri.hDay} ${_hijriMonth(l10n, hijri.hMonth)} ${hijri.hYear}',
@@ -593,7 +614,7 @@ class _MiniStatCard extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(icon, style: const TextStyle(fontSize: 16)),
+        IslamicGlyph(icon, size: 16),
         const SizedBox(width: 6),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -947,43 +968,71 @@ class _DrawerFooter extends ConsumerWidget {
 
 // ── Drawer Menu Button (للـ AppBar) ──
 class DrawerMenuButton extends ConsumerWidget {
-  const DrawerMenuButton({super.key});
+  /// Optional foreground override for surfaces whose contrast differs from
+  /// the plain screen background (e.g. an app bar sitting on a gradient —
+  /// see `AppBarWidget.foregroundColorFor`).
+  final Color? foregroundColor;
+  const DrawerMenuButton({super.key, this.foregroundColor});
+
+  // The 40x40 visual chip and the 48x48 hit area are fixed here so the
+  // button renders identically in a SliverAppBar leading slot, a nested
+  // AppBar leading slot (which stretches loose-height children), a Row
+  // header, or a bare surface — call sites no longer need wrapper padding.
+  static const double _chipSize = 40;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isOpen = ref.watch(drawerOpenProvider);
+    final colors = context.colors;
+    final fg = foregroundColor ?? colors.textPrimary;
 
-    return GestureDetector(
-      onTap: () => _DrawerScaffoldState.of(context)._toggle(),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: isOpen
-              ? context.colors.goldDim
-              : context.colors.textPrimary.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(
-            color: isOpen
-                ? context.colors.gold.withValues(alpha: 0.3)
-                : context.colors.textPrimary.withValues(alpha: 0.12),
-          ),
-        ),
-        child: Center(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            child: isOpen
-                ? Icon(
-                    Icons.close_rounded,
-                    key: const ValueKey('close'),
-                    size: 18,
-                    color: context.colors.gold,
-                  )
-                : _HamburgerIcon(
-                    key: const ValueKey('menu'),
-                    color: context.colors.textPrimary,
+    return Semantics(
+      button: true,
+      label: MaterialLocalizations.of(context).openAppDrawerTooltip,
+      child: Tooltip(
+        // Expose the tooltip's semantics to screen readers rather than
+        // waiting on the long-press timer, so the label is always announced.
+        excludeFromSemantics: true,
+        message: MaterialLocalizations.of(context).openAppDrawerTooltip,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _DrawerScaffoldState.of(context)._toggle(),
+          child: Center(
+            child: SizedBox(
+              width: 48,
+              height: 48,
+              child: Center(
+                child: AnimatedContainer(
+                  duration: AppMotion.fast,
+                  curve: AppMotion.standard,
+                  width: _chipSize,
+                  height: _chipSize,
+                  decoration: BoxDecoration(
+                    color: isOpen ? colors.goldDim : fg.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(
+                      color: isOpen
+                          ? colors.gold.withValues(alpha: 0.3)
+                          : fg.withValues(alpha: 0.12),
+                    ),
                   ),
+                  child: AnimatedSwitcher(
+                    duration: AppMotion.fast,
+                    child: isOpen
+                        ? Icon(
+                            Icons.close_rounded,
+                            key: const ValueKey('close'),
+                            size: 18,
+                            color: colors.gold,
+                          )
+                        : _HamburgerIcon(
+                            key: const ValueKey('menu'),
+                            color: isOpen ? colors.gold : fg,
+                          ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -1029,42 +1078,6 @@ class _HLine extends StatelessWidget {
 
 // ─────────────────────────────────────────
 //  BACKGROUND PAINTER
-// ─────────────────────────────────────────
-class _DrawerBgPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    // نقاط هندسية
-    final p = Paint()..color = const Color(0x0AC8A96E);
-    for (double x = 16; x < size.width; x += 24) {
-      for (double y = 16; y < size.height; y += 24) {
-        canvas.drawCircle(Offset(x, y), 1, p);
-      }
-    }
-    // خطوط مائلة
-    final lp = Paint()
-      ..color = const Color(0x06C8A96E)
-      ..strokeWidth = 0.5;
-    for (double x = -size.height; x < size.width + size.height; x += 36) {
-      canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), lp);
-    }
-    // glow أسفل يسار
-    canvas.drawCircle(
-      Offset(0, size.height),
-      160,
-      Paint()
-        ..shader =
-            const RadialGradient(
-              colors: [Color(0x14C8A96E), Colors.transparent],
-            ).createShader(
-              Rect.fromCircle(center: Offset(0, size.height), radius: 160),
-            ),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter o) => false;
-}
-
 // ─────────────────────────────────────────
 //  DATA CLASS
 // ─────────────────────────────────────────
@@ -1154,10 +1167,7 @@ class _LogoutButton extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Text(
-                '🚪',
-                style: TextStyle(fontSize: 18, color: context.colors.danger),
-              ),
+              const IslamicGlyph('🚪', size: 18),
               const SizedBox(width: AppSpacing.md),
               Text(
                 AppLocalizations.of(context)!.drawerLogoutButton,

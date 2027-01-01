@@ -7,6 +7,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
 	subsets: ['latin'],
@@ -32,7 +33,7 @@ export async function generateMetadata({
 
 	return {
 		metadataBase: new URL(
-			process.env.NEXT_PUBLIC_SITE_URL ?? 'https://takwa-web.vercel.app/'
+			process.env.NEXT_PUBLIC_SITE_URL ?? 'https://takwadz.netlify.app/'
 		),
 		title: t('title'),
 		description: t('description'),
@@ -50,7 +51,7 @@ export async function generateMetadata({
 		openGraph: {
 			title: t('title'),
 			description: t('description'),
-			url: 'https://takwa-web.vercel.app/',
+			url: 'https://takwadz.netlify.app/',
 			siteName: 'Takwa',
 			images: [
 				{
@@ -131,9 +132,11 @@ export default async function RootLayout({
 				className={`${plusJakartaSans.variable} ${amiri.variable} ${locale === 'ar' ? 'amiri' : ''}`}
 				suppressHydrationWarning>
 				<NextIntlClientProvider messages={messages}>
-					<Navbar />
-					<div className="main-wrapper">{children}</div>
-					<Footer />
+					<ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
+						<Navbar />
+						<div className="main-wrapper">{children}</div>
+						<Footer />
+					</ThemeProvider>
 				</NextIntlClientProvider>
 			</body>
 		</html>

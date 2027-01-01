@@ -1,7 +1,22 @@
 # Spec: Web Dashboard Parity
 
 ## Status
-Not implemented. Proposed.
+**Not implemented.** The dashboard page exists as a placeholder but does not yet read any
+user data.
+
+`apps/web/src/app/[locale]/dashboard/page.tsx` currently renders only a welcome card with
+`t('placeholderNote')` and an APK download card. It shows **zero** of the user's actual
+worship data despite the mobile app syncing a rich dataset to the same Supabase project.
+
+This spec documents the intended implementation for reference and tracking.
+
+### Implementation notes (for when built)
+- "Today" will be keyed off the server's UTC date (no timezone column on `daily_records.date`).
+  Around local midnight this can be off by one day for the user; fixing it properly needs a
+  timezone field, which is why it will be documented behavior, not a bug.
+- Achievement copy comes from the `title_ar` / `desc_ar` columns as granted on-device, so it
+  renders in Arabic in every locale. The catalog itself
+  (`achievement_definition.dart`) is the source of truth and is Arabic-only at runtime today.
 
 ## Context
 
