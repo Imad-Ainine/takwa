@@ -259,14 +259,20 @@ void main() {
         prayerName: 'fajr',
         status: PrayerStatus.performed,
       );
-      // Night prayer is stored as a boolean, not via updatePrayerStatus
+      // Night prayer is stored as a boolean, not via updatePrayerStatus.
+      // Drift validates the companion as an insert, so the required
+      // `date` must be present even though the row already exists.
       await (db.into(db.dailyRecords)
             .insertOnConflictUpdate(DailyRecordsCompanion(
           id: Value(record.id),
+          date: Value(record.date),
           nightPrayer: const Value(true),
           witr: const Value(true),
           rawatib: const Value(6),
         )));
+      // The raw insert bypasses the DAO, so recalculate points explicitly
+      // (toggleNightPrayer/updatePrayerStatus do this internally).
+      await db.dailyRecordDao.recalcPoints(record.id);
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.nightPrayer, isTrue);
@@ -347,7 +353,12 @@ void main() {
             ),
           );
 
-      final ibadah = await db.customIbadah.select().getSingle();
+      // The table is seeded with default ibadah on database creation,
+      // so select the row just inserted by name instead of getSingle()
+      // over the whole table.
+      final ibadah = await (db.select(db.customIbadah)
+            ..where((t) => t.nameAr.equals('التطوع')))
+          .getSingle();
       final ibadahId = ibadah.id;
       final record = await db.dailyRecordDao.getOrCreateToday();
 
@@ -384,7 +395,9 @@ void main() {
             ),
           );
 
-      final ibadah = await db.customIbadah.select().getSingle();
+      final ibadah = await (db.select(db.customIbadah)
+            ..where((t) => t.nameAr.equals('الGhibah')))
+          .getSingle();
       final ibadahId = ibadah.id;
       final record = await db.dailyRecordDao.getOrCreateToday();
 
