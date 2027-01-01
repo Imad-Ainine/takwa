@@ -217,7 +217,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   }
 
   Widget _stageHeader({
-    required IconData icon,
+    required String glyph,
     required String title,
     required String subtitle,
   }) {
@@ -225,7 +225,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final typography = context.typography;
     return Column(
       children: [
-        Center(child: AuthEmblem.icon(size: 84, icon: icon)),
+        Center(child: AuthEmblem.glyph(size: 84, glyph: glyph)),
         const SizedBox(height: AppSpacing.xxl),
         Text(
           title,
@@ -249,7 +249,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       child: Column(
         children: [
           _stageHeader(
-            icon: Icons.lock_reset_rounded,
+            glyph: '🔒',
             title: l10n.forgotPasswordRecoverTitle,
             subtitle: l10n.forgotPasswordRecoverSubtitle,
           ),
@@ -287,7 +287,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       child: Column(
         children: [
           _stageHeader(
-            icon: Icons.mark_email_read_outlined,
+            glyph: '📧',
             title: l10n.forgotPasswordEnterCodeTitle,
             subtitle: l10n.authOtpSentTo(maskEmail(_sentTo)),
           ),

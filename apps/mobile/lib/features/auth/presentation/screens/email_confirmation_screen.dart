@@ -22,9 +22,9 @@ class EmailConfirmationScreen extends StatelessWidget {
           child: Column(
             children: [
               Center(
-                child: AuthEmblem.icon(
+                child: AuthEmblem.glyph(
                   size: 96,
-                  icon: Icons.mark_email_read_outlined,
+                  glyph: '📧',
                 ),
               ),              const SizedBox(height: AppSpacing.xxl),
               Text(

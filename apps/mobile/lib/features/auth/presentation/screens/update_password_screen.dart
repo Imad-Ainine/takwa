@@ -139,9 +139,9 @@ class _UpdatePasswordScreenState extends ConsumerState<UpdatePasswordScreen> {
               child: Column(
                 children: [
                   Center(
-                    child: AuthEmblem.icon(
+                    child: AuthEmblem.glyph(
                       size: 84,
-                      icon: Icons.lock_reset_rounded,
+                      glyph: '🔒',
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xxl),
