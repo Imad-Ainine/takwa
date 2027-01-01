@@ -32,6 +32,17 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.warning_amber_rounded: 'assets/icons3d/warning_amber_rounded.png',
   Icons.cloud_off_rounded: 'assets/icons3d/cloud_off_rounded.png',
   Icons.arrow_back_ios_new_rounded: 'assets/icons3d/arrow_back_ios_new_rounded.png',
+  Icons.chevron_left_rounded: 'assets/icons3d/chevron_left_rounded.png',
+  Icons.emoji_events_outlined: 'assets/icons3d/emoji_events_outlined.png',
+  Icons.add_rounded: 'assets/icons3d/add_rounded.png',
+  Icons.visibility_rounded: 'assets/icons3d/visibility_rounded.png',
+  Icons.visibility_off_rounded: 'assets/icons3d/visibility_off_rounded.png',
+  Icons.calendar_today_outlined: 'assets/icons3d/calendar_today_outlined.png',
+  Icons.notifications_off_rounded: 'assets/icons3d/notifications_off_rounded.png',
+  Icons.save_rounded: 'assets/icons3d/save_rounded.png',
+  Icons.send_rounded: 'assets/icons3d/send_rounded.png',
+  Icons.check_rounded: 'assets/icons3d/check_rounded.png',
+  Icons.access_time: 'assets/icons3d/access_time_rounded.png',
   Icons.close_rounded: 'assets/icons3d/close_rounded.png',
 };
 

@@ -203,7 +203,7 @@ class _AuthFieldState extends State<AuthField> {
                             tooltip: _obscure
                                 ? l10n.authShowPasswordTooltip
                                 : l10n.authHidePasswordTooltip,
-                            icon: Icon(
+                            icon: Icon3D(
                               _obscure
                                   ? Icons.visibility_rounded
                                   : Icons.visibility_off_rounded,
