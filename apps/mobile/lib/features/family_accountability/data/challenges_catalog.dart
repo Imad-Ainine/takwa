@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'challenge_models.dart';
 
 /// The bundled group-challenge catalog: short, shared worship goals

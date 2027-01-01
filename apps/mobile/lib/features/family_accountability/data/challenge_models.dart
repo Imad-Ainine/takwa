@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:takwa/l10n/app_localizations.dart';
 
 enum ChallengeCategory { prayer, quran, fasting, adhkar }
