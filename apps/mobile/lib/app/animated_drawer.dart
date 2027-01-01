@@ -697,6 +697,24 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
       '/quran/memorization',
       11,
     ),
+    _NavItem(
+      Icons.mosque_rounded,
+      l.drawerNavMosqueCommunity,
+      '/mosque-community',
+      12,
+    ),
+    _NavItem(
+      Icons.groups_rounded,
+      l.drawerNavFamilyAccountability,
+      '/family-accountability',
+      13,
+    ),
+    _NavItem(
+      Icons.child_care,
+      l.drawerNavKidsMode,
+      '/kids',
+      14,
+    ),
   ];
 
   @override

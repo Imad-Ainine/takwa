@@ -73,6 +73,21 @@ import 'package:takwa/features/quran_memorization/presentation/screens/hifz_trac
 import 'package:takwa/features/quran_memorization/presentation/screens/audio_comparison_screen.dart';
 import 'package:takwa/features/quran_memorization/presentation/screens/tajweed_learning_screen.dart';
 import 'package:takwa/features/quran_memorization/presentation/screens/verse_by_verse_screen.dart';
+import 'package:takwa/features/mosque_community/presentation/screens/mosque_community_hub_screen.dart';
+import 'package:takwa/features/mosque_community/presentation/screens/mosque_finder_plus_screen.dart';
+import 'package:takwa/features/mosque_community/presentation/screens/mosque_detail_screen.dart';
+import 'package:takwa/features/mosque_community/presentation/screens/community_events_screen.dart';
+import 'package:takwa/features/mosque_community/presentation/screens/volunteer_opportunities_screen.dart';
+import 'package:takwa/features/family_accountability/presentation/screens/family_accountability_hub_screen.dart';
+import 'package:takwa/features/family_accountability/presentation/screens/group_challenges_screen.dart';
+import 'package:takwa/features/family_accountability/presentation/screens/challenge_detail_screen.dart';
+import 'package:takwa/features/family_accountability/presentation/screens/circle_chat_screen.dart';
+import 'package:takwa/features/parenting_children/presentation/screens/kids_mode_hub_screen.dart';
+import 'package:takwa/features/parenting_children/presentation/screens/kids_stories_screen.dart';
+import 'package:takwa/features/parenting_children/presentation/screens/story_reader_screen.dart';
+import 'package:takwa/features/parenting_children/presentation/screens/islamic_game_screen.dart';
+import 'package:takwa/features/parenting_children/presentation/screens/namaz_teaching_screen.dart';
+import 'package:takwa/features/parenting_children/presentation/screens/family_prayer_screen.dart';
 import 'package:takwa/features/quran_memorization/presentation/screens/quran_memorization_hub_screen.dart';
 
 /// Defines all the route names used in the application.
@@ -157,6 +172,27 @@ class Routes {
   static const String audioComparison = '/quran/audio-comparison';
   static const String tajweedLearning = '/quran/tajweed';
   static const String verseByVerse = '/quran/verse-by-verse';
+
+  // Mosque Community
+  static const String mosqueCommunity = '/mosque-community';
+  static const String mosqueFinderPlus = '/mosque-community/finder';
+  static const String mosqueDetail = '/mosque-community/detail';
+  static const String communityEvents = '/mosque-community/events';
+  static const String volunteerOpportunities = '/mosque-community/volunteer';
+
+  // Family & Accountability
+  static const String familyAccountability = '/family-accountability';
+  static const String groupChallenges = '/family-accountability/challenges';
+  static const String challengeDetail = '/family-accountability/challenge';
+  static const String circleChat = '/family-accountability/chat';
+
+  // Parenting & Children
+  static const String kidsMode = '/kids';
+  static const String kidsStories = '/kids/stories';
+  static const String storyReader = '/kids/story';
+  static const String familyPrayer = '/kids/family-prayer';
+  static const String islamicGame = '/kids/game';
+  static const String namazTeaching = '/kids/namaz';
 }
 
 /// Centralized route generation and management.
@@ -564,6 +600,92 @@ class AppRoutes {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const VerseByVerseScreen(),
+        );
+      case Routes.mosqueCommunity:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const MosqueCommunityHubScreen(),
+        );
+      case Routes.mosqueFinderPlus:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const MosqueFinderPlusScreen(),
+        );
+      case Routes.mosqueDetail:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => MosqueDetailScreen(
+            mosqueId: settings.arguments as String? ?? '',
+          ),
+        );
+      case Routes.communityEvents:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const CommunityEventsScreen(),
+        );
+      case Routes.volunteerOpportunities:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const VolunteerOpportunitiesScreen(),
+        );
+      case Routes.familyAccountability:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const FamilyAccountabilityHubScreen(),
+        );
+      case Routes.groupChallenges:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const GroupChallengesScreen(),
+        );
+      case Routes.challengeDetail:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => ChallengeDetailScreen(
+            challengeId: settings.arguments as String? ?? '',
+          ),
+        );
+      case Routes.circleChat:
+        final chatArgs =
+            settings.arguments as Map<String, String>? ?? const {};
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => CircleChatScreen(
+            circleId: chatArgs['circleId'] ?? '',
+            circleName: chatArgs['circleName'] ?? '',
+          ),
+        );
+      case Routes.kidsMode:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const KidsModeHubScreen(),
+        );
+      case Routes.kidsStories:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const KidsStoriesScreen(),
+        );
+      case Routes.storyReader:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => StoryReaderScreen(
+            storyId: settings.arguments as String? ?? '',
+          ),
+        );
+      case Routes.familyPrayer:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const FamilyPrayerScreen(),
+        );
+      case Routes.islamicGame:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const IslamicGameScreen(),
+        );
+      case Routes.namazTeaching:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const NamazTeachingScreen(),
         );
       default:
         return MaterialPageRoute(

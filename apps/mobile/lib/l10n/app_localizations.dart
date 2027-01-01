@@ -102,6 +102,14 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'البداية الطيبة'**
+  String get accountabilityCirclesSubtitle;
+
+  String get accountabilityCirclesTitle;
+
+  String get accountabilityLeaderboardSubtitle;
+
+  String get accountabilityLeaderboardTitle;
+
   String get achievementStreak3Title;
 
   /// Achievement description: 3-day accountability streak
@@ -330,6 +338,8 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'الفجر'**
+  String get addReviewButton;
+
   String get advancedQuranFactsSubtitle;
 
   String get advancedQuranReflectionsSubtitle;
@@ -385,9 +395,95 @@ abstract class AppLocalizations {
 
   String get askScholarTooShort;
 
+  String get challengeCatAdhkar;
+
+  String get challengeCatFasting;
+
+  String get challengeCatPrayer;
+
+  String get challengeCatQuran;
+
+  String get challengeCatalogLabel;
+
+  String get challengeCheckInButton;
+
+  String get challengeCheckedInLabel;
+
+  String get challengeCompletedLabel;
+
+  String get challengeDaysLabel;
+
+  String get challengeJoinButton;
+
+  String get challengeJoinedLabel;
+
+  String get challengeLeaveButton;
+
+  String get challengeProgressLabel;
+
+  String get challengesEmpty;
+
+  String get circleChatEmpty;
+
+  String get circleChatHint;
+
+  String get circleChatLoadError;
+
+  String get circleChatNoCircles;
+
+  String get circleChatPickCircle;
+
+  String get circleChatSendError;
+
+  String get circleChatSendLabel;
+
+  String get circleChatSubtitle;
+
+  String get circleChatTitle;
+
+  String get communityEventsSubtitle;
+
+  String get communityEventsTitle;
+
   String get drawerNavAdvancedQuran;
 
+  String get drawerNavFamilyAccountability;
+
   String get drawerNavIslamicEducation;
+
+  String get drawerNavKidsMode;
+
+  String get drawerNavMosqueCommunity;
+
+  String get eventTypeCharity;
+
+  String get eventTypeClass;
+
+  String get eventTypeEid;
+
+  String get eventTypeIftaar;
+
+  String get eventTypeLecture;
+
+  String get eventTypeYouth;
+
+  String get eventsAllTypesLabel;
+
+  String get eventsEmpty;
+
+  String get familyAccountabilitySubtitle;
+
+  String get familyAccountabilityTitle;
+
+  String get familyAddMemberButton;
+
+  String get familyMemberNameHint;
+
+  String get familyMembersEmpty;
+
+  String get familyPrayerSubtitle;
+
+  String get familyPrayerTitle;
 
   String get fiqhDisclaimer;
 
@@ -403,13 +499,93 @@ abstract class AppLocalizations {
 
   String get fiqhSearchHint;
 
+  String get gameCategoryProphets;
+
+  String get gameCategoryQuran;
+
+  String get gameCategorySalah;
+
+  String get gameCategorySeerah;
+
+  String get gameCorrectLabel;
+
+  String get gameExitButton;
+
+  String get gameFinishedTitle;
+
+  String get gamePlayAgainButton;
+
+  String get gameScoreLabel;
+
+  String get gameStarsEarnedLabel;
+
+  String get gameStartButton;
+
+  String get gameWrongLabel;
+
+  String get groupChallengesSubtitle;
+
+  String get groupChallengesTitle;
+
   String get islamicEducationSubtitle;
 
   String get islamicEducationTitle;
 
+  String get islamicGameSubtitle;
+
+  String get islamicGameTitle;
+
   String get islamicHistorySubtitle;
 
   String get islamicHistoryTitle;
+
+  String get kidsBadgesLabel;
+
+  String get kidsModeSubtitle;
+
+  String get kidsModeTitle;
+
+  String get kidsStarsLabel;
+
+  String get kidsStoriesSubtitle;
+
+  String get kidsStoriesTitle;
+
+  String get mosqueCommunitySubtitle;
+
+  String get mosqueCommunityTitle;
+
+  String get mosqueDirectionsButton;
+
+  String get mosqueDonationInfoLabel;
+
+  String get mosqueFinderPlusSubtitle;
+
+  String get mosqueFinderPlusTitle;
+
+  String get mosqueNoResults;
+
+  String get mosqueReviewsLabel;
+
+  String get mosqueSearchHint;
+
+  String get mosqueUpcomingEventsLabel;
+
+  String get mosqueVolunteerNeedsLabel;
+
+  String get mosqueWeeklyClassesLabel;
+
+  String get myChallengesLabel;
+
+  String get namazPhasePrayer;
+
+  String get namazPhaseWudu;
+
+  String get namazStepLabel;
+
+  String get namazTeachingSubtitle;
+
+  String get namazTeachingTitle;
 
   String get numericalFactsAllLabel;
 
@@ -891,6 +1067,16 @@ abstract class AppLocalizations {
 
   String get reflectionOfTheDay;
 
+  String get reviewNameLabel;
+
+  String get reviewRatingLabel;
+
+  String get reviewSubmitButton;
+
+  String get reviewTextLabel;
+
+  String get reviewsEmpty;
+
   String get seerahTimelineSubtitle;
 
   String get seerahTimelineTitle;
@@ -1087,6 +1273,18 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'تلقائي (حسب النظام)'**
+  String get storyFinishButton;
+
+  String get storyFinishedStars;
+
+  String get storyNextButton;
+
+  String get storyPageOfLabel;
+
+  String get storyPrevButton;
+
+  String get storyReadButton;
+
   String get themeModeSystem;
 
   /// No description provided for @themeModeLight.
@@ -2972,6 +3170,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الأحد'**
   String get timelineAllErasLabel;
+
+  String get volunteerAppliedLabel;
+
+  String get volunteerApplyButton;
+
+  String get volunteerEmpty;
+
+  String get volunteerSpotsLabel;
+
+  String get volunteerSubtitle;
+
+  String get volunteerTitle;
 
   String get weekdayFullSunday;
 

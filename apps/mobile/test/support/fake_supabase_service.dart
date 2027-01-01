@@ -401,6 +401,7 @@ class FakeSupabaseService implements SupabaseService {
   // ─────────────── FAMILY / COMMUNITY CIRCLES ───────────────
   final List<Map<String, dynamic>> circles = [];
   final List<Map<String, dynamic>> circleReactions = [];
+  final List<Map<String, dynamic>> circleMessages = [];
 
   @override
   Future<Map<String, dynamic>> createCircle(String name) async {
@@ -467,6 +468,32 @@ class FakeSupabaseService implements SupabaseService {
     return circleReactions
         .where((r) => r['circle_id'] == circleId && r['to_user_id'] == userId)
         .toList();
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getCircleMessages(
+    String circleId, {
+    int limit = 100,
+  }) async {
+    final mine = circleMessages
+        .where((m) => m['circle_id'] == circleId)
+        .toList()
+      ..sort((a, b) => (a['created_at'] as String).compareTo(b['created_at'] as String));
+    return mine.length > limit ? mine.sublist(mine.length - limit) : mine;
+  }
+
+  @override
+  Future<void> sendCircleMessage({
+    required String circleId,
+    required String body,
+  }) async {
+    circleMessages.add({
+      'id': 'msg-${circleMessages.length + 1}',
+      'circle_id': circleId,
+      'sender_id': 'fake-current-user',
+      'body': body,
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    });
   }
 
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────
