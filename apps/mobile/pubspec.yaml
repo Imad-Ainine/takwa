@@ -1,7 +1,7 @@
 name: takwa
 description: "تطبيق تقوى - تطبيق إسلامي يومي للمحاسبة والمتابعة"
 publish_to: "none"
-version: 2.2.3+163
+version: 2.2.4+165
 
 environment:
   sdk: ^3.11.4
