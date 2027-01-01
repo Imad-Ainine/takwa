@@ -76,7 +76,19 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        continue-on-error: true
+        id: test_diag
+        run: |
+          flutter test --reporter expanded 2>&1 | tee /tmp/test.txt
+          code=${PIPESTATUS[0]}
+          echo "test_exit=$code" >> "$GITHUB_OUTPUT"
+          grep -E "\[E\]|Some tests failed|failed:|EXCEPTION|Test failed" /tmp/test.txt | head -50 | sed 's/^/::error::/'
+
+      # TEMP-DIAG: fail the job if tests failed (step above surfaces
+      # failing lines as annotations; sandbox cannot fetch job logs).
+      - name: Fail if tests failed (TEMP-DIAG)
+        if: steps.test_diag.outputs.test_exit != '0'
+        run: exit 1
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
