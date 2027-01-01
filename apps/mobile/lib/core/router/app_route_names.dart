@@ -26,6 +26,8 @@ abstract class AppRouteNames {
   static const notificationsSettings = '/settings/notifications';
   static const notificationsStatus = '/settings/notifications/status';
   static const smartNotifications = '/settings/smart-notifications';
+  static const adhanSoundSettings = '/settings/adhan-sound';
+  static const silentModeSettings = '/settings/silent-mode';
   static const appearanceSettings = '/settings/appearance';
   static const accountSettings = '/settings/account';
   static const subscriptionScreen = '/subscription';
