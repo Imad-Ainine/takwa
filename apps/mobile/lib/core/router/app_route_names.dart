@@ -64,6 +64,27 @@ abstract class AppRouteNames {
   static const tajweedLearning = '/quran/tajweed';
   static const verseByVerse = '/quran/verse-by-verse';
 
+  // Mosque Community
+  static const mosqueCommunity = '/mosque-community';
+  static const mosqueFinderPlus = '/mosque-community/finder';
+  static const mosqueDetail = '/mosque-community/detail';
+  static const communityEvents = '/mosque-community/events';
+  static const volunteerOpportunities = '/mosque-community/volunteer';
+
+  // Family & Accountability
+  static const familyAccountability = '/family-accountability';
+  static const groupChallenges = '/family-accountability/challenges';
+  static const challengeDetail = '/family-accountability/challenge';
+  static const circleChat = '/family-accountability/chat';
+
+  // Parenting & Children
+  static const kidsMode = '/kids';
+  static const kidsStories = '/kids/stories';
+  static const storyReader = '/kids/story';
+  static const familyPrayer = '/kids/family-prayer';
+  static const islamicGame = '/kids/game';
+  static const namazTeaching = '/kids/namaz';
+
   // Zakat
   static const zakatCalculator = '/zakat-calculator';
 

@@ -9,6 +9,18 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get accountabilityCirclesSubtitle => 'Family & friends accountability circles';
+
+  @override
+  String get accountabilityCirclesTitle => 'My Circles';
+
+  @override
+  String get accountabilityLeaderboardSubtitle => 'See friendly rankings inside your circles';
+
+  @override
+  String get accountabilityLeaderboardTitle => 'Leaderboards';
+
+  @override
   String get achievementStreak3Title => 'A Good Start';
 
   @override
@@ -142,6 +154,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You reached 1000 points on your journey';
 
   @override
+  String get addReviewButton => 'Write a review';
+
+  @override
   String get advancedQuranFactsSubtitle => 'Counts and amazing patterns';
 
   @override
@@ -211,10 +226,139 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askScholarTooShort => 'Please write at least 10 characters.';
 
   @override
+  String get challengeCatAdhkar => 'Adhkar';
+
+  @override
+  String get challengeCatFasting => 'Fasting';
+
+  @override
+  String get challengeCatPrayer => 'Prayer';
+
+  @override
+  String get challengeCatQuran => 'Qur\'an';
+
+  @override
+  String get challengeCatalogLabel => 'All challenges';
+
+  @override
+  String get challengeCheckInButton => 'Check in today';
+
+  @override
+  String get challengeCheckedInLabel => 'Checked in today';
+
+  @override
+  String get challengeCompletedLabel => 'Completed';
+
+  @override
+  String get challengeDaysLabel => 'days';
+
+  @override
+  String get challengeJoinButton => 'Join challenge';
+
+  @override
+  String get challengeJoinedLabel => 'You\'re in!';
+
+  @override
+  String get challengeLeaveButton => 'Leave challenge';
+
+  @override
+  String get challengeProgressLabel => 'Your progress';
+
+  @override
+  String get challengesEmpty => 'No challenges here yet.';
+
+  @override
+  String get circleChatEmpty => 'No messages yet. Say salam to your circle!';
+
+  @override
+  String get circleChatHint => 'Write a message…';
+
+  @override
+  String get circleChatLoadError => 'Couldn\'t load messages. Check your connection and try again.';
+
+  @override
+  String get circleChatNoCircles => 'You have no circles yet. Create or join one first.';
+
+  @override
+  String get circleChatPickCircle => 'Choose a circle';
+
+  @override
+  String get circleChatSendError => 'Couldn\'t send. Check your connection and try again.';
+
+  @override
+  String get circleChatSendLabel => 'Send';
+
+  @override
+  String get circleChatSubtitle => 'Private messages inside your circles';
+
+  @override
+  String get circleChatTitle => 'Circle Chat';
+
+  @override
+  String get communityEventsSubtitle => 'Iftaars, lectures and gatherings at local mosques';
+
+  @override
+  String get communityEventsTitle => 'Community Events';
+
+  @override
   String get drawerNavAdvancedQuran => 'Advanced Qur\'an';
 
   @override
+  String get drawerNavFamilyAccountability => 'Circles & Challenges';
+
+  @override
   String get drawerNavIslamicEducation => 'Islamic Education';
+
+  @override
+  String get drawerNavKidsMode => 'Kids Mode';
+
+  @override
+  String get drawerNavMosqueCommunity => 'Mosque Community';
+
+  @override
+  String get eventTypeCharity => 'Charity';
+
+  @override
+  String get eventTypeClass => 'Class';
+
+  @override
+  String get eventTypeEid => 'Eid gathering';
+
+  @override
+  String get eventTypeIftaar => 'Iftaar';
+
+  @override
+  String get eventTypeLecture => 'Lecture';
+
+  @override
+  String get eventTypeYouth => 'Youth';
+
+  @override
+  String get eventsAllTypesLabel => 'All types';
+
+  @override
+  String get eventsEmpty => 'No upcoming events in this category.';
+
+  @override
+  String get familyAccountabilitySubtitle => 'Accountability circles, group challenges and circle chat';
+
+  @override
+  String get familyAccountabilityTitle => 'Circles & Challenges';
+
+  @override
+  String get familyAddMemberButton => 'Add member';
+
+  @override
+  String get familyMemberNameHint => 'Name';
+
+  @override
+  String get familyMembersEmpty => 'Add family members to track prayers together.';
+
+  @override
+  String get familyPrayerSubtitle => 'Pray and check off Salah together';
+
+  @override
+  String get familyPrayerTitle => 'Family Prayer Tracker';
 
   @override
   String get fiqhDisclaimer => 'Educational summary only. For your personal situation, please consult a qualified scholar.';
@@ -238,16 +382,136 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fiqhSearchHint => 'Search fiqh topics…';
 
   @override
+  String get gameCategoryProphets => 'Prophets';
+
+  @override
+  String get gameCategoryQuran => 'Qur\'an';
+
+  @override
+  String get gameCategorySalah => 'Salah';
+
+  @override
+  String get gameCategorySeerah => 'Seerah';
+
+  @override
+  String get gameCorrectLabel => 'Correct! MashaAllah!';
+
+  @override
+  String get gameExitButton => 'Exit';
+
+  @override
+  String get gameFinishedTitle => 'Well done!';
+
+  @override
+  String get gamePlayAgainButton => 'Play again';
+
+  @override
+  String get gameScoreLabel => 'Score';
+
+  @override
+  String get gameStarsEarnedLabel => 'stars earned';
+
+  @override
+  String get gameStartButton => 'Start';
+
+  @override
+  String get gameWrongLabel => 'Not quite — keep going!';
+
+  @override
+  String get groupChallengesSubtitle => 'Fast, pray and worship together — small steps, big reward';
+
+  @override
+  String get groupChallengesTitle => 'Group Challenges';
+
+  @override
   String get islamicEducationSubtitle => 'Seerah, history, fiqh and scholar Q&A';
 
   @override
   String get islamicEducationTitle => 'Islamic Education';
 
   @override
+  String get islamicGameSubtitle => 'Answer questions and earn stars';
+
+  @override
+  String get islamicGameTitle => 'Islamic Quiz Game';
+
+  @override
   String get islamicHistorySubtitle => 'Milestones of Islamic civilization';
 
   @override
   String get islamicHistoryTitle => 'Islamic History';
+
+  @override
+  String get kidsBadgesLabel => 'My badges';
+
+  @override
+  String get kidsModeSubtitle => 'Stories, games and Salah learning for little Muslims';
+
+  @override
+  String get kidsModeTitle => 'Kids Mode';
+
+  @override
+  String get kidsStarsLabel => 'stars';
+
+  @override
+  String get kidsStoriesSubtitle => 'Interactive stories from the Qur\'an and Seerah';
+
+  @override
+  String get kidsStoriesTitle => 'Islamic Stories';
+
+  @override
+  String get mosqueCommunitySubtitle => 'Events, classes and ways to give at mosques near you';
+
+  @override
+  String get mosqueCommunityTitle => 'Mosque Community';
+
+  @override
+  String get mosqueDirectionsButton => 'Get directions';
+
+  @override
+  String get mosqueDonationInfoLabel => 'Donation information';
+
+  @override
+  String get mosqueFinderPlusSubtitle => 'Featured mosques with events, classes and donation info';
+
+  @override
+  String get mosqueFinderPlusTitle => 'Mosque Finder Plus';
+
+  @override
+  String get mosqueNoResults => 'No mosques match your search.';
+
+  @override
+  String get mosqueReviewsLabel => 'Community reviews';
+
+  @override
+  String get mosqueSearchHint => 'Search mosques or cities…';
+
+  @override
+  String get mosqueUpcomingEventsLabel => 'Upcoming events';
+
+  @override
+  String get mosqueVolunteerNeedsLabel => 'Volunteer needs';
+
+  @override
+  String get mosqueWeeklyClassesLabel => 'Weekly classes';
+
+  @override
+  String get myChallengesLabel => 'My challenges';
+
+  @override
+  String get namazPhasePrayer => 'Salah';
+
+  @override
+  String get namazPhaseWudu => 'Wudu';
+
+  @override
+  String get namazStepLabel => 'Step';
+
+  @override
+  String get namazTeachingSubtitle => 'Step-by-step Wudu and prayer';
+
+  @override
+  String get namazTeachingTitle => 'Learn Salah';
 
   @override
   String get numericalFactsAllLabel => 'All';
@@ -548,6 +812,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reflectionOfTheDay => 'Reflection of the Day';
 
   @override
+  String get reviewNameLabel => 'Your name (optional)';
+
+  @override
+  String get reviewRatingLabel => 'Your rating';
+
+  @override
+  String get reviewSubmitButton => 'Submit review';
+
+  @override
+  String get reviewTextLabel => 'Your review';
+
+  @override
+  String get reviewsEmpty => 'No reviews yet — be the first to share yours.';
+
+  @override
   String get seerahTimelineSubtitle => 'The life of Prophet Muhammad ﷺ';
 
   @override
@@ -658,6 +937,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDesignSystemSublabel =>
       'Color palette and component gallery';
+
+  @override
+  String get storyFinishButton => 'Finish';
+
+  @override
+  String get storyFinishedStars => 'You earned stars!';
+
+  @override
+  String get storyNextButton => 'Next';
+
+  @override
+  String get storyPageOfLabel => 'Page';
+
+  @override
+  String get storyPrevButton => 'Back';
+
+  @override
+  String get storyReadButton => 'Read';
 
   @override
   String get themeModeSystem => 'Automatic (system)';
@@ -1681,6 +1978,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timelineAllErasLabel => 'All eras';
+
+  @override
+  String get volunteerAppliedLabel => 'Application sent';
+
+  @override
+  String get volunteerApplyButton => 'Apply';
+
+  @override
+  String get volunteerEmpty => 'No volunteer opportunities right now.';
+
+  @override
+  String get volunteerSpotsLabel => 'spots left';
+
+  @override
+  String get volunteerSubtitle => 'Match your time with a mosque\'s needs';
+
+  @override
+  String get volunteerTitle => 'Volunteer Opportunities';
 
   @override
   String get weekdayFullSunday => 'Sunday';

@@ -691,6 +691,24 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
       '/islamic-education',
       10,
     ),
+    _NavItem(
+      Icons.mosque_rounded,
+      l.drawerNavMosqueCommunity,
+      '/mosque-community',
+      11,
+    ),
+    _NavItem(
+      Icons.groups_rounded,
+      l.drawerNavFamilyAccountability,
+      '/family-accountability',
+      12,
+    ),
+    _NavItem(
+      Icons.child_care,
+      l.drawerNavKidsMode,
+      '/kids',
+      13,
+    ),
   ];
 
   @override

@@ -208,6 +208,24 @@ abstract class SupabaseService {
     String userId,
   );
 
+  // ─────────────── CIRCLE CHAT ───────────────
+  // Backed by public.circle_messages (migration
+  // 20260930120000_add_circle_messages.sql). RLS restricts both to
+  // circle members; sending additionally requires sender = caller.
+
+  /// Recent messages in [circleId], oldest first (chat order).
+  Future<List<Map<String, dynamic>>> getCircleMessages(
+    String circleId, {
+    int limit = 100,
+  });
+
+  /// Posts [body] (1–1000 chars) to [circleId] as the signed-in user.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<void> sendCircleMessage({
+    required String circleId,
+    required String body,
+  });
+
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────
 
   /// Rename a circle the caller owns. Throws [CircleOperationException] if
@@ -1219,6 +1237,34 @@ class SupabaseClientService implements SupabaseService {
         .order('created_at', ascending: false)
         .limit(20);
     return List<Map<String, dynamic>>.from(data);
+  }
+
+  // ─────────────── CIRCLE CHAT ───────────────
+
+  @override
+  Future<List<Map<String, dynamic>>> getCircleMessages(
+    String circleId, {
+    int limit = 100,
+  }) async {
+    final data = await _db
+        .from('circle_messages')
+        .select()
+        .eq('circle_id', circleId)
+        .order('created_at', ascending: true)
+        .limit(limit);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  @override
+  Future<void> sendCircleMessage({
+    required String circleId,
+    required String body,
+  }) async {
+    await _db.from('circle_messages').insert({
+      'circle_id': circleId,
+      'sender_id': _requireUid,
+      'body': body,
+    });
   }
 
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────

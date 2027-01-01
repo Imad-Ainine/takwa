@@ -1,3 +1,4 @@
+import 'package:takwa/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -185,7 +186,25 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                               weight: FontWeight.bold,
                             ),
                           ),
-                          const SizedBox(width: 40),
+                          SizedBox(
+                            width: 40,
+                            child: IconButton(
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(
+                                minWidth: 40,
+                                minHeight: 40,
+                              ),
+                              onPressed: () => Navigator.pushNamed(
+                                context,
+                                Routes.mosqueCommunity,
+                              ),
+                              tooltip: l10n.mosqueCommunityTitle,
+                              icon: Icon(
+                                Icons.mosque_rounded,
+                                color: headerFg,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
