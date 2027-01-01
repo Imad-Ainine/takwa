@@ -513,7 +513,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                         // Close button
                         IconButton(
                           onPressed: _close,
-                          icon: const Icon3D(Icons.close_rounded,
+                          icon: Icon3D(Icons.close_rounded,
                             color: textSecondary,
                             size: 24,
                           ),
@@ -820,7 +820,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                           Expanded(
                             child: PrimaryButton(
                               onTap: () async => _close(),
-                              icon: const Icon3D(Icons.close_rounded, size: 20),
+                              icon: Icons.close_rounded,
                               label: l10n.adhanOverlayCloseButton,
                               isOutline: true,
                               baseColor: isDark ? Colors.white70 : colorScheme.onSurfaceVariant,
@@ -831,7 +831,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                             flex: 2,
                             child: PrimaryButton(
                               onTap: () async => _goToPrayer(),
-                              icon: const Icon3D(Icons.mosque_rounded, size: 20),
+                              icon: Icons.mosque_rounded,
                               label: l10n.adhanOverlayGoToPrayerButton,
                             ),
                           ),

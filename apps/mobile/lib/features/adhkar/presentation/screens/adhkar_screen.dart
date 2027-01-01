@@ -674,7 +674,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon3D(Icons.check_rounded,
+                                Icon3D(Icons.check_rounded,
                                   size: 14,
                                   color: context.colors.success,
                                 ),
@@ -734,7 +734,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                         AnimatedRotation(
                           turns: _expanded ? 0.5 : 0,
                           duration: const Duration(milliseconds: 250),
-                          child: const Icon3D(Icons.expand_more_rounded,
+                          child: Icon3D(Icons.expand_more_rounded,
                             size: 16,
                             color: context.colors.textDim,
                           ),
