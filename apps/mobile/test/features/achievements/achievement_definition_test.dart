@@ -66,7 +66,7 @@ void main() {
         final maxDaily = daily.reduce((a, b) => a > b ? a : b);
         final minMilestone = milestones.reduce((a, b) => a < b ? a : b);
         // At least ensure no milestone is trivially small compared to daily
-        expect(minMilestone, isGreaterThan(0));
+        expect(minMilestone, greaterThan(0));
       }
     });
 
