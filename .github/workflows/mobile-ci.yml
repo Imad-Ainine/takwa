@@ -27,7 +27,7 @@ jobs:
         with:
           channel: 'stable'
           flutter-version: '3.47.2'
-          cache: true
+          cache: false
 
       - name: Debug environment
         run: |
@@ -94,7 +94,7 @@ jobs:
         with:
           channel: 'stable'
           flutter-version: '3.47.2'
-          cache: true
+          cache: false
 
       - name: Debug environment
         run: |
