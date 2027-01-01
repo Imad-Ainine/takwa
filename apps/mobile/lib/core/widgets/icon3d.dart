@@ -126,6 +126,16 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.calendar_today: 'assets/icons3d/calendar_today_outlined.png',
   Icons.menu_book: 'assets/icons3d/menu_book_rounded.png',
   Icons.favorite_rounded: 'assets/icons3d/favorite_rounded.png',
+  Icons.favorite_border_rounded: 'assets/icons3d/favorite_border_rounded.png',
+  Icons.volume_up: 'assets/icons3d/volume_up.png',
+  Icons.volume_up_rounded: 'assets/icons3d/volume_up_rounded.png',
+  Icons.volume_down: 'assets/icons3d/volume_down.png',
+  Icons.volume_down_rounded: 'assets/icons3d/volume_down_rounded.png',
+  Icons.volume_off: 'assets/icons3d/volume_off.png',
+  Icons.volume_off_rounded: 'assets/icons3d/volume_off_rounded.png',
+  Icons.star_border: 'assets/icons3d/star_border.png',
+  Icons.public_rounded: 'assets/icons3d/public_rounded.png',
+  Icons.book: 'assets/icons3d/book.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:
