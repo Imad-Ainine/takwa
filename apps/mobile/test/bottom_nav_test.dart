@@ -122,17 +122,18 @@ void main() {
   }
 
   TextStyle tabLabelStyle(WidgetTester tester, String label) {
-    return tester
-        .widget<AnimatedDefaultTextStyle>(
-          find.ancestor(
-            of: find.descendant(
-              of: find.byKey(_capsule),
-              matching: find.text(label),
-            ),
-            matching: find.byType(AnimatedDefaultTextStyle),
-          ),
-        )
-        .style;
+    // Nearest AnimatedDefaultTextStyle above the label — the cell's own.
+    // (A plain ancestor finder matched more than one in the pumped shell
+    // and tester.widget() threw on the ambiguity.)
+    final element = tester.element(
+      find
+          .descendant(
+            of: find.byKey(_capsule),
+            matching: find.text(label),
+          )
+          .first,
+    );
+    return element.findAncestorWidgetOfExactType<AnimatedDefaultTextStyle>()!.style;
   }
 
   testWidgets('worship tabs render SalahIcons 3D artwork', (tester) async {
