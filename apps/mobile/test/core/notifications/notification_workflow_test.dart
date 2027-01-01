@@ -4,6 +4,7 @@
 // scheduling through to user interaction.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/features/settings/data/user_preferences.dart';
 import 'package:takwa_core/takwa_core.dart';
