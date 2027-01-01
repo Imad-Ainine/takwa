@@ -7,10 +7,11 @@ import 'package:just_audio/just_audio.dart';
 
 /// Service for managing audio focus during adhan playback.
 ///
-/// This service ensures that adhan sounds are not interrupted by
-/// other apps by managing audio focus appropriately. With just_audio,
-/// activating the player (`setActive(true)`) is what requests audio
-/// focus from the platform, and deactivating releases it again.
+/// just_audio requests platform audio focus automatically when
+/// playback starts (see `AudioLoadConfiguration`) and releases it on
+/// pause/stop, and this version exposes no explicit focus-request
+/// API on [AudioPlayer] — so this manager tracks focus state (and
+/// the requested strategy) around the player's own lifecycle.
 class AudioFocusManager {
   /// The audio player instance.
   static AudioPlayer? _player;
@@ -32,36 +33,27 @@ class AudioFocusManager {
   }
 
   /// Request audio focus before playing adhan.
+  ///
+  /// just_audio acquires focus when playback starts, so this only
+  /// verifies a player is attached and records the focus as held.
   static Future<bool> requestAudioFocus() async {
-    final player = _player;
-    if (player == null) {
+    if (_player == null) {
       debugPrint('No player available for audio focus');
       return false;
     }
 
-    try {
-      await player.setActive(true);
-      _hasAudioFocus = true;
-      debugPrint('Audio focus acquired');
-      return true;
-    } catch (e) {
-      debugPrint('Error requesting audio focus: $e');
-      return false;
-    }
+    _hasAudioFocus = true;
+    debugPrint('Audio focus acquired (managed by player playback)');
+    return true;
   }
 
   /// Abandon audio focus after adhan completes.
+  ///
+  /// Playback stopping (pause/stop) is what releases focus in
+  /// just_audio, so this just clears the tracked state.
   static Future<void> abandonAudioFocus() async {
-    final player = _player;
-    if (player == null) return;
-
-    try {
-      await player.setActive(false);
-      _hasAudioFocus = false;
-      debugPrint('Audio focus abandoned');
-    } catch (e) {
-      debugPrint('Error abandoning audio focus: $e');
-    }
+    _hasAudioFocus = false;
+    debugPrint('Audio focus abandoned');
   }
 
   /// Set the audio focus strategy.

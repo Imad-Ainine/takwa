@@ -10,6 +10,7 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
 
 /// Screen for configuring Ramadan notification settings.
 class RamadanNotificationSettingsScreen extends ConsumerStatefulWidget {
@@ -142,7 +143,7 @@ class _RamadanNotificationSettingsScreenState
         child: child!,
       ),
     );
-    if (time != null) {
+    if (time != null && context.mounted) {
       // Store iftar time in a new preference (would need to add to UserPreferences)
       // For now, using a placeholder
       ScaffoldMessenger.of(context).showSnackBar(
@@ -295,7 +296,7 @@ class _SwitchSettingTile extends StatelessWidget {
           )),
       value: value,
       onChanged: onChanged,
-      activeColor: colorScheme.primary,
+      activeThumbColor: colorScheme.primary,
     );
   }
 }

@@ -21,7 +21,7 @@ void main() {
 
   group('TaqwaLevel enum', () {
     test('has all levels in ascending order', () {
-      final levels = TaqwaLevel.values;
+      const levels = TaqwaLevel.values;
       expect(levels, [
         TaqwaLevel.mubtadi,
         TaqwaLevel.salik,

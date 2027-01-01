@@ -26,7 +26,7 @@ class HifzTrackerService {
   static void _loadInitialData() {
     // Would load from database in production
     // Create default sections for demonstration
-    _sections['surah-baqara'] = MemorizationSection(
+    _sections['surah-baqara'] = const MemorizationSection(
       id: 'surah-baqara',
       name: 'Surah Al-Baqarah',
       surahName: 'الْبَقَرَة',
@@ -39,7 +39,7 @@ class HifzTrackerService {
       ),
     );
 
-    _sections['juz-1'] = MemorizationSection(
+    _sections['juz-1'] = const MemorizationSection(
       id: 'juz-1',
       name: 'Juz 1 (Alif Lam Meem)',
       surahName: 'الْبَقَرَة',
@@ -52,7 +52,7 @@ class HifzTrackerService {
       ),
     );
 
-    _sections['juz-30'] = MemorizationSection(
+    _sections['juz-30'] = const MemorizationSection(
       id: 'juz-30',
       name: 'Juz 30 (Amma)',
       surahName: 'النَّابِ',
@@ -84,7 +84,7 @@ class HifzTrackerService {
     required int endPage,
     required String type,
   }) {
-    final id = '${name.toLowerCase().replaceAll(' ', '-')}-${startPage}';
+    final id = '${name.toLowerCase().replaceAll(' ', '-')}-$startPage';
     final section = MemorizationSection(
       id: id,
       name: name,

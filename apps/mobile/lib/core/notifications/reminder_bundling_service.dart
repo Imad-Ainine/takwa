@@ -54,7 +54,9 @@ class ReminderBundlingService {
   static void showImmediate(int id, String title, String body) {
     // Remove from any pending bundle
     _pendingBundles.remove(id);
-    _groups.values.forEach((group) => group.remove(id));
+    for (final group in _groups.values) {
+      group.remove(id);
+    }
 
     unawaited(NotificationsService.showNotification(
       id: id,

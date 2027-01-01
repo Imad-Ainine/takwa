@@ -7,12 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/features/settings/data/user_preferences.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 void main() {
   group('Notification Workflow Integration', () {
     test('UserPreferences has Friday reminder times', () {
-      final prefs = UserPreferences();
+      const prefs = UserPreferences();
       
       // Verify Friday reminder times exist and have defaults
       expect(prefs.fridayKahfReminderTime, isNotNull);
@@ -26,9 +25,9 @@ void main() {
     });
 
     test('UserPreferences copyWith preserves Friday times', () {
-      final original = UserPreferences(
-        fridayKahfReminderTime: const TimeOfDay(hour: 10, minute: 30),
-        fridaySalawatReminderTime: const TimeOfDay(hour: 14, minute: 0),
+      const original = UserPreferences(
+        fridayKahfReminderTime: TimeOfDay(hour: 10, minute: 30),
+        fridaySalawatReminderTime: TimeOfDay(hour: 14, minute: 0),
       );
       
       final copied = original.copyWith();
@@ -38,7 +37,7 @@ void main() {
     });
 
     test('UserPreferences copyWith can override Friday times', () {
-      final original = UserPreferences();
+      const original = UserPreferences();
       final modified = original.copyWith(
         fridayKahfReminderTime: const TimeOfDay(hour: 8, minute: 0),
         fridaySalawatReminderTime: const TimeOfDay(hour: 15, minute: 30),
@@ -71,9 +70,9 @@ void main() {
     });
 
     test('Friday reminder times are serialized correctly', () {
-      final prefs = UserPreferences(
-        fridayKahfReminderTime: const TimeOfDay(hour: 9, minute: 30),
-        fridaySalawatReminderTime: const TimeOfDay(hour: 14, minute: 15),
+      const prefs = UserPreferences(
+        fridayKahfReminderTime: TimeOfDay(hour: 9, minute: 30),
+        fridaySalawatReminderTime: TimeOfDay(hour: 14, minute: 15),
       );
       
       final map = prefs.toMap();

@@ -8,7 +8,6 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:takwa/core/database/app_database.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 void main() {
   late AppDatabase db;
@@ -101,10 +100,10 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.fajrStatus, PrayerStatus.performed);
-      expect(updated!.dhuhrStatus, PrayerStatus.performed);
-      expect(updated!.asrStatus, PrayerStatus.performed);
-      expect(updated!.maghribStatus, PrayerStatus.performed);
-      expect(updated!.ishaStatus, PrayerStatus.performed);
+      expect(updated.dhuhrStatus, PrayerStatus.performed);
+      expect(updated.asrStatus, PrayerStatus.performed);
+      expect(updated.maghribStatus, PrayerStatus.performed);
+      expect(updated.ishaStatus, PrayerStatus.performed);
       // 5 performed prayers = 50 points
       expect(updated.taqwaPoints, 50);
     });
@@ -167,7 +166,7 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.morningAdhkar, isFalse);
-      expect(updated!.eveningAdhkar, isFalse);
+      expect(updated.eveningAdhkar, isFalse);
     });
 
     test('toggleAdhkar helper works correctly', () async {
@@ -179,8 +178,8 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.morningAdhkar, isTrue);
-      expect(updated!.eveningAdhkar, isTrue);
-      expect(updated!.afterPrayerAdhkar, isTrue);
+      expect(updated.eveningAdhkar, isTrue);
+      expect(updated.afterPrayerAdhkar, isTrue);
     });
   });
 
@@ -220,7 +219,7 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.quranPages, 10);
-      expect(updated!.quranJuzaa, 2.0);
+      expect(updated.quranJuzaa, 2.0);
       // 10 pages + 2 juzaa (20 points) = 30 points
       expect(updated.taqwaPoints, greaterThanOrEqualTo(30));
     });
@@ -271,8 +270,8 @@ void main() {
 
       final updated = await db.dailyRecordDao.getTodayRecord();
       expect(updated!.nightPrayer, isTrue);
-      expect(updated!.witr, isTrue);
-      expect(updated!.rawatib, 6);
+      expect(updated.witr, isTrue);
+      expect(updated.rawatib, 6);
       // Fajr (10) + night prayer (15) + witr (5) + rawatib 6*2 (12) = 42
       expect(updated.taqwaPoints, 42);
     });

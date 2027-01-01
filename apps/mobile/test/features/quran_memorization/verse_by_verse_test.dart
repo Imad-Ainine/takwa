@@ -125,7 +125,7 @@ void main() {
     });
 
     test('Status values are distinct', () {
-      final statuses = MemorizationStatus.values;
+      const statuses = MemorizationStatus.values;
       final uniqueStatuses = statuses.toSet();
       expect(statuses.length, equals(uniqueStatuses.length));
     });
@@ -133,7 +133,7 @@ void main() {
 
   group('Memorization Data', () {
     test('MemorizationProgress calculates percentage', () {
-      final progress = MemorizationProgress(
+      const progress = MemorizationProgress(
         totalPages: 100,
         memorizedPages: 75,
       );
@@ -141,7 +141,7 @@ void main() {
     });
 
     test('MemorizationProgress isComplete works', () {
-      final incomplete = MemorizationProgress(
+      const incomplete = MemorizationProgress(
         totalPages: 100,
         memorizedPages: 50,
       );
@@ -156,7 +156,7 @@ void main() {
     });
 
     test('MemorizationSection calculates pagesCount', () {
-      final section = MemorizationSection(
+      const section = MemorizationSection(
         id: 'section-1',
         name: 'Test',
         surahName: 'Test',

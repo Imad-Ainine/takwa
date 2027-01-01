@@ -128,7 +128,7 @@ class CustomSoundService {
       final byteData = await rootBundle.load(assetPath);
       final bytes = byteData.buffer.asUint8List();
       
-      return addCustomSound(
+      return await addCustomSound(
         name: name,
         bytes: bytes,
         extension: 'mp3',

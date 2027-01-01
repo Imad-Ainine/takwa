@@ -15,7 +15,10 @@ class NotificationDigestService {
 
     List<PrayerTimeInfo> prayerTimes = [];
     try {
-      prayerTimes = await context.read(prayerTimesProvider.future);
+      prayerTimes = await ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(prayerTimesProvider.future);
     } catch (e) {
       debugPrint('Failed to get prayer times for digest: $e');
     }

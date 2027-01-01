@@ -4,12 +4,10 @@
 // and reminder bundling functionality.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:takwa/core/notifications/notification_digest_service.dart';
 import 'package:takwa/core/notifications/smart_silencing_service.dart';
 import 'package:takwa/core/notifications/reminder_bundling_service.dart';
 import 'package:takwa/core/notifications/contextual_reminders_service.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 void main() {
   group('Notification Digest Service', () {
@@ -18,7 +16,7 @@ void main() {
     });
 
     test('Digest notification ID is unique', () {
-      final digestId = NotifIds.digest;
+      const digestId = NotifIds.digest;
       expect(digestId, isNot(equals(NotifIds.fajr)));
       expect(digestId, isNot(equals(NotifIds.dhuhr)));
       expect(digestId, isNot(equals(NotifIds.asr)));

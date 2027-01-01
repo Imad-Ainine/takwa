@@ -85,7 +85,11 @@ class SmartSilencingService {
     // Note: This requires a Riverpod ProviderScope ancestor
     final List<PrayerTimeInfo> prayerTimes;
     try {
-      prayerTimes = context.read(prayerTimesProvider).value ?? [];
+      prayerTimes =
+          ProviderScope.containerOf(context, listen: false)
+              .read(prayerTimesProvider)
+              .value ??
+          [];
     } catch (_) {
       return;
     }

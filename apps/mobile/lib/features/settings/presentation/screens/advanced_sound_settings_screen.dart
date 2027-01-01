@@ -723,7 +723,10 @@ class _SoundQueueList extends StatelessWidget {
         ...queue.map((item) => ListTile(
           title: Text(item.config.name),
           subtitle: Text(item.config.soundAsset),
-          trailing: Text('${item.addedAt.toLocalTime().toString().substring(11, 16)}'),
+          trailing: Text(
+            '${item.addedAt.hour.toString().padLeft(2, '0')}:'
+            '${item.addedAt.minute.toString().padLeft(2, '0')}',
+          ),
         )),
         ListTile(
           title: const Text('Clear Queue'),

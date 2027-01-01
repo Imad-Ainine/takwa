@@ -34,7 +34,7 @@ void main() {
       final rule = TajweedLearningService.getRule('makharij-1');
       expect(rule, isNotNull);
       expect(rule!.id, equals('makharij-1'));
-      expect(rule!.category, equals('makharij'));
+      expect(rule.category, equals('makharij'));
     });
 
     test('Category descriptions are available', () {
@@ -73,10 +73,10 @@ void main() {
       final rule = TajweedLearningService.getRule('makharij-1');
       expect(rule, isNotNull);
       expect(rule!.id, isNotEmpty);
-      expect(rule!.title, isNotEmpty);
-      expect(rule!.description, isNotEmpty);
-      expect(rule!.examples, isNotEmpty);
-      expect(rule!.audioAsset, isNotEmpty);
+      expect(rule.title, isNotEmpty);
+      expect(rule.description, isNotEmpty);
+      expect(rule.examples, isNotEmpty);
+      expect(rule.audioAsset, isNotEmpty);
     });
 
     test('Quiz questions have correct structure', () {

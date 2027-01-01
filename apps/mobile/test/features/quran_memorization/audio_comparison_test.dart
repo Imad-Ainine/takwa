@@ -52,7 +52,7 @@ void main() {
     });
 
     test('Qari names are unique', () {
-      final qaris = AudioComparisonService.availableQaris;
+      const qaris = AudioComparisonService.availableQaris;
       final uniqueQaris = qaris.toSet();
       expect(qaris.length, equals(uniqueQaris.length));
     });

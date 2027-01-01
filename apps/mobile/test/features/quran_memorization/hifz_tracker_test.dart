@@ -59,7 +59,7 @@ void main() {
     });
 
     test('MemorizationProgress calculates percentage', () {
-      final progress = MemorizationProgress(
+      const progress = MemorizationProgress(
         totalPages: 100,
         memorizedPages: 75,
       );
@@ -77,7 +77,7 @@ void main() {
     });
 
     test('MemorizationSection calculates pages count', () {
-      final section = MemorizationSection(
+      const section = MemorizationSection(
         id: 'section-1',
         name: 'Surah Al-Fatiha',
         surahName: 'الفاتحة',

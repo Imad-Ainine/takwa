@@ -395,7 +395,7 @@ class _NotificationStatusTile extends StatelessWidget {
                 color: colorScheme.surface.withValues(alpha: 0.9),
               ),
               child: Text(
-                '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',
+                '${time!.hour.toString().padLeft(2, '0')}:${time!.minute.toString().padLeft(2, '0')}',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface,
                 ),
@@ -406,7 +406,7 @@ class _NotificationStatusTile extends StatelessWidget {
           Switch(
             value: enabled,
             onChanged: (_) => onToggle(),
-            activeColor: colorScheme.primary,
+            activeThumbColor: colorScheme.primary,
           ),
         ],
       ),

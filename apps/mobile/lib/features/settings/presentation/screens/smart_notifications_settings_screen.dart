@@ -14,6 +14,7 @@ import '../../../../core/widgets/takwa_error_state.dart';
 import '../../../../core/notifications/notification_digest_service.dart';
 import '../../../../core/notifications/smart_silencing_service.dart';
 import '../../../../core/notifications/reminder_bundling_service.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
 
 /// Screen for configuring smart notification features.
 class SmartNotificationsSettingsScreen extends ConsumerStatefulWidget {
@@ -220,12 +221,14 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.reminders,
         );
-    if (value && context.mounted) {
+    if (!context.mounted) return;
+    if (value) {
       await NotificationDigestService.showDigest(context);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.notificationDigestTitle)),
       );
-    } else if (!value && context.mounted) {
+    } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.smartSilencingDisabled)),
       );
@@ -278,6 +281,7 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.prayer,
         );
+    if (!context.mounted) return;
     if (value) {
       SmartSilencingService.enable();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -302,6 +306,7 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.reminders,
         );
+    if (!context.mounted) return;
     if (value) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.contextualRemindersTitle)),
@@ -324,6 +329,7 @@ class _SmartNotificationsSettingsScreenState
           value,
           category: NotificationCategory.reminders,
         );
+    if (!context.mounted) return;
     if (value) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.reminderBundlingEnabled)),
@@ -350,7 +356,7 @@ class _SmartNotificationsSettingsScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '${l10n.reminderBundlingWindow}: ${value} min',
+            '${l10n.reminderBundlingWindow}: $value min',
           ),
         ),
       );
@@ -472,7 +478,7 @@ class _SwitchSettingTile extends StatelessWidget {
           )),
       value: value,
       onChanged: onChanged,
-      activeColor: colorScheme.primary,
+      activeThumbColor: colorScheme.primary,
     );
   }
 }

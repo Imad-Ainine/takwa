@@ -463,7 +463,7 @@ class _QuizSheet extends StatefulWidget {
 }
 
 class _QuizSheetState extends State<_QuizSheet> {
-  int _currentQuestionIndex = 0;
+  final int _currentQuestionIndex = 0;
   int? _selectedOption;
 
   @override
