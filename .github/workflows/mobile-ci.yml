@@ -64,7 +64,15 @@ jobs:
           EOF
 
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        # TEMP-DIAG: echo analyze issues as ::error:: annotations so
+        # they are visible via the check-runs API (job logs are not
+        # reachable from the agent sandbox). Remove once green.
+        run: |
+          set +e
+          flutter analyze --fatal-infos 2>&1 | tee /tmp/analyze.log
+          ec=${PIPESTATUS[0]}
+          grep "•" /tmp/analyze.log | head -45 | while IFS= read -r l; do echo "::error::$l"; done
+          exit $ec
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
