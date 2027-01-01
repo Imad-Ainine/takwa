@@ -1,3 +1,10 @@
+<!--
+Regenerated from the live Supabase project (fmmgiykwebwruhxeztvs) on 2027-01-01.
+Source of truth for applying schema changes remains supabase/migrations/ in this
+repo; this file is a readable snapshot of the live database. Regenerate it after
+schema changes instead of trusting it as the schema definition.
+-->
+
 ## Table `achievements`
 
 ### Columns
@@ -5,7 +12,7 @@
 | Name | Type | Constraints |
 |------|------|-------------|
 | `id` | `int8` | Primary Identity |
-| `user_id` | `uuid` |  Nullable |
+| `user_id` | `uuid` |  |
 | `type` | `text` |  |
 | `title_ar` | `text` |  Nullable |
 | `desc_ar` | `text` |  Nullable |
@@ -95,22 +102,6 @@
 | `created_at` | `timestamptz` |  Nullable |
 | `updated_at` | `timestamptz` |  Nullable |
 
-## Table `circles`
-
-Private, invite-only accountability circles — see
-`docs/specs/family-community-features.md`. Created/updated only through the
-`create_circle` / `join_circle` / `rename_circle` / `delete_circle` RPCs.
-
-### Columns
-
-| Name | Type | Constraints |
-|------|------|-------------|
-| `id` | `uuid` | Primary |
-| `owner_id` | `uuid` |  |
-| `name` | `text` |  |
-| `invite_code` | `text` | Unique |
-| `created_at` | `timestamptz` |  |
-
 ## Table `circle_members`
 
 ### Columns
@@ -127,10 +118,6 @@ Private, invite-only accountability circles — see
 
 ## Table `circle_reactions`
 
-Fixed phrase set only (`phrase_key` is CHECK-constrained to the five
-`ReactionPhrase` keys in `lib/features/circles/domain/circle_models.dart`) —
-there is no free text anywhere in this table.
-
 ### Columns
 
 | Name | Type | Constraints |
@@ -140,6 +127,18 @@ there is no free text anywhere in this table.
 | `from_user_id` | `uuid` |  |
 | `to_user_id` | `uuid` |  |
 | `phrase_key` | `text` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `circles`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `owner_id` | `uuid` |  |
+| `name` | `text` |  |
+| `invite_code` | `text` |  |
 | `created_at` | `timestamptz` |  |
 
 ## Table `community_adhkar`
@@ -197,7 +196,7 @@ there is no free text anywhere in this table.
 | Name | Type | Constraints |
 |------|------|-------------|
 | `id` | `uuid` | Primary |
-| `user_id` | `uuid` |  Nullable |
+| `user_id` | `uuid` |  |
 | `ibadah_id` | `int4` |  |
 | `date` | `date` |  |
 | `done` | `bool` |  Nullable |
@@ -237,6 +236,7 @@ there is no free text anywhere in this table.
 | `notes` | `text` |  Nullable |
 | `created_at` | `timestamptz` |  Nullable |
 | `updated_at` | `timestamptz` |  Nullable |
+| `ghadh_basar` | `bool` |  Nullable |
 
 ## Table `douaa_categories`
 
@@ -272,13 +272,13 @@ there is no free text anywhere in this table.
 | `username` | `text` |  Nullable |
 | `email` | `text` |  Nullable |
 | `avatar_emoji` | `text` |  Nullable |
-| `gender` | `text` |  Nullable |
 | `total_points` | `int4` |  Nullable |
 | `current_streak` | `int4` |  Nullable |
 | `highest_streak` | `int4` |  Nullable |
 | `quran_pages` | `int4` |  Nullable |
 | `created_at` | `timestamptz` |  Nullable |
 | `updated_at` | `timestamptz` |  Nullable |
+| `gender` | `text` |  Nullable |
 
 ## Table `prohibitions_log`
 
@@ -287,7 +287,7 @@ there is no free text anywhere in this table.
 | Name | Type | Constraints |
 |------|------|-------------|
 | `id` | `uuid` | Primary |
-| `user_id` | `uuid` |  Nullable |
+| `user_id` | `uuid` |  |
 | `record_id` | `int4` |  Nullable |
 | `date` | `date` |  |
 | `category` | `text` |  |
@@ -320,7 +320,7 @@ there is no free text anywhere in this table.
 | Name | Type | Constraints |
 |------|------|-------------|
 | `id` | `uuid` | Primary |
-| `user_id` | `uuid` |  Nullable |
+| `user_id` | `uuid` |  |
 | `text_ar` | `text` |  |
 | `count` | `int4` |  Nullable |
 | `category_hint` | `text` |  Nullable |
@@ -333,7 +333,7 @@ there is no free text anywhere in this table.
 | Name | Type | Constraints |
 |------|------|-------------|
 | `id` | `uuid` | Primary |
-| `user_id` | `uuid` |  Nullable |
+| `user_id` | `uuid` |  |
 | `title_ar` | `text` |  |
 | `text_ar` | `text` |  |
 | `occasion` | `text` |  Nullable |
@@ -403,3 +403,221 @@ there is no free text anywhere in this table.
 | `asr_offset` | `int4` |  Nullable |
 | `maghrib_offset` | `int4` |  Nullable |
 | `isha_offset` | `int4` |  Nullable |
+| `sleep_adhkar_reminder` | `bool` |  Nullable |
+| `adhkar_after_prayer_minutes` | `int4` |  Nullable |
+| `dua_reminder_time` | `text` |  Nullable |
+| `friday_kahf_reminder_time` | `text` |  Nullable |
+| `friday_salawat_reminder_time` | `text` |  Nullable |
+| `digest_enabled` | `bool` |  Nullable |
+| `digest_time` | `text` |  Nullable |
+| `smart_silencing_enabled` | `bool` |  Nullable |
+| `contextual_reminders_enabled` | `bool` |  Nullable |
+| `reminder_bundling_enabled` | `bool` |  Nullable |
+| `bundle_window_minutes` | `int4` |  Nullable |
+
+## Table `circle_challenge_participations`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `circle_id` | `uuid` | Primary |
+| `user_id` | `uuid` | Primary |
+| `challenge_id` | `text` | Primary |
+| `display_name` | `text` |  |
+| `duration_days` | `int4` |  |
+| `joined_at` | `text` |  |
+| `check_in_days` | `text[]` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `circle_messages`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `circle_id` | `uuid` |  |
+| `sender_id` | `uuid` |  |
+| `body` | `text` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `freemius_events`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int8` | Primary Identity |
+| `event_uid` | `text` |  |
+| `event_type` | `text` |  |
+| `freemius_user_id` | `text` |  Nullable |
+| `license_id` | `text` |  Nullable |
+| `subscription_id` | `text` |  Nullable |
+| `payload` | `jsonb` |  |
+| `received_at` | `timestamptz` |  |
+| `apply_status` | `text` |  |
+| `apply_error` | `text` |  Nullable |
+| `processed_at` | `timestamptz` |  Nullable |
+
+## Table `khatma_sessions`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `text` | Primary |
+| `user_id` | `uuid` | Primary |
+| `label` | `text` |  |
+| `type` | `text` |  |
+| `start_date` | `timestamptz` |  |
+| `end_date` | `timestamptz` |  Nullable |
+| `completed_date` | `timestamptz` |  Nullable |
+| `cancelled_date` | `timestamptz` |  Nullable |
+| `start_page` | `int4` |  |
+| `current_page` | `int4` |  |
+| `pages_read` | `int4` |  |
+| `notifications_enabled` | `bool` |  |
+| `daily_pages` | `int4` |  Nullable |
+| `total_reading_seconds` | `int4` |  |
+| `reading_sessions_count` | `int4` |  |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `mosque_admins`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `mosque_id` | `text` | Primary |
+| `user_id` | `uuid` | Primary |
+| `created_at` | `timestamptz` |  |
+
+## Table `mosque_reviews`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `mosque_id` | `text` |  |
+| `user_id` | `uuid` |  |
+| `author_name` | `text` |  |
+| `rating` | `int4` |  |
+| `text_en` | `text` |  |
+| `text_ar` | `text` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `premium_entitlements`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `user_id` | `uuid` | Primary |
+| `source` | `text` |  |
+| `status` | `text` |  |
+| `plan_id` | `text` |  Nullable |
+| `plan_title` | `text` |  Nullable |
+| `is_trial` | `bool` |  |
+| `cancel_at_period_end` | `bool` |  |
+| `current_period_end` | `timestamptz` |  Nullable |
+| `email` | `text` |  Nullable |
+| `freemius_user_id` | `text` |  Nullable |
+| `license_id` | `text` |  Nullable |
+| `subscription_id` | `text` |  Nullable |
+| `last_event_id` | `int8` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `qada_counters`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `user_id` | `uuid` | Primary |
+| `prayer_name` | `text` | Primary |
+| `owed_count` | `int4` |  |
+| `completed_count` | `int4` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `quran_bookmarks`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `user_id` | `uuid` |  |
+| `surah_num` | `int4` |  |
+| `ayah_num` | `int4` |  |
+| `page` | `int4` |  |
+| `surah_name` | `text` |  |
+| `saved_at` | `timestamptz` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `quran_last_read`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `user_id` | `uuid` | Primary |
+| `surah_num` | `int4` |  |
+| `ayah_num` | `int4` |  |
+| `page` | `int4` |  |
+| `surah_name` | `text` |  |
+| `saved_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `scholar_questions`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `user_id` | `uuid` |  |
+| `scholar_id` | `text` |  Nullable |
+| `category_id` | `text` |  |
+| `name` | `text` |  Nullable |
+| `question` | `text` |  |
+| `status` | `text` |  |
+| `answer` | `text` |  Nullable |
+| `answered_by` | `uuid` |  Nullable |
+| `answered_at` | `timestamptz` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `scholars`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `text` | Primary |
+| `user_id` | `uuid` |  Nullable |
+| `name_en` | `text` |  |
+| `name_ar` | `text` |  |
+| `specialization_en` | `text` |  |
+| `specialization_ar` | `text` |  |
+| `affiliation_en` | `text` |  |
+| `affiliation_ar` | `text` |  |
+| `verified` | `bool` |  |
+| `is_active` | `bool` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `volunteer_applications`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `need_id` | `text` |  |
+| `mosque_id` | `text` |  |
+| `user_id` | `uuid` |  |
+| `status` | `text` |  |
+| `created_at` | `timestamptz` |  |
