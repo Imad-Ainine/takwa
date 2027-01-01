@@ -14,7 +14,7 @@ class KidsBadge {
   final String id;
   final String titleEn;
   final String titleAr;
-  final IconData icon;
+  final String icon;
 
   String title(bool isArabic) => isArabic ? titleAr : titleEn;
 }
@@ -24,37 +24,37 @@ const kKidsBadges = <KidsBadge>[
     id: 'story-star',
     titleEn: 'Story Star',
     titleAr: 'نجم القصص',
-    icon: Icons.menu_book_rounded,
+    icon: 'quran-shelf',
   ),
   KidsBadge(
     id: 'story-hero',
     titleEn: 'Story Hero',
     titleAr: 'بطل القصص',
-    icon: Icons.auto_stories_rounded,
+    icon: 'mushaf',
   ),
   KidsBadge(
     id: 'quiz-whiz',
     titleEn: 'Quiz Whiz',
     titleAr: 'بطل المسابقات',
-    icon: Icons.emoji_events_rounded,
+    icon: 'prayer-streak',
   ),
   KidsBadge(
     id: 'super-player',
     titleEn: 'Super Player',
     titleAr: 'لاعب رائع',
-    icon: Icons.sports_esports_rounded,
+    icon: 'learning-together',
   ),
   KidsBadge(
     id: 'salah-star',
     titleEn: 'Salah Star',
     titleAr: 'نجم الصلاة',
-    icon: Icons.mosque_rounded,
+    icon: 'mosque',
   ),
   KidsBadge(
     id: 'prayer-champion',
     titleEn: 'Prayer Champion',
     titleAr: 'بطل الصلاة',
-    icon: Icons.check_circle_rounded,
+    icon: 'lesson-complete',
   ),
 ];
 

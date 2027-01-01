@@ -9,6 +9,7 @@ import '../../data/quiz_questions.dart';
 import '../../services/kids_game_service.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 enum _GamePhase { select, playing, finished }
 
@@ -39,11 +40,11 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
     QuizCategory.salah: Color(0xFF3E7C59),
   };
 
-  static const _categoryIcons = <QuizCategory, IconData>{
-    QuizCategory.prophets: Icons.person_rounded,
-    QuizCategory.quran: Icons.menu_book_rounded,
-    QuizCategory.seerah: Icons.mosque_rounded,
-    QuizCategory.salah: Icons.schedule_rounded,
+  static const _categoryIcons = <QuizCategory, String>{
+    QuizCategory.prophets: 'seerah-study',
+    QuizCategory.quran: 'mushaf',
+    QuizCategory.seerah: 'mosque',
+    QuizCategory.salah: 'prayer-timetable',
   };
 
   int get _scoreSoFar {
@@ -152,10 +153,9 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
                 padding: const EdgeInsets.all(AppSpacing.xl),
                 child: Row(
                   children: [
-                    Icon(
-                      _categoryIcons[category],
+                    Salah3DIcon(
+                      _categoryIcons[category] ?? 'mosque',
                       size: 40,
-                      color: Colors.white,
                     ),
                     const SizedBox(width: AppSpacing.lg),
                     Expanded(
@@ -315,10 +315,9 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.emoji_events_rounded,
+            Salah3DIcon(
+              'prayer-streak',
               size: 90,
-              color: context.colors.goldText,
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(

@@ -20,6 +20,7 @@ import 'package:takwa/features/advanced_quran/presentation/screens/quran_search_
 import 'package:takwa/features/advanced_quran/presentation/screens/quran_themes_screen.dart';
 import 'package:takwa/features/advanced_quran/presentation/screens/quran_reflections_screen.dart';
 import 'package:takwa/features/quran_memorization/presentation/screens/quran_memorization_hub_screen.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 // Styles are handled by AdaptiveStyle
 
@@ -511,7 +512,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
     final l10n = AppLocalizations.of(context)!;
     final items = [
       _GridItem(
-        icon: Icons.history_rounded,
+        icon: 'khatm',
         title: l10n.khatmaHistoryTitle,
         subtitle: l10n.quranScreenHistoryGridSubtitle,
         color: style.isRamadan
@@ -520,7 +521,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         onTap: () => _push(const KhatmaHistoryScreen()),
       ),
       _GridItem(
-        icon: Icons.bar_chart_rounded,
+        icon: 'juz-progress',
         title: l10n.khatmaProgressScreenTitle,
         subtitle: l10n.quranScreenProgressGridSubtitle,
         color: style.isRamadan
@@ -547,14 +548,14 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         onTap: () => _push(const AiMemorizeScreen()),
       ),
       _GridItem(
-        icon: Icons.search_rounded,
+        icon: 'search-ayah',
         title: l10n.quranSearchTitle,
         subtitle: l10n.quranScreenSearchGridSubtitle,
         color: style.isRamadan ? style.gold : AppPalette.teal800,
         onTap: () => _push(const QuranSearchScreen()),
       ),
       _GridItem(
-        icon: Icons.lightbulb_rounded,
+        icon: 'translation',
         title: l10n.quranThemesTitle,
         subtitle: l10n.quranScreenThemesGridSubtitle,
         color: style.isRamadan
@@ -563,14 +564,14 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         onTap: () => _push(const QuranThemesScreen()),
       ),
       _GridItem(
-        icon: Icons.wb_sunny_outlined,
+        icon: 'quran-reflections',
         title: l10n.quranReflectionsTitle,
         subtitle: l10n.quranScreenReflectionsGridSubtitle,
         color: style.isRamadan ? style.goldDark : const Color(0xFF7A5C00),
         onTap: () => _push(const QuranReflectionsScreen()),
       ),
       _GridItem(
-        icon: Icons.auto_stories_rounded,
+        icon: 'hifz',
         title: l10n.quranMemorizationTitle,
         subtitle: l10n.quranScreenMemorizationGridSubtitle,
         color: style.isRamadan
@@ -628,7 +629,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
                         ),
                       ),
                     )
-                  : Icon(item.icon, color: Colors.white, size: 26),
+                  : Salah3DIcon(item.icon ?? 'mosque', size: 26),
             ),
             const SizedBox(height: 10),
             Text(
@@ -700,7 +701,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
 }
 
 class _GridItem {
-  final IconData? icon;
+  final String? icon;
   final String title, subtitle;
   final Color color;
   final VoidCallback onTap;

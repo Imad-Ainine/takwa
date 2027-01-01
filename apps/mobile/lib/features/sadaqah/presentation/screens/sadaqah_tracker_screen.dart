@@ -8,6 +8,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Totals + history for Sadaqah logged via the daily checklist. See
 /// docs/specs/sadaqah-tracker.md — this is a read-only view over
@@ -438,8 +439,8 @@ class _CurrencyRow extends ConsumerWidget {
       alignment: AlignmentDirectional.centerEnd,
       child: TextButton.icon(
         onPressed: () => _showCurrencyDialog(context, ref, currency),
-        icon: Icon(
-          Icons.payments_outlined,
+        icon: Salah3DIcon(
+          'donation-box',
           size: 18,
           color: currency.isEmpty
               ? context.colors.textDim

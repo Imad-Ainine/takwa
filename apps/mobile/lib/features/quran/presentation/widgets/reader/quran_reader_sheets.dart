@@ -5,6 +5,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../../data/quran_models.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QuranReaderAyahOptionsSheet extends StatelessWidget {
   final int surahNum, ayahNum;
@@ -333,8 +334,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 10),
-                  Icon(
-                    Icons.record_voice_over_outlined,
+                  Salah3DIcon('tajweed',
                     color: kReaderGold,
                     size: 20,
                   ),

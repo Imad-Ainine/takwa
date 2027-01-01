@@ -9,6 +9,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../services/mosque_community_service.dart';
 import '../../services/volunteer_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Volunteer opportunities across the featured mosques: see where help
 /// is needed and apply (stored locally until mosques can receive
@@ -127,8 +128,7 @@ class _VolunteerOpportunitiesScreenState
                                           color: context.colors.goldDim,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: Icon(
-                                          Icons.volunteer_activism_rounded,
+                                        child: Salah3DIcon('sadaqah',
                                           color: context.colors.goldText,
                                           size: 22,
                                         ),

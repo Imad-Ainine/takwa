@@ -8,6 +8,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/features/quran_memorization/data/hifz_tracker.dart';
 import 'package:takwa/features/quran_memorization/services/hifz_tracker_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Main screen for Hifz (memorization) tracking.
 class HifzTrackerScreen extends ConsumerStatefulWidget {
@@ -214,17 +215,17 @@ class _StatsCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _StatItem(
-                  icon: Icons.menu_book,
+                  icon: 'mushaf',
                   value: '$totalPages',
                   label: 'Pages',
                 ),
                 _StatItem(
-                  icon: Icons.replay,
+                  icon: 'murajaah',
                   value: '$totalSessions',
                   label: 'Sessions',
                 ),
                 _StatItem(
-                  icon: Icons.timer,
+                  icon: 'learning-together',
                   value: '${totalHours}h',
                   label: 'Total Hours',
                 ),
@@ -235,17 +236,17 @@ class _StatsCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _StatItem(
-                  icon: Icons.local_fire_department,
+                  icon: 'prayer-streak',
                   value: '$currentStreak',
                   label: 'Current Streak',
                 ),
                 _StatItem(
-                  icon: Icons.emoji_events,
+                  icon: 'suhoor-badge',
                   value: '$longestStreak',
                   label: 'Longest Streak',
                 ),
                 _StatItem(
-                  icon: Icons.calendar_today,
+                  icon: 'hijri-calendar',
                   value: '$weeklyAverage',
                   label: 'Weekly Avg',
                 ),
@@ -259,7 +260,7 @@ class _StatsCard extends StatelessWidget {
 }
 
 class _StatItem extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String value;
   final String label;
 
@@ -273,7 +274,7 @@ class _StatItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Icon(icon, color: Theme.of(context).colorScheme.primary),
+        Salah3DIcon(icon, size: 28),
         const SizedBox(height: 4),
         Text(value, style: Theme.of(context).textTheme.titleLarge),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
@@ -357,10 +358,7 @@ class _GoalsList extends StatelessWidget {
     return Column(
       children: goals.map((goal) {
         return ListTile(
-          leading: Icon(
-            Icons.flag,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          leading: const Salah3DIcon('daily-reading-goal', size: 28),
           title: Text(goal.name),
           subtitle: Text('${goal.targetPages} pages'),
           trailing: goal.dailyTarget
