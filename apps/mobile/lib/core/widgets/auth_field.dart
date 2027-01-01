@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/ramadan_theme.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AuthField extends StatefulWidget {
   final TextEditingController ctrl;
@@ -303,7 +304,7 @@ class PasswordStrengthBar extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           l10n.authPasswordStrengthLabel(label),
           style: context.typography.caption.copyWith(color: color),
         ),

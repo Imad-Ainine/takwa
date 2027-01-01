@@ -446,7 +446,7 @@ class _PeriodSelector extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(9),
                 ),
                 child: Center(
-                  child: Text(
+                  child: EmojiText(
                     opt.$2,
                     style: context.typography.bodySmall.copyWith(
                       color: selected

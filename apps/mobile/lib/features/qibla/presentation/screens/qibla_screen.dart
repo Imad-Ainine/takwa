@@ -600,7 +600,7 @@ class _InfoCard extends StatelessWidget {
             weight: FontWeight.w700,
           ),
         ),
-        Text(
+        EmojiText(
           label,
           style: style.naskh(9, color: style.textSec),
           textAlign: TextAlign.center,

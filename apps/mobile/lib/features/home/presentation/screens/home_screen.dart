@@ -661,7 +661,7 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                           ? l10n.homeCountdownHoursMinutes(h, m)
                           : l10n.homeCountdownMinutesOnly(m);
                     }
-                    return Text(
+                    return EmojiText(
                       countdown,
                       style: s.naskh(
                         11,
