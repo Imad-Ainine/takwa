@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/notifications/notification_category.dart';
 import 'package:takwa/core/providers/adhkar_providers.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
 import 'package:takwa/core/theme/app_theme.dart';
@@ -673,8 +674,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  Icons.check_rounded,
+                                const Icon3D(Icons.check_rounded,
                                   size: 14,
                                   color: context.colors.success,
                                 ),
@@ -707,7 +707,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                               },
                               child: AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 200),
-                                child: Icon(
+                                child: Icon3D(
                                   isFav
                                       ? Icons.favorite_rounded
                                       : Icons.favorite_border_rounded,
@@ -734,8 +734,7 @@ class _DhikrCardState extends ConsumerState<_DhikrCard>
                         AnimatedRotation(
                           turns: _expanded ? 0.5 : 0,
                           duration: const Duration(milliseconds: 250),
-                          child: Icon(
-                            Icons.expand_more_rounded,
+                          child: const Icon3D(Icons.expand_more_rounded,
                             size: 16,
                             color: context.colors.textDim,
                           ),
