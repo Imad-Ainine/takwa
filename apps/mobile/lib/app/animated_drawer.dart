@@ -19,6 +19,7 @@ import 'main_shell.dart' show currentTabProvider;
 import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 // ─────────────────────────────────────────
 //  DRAWER STATE PROVIDER
@@ -660,57 +661,57 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
   // accent (see _NavRowState below), not the un-tintable Text-emoji this
   // replaced.
   static List<_NavItem> _buildItems(AppLocalizations l) => [
-    _NavItem(Icons.home_rounded, l.drawerNavHome, '/home', 0),
-    _NavItem(Icons.checklist_rounded, l.drawerNavChecklist, '/checklist', 1),
-    _NavItem(Icons.mosque_rounded, l.drawerNavPrayer, '/prayer', 2),
-    _NavItem(Icons.menu_book_rounded, l.drawerNavBooks, '/books', 3),
-    _NavItem(Icons.bar_chart_rounded, l.drawerNavStatistics, '/statistics', 4),
+    _NavItem('kaaba', l.drawerNavHome, '/home', 0),
+    _NavItem('prayer-tracker', l.drawerNavChecklist, '/checklist', 1),
+    _NavItem('salah', l.drawerNavPrayer, '/prayer', 2),
+    _NavItem('dua-book', l.drawerNavBooks, '/books', 3),
+    _NavItem('sunnah-tracker', l.drawerNavStatistics, '/statistics', 4),
     // Moved out of the bottom nav (main_shell.dart §C10: 6 destinations was
     // one over Material's guidance) — a reference/browse screen fits an
     // occasional-lookup drawer entry better than a persistent tab. '/asma'
     // isn't in shellRouteToTab below, so this pushes AsmaScreen as its own
     // route rather than switching a shell tab.
-    _NavItem(Icons.auto_awesome_rounded, l.drawerNavAsma, '/asma', 5),
+    _NavItem('names-of-allah', l.drawerNavAsma, '/asma', 5),
     _NavItem(
-      Icons.emoji_events_rounded,
+      'prayer-streak',
       l.drawerNavAchievements,
       '/achievements',
       6,
     ),
-    _NavItem(Icons.person_rounded, l.drawerNavProfile, '/profile', 7),
-    _NavItem(Icons.settings_rounded, l.drawerNavSettings, '/settings', 8),
+    _NavItem('jamaah', l.drawerNavProfile, '/profile', 7),
+    _NavItem('prayer-time-adjustment', l.drawerNavSettings, '/settings', 8),
     _NavItem(
-      Icons.menu_book_rounded,
+      'tafsir',
       l.drawerNavAdvancedQuran,
       '/advanced-quran',
       9,
     ),
     _NavItem(
-      Icons.school_rounded,
+      'learning-together',
       l.drawerNavIslamicEducation,
       '/islamic-education',
       10,
     ),
     _NavItem(
-      Icons.auto_stories_rounded,
+      'hifz',
       l.drawerNavQuranMemorization,
       '/quran/memorization',
       11,
     ),
     _NavItem(
-      Icons.mosque_rounded,
+      'mosque',
       l.drawerNavMosqueCommunity,
       '/mosque-community',
       12,
     ),
     _NavItem(
-      Icons.groups_rounded,
+      'family-prayer-space',
       l.drawerNavFamilyAccountability,
       '/family-accountability',
       13,
     ),
     _NavItem(
-      Icons.child_care,
+      'alphabet-tiles',
       l.drawerNavKidsMode,
       '/kids',
       14,
@@ -909,21 +910,7 @@ class _NavRowState extends State<_NavRow> with SingleTickerProviderStateMixin {
                 ),
                 SizedBox(width: widget.isActive ? 8 : 0),
 
-                Icon(
-                  widget.item.icon,
-                  size: 20,
-                  color: widget.isActive
-                      ? context.colors.gold
-                      : context.colors.textPrimary.withValues(alpha: 0.75),
-                  shadows: widget.isActive
-                      ? [
-                          Shadow(
-                            color: context.colors.gold.withValues(alpha: 0.5),
-                            blurRadius: 8,
-                          ),
-                        ]
-                      : null,
-                ),
+                Salah3DIcon(widget.item.icon, size: 20),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Text(
@@ -1118,7 +1105,7 @@ class _HLine extends StatelessWidget {
 //  DATA CLASS
 // ─────────────────────────────────────────
 class _NavItem {
-  final IconData icon;
+  final String icon;
   final String label, route;
   final int index;
   const _NavItem(this.icon, this.label, this.route, this.index);

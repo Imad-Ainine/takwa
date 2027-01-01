@@ -20,7 +20,7 @@ class NamazStep {
   final String titleAr;
   final String descriptionEn;
   final String descriptionAr;
-  final IconData icon;
+  final String icon;
 
   String title(bool isArabic) => isArabic ? titleAr : titleEn;
   String description(bool isArabic) =>
@@ -38,7 +38,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'اغسل يديك',
     descriptionEn: 'Start with Bismillah and wash both hands three times.',
     descriptionAr: 'ابدأ ببسم الله واغسل يديك ثلاث مرات.',
-    icon: Icons.water_drop_rounded,
+    icon: 'wudu',
   ),
   NamazStep(
     id: 'wudu-mouth',
@@ -47,7 +47,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'تمضمض',
     descriptionEn: 'Take water in your mouth and rinse well, three times.',
     descriptionAr: 'خذ الماء في فمك وتمضمض جيدًا ثلاث مرات.',
-    icon: Icons.sentiment_satisfied_rounded,
+    icon: 'shukr',
   ),
   NamazStep(
     id: 'wudu-nose',
@@ -56,7 +56,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'استنشق الماء',
     descriptionEn: 'Sniff a little water gently into your nose and blow it out, three times.',
     descriptionAr: 'استنشق قليلًا من الماء بلطف في أنفك وانثره، ثلاث مرات.',
-    icon: Icons.air_rounded,
+    icon: 'dhikr',
   ),
   NamazStep(
     id: 'wudu-face',
@@ -65,7 +65,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'اغسل وجهك',
     descriptionEn: 'Wash your whole face three times, from forehead to chin.',
     descriptionAr: 'اغسل وجهك كاملًا ثلاث مرات من الجبهة إلى الذقن.',
-    icon: Icons.face_rounded,
+    icon: 'wash-face',
   ),
   NamazStep(
     id: 'wudu-arms',
@@ -74,7 +74,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'اغسل ذراعيك',
     descriptionEn: 'Wash your right arm then left arm up to the elbows, three times.',
     descriptionAr: 'اغسل ذراعك الأيمن ثم الأيسر حتى المرفقين، ثلاث مرات.',
-    icon: Icons.back_hand_rounded,
+    icon: 'hands-placement',
   ),
   NamazStep(
     id: 'wudu-head',
@@ -83,7 +83,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'امسح رأسك وأذنيك',
     descriptionEn: 'With wet hands, wipe your head once and your ears with your fingers.',
     descriptionAr: 'بأيدٍ مبللة امسح رأسك مرة واحدة وأذنيك بأصابعك.',
-    icon: Icons.person_rounded,
+    icon: 'jamaah',
   ),
   NamazStep(
     id: 'wudu-feet',
@@ -92,7 +92,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'اغسل قدميك',
     descriptionEn: 'Wash your right foot then left foot up to the ankles, three times.',
     descriptionAr: 'اغسل قدمك اليمنى ثم اليسرى حتى الكعبين، ثلاث مرات.',
-    icon: Icons.water_rounded,
+    icon: 'water-glass',
   ),
   // ── Salah ──
   NamazStep(
@@ -103,7 +103,7 @@ const kNamazSteps = <NamazStep>[
     descriptionEn:
         'Stand facing Makkah, feet shoulder-width apart, looking down humbly.',
     descriptionAr: 'قف باتجاه مكة، قدماك بعرض الكتفين، وناظراك للأسفل بتواضع.',
-    icon: Icons.mosque_rounded,
+    icon: 'mosque',
   ),
   NamazStep(
     id: 'prayer-takbir',
@@ -113,7 +113,7 @@ const kNamazSteps = <NamazStep>[
     descriptionEn:
         'Raise your hands by your ears and say: Allahu Akbar — Allah is the Greatest!',
     descriptionAr: 'ارفع يديك بمحاذاة أذنيك وقل: الله أكبر!',
-    icon: Icons.back_hand_rounded,
+    icon: 'hands-placement',
   ),
   NamazStep(
     id: 'prayer-fatiha',
@@ -123,7 +123,7 @@ const kNamazSteps = <NamazStep>[
     descriptionEn:
         'Place your right hand over your left and recite Al-Fatiha quietly.',
     descriptionAr: 'ضع يدك اليمنى على اليسرى واقرأ الفاتحة بهدوء.',
-    icon: Icons.menu_book_rounded,
+    icon: 'quran-shelf',
   ),
   NamazStep(
     id: 'prayer-ruku',
@@ -133,7 +133,7 @@ const kNamazSteps = <NamazStep>[
     descriptionEn:
         "Bow from the waist, hands on your knees, and say: Subhana Rabbiyal-Azim — Glory to my Lord the Great.",
     descriptionAr: 'اركع من الخصر، يداك على ركبتيك، وقل: سبحان ربي العظيم.',
-    icon: Icons.self_improvement_rounded,
+    icon: 'salah',
   ),
   NamazStep(
     id: 'prayer-sujood',
@@ -143,7 +143,7 @@ const kNamazSteps = <NamazStep>[
     descriptionEn:
         "Go down on your knees with your forehead on the ground, and say: Subhana Rabbiyal-A'la — Glory to my Lord the Most High.",
     descriptionAr: 'انزل على ركبتيك جاعلًا جبهتك على الأرض، وقل: سبحان ربي الأعلى.',
-    icon: Icons.arrow_downward_rounded,
+    icon: 'ruku',
   ),
   NamazStep(
     id: 'prayer-sit',
@@ -152,7 +152,7 @@ const kNamazSteps = <NamazStep>[
     titleAr: 'اجلس واقرأ التشهد',
     descriptionEn: 'Sit for a moment and recite the Tashahhud quietly.',
     descriptionAr: 'اجلس لحظة واقرأ التشهد بهدوء.',
-    icon: Icons.self_improvement_rounded,
+    icon: 'salah',
   ),
   NamazStep(
     id: 'prayer-salam',
@@ -162,6 +162,6 @@ const kNamazSteps = <NamazStep>[
     descriptionEn:
         'Turn your head to the right, then left, saying: Assalamu alaikum — peace be upon you!',
     descriptionAr: 'أدر رأسك يمينًا ثم يسارًا قائلًا: السلام عليكم!',
-    icon: Icons.waving_hand_rounded,
+    icon: 'giving-salam',
   ),
 ];
