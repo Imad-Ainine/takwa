@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 type PlatformKey = 'android' | 'ios';
 
@@ -201,7 +202,7 @@ export default function DownloadSection({
                 className={`platform-switch-btn ${!isAndroid ? 'platform-switch-btn-active' : ''}`}
                 onClick={() => { setPlatform('ios'); setShowInstallPanel(false); }}
               >
-                <span className="platform-switch-icon" aria-hidden="true">🍎</span>
+                <span className="platform-switch-icon" aria-hidden="true"><Emoji3D value="🍎" /></span>
                 {t('downloadHub.platformTabs.ios')}
               </button>
             </div>
@@ -226,7 +227,7 @@ export default function DownloadSection({
               {/* Meta Information */}
               <div className="dl-info">
                 <div className="dl-platform-badge">
-                  <span className="platform-logo" aria-hidden="true">{isAndroid ? '🤖' : '🍎'}</span>
+                  <span className="platform-logo" aria-hidden="true"><Emoji3D value={isAndroid ? '🤖' : '🍎'} /></span>
                   <div>
                     <span className="platform-badge-name">
                       {isAndroid ? t('downloadHub.badgeAndroid') : showIosInterim ? t('downloadHub.badgeIosInterim') : t('downloadHub.badgeIos')}
@@ -371,7 +372,7 @@ export default function DownloadSection({
 
                 {/* Security Trust Line */}
                 <p className="security-trust-line">
-                  🔒 {t('downloadHub.securityTrust')}
+                  <Emoji3D value="🔒" /> {t('downloadHub.securityTrust')}
                 </p>
               </div>
             </div>

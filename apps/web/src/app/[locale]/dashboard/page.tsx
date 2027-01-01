@@ -9,6 +9,7 @@ import {
 } from '@/lib/dashboard';
 import { signOut } from './actions';
 import styles from './dashboard.module.css';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 const PRAYER_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
 
@@ -58,7 +59,7 @@ export default async function DashboardPage({
 					{/* Welcome card */}
 					<div className={`${styles.card} ${styles.welcomeCard}`}>
 						<div className={styles.avatarRing}>
-							<span className={styles.avatarEmoji}>🌙</span>
+							<span className={styles.avatarEmoji}><Emoji3D value="🌙" /></span>
 						</div>
 						<h1 className={`amiri gold-text ${styles.greeting}`}>{t('title')}</h1>
 						<p className={styles.welcome}>{t('welcome', { email: user?.email ?? '' })}</p>
@@ -66,22 +67,22 @@ export default async function DashboardPage({
 						{profile && (
 							<div className={styles.statsGrid}>
 								<div className={styles.statItem}>
-									<span className={styles.statIcon}>🔥</span>
+									<span className={styles.statIcon}><Emoji3D value="🔥" /></span>
 									<span className={styles.statValue}>{profile.currentStreak}</span>
 									<span className={styles.statLabel}>{t('stats.currentStreak')}</span>
 								</div>
 								<div className={styles.statItem}>
-									<span className={styles.statIcon}>🏅</span>
+									<span className={styles.statIcon}><Emoji3D value="🏅" /></span>
 									<span className={styles.statValue}>{profile.highestStreak}</span>
 									<span className={styles.statLabel}>{t('stats.highestStreak')}</span>
 								</div>
 								<div className={styles.statItem}>
-									<span className={styles.statIcon}>✨</span>
+									<span className={styles.statIcon}><Emoji3D value="✨" /></span>
 									<span className={styles.statValue}>{profile.totalPoints}</span>
 									<span className={styles.statLabel}>{t('stats.totalPoints')}</span>
 								</div>
 								<div className={styles.statItem}>
-									<span className={styles.statIcon}>📖</span>
+									<span className={styles.statIcon}><Emoji3D value="📖" /></span>
 									<span className={styles.statValue}>{profile.quranPages}</span>
 									<span className={styles.statLabel}>{t('stats.quranPagesTotal')}</span>
 								</div>
@@ -100,7 +101,7 @@ export default async function DashboardPage({
 						<div className={styles.downloadGlow} aria-hidden="true" />
 
 						<div className={styles.downloadHeader}>
-							<div className={styles.androidIcon}>📲</div>
+							<div className={styles.androidIcon}><Emoji3D value="📲" /></div>
 							<div>
 								<span className={styles.earlyBadge}>{t('getApp.badge')}</span>
 								<h2 className={`amiri ${styles.downloadTitle}`}>{t('getApp.title')}</h2>
@@ -114,7 +115,7 @@ export default async function DashboardPage({
 								<span>{t('getApp.android')}</span>
 							</div>
 							<div className={styles.metaPill}>
-								<span className={styles.metaIcon}>🍎</span>
+								<span className={styles.metaIcon}><Emoji3D value="🍎" /></span>
 								<span>{t('getApp.ios')}</span>
 							</div>
 						</div>
@@ -152,23 +153,23 @@ export default async function DashboardPage({
 								</div>
 								<div className={styles.statsRow}>
 									<div className={styles.metaPill}>
-										<span className={styles.metaIcon}>📖</span>
+										<span className={styles.metaIcon}><Emoji3D value="📖" /></span>
 										<span>{t('today.quranPages')}: {todayRecord.quranPages}</span>
 									</div>
 									<div className={styles.metaPill}>
-										<span className={styles.metaIcon}>🌅</span>
+										<span className={styles.metaIcon}><Emoji3D value="🌅" /></span>
 										<span>{t('today.morningAdhkar')}: {todayRecord.morningAdhkar ? t('today.done') : t('today.notDone')}</span>
 									</div>
 									<div className={styles.metaPill}>
-										<span className={styles.metaIcon}>🌙</span>
+										<span className={styles.metaIcon}><Emoji3D value="🌙" /></span>
 										<span>{t('today.eveningAdhkar')}: {todayRecord.eveningAdhkar ? t('today.done') : t('today.notDone')}</span>
 									</div>
 									<div className={styles.metaPill}>
-										<span className={styles.metaIcon}>🕌</span>
+										<span className={styles.metaIcon}><Emoji3D value="🕌" /></span>
 										<span>{t('today.fasting')}: {t(`fastingType.${todayRecord.fastingType}` as 'fastingType.none')}</span>
 									</div>
 									<div className={styles.metaPill}>
-										<span className={styles.metaIcon}>⭐</span>
+										<span className={styles.metaIcon}><Emoji3D value="⭐" /></span>
 										<span>{t('today.netPoints')}: {todayRecord.netPoints}</span>
 									</div>
 								</div>
@@ -234,7 +235,7 @@ export default async function DashboardPage({
 							<div className={styles.achievementsGrid}>
 								{achievements.map((a) => (
 									<div key={a.id} className={styles.achievementCard}>
-										<span className={styles.achievementEmoji}>{a.emoji}</span>
+										<span className={styles.achievementEmoji}><Emoji3D value={a.emoji} /></span>
 										<div>
 											<p className={styles.achievementTitle}>{a.titleAr}</p>
 											<p className={styles.achievementDesc}>{a.descAr}</p>
