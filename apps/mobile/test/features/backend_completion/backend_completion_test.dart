@@ -219,6 +219,9 @@ void main() {
       final service = MosqueReviewsService(
         await prefs(),
         currentUserId: () => 'me-1',
+        remoteAdd:
+            ({required mosqueId, required authorName, required rating, required textEn, required textAr}) async =>
+                {'id': 'srv-mine'},
         remoteFetch: (mosqueId) async => [
           {
             'id': 'srv-mine',

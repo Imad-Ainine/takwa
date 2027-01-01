@@ -457,7 +457,7 @@ class _ClassRow extends StatelessWidget {
               color: context.colors.goldDim,
               shape: BoxShape.circle,
             ),
-            child: Salah3DIcon(
+            child: const Salah3DIcon(
               'learning-together',
               size: 22,
             ),
