@@ -6,6 +6,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class QuranReaderGuideDialog extends StatelessWidget {
   const QuranReaderGuideDialog({super.key});
@@ -239,7 +240,7 @@ class _PageNavigationDialogState
                   onTap: () => Navigator.pop(context),
                   // Inline with the dialog title via spaceBetween.
                   minTapSize: null,
-                  child: const Icon(
+                  child: const Icon3D(
                     Icons.close,
                     color: Colors.white38,
                     size: 20,

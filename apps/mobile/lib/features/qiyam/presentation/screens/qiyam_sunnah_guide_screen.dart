@@ -4,6 +4,7 @@ import '../../../../core/widgets/app_bar_widget.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class QiyamSunnahGuideScreen extends StatelessWidget {
   const QiyamSunnahGuideScreen({super.key});
@@ -81,7 +82,7 @@ class QiyamSunnahGuideScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Icon(Icons.star, color: Colors.amber, size: 40),
+          const Icon3D(Icons.star, color: Colors.amber, size: 40),
           const SizedBox(height: AppSpacing.lg),
           Text(
             l10n.qiyamSunnahGuideHeaderTitle,

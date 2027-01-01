@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/ramadan_theme.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class AuthField extends StatefulWidget {
   final TextEditingController ctrl;
@@ -188,7 +189,7 @@ class _AuthFieldState extends State<AuthField> {
                           ? colors.dangerText
                           : (_focused ? colors.gold : colors.textSecondary),
                     ),
-                    prefixIcon: Icon(
+                    prefixIcon: Icon3D(
                       widget.icon,
                       color: hasError
                           ? colors.dangerText

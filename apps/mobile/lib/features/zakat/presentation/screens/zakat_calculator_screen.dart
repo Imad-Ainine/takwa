@@ -14,6 +14,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
 import 'package:takwa/features/zakat/domain/zakat_calculator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Zakat al-Mal calculator. See docs/specs/zakat-calculator.md.
 ///
@@ -296,7 +297,7 @@ class _ZakatCalculatorScreenState
                                 initialTitle: l10n.zakatReminderDefaultTitle,
                               ),
                             ),
-                            icon: const Icon(Icons.notifications_active_outlined),
+                            icon: const Icon3D(Icons.notifications_active_outlined),
                             label: Text(l10n.zakatSetReminderButton),
                           ),
                         ],
