@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_library/quran_library.dart' as ql;
 import 'package:takwa/core/widgets/custom_leading_button.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/features/quran/data/quran_models.dart';
 import '../../providers/quran_providers.dart';
@@ -157,7 +158,7 @@ class _FreeReadingScreenState extends ConsumerState<FreeReadingScreen>
               ? l10n.freeReadingSearchHintSurah
               : l10n.freeReadingSearchHintOther,
           hintStyle: style.naskh(13, color: style.textDim),
-          prefixIcon: Icon(Icons.search, color: style.textDim, size: 20),
+          prefixIcon: const Icon3D(Icons.search, size: 20),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.all(14),
         ),
@@ -277,12 +278,11 @@ class _SurahRow extends StatelessWidget {
         child: Row(
           children: [
             // Arrow
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left
                   : Icons.chevron_right,
-              color: style.textDim,
-              size: 20,
+              size: 22,
             ),
             const SizedBox(width: AppSpacing.sm),
             // Arabic calligraphic name (left side)
@@ -387,12 +387,11 @@ class _ReviewTab extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
+                Icon3D(
                   Directionality.of(context) == TextDirection.rtl
                       ? Icons.chevron_left
                       : Icons.chevron_right,
-                  color: style.textDim,
-                  size: 20,
+                  size: 22,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
@@ -604,12 +603,11 @@ class _JuzTab extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
+                Icon3D(
                   Directionality.of(context) == TextDirection.rtl
                       ? Icons.chevron_left
                       : Icons.chevron_right,
-                  color: Colors.white30,
-                  size: 20,
+                  size: 22,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(

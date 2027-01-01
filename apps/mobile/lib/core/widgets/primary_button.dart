@@ -6,6 +6,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'takwa_loading_indicator.dart';
 import 'custom_pattern_background.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// A premium, animated primary button unified across the application.
 class PrimaryButton extends StatefulWidget {
@@ -189,11 +190,11 @@ class _PrimaryButtonState extends State<PrimaryButton>
                               children: [
                                 if (widget.iconGlyph != null || widget.icon != null) ...[
                                   if (widget.iconGlyph != null)
-                                    IslamicGlyph(widget.iconGlyph!, size: 18)
+                                    IslamicGlyph(widget.iconGlyph!, size: 20)
                                   else
-                                    Icon(
+                                    Icon3D(
                                       widget.icon,
-                                      size: 18,
+                                      size: 20,
                                       color: contentColor,
                                     ),
                                   const SizedBox(width: AppSpacing.sm),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
 import 'package:takwa/core/supabase/supabase_service.dart';
@@ -109,7 +110,7 @@ class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen>
                     controller: _queryController,
                     decoration: InputDecoration(
                       hintText: l10n.mosqueSearchHint,
-                      prefixIcon: const Icon(Icons.search_rounded),
+                      prefixIcon: const Icon3D(Icons.search_rounded, size: 20),
                       filled: true,
                       fillColor: Theme.of(context).colorScheme.surface,
                       border: OutlineInputBorder(
@@ -139,8 +140,7 @@ class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen>
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  Icons.search_off_rounded,
+                                const Icon3D(Icons.search_off_rounded,
                                   size: 48,
                                   color: context.colors.goldText,
                                 ),
@@ -261,8 +261,7 @@ class _MosqueFinderPlusScreenState extends ConsumerState<MosqueFinderPlusScreen>
                                         const SizedBox(height: AppSpacing.sm),
                                         Row(
                                           children: [
-                                            Icon(
-                                              Icons.event_rounded,
+                                            const Icon3D(Icons.event_rounded,
                                               size: 16,
                                               color: context.colors.goldText,
                                             ),

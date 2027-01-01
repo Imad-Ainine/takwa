@@ -10,6 +10,7 @@ import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/core/notifications/location_prayer_update.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -759,10 +760,9 @@ class _PrayerHeader extends StatelessWidget {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(
+                                      const Icon3D(
                                         Icons.location_on_rounded,
-                                        size: 13,
-                                        color: style.gold,
+                                        size: 15,
                                       ),
                                       const SizedBox(width: 3),
                                       EmojiText(
@@ -810,10 +810,9 @@ class _PrayerHeader extends StatelessWidget {
                                         size: 18,
                                       ),
                                     )
-                                  : Icon(
+                                  : const Icon3D(
                                       Icons.refresh_rounded,
-                                      size: 20,
-                                      color: style.gold,
+                                      size: 22,
                                     ),
                             ),
                           ),
@@ -1738,10 +1737,9 @@ class _PrayerTableRow extends StatelessWidget {
                 // علامة ✓ للماضي
                 if (isPast && !isNext && prayer.name != 'sunrise') ...[
                   const SizedBox(width: AppSpacing.sm),
-                  Icon(
+                  const Icon3D(
                     Icons.check_circle_rounded,
-                    size: 16,
-                    color: context.colors.success.withValues(alpha: 0.42),
+                    size: 18,
                   ),
                 ],
               ],

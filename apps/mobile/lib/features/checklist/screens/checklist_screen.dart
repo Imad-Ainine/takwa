@@ -18,6 +18,7 @@ import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/checklist/widgets/custom_ibadah_group.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 const _kArabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
@@ -775,7 +776,7 @@ class _PrayerRow extends StatelessWidget {
               else if (isMissed)
                 _MiniPts(_signedPoints(context, -5), context.colors.danger),
               const SizedBox(width: AppSpacing.xs),
-              Icon(
+              Icon3D(
                 Directionality.of(context) == TextDirection.rtl
                     ? Icons.chevron_left_rounded
                     : Icons.chevron_right_rounded,
@@ -941,7 +942,7 @@ class _StatusOption extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              Icon(Icons.check_circle_rounded, color: color, size: 18),
+              Icon3D(Icons.check_circle_rounded, color: color, size: 18),
           ],
         ),
       ),
@@ -1846,7 +1847,7 @@ class _ProhibitionRowState extends ConsumerState<_ProhibitionRow> {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xs),
-                      Icon(
+                      Icon3D(
                         Icons.add_rounded,
                         size: 14,
                         color: context.colors.danger,

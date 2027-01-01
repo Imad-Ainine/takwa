@@ -13,6 +13,7 @@ import 'package:takwa/features/circles/presentation/screens/circle_detail_screen
 import 'package:takwa/features/circles/providers/circles_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Entry screen for family/community accountability circles.
 /// See docs/specs/family-community-features.md.
@@ -274,7 +275,7 @@ class _CircleCard extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  Icon(
+                  Icon3D(
                     Icons.chevron_right_rounded,
                     color: context.colors.textDim,
                   ),

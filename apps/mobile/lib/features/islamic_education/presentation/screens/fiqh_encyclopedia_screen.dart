@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../services/education_content_service.dart';
@@ -58,7 +59,7 @@ class _FiqhEncyclopediaScreenState extends State<FiqhEncyclopediaScreen> {
                     controller: _queryController,
                     decoration: InputDecoration(
                       hintText: l10n.fiqhSearchHint,
-                      prefixIcon: const Icon(Icons.search_rounded),
+                      prefixIcon: const Icon3D(Icons.search_rounded, size: 20),
                       filled: true,
                       fillColor: Theme.of(context).colorScheme.surface,
                       border: OutlineInputBorder(
@@ -86,8 +87,7 @@ class _FiqhEncyclopediaScreenState extends State<FiqhEncyclopediaScreen> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  Icons.search_off_rounded,
+                                const Icon3D(Icons.search_off_rounded,
                                   size: 48,
                                   color: context.colors.goldText,
                                 ),

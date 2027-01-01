@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
@@ -123,7 +124,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
           const Spacer(),
           PopupMenuButton<Object>(
             tooltip: l10n.khatmaHistorySortMenuTooltip,
-            icon: Icon(Icons.sort_rounded, color: style.text),
+            icon: const Icon3D(Icons.sort_rounded, size: 20),
             color: style.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadius.md),
@@ -154,7 +155,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
                 value: 'stats',
                 child: Row(
                   children: [
-                    Icon(Icons.bar_chart_rounded, size: 18, color: style.gold),
+                    const Icon3D(Icons.bar_chart_rounded, size: 20),
                     const SizedBox(width: AppSpacing.sm),
                     EmojiText(
                       l10n.khatmaHistoryShowStats,
@@ -180,7 +181,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
       value: value,
       child: Row(
         children: [
-          Icon(
+          Icon3D(
             selected ? Icons.radio_button_checked : Icons.radio_button_off,
             size: 16,
             color: selected ? style.gold : style.textDim,
@@ -224,7 +225,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.check_circle_outline, size: 16),
+                const Icon3D(Icons.check_circle_outline, size: 18),
                 const SizedBox(width: 6),
                 EmojiText(
                   l10n.khatmaHistoryCompletedTab(completedCount.toString()),
@@ -237,7 +238,7 @@ class _KhatmaHistoryScreenState extends ConsumerState<KhatmaHistoryScreen>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.archive_outlined, size: 16),
+                const Icon3D(Icons.archive_outlined, size: 18),
                 const SizedBox(width: 6),
                 EmojiText(
                   l10n.khatmaHistoryCancelledTab(cancelledCount.toString()),
@@ -633,8 +634,7 @@ class _KhatmaCard extends StatelessWidget {
                       color: Colors.redAccent.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
-                    child: const Icon(
-                      Icons.delete_outline_rounded,
+                    child: const Icon3D(Icons.delete_outline_rounded,
                       color: Colors.redAccent,
                       size: 16,
                     ),
@@ -723,7 +723,7 @@ class _KhatmaCard extends StatelessWidget {
                   minimumSize: Size.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                icon: Icon(Icons.visibility_outlined, size: 15, color: style.gold),
+                icon: const Icon3D(Icons.visibility_outlined, size: 17),
                 label: EmojiText(
                   l10n.khatmaHistoryViewDetails,
                   style: style.naskh(12, color: style.gold, weight: FontWeight.w600),

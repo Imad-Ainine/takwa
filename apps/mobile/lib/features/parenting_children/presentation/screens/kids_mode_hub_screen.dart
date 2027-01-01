@@ -11,6 +11,7 @@ import '../../data/kids_badges.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Kids Mode hub: big friendly tiles for stories, the quiz game,
 /// Namaz teaching and family prayer tracking, plus the child's star
@@ -88,7 +89,7 @@ class _KidsModeHubScreenState extends State<KidsModeHubScreen> {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(
+                                      Icon3D(
                                         Icons.star_rounded,
                                         color: context.colors.goldText,
                                         size: 28,

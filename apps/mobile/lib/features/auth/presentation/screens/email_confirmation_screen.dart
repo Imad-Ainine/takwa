@@ -4,6 +4,7 @@ import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class EmailConfirmationScreen extends StatelessWidget {
   final String email;
@@ -69,7 +70,7 @@ class EmailConfirmationScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  Icon3D(
                     Icons.inbox_rounded,
                     size: 14,
                     color: colors.textDim,

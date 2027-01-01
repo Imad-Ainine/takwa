@@ -6,6 +6,7 @@ import 'package:takwa/features/achievements/presentation/widgets/achievement_car
 import 'package:takwa/features/achievements/providers/achievements_providers.dart';
 import 'package:takwa/app/animated_drawer.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -173,11 +174,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen>
                           shape: BoxShape.circle,
                           boxShadow: context.shadows.goldGlow,
                         ),
-                        child: const Icon(
-                          Icons.military_tech,
-                          color: Colors.white,
-                          size: 28,
-                        ),
+                        child: const Icon3D(Icons.military_tech, size: 32),
                       ),
                       const SizedBox(width: AppSpacing.lg),
                       // Progress Info
@@ -392,7 +389,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.verified_rounded, color: colors.success),
+                    const Icon3D(Icons.verified_rounded, size: 20),
                     const SizedBox(width: 10),
                     Text(
                       l10n.achievementsAchievedOnLabel(_formatDate(a.earnedAt)),

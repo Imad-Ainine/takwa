@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:quran_library/quran_library.dart' as ql;
@@ -106,7 +107,7 @@ class _AiMemorizeScreenState extends ConsumerState<AiMemorizeScreen>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.format_list_bulleted_rounded, size: 18),
+                const Icon3D(Icons.format_list_bulleted_rounded, size: 20),
                 const SizedBox(width: 6),
                 Text(
                   l10n.aiMemorizeTabPages,
@@ -119,7 +120,7 @@ class _AiMemorizeScreenState extends ConsumerState<AiMemorizeScreen>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.menu_book_rounded, size: 18),
+                const Icon3D(Icons.menu_book_rounded, size: 20),
                 const SizedBox(width: 6),
                 Text(
                   l10n.aiMemorizeTabSurahs,
@@ -155,11 +156,7 @@ class _AiMemorizeScreenState extends ConsumerState<AiMemorizeScreen>
               ? l10n.aiMemorizePageSearchHint
               : l10n.aiMemorizeSurahSearchHint,
           hintStyle: style.naskh(13, color: style.textSec.withValues(alpha: 0.5)),
-          suffixIcon: Icon(
-            Icons.search,
-            color: style.textSec.withValues(alpha: 0.5),
-            size: 20,
-          ),
+          suffixIcon: const Icon3D(Icons.search, size: 20),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -249,12 +246,11 @@ class _AiMemorizeScreenState extends ConsumerState<AiMemorizeScreen>
             ),
             child: Row(
               children: [
-                Icon(
+                Icon3D(
                   Directionality.of(context) == TextDirection.rtl
                       ? Icons.chevron_left
                       : Icons.chevron_right,
-                  color: style.textSec.withValues(alpha: 0.3),
-                  size: 20,
+                  size: 22,
                 ),
                 const SizedBox(width: 10),
                 // Badge number on left

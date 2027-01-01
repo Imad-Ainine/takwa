@@ -16,6 +16,7 @@ import '../../core/notifications/overlay_background_service.dart';
 import '../../core/supabase/supabase_config.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 // ── Enum for current step ──
 enum OnboardStep {
@@ -820,7 +821,7 @@ class _GenderCardState extends State<_GenderCard>
                     ],
                   ),
                   child: Center(
-                    child: Icon(
+                    child: Icon3D(
                       Icons.check_rounded,
                       size: 14,
                       color: context.colors.night,
@@ -1021,7 +1022,7 @@ class _BenefitRow extends StatelessWidget {
         ),
       ),
       const Spacer(),
-      Icon(Icons.check_circle_rounded, size: 16, color: context.colors.success),
+      Icon3D(Icons.check_circle_rounded, size: 16, color: context.colors.success),
     ],
   );
 }
@@ -1250,7 +1251,7 @@ class _PlanCard extends StatelessWidget {
                   ),
                   child: selected
                       ? Center(
-                          child: Icon(
+                          child: Icon3D(
                             Icons.check_rounded,
                             size: 12,
                             color: context.colors.night,

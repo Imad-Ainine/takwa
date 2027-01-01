@@ -12,6 +12,7 @@ import 'package:takwa/features/reminders/presentation/widgets/reminder_card.dart
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class RemindersListScreen extends ConsumerWidget {
   const RemindersListScreen({super.key});
@@ -118,7 +119,7 @@ class RemindersListScreen extends ConsumerWidget {
                 color: context.colors.tealDim,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
+              child: Icon3D(
                 Icons.add_rounded,
                 color: context.colors.teal,
                 size: 32,
@@ -148,7 +149,7 @@ class RemindersListScreen extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxxl),
       child: Column(
         children: [
-          Icon(
+          Icon3D(
             Icons.notifications_off_rounded,
             size: 64,
             color: context.colors.textDim,
@@ -208,7 +209,7 @@ class RemindersListScreen extends ConsumerWidget {
                     color: context.colors.danger.withValues(alpha: 0.3),
                   ),
                 ),
-                child: Icon(
+                child: Icon3D(
                   Icons.delete_outline_rounded,
                   color: context.colors.danger,
                 ),

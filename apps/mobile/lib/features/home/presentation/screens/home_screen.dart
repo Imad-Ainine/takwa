@@ -24,6 +24,7 @@ import 'package:takwa/features/books/providers/books_reading_provider.dart';
 import 'package:takwa/features/prayer/presentation/screens/prayer_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -1008,7 +1009,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
                           color: s.gold.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
+                        child: Icon3D(
                           Icons.emoji_events_outlined,
                           size: 16,
                           color: s.gold,
@@ -1832,7 +1833,7 @@ class _DailyDhikrCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left_rounded
                   : Icons.chevron_right_rounded,
@@ -2061,7 +2062,7 @@ class _BookCard extends StatelessWidget {
                     const Spacer(),
                     Row(
                       children: [
-                        Icon(Icons.access_time, size: 10, color: s.gold),
+                        Icon3D(Icons.access_time, size: 10, color: s.gold),
                         const SizedBox(width: AppSpacing.xs),
                         EmojiText(
                           AppLocalizations.of(

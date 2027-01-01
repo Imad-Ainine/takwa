@@ -113,12 +113,11 @@ class _OptionRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left
                   : Icons.chevron_right,
-              color: Colors.white24,
-              size: 18,
+              size: 20,
             ),
             const Spacer(),
             EmojiText(
@@ -323,7 +322,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.chevron_left, color: Colors.white38),
+                  const Icon3D(Icons.chevron_left, size: 18),
                   Spacer(),
                   EmojiText(
                     'تغيير القارئ الصوتي',

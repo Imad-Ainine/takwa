@@ -8,6 +8,7 @@ import 'package:takwa/features/circles/providers/circles_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Family & Accountability hub: the existing Supabase-backed
 /// circles (create/join/leaderboard live in CirclesListScreen) plus
@@ -177,7 +178,7 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
                                     ],
                                   ),
                                 ),
-                                Icon(
+                                Icon3D(
                                   Icons.chevron_right_rounded,
                                   color: context.colors.goldText,
                                 ),

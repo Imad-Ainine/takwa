@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class ReminderCard extends StatelessWidget {
   final String title;
@@ -69,7 +70,7 @@ class ReminderCard extends StatelessWidget {
                   const SizedBox(height: AppSpacing.xs),
                   Row(
                     children: [
-                      Icon(
+                      Icon3D(
                         Icons.access_time_rounded,
                         size: 13,
                         color: context.colors.textSecondary,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 
 /// Read-only 5-star row used for mosque average ratings and reviews.
@@ -21,7 +22,7 @@ class MosqueStarsRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 1; i <= 5; i++)
-          Icon(
+          Icon3D(
             i <= filled ? Icons.star_rounded : Icons.star_border_rounded,
             size: size,
             color: i <= filled

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:takwa/core/supabase/supabase_config.dart';
 import 'package:takwa/core/supabase/supabase_service.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
@@ -212,7 +213,7 @@ class _MosqueDetailScreenState extends ConsumerState<MosqueDetailScreen> {
                                   child: OutlinedButton.icon(
                                     onPressed: () =>
                                         unawaited(_openDirections(mosque)),
-                                    icon: const Icon(
+                                    icon: const Icon3D(
                                       Icons.directions_rounded,
                                       size: 18,
                                     ),
@@ -223,7 +224,7 @@ class _MosqueDetailScreenState extends ConsumerState<MosqueDetailScreen> {
                                 Expanded(
                                   child: OutlinedButton.icon(
                                     onPressed: () => unawaited(_callMosque(mosque)),
-                                    icon: const Icon(Icons.call_rounded, size: 18),
+                                    icon: const Icon3D(Icons.call_rounded, size: 20),
                                     label: Text(mosque.phone),
                                   ),
                                 ),
@@ -314,7 +315,7 @@ class _MosqueDetailScreenState extends ConsumerState<MosqueDetailScreen> {
                                 ),
                                 TextButton.icon(
                                   onPressed: _showAddReview,
-                                  icon: const Icon(Icons.edit_rounded, size: 18),
+                                  icon: const Icon3D(Icons.edit_rounded, size: 20),
                                   label: Text(l10n.addReviewButton),
                                 ),
                               ],
@@ -684,7 +685,7 @@ class _AddReviewSheetState extends State<_AddReviewSheet> {
               for (var i = 1; i <= 5; i++)
                 IconButton(
                   onPressed: () => setState(() => _rating = i),
-                  icon: Icon(
+                  icon: Icon3D(
                     i <= _rating ? Icons.star_rounded : Icons.star_border_rounded,
                     color: i <= _rating
                         ? context.colors.goldText

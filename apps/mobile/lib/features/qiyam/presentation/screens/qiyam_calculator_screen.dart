@@ -8,6 +8,7 @@ import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/notifications/notifications_service.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class QiyamCalculatorScreen extends ConsumerWidget {
   const QiyamCalculatorScreen({super.key});
@@ -185,7 +186,7 @@ class QiyamCalculatorScreen extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          Icon(Icons.info_outline, color: context.colors.gold),
+          Icon3D(Icons.info_outline, color: context.colors.gold),
           const SizedBox(height: AppSpacing.md),
           Text(
             'عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: "ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا حين يبقى ثلث الليل الآخر يقول: من يدعوني فأستجيب له، من يسألني فأعطيه، من يستغفرني فأغفر له"',
