@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:takwa/core/database/app_database.dart';
+import 'package:takwa/core/database/daos.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/providers/shared_preferences_provider.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
