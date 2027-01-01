@@ -80,6 +80,7 @@ dependencies:
   quran_library: ^5.0.1
   just_audio: ^0.10.5
   audio_service: ^0.18.18
+  record: ^5.0.0
 
   # ── Animations ──
   lottie: ^3.3.1
