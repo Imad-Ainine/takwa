@@ -102,4 +102,59 @@ void main() {
     expect(result.nisabThreshold, 8500);
     expect(result.meetsNisab, isTrue);
   });
+
+  group('computeZakatFitrah', () {
+    test('total is members times price per person', () {
+      final r = computeZakatFitrah(
+        const ZakatFitrahInputs(members: 4, pricePerPerson: 25.5),
+      );
+      expect(r.isValid, isTrue);
+      expect(r.totalDue, 102.0);
+    });
+
+    test('total is rounded to two decimal places', () {
+      final r = computeZakatFitrah(
+        const ZakatFitrahInputs(members: 3, pricePerPerson: 33.333),
+      );
+      expect(r.totalDue, 100.0);
+    });
+
+    test('member count boundaries: 1 and 99 valid, 0 and 100 not', () {
+      expect(
+        computeZakatFitrah(
+          const ZakatFitrahInputs(members: 1, pricePerPerson: 10),
+        ).isValid,
+        isTrue,
+      );
+      expect(
+        computeZakatFitrah(
+          const ZakatFitrahInputs(members: 99, pricePerPerson: 10),
+        ).isValid,
+        isTrue,
+      );
+      for (final members in [0, 100]) {
+        final r = computeZakatFitrah(
+          ZakatFitrahInputs(members: members, pricePerPerson: 10),
+        );
+        expect(r.isValid, isFalse, reason: 'members=$members');
+        expect(r.totalDue, 0);
+      }
+    });
+
+    test('price boundaries: 0.01 valid, 0 and above the cap invalid', () {
+      expect(
+        computeZakatFitrah(
+          const ZakatFitrahInputs(members: 2, pricePerPerson: 0.01),
+        ).isValid,
+        isTrue,
+      );
+      for (final price in [0.0, 1000000.0]) {
+        final r = computeZakatFitrah(
+          ZakatFitrahInputs(members: 2, pricePerPerson: price),
+        );
+        expect(r.isValid, isFalse, reason: 'price=$price');
+        expect(r.totalDue, 0);
+      }
+    });
+  });
 }
