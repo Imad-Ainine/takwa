@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:takwa/core/database/app_database.dart';
+import 'package:takwa/core/database/daos.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/providers/shared_preferences_provider.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
@@ -53,8 +54,9 @@ void main() {
     await db.close();
   });
 
-  QadaDao get qadaDao => container.read(qadaDaoProvider);
-  SyncManager get syncManager => container.read(syncManagerProvider);
+  // Local functions, not getters — Dart has no local getter syntax.
+  QadaDao qadaDao() => container.read(qadaDaoProvider);
+  SyncManager syncManager() => container.read(syncManagerProvider);
 
   Map<String, dynamic> remoteRow(
     String prayer, {
@@ -69,10 +71,10 @@ void main() {
   };
 
   test('syncQadaCounter pushes the local row (set + mark completed)', () async {
-    await qadaDao.setOwed('fajr', 10);
-    await qadaDao.markOneCompleted('fajr');
+    await qadaDao().setOwed('fajr', 10);
+    await qadaDao().markOneCompleted('fajr');
 
-    await syncManager.syncQadaCounter('fajr');
+    await syncManager().syncQadaCounter('fajr');
 
     final remote = fakeService.qadaCountersByPrayer['fajr'];
     expect(remote, isNotNull);
@@ -82,30 +84,30 @@ void main() {
   });
 
   test('fullSync pull: newer remote row wins locally', () async {
-    await qadaDao.setOwed('fajr', 3);
+    await qadaDao().setOwed('fajr', 3);
     fakeService.qadaCountersByPrayer['fajr'] = remoteRow(
       'fajr',
       owed: 99,
       updatedAt: DateTime.now().add(const Duration(days: 1)),
     );
 
-    await syncManager.fullSync();
+    await syncManager().fullSync();
 
-    final local = await qadaDao.getByPrayer('fajr');
+    final local = await qadaDao().getByPrayer('fajr');
     expect(local!.owedCount, 99);
   });
 
   test('fullSync pull: newer local row wins and is pushed up', () async {
-    await qadaDao.setOwed('dhuhr', 5);
+    await qadaDao().setOwed('dhuhr', 5);
     fakeService.qadaCountersByPrayer['dhuhr'] = remoteRow(
       'dhuhr',
       owed: 3,
       updatedAt: DateTime.now().subtract(const Duration(days: 1)),
     );
 
-    await syncManager.fullSync();
+    await syncManager().fullSync();
 
-    final local = await qadaDao.getByPrayer('dhuhr');
+    final local = await qadaDao().getByPrayer('dhuhr');
     expect(local!.owedCount, 5);
     // The stale remote copy was overwritten with the local values.
     expect(fakeService.qadaCountersByPrayer['dhuhr']!['owed_count'], 5);
@@ -119,9 +121,9 @@ void main() {
       updatedAt: DateTime.now(),
     );
 
-    await syncManager.fullSync();
+    await syncManager().fullSync();
 
-    final local = await qadaDao.getByPrayer('maghrib');
+    final local = await qadaDao().getByPrayer('maghrib');
     expect(local, isNotNull);
     expect(local!.owedCount, 4);
     expect(local.completedCount, 2);
@@ -129,15 +131,15 @@ void main() {
 
   test('failed push lands in the outbox and fullSync retries it', () async {
     final outbox = container.read(syncOutboxDaoProvider);
-    await qadaDao.setOwed('asr', 7);
+    await qadaDao().setOwed('asr', 7);
 
     fakeService.failQadaPushes = true;
-    await syncManager.syncQadaCounter('asr');
+    await syncManager().syncQadaCounter('asr');
     expect(fakeService.qadaCountersByPrayer, isEmpty);
     expect(await outbox.getPendingKeys('qada_counters'), contains('asr'));
 
     fakeService.failQadaPushes = false;
-    await syncManager.fullSync();
+    await syncManager().fullSync();
 
     expect(fakeService.qadaCountersByPrayer['asr']!['owed_count'], 7);
     expect(await outbox.getPendingKeys('qada_counters'), isEmpty);
