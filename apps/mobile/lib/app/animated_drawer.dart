@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hijri/hijri_calendar.dart';
 
 import '../core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import '../core/providers/database_providers.dart';
 import '../core/database/daos.dart';
 import '../core/supabase/sync_manager.dart';
@@ -447,8 +448,7 @@ class _DrawerHeader extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
-                                Icon(
-                                  Icons.arrow_forward_ios_rounded,
+                                const Icon3D(Icons.arrow_forward_ios_rounded,
                                   // Was 8px, under audit §M5's 12dp
                                   // decorative floor — sub-legible next to
                                   // an 11px label.
@@ -935,7 +935,7 @@ class _NavRowState extends State<_NavRow> with SingleTickerProviderStateMixin {
                 ),
 
                 if (widget.isActive)
-                  Icon(Icons.circle, size: 6, color: context.colors.gold),
+                  const Icon3D(Icons.circle, size: 8, color: context.colors.gold),
               ],
             ),
           ),
@@ -1049,8 +1049,7 @@ class DrawerMenuButton extends ConsumerWidget {
                   child: AnimatedSwitcher(
                     duration: AppMotion.fast,
                     child: isOpen
-                        ? Icon(
-                            Icons.close_rounded,
+                        ? const Icon3D(Icons.close_rounded,
                             key: const ValueKey('close'),
                             size: 18,
                             color: colors.gold,
@@ -1157,7 +1156,7 @@ class _ConnectivityStatusRow extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: color),
+          Icon3D(icon, size: 15, color: color),
           const SizedBox(width: AppSpacing.xs),
           EmojiText(
             label,
