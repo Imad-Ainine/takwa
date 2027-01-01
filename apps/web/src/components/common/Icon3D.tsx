@@ -27,7 +27,8 @@ export type Icon3DName =
   | 'crown'
   | 'lock'
   | 'moon'
-  | 'sun';
+  | 'sun'
+  | 'ask-a-scholar';
 
 const SALAH_ICONS = new Set<Icon3DName>([
   'mosque',
@@ -37,6 +38,7 @@ const SALAH_ICONS = new Set<Icon3DName>([
   'crescent',
   'sunrise',
   'kaaba',
+  'ask-a-scholar',
 ]);
 
 interface Icon3DProps {
@@ -95,6 +97,7 @@ const EMOJI_TO_ICON3D: Record<string, Icon3DName> = {
   '📧': 'envelope',
   '💬': 'chat',
   '🔒': 'lock',
+  '❓': 'ask-a-scholar',
 };
 
 /** Renders a 3D icon for a mapped emoji, or the original text otherwise. */

@@ -35,7 +35,7 @@ export default function Support() {
           </div>
 
           <div className="premium-card support-card">
-            <div className="icon">❓</div>
+            <div className="icon"><Emoji3D value="❓" /></div>
             <h2>{t('cards.faq.title')}</h2>
             <p>{t('cards.faq.content')}</p>
             <button type="button" className="btn-outline" style={{ marginTop: '10px' }}>{t('cards.faq.button')}</button>
