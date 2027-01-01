@@ -126,3 +126,9 @@ All rows are SalahIcons 3D except the settings gear, which uses TamCon because S
 | 📌 | `bookmark.png` |
 | 🌄 | `sunrise.png` |
 | 💛 | `caring-for-parents.png` |
+| 🙏 | `dua.png` |
+| 👨 | `family-visit.png` |
+| 👩 | `family-visit.png` |
+| 👧 | `family-visit.png` |
+| 👦 | `family-visit.png` |
+| 💫 | `geometric-star.png` |
