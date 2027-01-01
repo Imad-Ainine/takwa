@@ -1,9 +1,81 @@
-# Emoji to SalahIcons 3D map
+# Emoji to 3D icon map
 
-Each row shows an emoji used as an icon and the SalahIcons 3D file it now shows. Edit `kEmojiIcon3d` in `lib/core/widgets/islamic_glyph_catalog.dart` to change one.
+Each row shows an emoji used as an icon and the 3D file it shows. Edit `kEmojiIcon3d` in `lib/core/widgets/islamic_glyph_catalog.dart` to change one.
 
-| Emoji | SalahIcons 3D file |
+All rows are SalahIcons 3D except the settings gear, which uses TamCon because SalahIcons has no gear.
+
+| Emoji | File |
 | --- | --- |
+| 🕌 | `mosque.png` |
+| 🕋 | `kaaba.png` |
+| 🧭 | `qiblah-compass.png` |
+| 📿 | `tasbih.png` |
+| 🌙 | `crescent.png` |
+| ☽ | `crescent.png` |
+| ☪ | `crescent.png` |
+| ✅ | `prayed-on-time.png` |
+| ⏳ | `next-prayer-countdown.png` |
+| 👥 | `jamaah.png` |
+| 📋 | `prayer-timetable.png` |
+| 🤖 | `quran-app.png` |
+| 🏪 | `halal-groceries.png` |
+| 🌐 | `time-and-direction.png` |
+| 🛡 | `sutrah.png` |
+| ⚖ | `istikhara.png` |
+| ⚠ | `prayer-notification.png` |
+| 📂 | `quran-shelf.png` |
+| 🔋 | `daily-reading-goal.png` |
+| 🪟 | `mashrabiya.png` |
+| 🌅 | `sunrise.png` |
+| 📖 | `mushaf.png` |
+| 🤲 | `dua.png` |
+| ✨ | `geometric-star.png` |
+| ⭐ | `geometric-star.png` |
+| 🌟 | `quran-reflections.png` |
+| 🔥 | `prayer-streak.png` |
+| 🏆 | `prayer-streak.png` |
+| 🏅 | `lesson-complete.png` |
+| 🔒 | `sutrah.png` |
+| 🔔 | `prayer-notification.png` |
+| 📱 | `quran-app.png` |
+| 📲 | `quran-app-star.png` |
+| 📧 | `giving-salam.png` |
+| ✉ | `giving-salam.png` |
+| 💬 | `ask-a-scholar.png` |
+| 💡 | `learning-salah.png` |
+| 📅 | `hijri-calendar.png` |
+| 📚 | `dua-book.png` |
+| ⏰ | `prayer-alarm.png` |
+| ⏱ | `iqamah-time.png` |
+| 🎵 | `adhan-audio-controls.png` |
+| 🎧 | `listen-quran.png` |
+| 🌿 | `istighfar.png` |
+| 🌱 | `new-muslim-guide.png` |
+| ☀ | `waking-up-dua.png` |
+| ⚙ | `assets/tamcon3d/settings.webp` (not SalahIcons) |
+| 🔍 | `search-ayah.png` |
+| 🌃 | `isha.png` |
+| 🌆 | `maghrib.png` |
+| 🌇 | `asr.png` |
+| 🌤 | `dhuhr.png` |
+| 📍 | `location-pin.png` |
+| 📊 | `prayer-tracker.png` |
+| 💰 | `zakat-calculator.png` |
+| 💧 | `sadaqah.png` |
+| 🔁 | `missed-prayer.png` |
+| 👨‍👩‍👧‍👦 | `halaqa.png` |
+| 🌑 | `evening-adhkar.png` |
+| 🛌 | `sleep-adhkar.png` |
+| 🌊 | `dua-requests.png` |
+| 🌾 | `food-donation.png` |
+| 🫀 | `healing-dua.png` |
+| ❤ | `parents-dua.png` |
+| ✈ | `travel-dua.png` |
+| 🌧 | `rain-dua.png` |
+| 🏠 | `entering-home-dua.png` |
+| 🍽 | `eating-dua.png` |
+| 🕊 | `sukun.png` |
+| 👔 | `new-clothes.png` |
 | 🌍 | `community-meal.png` |
 | 🗣 | `pronunciation.png` |
 | 📝 | `inkwell.png` |
