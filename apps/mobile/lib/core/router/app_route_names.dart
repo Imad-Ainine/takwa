@@ -86,6 +86,12 @@ abstract class AppRouteNames {
   static const islamicGame = '/kids/game';
   static const namazTeaching = '/kids/namaz';
 
+  // Ritual Guides
+  static const ritualGuides = '/ritual-guides';
+  static const guideWalkthrough = '/ritual-guides/guide';
+  static const wordByWord = '/ritual-guides/word-by-word';
+  static const wordByWordDetail = '/ritual-guides/word-by-word/detail';
+
   // Zakat
   static const zakatCalculator = '/zakat-calculator';
 

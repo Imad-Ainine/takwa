@@ -717,6 +717,12 @@ class _DrawerNavState extends ConsumerState<_DrawerNav>
       '/kids',
       14,
     ),
+    _NavItem(
+      'learning-salah',
+      l.drawerNavRitualGuides,
+      '/ritual-guides',
+      15,
+    ),
   ];
 
   @override
