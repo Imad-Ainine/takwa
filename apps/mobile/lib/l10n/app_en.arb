@@ -1677,7 +1677,6 @@
   "notifAdhkarActionRead": "I've read it ✓",
   "notifAdhkarActionOpen": "Open Adhkar",
 
-  // Smart Notification Features - Notification Digest
   "notificationDigestTitle": "Your Daily Summary",
   "notificationDigestNoData": "Your daily summary is ready",
   "notificationDigestTodayHeader": "Today's Reminders",
@@ -1718,14 +1717,12 @@
     }
   },
 
-  // Smart Notifications Settings Screen
   "smartNotificationsTitle": "Smart Notifications",
   "smartNotificationsSummaryTitle": "Summary",
   "smartNotificationsSummaryDescription": "Current status of all smart notification features",
   "smartNotificationsEnabledLabel": "Enabled",
-  "smartNotificationsDisabledLabel": "Disabled"
+  "smartNotificationsDisabledLabel": "Disabled",
 
-  // Smart Silencing
   "smartSilencingTitle": "Smart Silencing",
   "smartSilencingDescription": "Automatically silence notifications during prayer times",
   "smartSilencingEnabled": "Smart silencing is active",
@@ -1749,7 +1746,6 @@
     }
   },
 
-  // Contextual Reminders
   "contextualRemindersTitle": "Contextual Reminders",
   "contextualRemindersDescription": "Location-based reminder triggers",
   "contextualRemindersAtLocation": "You're at {location} — reminder triggered",
@@ -1768,7 +1764,6 @@
   "contextualRemindersTriggerOnLeave": "Trigger when leaving",
   "contextualRemindersNoLocations": "No location-based reminders set",
 
-  // Reminder Bundling
   "reminderBundlingTitle": "Reminder Bundling",
   "reminderBundlingDescription": "Group related reminders to reduce notification spam",
   "reminderBundlingEnabled": "Reminder bundling is active",
@@ -1788,7 +1783,7 @@
   "reminderBundlingWindow5Min": "5 minutes",
   "reminderBundlingWindow10Min": "10 minutes",
   "reminderBundlingWindow15Min": "15 minutes",
-  "reminderBundlingWindow30Min": "30 minutes"
+  "reminderBundlingWindow30Min": "30 minutes",
 
   "silentModeSettingsTitle": "Silent Mode Settings",
   "silentModeEnableLabel": "Enable silent mode",
