@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'takwa_loading_indicator.dart';
 import 'custom_pattern_background.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// A premium, animated primary button unified across the application.
 class PrimaryButton extends StatefulWidget {
@@ -190,7 +191,7 @@ class _PrimaryButtonState extends State<PrimaryButton>
                                   const SizedBox(width: AppSpacing.sm),
                                 ],
                                 Flexible(
-                                  child: Text(
+                                  child: EmojiText(
                                     widget.label,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,

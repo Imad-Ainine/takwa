@@ -5,6 +5,7 @@ import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QuranReaderGuideDialog extends StatelessWidget {
   const QuranReaderGuideDialog({super.key});
@@ -106,7 +107,7 @@ class QuranReaderGuideDialog extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
-                    child: Text(
+                    child: EmojiText(
                       l10n.quranReaderGuideGotIt,
                       style: const TextStyle(
                         fontFamily: 'Amiri',

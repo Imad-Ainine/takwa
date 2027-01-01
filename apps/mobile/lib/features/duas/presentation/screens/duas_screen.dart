@@ -17,6 +17,7 @@ import 'package:takwa/core/widgets/takwa_refresh_indicator.dart';
 import 'package:takwa/features/duas/data/duas_data.dart';
 import 'package:takwa/features/duas/presentation/screens/favorite_duas_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// The short chip label for a category. The name comes from l10n and the icon
 /// from `DuaCategoryLabel` in the data file, which is the only emoji source —
@@ -383,7 +384,7 @@ class _FilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(color: isActive ? style.gold : style.border),
         ),
-        child: Text(
+        child: EmojiText(
           label,
           style: style.naskh(
             12,
@@ -541,7 +542,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
+                          content: EmojiText(
                             AppLocalizations.of(context)!.duasCopiedLabel,
                             style: const TextStyle(
                               fontFamily: 'NotoNaskhArabic',
@@ -762,7 +763,7 @@ class _UserDuaCard extends ConsumerWidget {
                     HapticFeedback.lightImpact();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
+                        content: EmojiText(
                           AppLocalizations.of(context)!.duasCopiedLabel,
                           style: const TextStyle(
                             fontFamily: 'NotoNaskhArabic',
@@ -925,7 +926,7 @@ class _ShareToDuaCommunitySheetState
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          Text(
+          EmojiText(
             _shared ? l10n.duasSharedSuccessLabel : l10n.duasShareSheetTitle,
             style: s.amiri(20, color: _shared ? Colors.green : s.gold),
           ),
@@ -980,7 +981,7 @@ class _ShareToDuaCommunitySheetState
               isLoading: _isSharing,
             )
           else
-            Text(
+            EmojiText(
               l10n.duasShareThanksMessage,
               textAlign: TextAlign.center,
               style: s.naskh(13, color: s.textSec),
@@ -1138,7 +1139,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                     HapticFeedback.lightImpact();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
+                        content: EmojiText(
                           AppLocalizations.of(context)!.duasCopiedLabel,
                           style: const TextStyle(
                             fontFamily: 'NotoNaskhArabic',

@@ -1,7 +1,7 @@
 name: takwa
 description: "تطبيق تقوى - تطبيق إسلامي يومي للمحاسبة والمتابعة"
 publish_to: "none"
-version: 2.0.8+135
+version: 2.0.9+137
 
 environment:
   sdk: ^3.11.4
@@ -157,6 +157,7 @@ flutter:
     - assets/emoji3d/
     - assets/emoji3d/512/
     - assets/salah3d/
+    - assets/tamcon3d/
     - assets/images/
     - assets/tafsir/
     - assets/lottie/

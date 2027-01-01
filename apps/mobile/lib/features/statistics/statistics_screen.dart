@@ -18,6 +18,7 @@ import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/app/animated_drawer.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// فلتر الفترة الزمنية
 enum StatsPeriod { week, month, ramadan }
@@ -318,7 +319,7 @@ class _StatsTopBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              EmojiText(
                 isRamadan
                     ? l10n.statsRamadanReportTitle
                     : l10n.statsScreenTitle,
@@ -503,7 +504,7 @@ class _TaqwaHeroCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   taqwaLevelLabel(l10n, stats.level),
                   style: context.typography.headingMedium.copyWith(
                     color: context.colors.gold,
@@ -741,7 +742,7 @@ class _LevelProgressBar extends StatelessWidget {
                 color: context.colors.textDim,
               ),
             ),
-            Text(
+            EmojiText(
               remaining > 0
                   ? l10n.statsPointsRemaining(remaining)
                   : l10n.statsMaxLevelReached,
@@ -1561,7 +1562,7 @@ class _AchievementDialog extends StatelessWidget {
                   color: context.colors.gold.withValues(alpha: 0.2),
                 ),
               ),
-              child: Text(
+              child: EmojiText(
                 AppLocalizations.of(
                   context,
                 )!.statsPointsRewardFull(achievement.pointsReward),
@@ -1646,7 +1647,7 @@ class _LockedAchievementsRow extends StatelessWidget {
             children: [
               Container(width: 24, height: 1, color: context.colors.border),
               const SizedBox(width: AppSpacing.sm),
-              Text(
+              EmojiText(
                 l10n.statsComingSoonLabel,
                 style: context.typography.caption.copyWith(
                   color: context.colors.textDim,
@@ -1801,7 +1802,7 @@ class _AchievementToastState extends ConsumerState<_AchievementToast>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      EmojiText(
                         AppLocalizations.of(context)!.statsNewAchievementLabel,
                         style: context.typography.caption.copyWith(
                           color: context.colors.textSecondary,

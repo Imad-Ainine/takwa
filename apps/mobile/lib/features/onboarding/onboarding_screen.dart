@@ -15,6 +15,7 @@ import '../../core/notifications/notifications_service.dart';
 import '../../core/notifications/overlay_background_service.dart';
 import '../../core/supabase/supabase_config.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ── Enum for current step ──
 enum OnboardStep {
@@ -1259,7 +1260,7 @@ class _PlanCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     title,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -1378,7 +1379,7 @@ class _InfoCard extends StatelessWidget {
               ),
             ),
           ),
-          Text(
+          EmojiText(
             title,
             style: TextStyle(
               fontFamily: 'Amiri',

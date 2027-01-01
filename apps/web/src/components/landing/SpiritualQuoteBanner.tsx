@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 export default function SpiritualQuoteBanner() {
   const t = useTranslations('HomePage.quote');
@@ -37,7 +38,7 @@ export default function SpiritualQuoteBanner() {
 
         <div className="quote-content">
           <div className="crescent-ornament" aria-hidden="true">
-            <span>☽</span>
+            <span><Emoji3D value="☽" /></span>
           </div>
           <p className="arabic-verse amiri">{t('arabic')}</p>
           <p className="translation-text">{t('translation')}</p>

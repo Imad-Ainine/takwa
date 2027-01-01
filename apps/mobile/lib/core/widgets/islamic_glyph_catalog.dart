@@ -88,6 +88,7 @@ class IslamicGlyphSource {
     String path, {
     String fallbackEmoji = '',
     bool tintable = false,
+    bool followsTextSize = false,
   }) : this._(
          kind: IslamicGlyphKind.png,
          emoji: fallbackEmoji,
@@ -95,6 +96,7 @@ class IslamicGlyphSource {
          asset: path,
          tintable: tintable,
          repeat: true,
+         followsTextSize: followsTextSize,
        );
 
   const IslamicGlyphSource.lottie(
@@ -284,6 +286,48 @@ const Map<String, IslamicGlyphEntry> islamicGlyphCatalog = {
   '۞': _rubElHizb,
 };
 
+/// Emoji that render as the 3D artwork in `assets/salah3d/` (religious
+/// subjects, SalahIcons 3D) or `assets/tamcon3d/` (general subjects, TamCon
+/// 3D). Keys are emoji without U+FE0F. Checked before the Noto renders, so
+/// these win. Any emoji not listed keeps its Noto render.
+const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
+  '🕌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mosque.png', fallbackEmoji: '🕌', followsTextSize: true)),
+  '🕋': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/kaaba.png', fallbackEmoji: '🕋', followsTextSize: true)),
+  '🧭': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/qiblah-compass.png', fallbackEmoji: '🧭', followsTextSize: true)),
+  '📿': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/tasbih.png', fallbackEmoji: '📿', followsTextSize: true)),
+  '🌙': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/crescent.png', fallbackEmoji: '🌙', followsTextSize: true)),
+  '☽': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/crescent.png', fallbackEmoji: '☽', followsTextSize: true)),
+  '☪': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/crescent.png', fallbackEmoji: '☪', followsTextSize: true)),
+  '🌅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sunrise.png', fallbackEmoji: '🌅', followsTextSize: true)),
+  '📖': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mushaf.png', fallbackEmoji: '📖', followsTextSize: true)),
+  '🤲': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dua.png', fallbackEmoji: '🤲', followsTextSize: true)),
+  '✨': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/star.webp', fallbackEmoji: '✨', followsTextSize: true)),
+  '⭐': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/star.webp', fallbackEmoji: '⭐', followsTextSize: true)),
+  '🌟': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/star.webp', fallbackEmoji: '🌟', followsTextSize: true)),
+  '🔥': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/flame.webp', fallbackEmoji: '🔥', followsTextSize: true)),
+  '🏆': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/crown.webp', fallbackEmoji: '🏆', followsTextSize: true)),
+  '🏅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/crown.webp', fallbackEmoji: '🏅', followsTextSize: true)),
+  '🔒': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/lock.webp', fallbackEmoji: '🔒', followsTextSize: true)),
+  '🔔': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/bell.webp', fallbackEmoji: '🔔', followsTextSize: true)),
+  '📱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/smartphone.webp', fallbackEmoji: '📱', followsTextSize: true)),
+  '📲': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/smartphone.webp', fallbackEmoji: '📲', followsTextSize: true)),
+  '📧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/envelope.webp', fallbackEmoji: '📧', followsTextSize: true)),
+  '✉': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/envelope.webp', fallbackEmoji: '✉', followsTextSize: true)),
+  '💬': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/chat.webp', fallbackEmoji: '💬', followsTextSize: true)),
+  '💡': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/light-bulb.webp', fallbackEmoji: '💡', followsTextSize: true)),
+  '📅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/calendar.webp', fallbackEmoji: '📅', followsTextSize: true)),
+  '📚': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/open-book.webp', fallbackEmoji: '📚', followsTextSize: true)),
+  '⏰': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/alarm-clock.webp', fallbackEmoji: '⏰', followsTextSize: true)),
+  '⏱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/timer.webp', fallbackEmoji: '⏱', followsTextSize: true)),
+  '🎵': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/music-note.webp', fallbackEmoji: '🎵', followsTextSize: true)),
+  '🎧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/headphones.webp', fallbackEmoji: '🎧', followsTextSize: true)),
+  '🌿': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/leaf.webp', fallbackEmoji: '🌿', followsTextSize: true)),
+  '🌱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/potted-plant.webp', fallbackEmoji: '🌱', followsTextSize: true)),
+  '☀': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/sun.webp', fallbackEmoji: '☀', followsTextSize: true)),
+  '⚙': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/settings.webp', fallbackEmoji: '⚙', followsTextSize: true)),
+  '🔍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/search.webp', fallbackEmoji: '🔍', followsTextSize: true)),
+};
+
 /// Kinds inferred from an asset path, for icons used in exactly one place
 /// without an entry of their own: `IslamicGlyph('assets/lottie/x.lottie')`.
 const Map<String, IslamicGlyphKind> _pathKinds = {
@@ -301,18 +345,23 @@ const Map<String, IslamicGlyphKind> _pathKinds = {
 ///
 /// Lookup order:
 ///
-/// 1. A shipped Noto 3D render of a **literal emoji** input. Full colour,
-///    cross-platform consistent, and what the feature grids want.
-/// 2. The hand-written catalogue entry — semantic names (`'mosque'`, `'fajr'`,
+/// 1. A SalahIcons or TamCon 3D artwork for a **literal emoji** listed in
+///    [kEmojiIcon3d].
+/// 2. A shipped Noto 3D render of any other literal emoji. Full colour,
+///    cross-platform consistent.
+/// 3. The hand-written catalogue entry — semantic names (`'mosque'`, `'fajr'`,
 ///    prayer aliases, symbols such as `۞`). Tintable line art, right for
 ///    the gold/chrome slots that uses `IslamicGlyph('crescent')` and kin.
-/// 3. An asset path (`'assets/icons/x.svg'` etc.
+/// 4. An asset path (`'assets/icons/x.svg'` etc.
 ///
 /// An emoji string like `'🕌'` therefore resolves to its 3D PNG (matches
 /// Muslim Pro); the same visual can still be reached as tintable line art via the
 /// semantic key `'mosque'` when chrome needs it.
 IslamicGlyphEntry? resolveIslamicGlyph(String glyph) {
   if (!glyph.contains('/')) {
+    final icon3d = kEmojiIcon3d[glyph.replaceAll('\uFE0F', '')];
+    if (icon3d != null) return icon3d;
+
     final emoji3d = _emoji3dEntry(glyph);
     if (emoji3d != null) {
       return emoji3d;

@@ -14,6 +14,7 @@ import '../../data/challenge_models.dart';
 import '../../data/challenges_catalog.dart';
 import '../../services/challenges_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Group challenges: the user's joined challenges with progress on
 /// top, then the full catalog to join.
@@ -220,7 +221,7 @@ class _ChallengeCard extends StatelessWidget {
                       color: context.colors.goldDim,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(item.icon, color: context.colors.goldText),
+                    child: Salah3DIcon(item.icon),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(

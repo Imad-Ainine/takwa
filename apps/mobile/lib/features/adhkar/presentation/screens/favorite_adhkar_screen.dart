@@ -10,6 +10,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/adhkar/presentation/adhkar_labels.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class FavoriteAdhkarScreen extends ConsumerWidget {
   const FavoriteAdhkarScreen({super.key});
@@ -109,7 +110,7 @@ class _EmptyFavs extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             l10n.favoriteAdhkarEmptySubtitle,
             style: context.typography.caption.copyWith(
               color: colors.textSecondary,
@@ -261,7 +262,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(l10n.favoriteAdhkarCopiedToast),
+                          content: EmojiText(l10n.favoriteAdhkarCopiedToast),
                           backgroundColor: context.colors.teal,
                           behavior: SnackBarBehavior.floating,
                           duration: const Duration(seconds: 1),

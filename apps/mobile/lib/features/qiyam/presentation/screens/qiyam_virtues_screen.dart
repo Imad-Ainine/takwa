@@ -4,6 +4,7 @@ import '../../../../core/widgets/app_bar_widget.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QiyamVirtuesScreen extends StatelessWidget {
   const QiyamVirtuesScreen({super.key});
@@ -31,7 +32,7 @@ class QiyamVirtuesScreen extends StatelessWidget {
                       _buildVirtueSection(
                         context,
                         title: l10n.qiyamVirtuesFromQuran,
-                        icon: Icons.menu_book,
+                        icon: 'mushaf',
                         color: context.colors.teal,
                         items: [
                           '﴿تَتَجَافَى جُنُوبُهُمْ عَنِ الْمَضَاجِعِ يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا﴾ [السجدة: 16]',
@@ -43,7 +44,7 @@ class QiyamVirtuesScreen extends StatelessWidget {
                       _buildVirtueSection(
                         context,
                         title: l10n.qiyamVirtuesFromSunnah,
-                        icon: Icons.auto_awesome,
+                        icon: 'dua-book',
                         color: context.colors.gold,
                         items: [
                           '"أفضل الصلاة بعد الفريضة صلاة الليل"',
@@ -55,7 +56,7 @@ class QiyamVirtuesScreen extends StatelessWidget {
                       _buildVirtueSection(
                         context,
                         title: l10n.qiyamVirtuesFromSalaf,
-                        icon: Icons.format_quote,
+                        icon: 'dua',
                         color: context.colors.teal,
                         items: [
                           'قال الحسن البصري: "ما نعلم عملاً أشد من مكابدة الليل، ونفقة المال، فقيل له: ما بال المتجحدين من أحسن الناس وجوهاً؟ قال: لأنهم خلوا بالرحمن فألبسهم نوراً من نوره"',
@@ -73,7 +74,7 @@ class QiyamVirtuesScreen extends StatelessWidget {
   Widget _buildVirtueSection(
     BuildContext context, {
     required String title,
-    required IconData icon,
+    required String icon,
     required Color color,
     required List<String> items,
   }) {
@@ -88,7 +89,7 @@ class QiyamVirtuesScreen extends StatelessWidget {
                 color: color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
-              child: Icon(icon, color: color, size: 20),
+              child: Salah3DIcon(icon, size: 20),
             ),
             const SizedBox(width: AppSpacing.md),
             Text(
@@ -124,7 +125,7 @@ class QiyamVirtuesScreen extends StatelessWidget {
                 fontSize: 16,
                 color: context.colors.textPrimary,
                 height: 1.6,
-                fontStyle: icon == Icons.format_quote
+                fontStyle: icon == 'dua'
                     ? FontStyle.italic
                     : FontStyle.normal,
               ),

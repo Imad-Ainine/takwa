@@ -7,18 +7,19 @@ import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/database/app_database.dart';
 import 'package:takwa/core/widgets/custom_time_picker.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
-/// Map from human-readable icon key to IconData.
-/// Used to persist and restore icons from the database.
-const Map<String, IconData> kReminderIcons = {
-  'favorite_rounded': Icons.favorite_rounded,
-  'mosque_rounded': Icons.mosque_rounded,
-  'book_rounded': Icons.book_rounded,
-  'water_drop_rounded': Icons.water_drop_rounded,
-  'volunteer_activism_rounded': Icons.volunteer_activism_rounded,
-  'wb_sunny_rounded': Icons.wb_sunny_rounded,
-  'nightlight_round': Icons.nightlight_round,
-  'self_improvement_rounded': Icons.self_improvement_rounded,
+/// Map from the stored icon key to a SalahIcons 3D asset id.
+/// The keys are persisted, so they must not change.
+const Map<String, String> kReminderIcons = {
+  'favorite_rounded': 'dua',
+  'mosque_rounded': 'mosque',
+  'book_rounded': 'mushaf',
+  'water_drop_rounded': 'wudu',
+  'volunteer_activism_rounded': 'sadaqah',
+  'wb_sunny_rounded': 'duha-prayer',
+  'nightlight_round': 'tahajjud',
+  'self_improvement_rounded': 'salah',
 };
 
 class AddReminderBottomSheet extends ConsumerStatefulWidget {
@@ -267,13 +268,7 @@ class _AddReminderBottomSheetState
                               : null,
                         ),
                         child: Center(
-                          child: Icon(
-                            entry.value,
-                            color: isSelected
-                                ? Colors.white
-                                : context.colors.textSecondary,
-                            size: 24,
-                          ),
+                          child: Salah3DIcon(entry.value, size: 24),
                         ),
                       ),
                     );

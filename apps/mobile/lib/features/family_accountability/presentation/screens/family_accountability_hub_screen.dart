@@ -81,31 +81,25 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
 
     final tiles = <_HubTile>[
       _HubTile(
-        icon: Icons.groups_rounded,
+        icon: 'jamaah',
         title: l10n.accountabilityCirclesTitle,
         subtitle: l10n.accountabilityCirclesSubtitle,
         onTap: () => Navigator.pushNamed(context, Routes.circles),
       ),
       _HubTile(
-        icon: Icons.emoji_events_rounded,
+        icon: 'suhoor-badge',
         title: l10n.groupChallengesTitle,
         subtitle: l10n.groupChallengesSubtitle,
         onTap: () => Navigator.pushNamed(context, Routes.groupChallenges),
       ),
       _HubTile(
-        icon: Icons.chat_rounded,
+        icon: 'halaqa',
         title: l10n.circleChatTitle,
         subtitle: l10n.circleChatSubtitle,
         onTap: () => _openChatPicker(context, ref),
       ),
       _HubTile(
-        icon: Icons.groups_rounded,
-        title: l10n.circleChallengesTitle,
-        subtitle: l10n.circleChallengesSubtitle,
-        onTap: () => _openChallengesPicker(context, ref),
-      ),
-      _HubTile(
-        icon: Icons.leaderboard_rounded,
+        icon: 'prayer-streak',
         title: l10n.accountabilityLeaderboardTitle,
         subtitle: l10n.accountabilityLeaderboardSubtitle,
         onTap: () => Navigator.pushNamed(context, Routes.circles),
@@ -164,11 +158,7 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
                                     color: context.colors.goldDim,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(
-                                    tile.icon,
-                                    color: context.colors.goldText,
-                                    size: 26,
-                                  ),
+                                  child: Salah3DIcon(tile.icon, size: 26),
                                 ),
                                 const SizedBox(width: AppSpacing.md),
                                 Expanded(
@@ -224,7 +214,7 @@ class _HubTile {
     required this.onTap,
   });
 
-  final IconData icon;
+  final String icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;

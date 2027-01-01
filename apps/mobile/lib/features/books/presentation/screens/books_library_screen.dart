@@ -779,12 +779,12 @@ class _BookCard extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           _InfoChip(
-                            icon: Icons.calendar_today,
+                            glyph: '📅',
                             text: '${book.publishYear} ${l10n.hijriEraSuffix}',
                           ),
                           const SizedBox(width: AppSpacing.md),
                           _InfoChip(
-                            icon: Icons.auto_stories,
+                            glyph: '📚',
                             text: book.publishYear > 500
                                 ? l10n.booksVolumeLabel
                                 : l10n.booksBookletLabel,
@@ -1012,9 +1012,9 @@ class _BookGridCard extends ConsumerWidget {
 //  INFO CHIP
 // ─────────────────────────────────────────
 class _InfoChip extends StatelessWidget {
-  final IconData icon;
+  final String glyph;
   final String text;
-  const _InfoChip({required this.icon, required this.text});
+  const _InfoChip({required this.glyph, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -1029,7 +1029,7 @@ class _InfoChip extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.xs),
-        Icon(icon, size: 12, color: colors.gold.withValues(alpha: 0.6)),
+        IslamicGlyph(glyph, size: 12),
       ],
     );
   }

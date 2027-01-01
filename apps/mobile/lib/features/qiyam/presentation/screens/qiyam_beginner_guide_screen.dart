@@ -4,6 +4,7 @@ import '../../../../core/widgets/app_bar_widget.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QiyamBeginnerGuideScreen extends StatelessWidget {
   const QiyamBeginnerGuideScreen({super.key});
@@ -34,25 +35,25 @@ class QiyamBeginnerGuideScreen extends StatelessWidget {
                         context,
                         title: l10n.qiyamGuideTip1Title,
                         content: l10n.qiyamGuideTip1Content,
-                        icon: Icons.lightbulb_outline,
+                        icon: 'new-muslim-guide',
                       ),
                       _buildTipSection(
                         context,
                         title: l10n.qiyamGuideTip2Title,
                         content: l10n.qiyamGuideTip2Content,
-                        icon: Icons.bedtime_outlined,
+                        icon: 'last-third-of-night',
                       ),
                       _buildTipSection(
                         context,
                         title: l10n.qiyamGuideTip3Title,
                         content: l10n.qiyamGuideTip3Content,
-                        icon: Icons.water_drop_outlined,
+                        icon: 'wudu',
                       ),
                       _buildTipSection(
                         context,
                         title: l10n.qiyamGuideTip4Title,
                         content: l10n.qiyamGuideTip4Content,
-                        icon: Icons.repeat,
+                        icon: 'repeat-three-times',
                       ),
                       const SizedBox(height: AppSpacing.xxxl),
                       _buildQASection(context),
@@ -68,7 +69,7 @@ class QiyamBeginnerGuideScreen extends StatelessWidget {
   Widget _buildIntroHeader(BuildContext context, AppLocalizations l10n) {
     return Column(
       children: [
-        Icon(Icons.rocket_launch, size: 60, color: context.colors.gold),
+        Salah3DIcon('qiyam', size: 60),
         const SizedBox(height: AppSpacing.lg),
         Text(
           l10n.qiyamGuideIntroTitle,
@@ -96,7 +97,7 @@ class QiyamBeginnerGuideScreen extends StatelessWidget {
     BuildContext context, {
     required String title,
     required String content,
-    required IconData icon,
+    required String icon,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
@@ -122,7 +123,7 @@ class QiyamBeginnerGuideScreen extends StatelessWidget {
                       color: context.colors.gold.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(icon, color: context.colors.gold),
+                    child: Salah3DIcon(icon, size: 24),
                   ),
                   const SizedBox(width: AppSpacing.lg),
                   Expanded(
