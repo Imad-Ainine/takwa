@@ -5,6 +5,7 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Mosque Community hub: Finder Plus, the community events calendar
 /// and volunteer opportunities in one place.
@@ -17,19 +18,19 @@ class MosqueCommunityHubScreen extends StatelessWidget {
 
     final tiles = <_HubTile>[
       _HubTile(
-        icon: Icons.mosque_rounded,
+        icon: const Salah3DIcon('mosque', size: 26),
         title: l10n.mosqueFinderPlusTitle,
         subtitle: l10n.mosqueFinderPlusSubtitle,
         route: Routes.mosqueFinderPlus,
       ),
       _HubTile(
-        icon: Icons.event_rounded,
+        icon: const Salah3DIcon('mosque-announcements', size: 26),
         title: l10n.communityEventsTitle,
         subtitle: l10n.communityEventsSubtitle,
         route: Routes.communityEvents,
       ),
       _HubTile(
-        icon: Icons.volunteer_activism_rounded,
+        icon: const Salah3DIcon('sadaqah', size: 26),
         title: l10n.volunteerTitle,
         subtitle: l10n.volunteerSubtitle,
         route: Routes.volunteerOpportunities,
@@ -89,11 +90,7 @@ class MosqueCommunityHubScreen extends StatelessWidget {
                                     color: context.colors.goldDim,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(
-                                    tile.icon,
-                                    color: context.colors.goldText,
-                                    size: 26,
-                                  ),
+                                  child: tile.icon,
                                 ),
                                 const SizedBox(width: AppSpacing.md),
                                 Expanded(
@@ -149,7 +146,7 @@ class _HubTile {
     required this.route,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String subtitle;
   final String route;
