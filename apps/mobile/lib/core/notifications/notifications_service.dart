@@ -23,8 +23,11 @@ import 'package:takwa/core/utils/prayer_schedule_params.dart';
 import 'package:takwa/core/utils/timezone_resolver.dart';
 import 'package:takwa/features/settings/data/user_preferences.dart';
 import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
+import 'package:takwa/core/notifications/notification_category.dart';
 import 'package:takwa/app/main_shell.dart' show currentTabProvider;
 import 'package:takwa/l10n/app_localizations.dart';
+
+export 'notification_category.dart';
 
 // ─────────────────────────────────────────
 //  NOTIFICATION IDs
@@ -53,12 +56,15 @@ class NotifIds {
 
   // محاسبة مسائية
   static const eveningMuhasaba = 200;
+  static const muhasaba = eveningMuhasaba;
 
   // أذكار — the ids AdhkarNotificationService schedules under; its
   // prayer-anchored one-shots use the 4000/4100 blocks further below.
   static const adhkarMorning = 310;
   static const adhkarEvening = 311;
   static const adhkarSleep = 314;
+  static const morningAdhkar = adhkarMorning;
+  static const eveningAdhkar = adhkarEvening;
 
   // أدعية
   static const dailyDua = 404;
@@ -88,6 +94,9 @@ class NotifIds {
 
   // تحديثات التطبيق
   static const appUpdate = 900;
+
+  // ملخص الإشعارات
+  static const digest = 605;
 
   // ── تنبيهات الصلاة على مدى عدة أيام ──
   // The five ids above (100–124) are single-day slots: whoever schedules last
