@@ -193,6 +193,7 @@ abstract class SupabaseService {
     required bool sharePoints,
     required bool shareChecklistDone,
     required bool shareQuranPages,
+    required bool shareFasting,
   });
 
   Future<void> leaveCircle(String circleId);
@@ -1297,6 +1298,7 @@ class SupabaseClientService implements SupabaseService {
     required bool sharePoints,
     required bool shareChecklistDone,
     required bool shareQuranPages,
+    required bool shareFasting,
   }) async {
     await _db.rpc(
       'update_circle_sharing',
@@ -1306,6 +1308,7 @@ class SupabaseClientService implements SupabaseService {
         'p_share_points': sharePoints,
         'p_share_checklist_done': shareChecklistDone,
         'p_share_quran_pages': shareQuranPages,
+        'p_share_fasting': shareFasting,
       },
     );
   }

@@ -64,6 +64,9 @@ spec covers building that screen and the small amount of glue it needs.
 - Multi-user/family fasting visibility — see
   [family-community-features.md](family-community-features.md) if that's wanted later;
   this spec is single-user, local-first, same as the rest of the app.
+  (Shipped 2027-01-01 as the circles "share fasting" opt-in: a member can share
+  only their fasted-today status with a circle they belong to. This tracker
+  itself remains single-user/local-first.)
 - Zakat al-Fitr calculation — see [zakat-calculator.md](zakat-calculator.md).
 
 ## Functional requirements (EARS)

@@ -99,7 +99,8 @@ Only opt-in, coarse, positive signals should be shareable:
 - R3: WHILE a user has not authenticated (guest mode), THE SYSTEM SHALL gate the entire
   circles feature behind the existing `GuestModeGuard` pattern.
 - R4: WHEN a member enables sharing for a specific signal (streak/points/checklist-done/
-  Quran pages), THE SYSTEM SHALL make only that signal visible to other members of that
+  Quran pages/fasting — the fasting "fasted today" signal was added 2027-01-01,
+  migration `20261002130000_add_circle_share_fasting.sql`), THE SYSTEM SHALL make only that signal visible to other members of that
   specific circle — never other circles, never non-opted-in signals.
 - R5: WHEN viewing a circle, THE SYSTEM SHALL list members sorted by a selectable
   metric (streak or points) using only opted-in, aggregate values already present in

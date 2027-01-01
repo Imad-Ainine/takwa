@@ -10050,6 +10050,12 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'صفحات القرآن'**
+  /// No description provided for @circleShareFastingLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام'**
+  String get circleShareFastingLabel;
+
   String get circleShareQuranLabel;
 
   /// Section title for the member leaderboard

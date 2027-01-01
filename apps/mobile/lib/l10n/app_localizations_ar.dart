@@ -6053,6 +6053,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get circleShareChecklistLabel => 'إنجاز اليوم';
 
   @override
+  String get circleShareFastingLabel => 'الصيام';
   String get circleShareQuranLabel => 'صفحات القرآن';
 
   @override
