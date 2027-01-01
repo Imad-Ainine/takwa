@@ -81,6 +81,7 @@ jobs:
         # logs are not reachable from the agent sandbox). Remove once
         # green.
         run: |
+          set +e
           flutter test --reporter expanded 2>&1 | tee /tmp/test.log
           ec=${PIPESTATUS[0]}
           grep "\[E\]" /tmp/test.log | head -20 | while IFS= read -r l; do echo "::error::$l"; done || true
