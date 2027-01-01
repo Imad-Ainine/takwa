@@ -3,6 +3,7 @@ import '../../../data/quran_data.dart';
 import '../../../data/quran_models.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QuranReaderFontSizeSheet extends StatefulWidget {
@@ -203,7 +204,7 @@ class _FontSizeSheetState extends State<QuranReaderFontSizeSheet> {
             ),
             child: const Row(
               children: [
-                Icon(Icons.info_outline_rounded, color: kReaderGold, size: 18),
+                const Icon3D(Icons.info_outline_rounded, size: 20),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -345,17 +346,13 @@ class _SurahPickerSheetState extends State<QuranSurahPickerSheet> {
               ),
               prefixIcon: _query.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(
-                        Icons.clear,
-                        color: Colors.white54,
-                        size: 18,
-                      ),
+                      icon: const Icon3D(Icons.clear, size: 20),
                       onPressed: () {
                         _searchCtrl.clear();
                         setState(() => _query = '');
                       },
                     )
-                  : const Icon(Icons.search, color: Colors.white38),
+                  : const Icon3D(Icons.search, size: 20),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.07),
               contentPadding: const EdgeInsets.symmetric(
@@ -438,13 +435,11 @@ class _SurahPickerSheetState extends State<QuranSurahPickerSheet> {
                         tooltip: surah.number == widget.playingSurah
                             ? 'إيقاف مؤقت'
                             : 'استماع',
-                        icon: Icon(
+                        icon: Icon3D(
                           surah.number == widget.playingSurah
                               ? Icons.pause_rounded
                               : Icons.play_arrow_rounded,
-                          color: surah.number == widget.playingSurah
-                              ? kReaderGold
-                              : Colors.white54,
+                          size: 22,
                         ),
                       ),
                       Container(
@@ -642,11 +637,11 @@ class QuranReciterSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 child: ListTile(
                   onTap: () => onSelectReciter(r),
-                  leading: Icon(
+                  leading: Icon3D(
                     isSelected
                         ? Icons.check_circle_rounded
                         : Icons.radio_button_unchecked_rounded,
-                    color: isSelected ? kReaderGold : Colors.white38,
+                    size: 20,
                   ),
                   title: Text(
                     r.nameAr,
@@ -745,7 +740,7 @@ class QuranDownloadSheet extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.download_rounded, color: Colors.white, size: 20),
+                    const Icon3D(Icons.download_rounded, size: 22),
                     SizedBox(width: 8),
                     Text(
                       'تحميل السورة للاستماع دون إنترنت',
