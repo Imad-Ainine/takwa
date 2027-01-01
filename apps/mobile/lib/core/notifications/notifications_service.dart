@@ -2083,9 +2083,6 @@ class NotificationsManager {
       fridayKahfTime: prefs.fridayKahfReminderTime,
       fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
-  }
-
-  Future<void> reschedule([    );
     await rescheduleCustomReminders();
   }
 
@@ -2259,13 +2256,25 @@ class NotificationsManager {
   /// DB. Called from [scheduleAll] and [_rescheduleReminders] at
   /// startup, from the reminders UI after add/toggle/delete, and from
   /// SyncManager after a sync pull restores remote reminders.
+  ///
+  /// Best-effort by design and never throws: [scheduleAll] runs
+  /// fire-and-forget from the app shell, so a missing notification
+  /// plugin or an unavailable DB must not surface as an unhandled
+  /// async error — the next reschedule pass retries from the same DB
+  /// state anyway. (The widget/golden tests pump the shell without a
+  /// notification plugin; an unguarded `pendingNotificationRequests`
+  /// call here failed them with a MissingPluginException.)
   Future<void> rescheduleCustomReminders() async {
-    if (!await NotificationsService.checkPermissions()) return;
-    final reminders = await _ref.read(remindersDaoProvider).getAll();
-    await NotificationsService.rescheduleCustomReminders(
-      reminders,
-      l10n: _currentL10n(),
-    );
+    try {
+      if (!await NotificationsService.checkPermissions()) return;
+      final reminders = await _ref.read(remindersDaoProvider).getAll();
+      await NotificationsService.rescheduleCustomReminders(
+        reminders,
+        l10n: _currentL10n(),
+      );
+    } catch (e) {
+      debugPrint('Failed to reschedule custom reminders: $e');
+    }
   }
 
   Future<void> _rescheduleReminders() async {
@@ -2305,10 +2314,6 @@ class NotificationsManager {
       fridayKahfTime: prefs.fridayKahfReminderTime,
       fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
-  }
-}
-
-// Helper extension    );
     await rescheduleCustomReminders();
   }
 }

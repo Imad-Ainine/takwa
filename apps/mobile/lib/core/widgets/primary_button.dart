@@ -193,7 +193,7 @@ class _PrimaryButtonState extends State<PrimaryButton>
                                     IslamicGlyph(widget.iconGlyph!, size: 20)
                                   else
                                     Icon3D(
-                                      widget.icon,
+                                      widget.icon!,
                                       size: 20,
                                       color: contentColor,
                                     ),

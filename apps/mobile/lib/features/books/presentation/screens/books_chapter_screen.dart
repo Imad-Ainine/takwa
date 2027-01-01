@@ -426,7 +426,7 @@ class _PrimaryActionButton extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           _ActionBtn(
             label: l10n.booksChapterReadPdfButton,
-            icon: const Icon3D(Icons.picture_as_pdf_outlined, size: 20),
+            icon: Icons.picture_as_pdf_outlined,
             filled: false,
             color: accentColor,
             onTap: () => Navigator.push(
