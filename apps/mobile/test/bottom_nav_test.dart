@@ -1,7 +1,8 @@
-// Bottom-nav behaviour for the redesigned bar: the three worship tabs render
-// through flutter_islamic_icons (outline when inactive, solid when active),
-// the active tab is marked by gold tint alone — no cell carries a filled
-// background — and the cells lay out mirrored under Arabic.
+// Bottom-nav behaviour for the redesigned bar: the five tabs render
+// SalahIcons 3D artwork (Settings keeps its TamCon gear, which has no
+// SalahIcons counterpart), the active tab is marked by a scale-up and a
+// gold label — no cell carries a filled background and there is no
+// sliding pill — and the cells lay out mirrored under Arabic.
 //
 // Harness is copied from test/widget_test.dart on purpose — same provider
 // overrides, same phone-sized surface, same bounded pumps instead of
@@ -11,7 +12,6 @@
 
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,27 +93,61 @@ void main() {
     }
   }
 
-  Color Function(IconData) iconColorIn(WidgetTester tester) {
-    return (icon) => tester.widget<Icon>(find.byIcon(icon)).color!;
+  // One raster per tab, in tab order (see _MainShellState._getTabs).
+  const tabAssets = [
+    'assets/salah3d/mosque.png',
+    'assets/salah3d/qiyam.png',
+    'assets/salah3d/dua.png',
+    'assets/salah3d/prayer-tracker.png',
+    'assets/tamcon3d/settings.webp',
+  ];
+
+  Finder tabImage(String asset) => find.descendant(
+    of: find.byKey(_capsule),
+    matching: find.byWidgetPredicate(
+      (w) =>
+          w is Image &&
+          w.image is AssetImage &&
+          (w.image as AssetImage).assetName == asset,
+    ),
+  );
+
+  double tabScale(WidgetTester tester, String asset) {
+    final transform = tester.widget<Transform>(
+      find.ancestor(of: tabImage(asset), matching: find.byType(Transform)).first,
+    );
+    return transform.transform.getMaxScaleOnAxis();
   }
 
-  testWidgets('worship tabs use IslamicIcons, solid for the active tab', (
-    tester,
-  ) async {
+  TextStyle tabLabelStyle(WidgetTester tester, String label) {
+    return tester
+        .widget<AnimatedDefaultTextStyle>(
+          find.ancestor(
+            of: find.descendant(
+              of: find.byKey(_capsule),
+              matching: find.text(label),
+            ),
+            matching: find.byType(AnimatedDefaultTextStyle),
+          ),
+        )
+        .style;
+  }
+
+  testWidgets('worship tabs render SalahIcons 3D artwork', (tester) async {
     await pumpShell(tester);
 
-    // Home is selected on boot, so it shows the filled pair while Qiyam and
-    // Muhasaba show their outlines. These three glyphs exist nowhere else in
-    // the app, so a bare find is unambiguous.
-    expect(find.byIcon(FlutterIslamicIcons.solidMosque), findsOneWidget);
-    expect(find.byIcon(FlutterIslamicIcons.mosque), findsNothing);
-    expect(find.byIcon(FlutterIslamicIcons.crescentMoon), findsOneWidget);
-    expect(find.byIcon(FlutterIslamicIcons.prayer), findsOneWidget);
+    // One raster per tab. Home is selected on boot, so it is the scaled-up
+    // one; 3D artwork has no outline/solid pair to swap to.
+    for (final asset in tabAssets) {
+      expect(tabImage(asset), findsOneWidget, reason: asset);
+    }
+    expect(tabScale(tester, tabAssets[0]), closeTo(1.12, 0.01));
+    expect(tabScale(tester, tabAssets[1]), 1.0);
 
     await teardown(tester);
   });
 
-  testWidgets('the active tab is tinted gold and swaps that pair to solid', (
+  testWidgets('the active tab scales up and its label turns gold', (
     tester,
   ) async {
     await pumpShell(tester);
@@ -121,25 +155,22 @@ void main() {
     final colors =
         Theme.of(tester.element(find.byKey(_capsule)))
             .extension<AppColorsExtension>()!;
-    final iconColor = iconColorIn(tester);
 
-    expect(iconColor(FlutterIslamicIcons.solidMosque), colors.goldText);
-    expect(iconColor(FlutterIslamicIcons.crescentMoon), colors.textDim);
+    expect(tabLabelStyle(tester, 'Home').color, colors.goldText);
+    expect(tabLabelStyle(tester, 'Home').fontWeight, FontWeight.w700);
+    expect(tabLabelStyle(tester, 'Qiyam').color, colors.textDim);
 
-    await tester.tap(find.byIcon(FlutterIslamicIcons.crescentMoon));
+    await tester.tap(tabImage(tabAssets[1]));
     await settleBar(tester);
 
     expect(
-      iconColor(FlutterIslamicIcons.solidCrescentMoon),
-      colors.goldText,
+      tabScale(tester, tabAssets[1]),
+      closeTo(1.12, 0.01),
       reason: 'Qiyam is now the selected tab',
     );
-    expect(iconColor(FlutterIslamicIcons.mosque), colors.textDim);
-    expect(
-      find.byIcon(FlutterIslamicIcons.solidMosque),
-      findsNothing,
-      reason: 'Home fell back to its outline glyph',
-    );
+    expect(tabScale(tester, tabAssets[0]), 1.0);
+    expect(tabLabelStyle(tester, 'Qiyam').color, colors.goldText);
+    expect(tabLabelStyle(tester, 'Home').color, colors.textDim);
 
     await teardown(tester);
   });
@@ -164,48 +195,43 @@ void main() {
       reason: 'only the bar capsule paints; nothing decorates a single cell',
     );
 
-    // Selection still has to survive without the fill, so the outline→solid
-    // swap and the gold tint must both move with the tap.
+    // Selection still has to survive without the fill, so the scale-up and
+    // the gold label must both move with the tap.
     final colors =
         Theme.of(tester.element(find.byKey(_capsule)))
             .extension<AppColorsExtension>()!;
-    final iconColor = iconColorIn(tester);
 
-    await tester.tap(find.byIcon(FlutterIslamicIcons.crescentMoon));
+    await tester.tap(tabImage(tabAssets[1]));
     await settleBar(tester);
-    expect(iconColor(FlutterIslamicIcons.solidCrescentMoon), colors.goldText);
-    expect(iconColor(FlutterIslamicIcons.mosque), colors.textDim);
+    expect(tabScale(tester, tabAssets[1]), closeTo(1.12, 0.01));
+    expect(tabLabelStyle(tester, 'Qiyam').color, colors.goldText);
 
-    await tester.tap(find.byIcon(FlutterIslamicIcons.prayer));
+    await tester.tap(tabImage(tabAssets[2]));
     await settleBar(tester);
     expect(
-      iconColor(FlutterIslamicIcons.solidPrayer),
-      colors.goldText,
+      tabScale(tester, tabAssets[2]),
+      closeTo(1.12, 0.01),
       reason: 'Muhasaba is now the selected tab',
     );
     expect(
-      iconColor(FlutterIslamicIcons.crescentMoon),
+      tabLabelStyle(tester, 'Accountability').color,
+      colors.goldText,
+      reason: 'Muhasaba label turns gold',
+    );
+    expect(
+      tabLabelStyle(tester, 'Qiyam').color,
       colors.textDim,
       reason: 'Qiyam drops back to the inactive tint',
     );
 
     // Nothing slides any more, so cell geometry is a static property: every
-    // glyph — including the two end cells — sits inside the capsule. Home is
-    // re-selected first so the expected glyph set is the boot-time one.
-    await tester.tap(find.byIcon(FlutterIslamicIcons.mosque));
-    await settleBar(tester);
-    for (final icon in [
-      FlutterIslamicIcons.solidMosque,
-      FlutterIslamicIcons.crescentMoon,
-      FlutterIslamicIcons.prayer,
-      Icons.bar_chart_outlined,
-      Icons.settings_outlined,
-    ]) {
-      final rect = tester.getRect(find.byIcon(icon));
+    // tab image — including the two end cells — sits inside the capsule.
+    for (final asset in tabAssets) {
+      final rect = tester.getRect(tabImage(asset));
       expect(
         rect.left >= capsule.left && rect.right <= capsule.right,
         isTrue,
-        reason: 'icon $rect must not escape capsule $capsule',
+        reason: 'image $rect must not escape capsule $capsule',
       );
       expect(rect.top >= capsule.top, isTrue);
       expect(rect.bottom <= capsule.bottom, isTrue);
@@ -220,7 +246,7 @@ void main() {
     await pumpShell(tester, locale: const Locale('ar'));
 
     final capsule = tester.getRect(find.byKey(_capsule));
-    final home = tester.getRect(find.byIcon(FlutterIslamicIcons.solidMosque));
+    final home = tester.getRect(tabImage(tabAssets[0]));
 
     // Tab 0 is the right-most cell in RTL.
     expect(
@@ -229,11 +255,9 @@ void main() {
       reason: 'first RTL tab should sit right of centre',
     );
 
-    await tester.tap(find.byIcon(FlutterIslamicIcons.crescentMoon));
+    await tester.tap(tabImage(tabAssets[1]));
     await settleBar(tester);
-    final qiyam = tester.getRect(
-      find.byIcon(FlutterIslamicIcons.solidCrescentMoon),
-    );
+    final qiyam = tester.getRect(tabImage(tabAssets[1]));
     expect(
       qiyam.center.dx,
       lessThan(home.center.dx),
