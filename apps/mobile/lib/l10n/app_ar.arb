@@ -3886,5 +3886,9 @@
   "smartSilencingActivated": "تم كتم الإشعارات أثناء صلاة {prayer}",
   "@smartSilencingActivated": {"description": "Notification shown when smart silencing activates", "placeholders": {"prayer": {"type": "String"}}},
   "smartSilencingDeactivated": "تم إعادة تفعيل الإشعارات بعد صلاة {prayer}",
-  "@smartSilencingDeactivated": {"description": "Notification shown when smart silencing deactivates", "placeholders": {"prayer": {"type": "String"}}}
+  "@smartSilencingDeactivated": {"description": "Notification shown when smart silencing deactivates", "placeholders": {"prayer": {"type": "String"}}},
+  "circleChallengesTitle": "تحديات الدائرة",
+  "circleChallengesSubtitle": "انضم إلى تحدٍّ مع دائرتك وتابعوا التقدّم معًا",
+  "challengeCircleProgressLabel": "تقدّم الدائرة",
+  "challengeCircleProgressEmpty": "لم ينضم أي عضو في الدائرة إلى هذا التحدي بعد."
 }

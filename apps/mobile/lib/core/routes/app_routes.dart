@@ -634,15 +634,32 @@ class AppRoutes {
           builder: (_) => const FamilyAccountabilityHubScreen(),
         );
       case Routes.groupChallenges:
+        final challengesArgs = settings.arguments as Map<String, String>?;
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => const GroupChallengesScreen(),
+          builder: (_) => GroupChallengesScreen(
+            circleId: challengesArgs?['circleId'],
+            circleName: challengesArgs?['circleName'],
+          ),
         );
       case Routes.challengeDetail:
+        final detailArgs = settings.arguments;
+        final String detailChallengeId;
+        String? detailCircleId;
+        String? detailCircleName;
+        if (detailArgs is Map<String, String>) {
+          detailChallengeId = detailArgs['challengeId'] ?? '';
+          detailCircleId = detailArgs['circleId'];
+          detailCircleName = detailArgs['circleName'];
+        } else {
+          detailChallengeId = detailArgs as String? ?? '';
+        }
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => ChallengeDetailScreen(
-            challengeId: settings.arguments as String? ?? '',
+            challengeId: detailChallengeId,
+            circleId: detailCircleId,
+            circleName: detailCircleName,
           ),
         );
       case Routes.circleChat:

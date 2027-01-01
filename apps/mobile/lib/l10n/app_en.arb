@@ -3441,5 +3441,9 @@
   "thursdayFastingReminderTitle": "Thursday Fasting Reminder",
   "tips": "Tips",
   "@customSoundsFile": {"placeholders": {"filename": {"type": "String"}}},
-  "@scheduledSilenceDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}}
+  "@scheduledSilenceDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "circleChallengesTitle": "Circle Challenges",
+  "circleChallengesSubtitle": "Join a challenge with your circle and keep up together",
+  "challengeCircleProgressLabel": "Circle progress",
+  "challengeCircleProgressEmpty": "No circle members have joined this challenge yet."
 }

@@ -220,4 +220,40 @@ class MosqueReview {
     daysAgo: (json['daysAgo'] as num?)?.toInt() ?? 0,
     isMine: json['isMine'] as bool? ?? false,
   );
+
+  MosqueReview copyWith({String? id}) => MosqueReview(
+    id: id ?? this.id,
+    mosqueId: mosqueId,
+    authorName: authorName,
+    rating: rating,
+    textEn: textEn,
+    textAr: textAr,
+    daysAgo: daysAgo,
+    isMine: isMine,
+  );
+
+  /// Maps a `mosque_reviews` server row (snake_case columns).
+  /// [daysAgo] is derived from `created_at` against [now] so server
+  /// reviews render with the same "N days ago" label as seeded ones.
+  factory MosqueReview.fromServerRow(
+    Map<String, dynamic> row, {
+    bool isMine = false,
+    DateTime? now,
+  }) {
+    final created = DateTime.tryParse(row['created_at'] as String? ?? '');
+    final reference = now ?? DateTime.now();
+    final days = created == null
+        ? 0
+        : reference.difference(created).inDays.clamp(0, 1 << 30);
+    return MosqueReview(
+      id: row['id'] as String? ?? '',
+      mosqueId: row['mosque_id'] as String? ?? '',
+      authorName: row['author_name'] as String? ?? '',
+      rating: (row['rating'] as num?)?.toInt() ?? 5,
+      textEn: row['text_en'] as String? ?? '',
+      textAr: row['text_ar'] as String? ?? '',
+      daysAgo: days,
+      isMine: isMine,
+    );
+  }
 }

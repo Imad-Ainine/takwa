@@ -6550,4 +6550,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tips => 'نصائح';
+
+  @override
+  String get circleChallengesTitle => 'تحديات الدائرة';
+
+  @override
+  String get circleChallengesSubtitle => 'انضم إلى تحدٍّ مع دائرتك وتابعوا التقدّم معًا';
+
+  @override
+  String get challengeCircleProgressLabel => 'تقدّم الدائرة';
+
+  @override
+  String get challengeCircleProgressEmpty => 'لم ينضم أي عضو في الدائرة إلى هذا التحدي بعد.';
 }

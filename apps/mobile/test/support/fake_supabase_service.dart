@@ -403,6 +403,15 @@ class FakeSupabaseService implements SupabaseService {
   final List<Map<String, dynamic>> circleReactions = [];
   final List<Map<String, dynamic>> circleMessages = [];
 
+  // Ask-a-Scholar / mosque community / circle challenges storage.
+  final List<Map<String, dynamic>> scholars = [];
+  final List<Map<String, dynamic>> scholarQuestions = [];
+  final List<Map<String, dynamic>> mosqueReviews = [];
+  final List<Map<String, dynamic>> volunteerApplications = [];
+  final Map<String, Map<String, dynamic>> circleChallengeParticipations = {};
+
+  static const _fakeUid = 'fake-current-user';
+
   @override
   Future<Map<String, dynamic>> createCircle(String name) async {
     final circle = {

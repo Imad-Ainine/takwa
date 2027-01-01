@@ -75,6 +75,7 @@ class ChallengeParticipation {
       durationDays: durationDays,
       joinedAt: joinedAt,
       checkInDays: [...checkInDays, dayKey],
+      circleId: circleId,
     );
   }
 
@@ -83,6 +84,7 @@ class ChallengeParticipation {
     'durationDays': durationDays,
     'joinedAt': joinedAt,
     'checkInDays': checkInDays,
+    'circleId': circleId,
   };
 
   factory ChallengeParticipation.fromJson(Map<String, dynamic> json) =>
@@ -94,7 +96,65 @@ class ChallengeParticipation {
           for (final d in (json['checkInDays'] as List? ?? const []))
             if (d is String) d,
         ],
+        circleId: json['circleId'] as String?,
       );
+
+  /// Maps a `circle_challenge_participations` server row (snake_case).
+  factory ChallengeParticipation.fromServerRow(Map<String, dynamic> row) =>
+      ChallengeParticipation(
+        challengeId: row['challenge_id'] as String? ?? '',
+        durationDays: (row['duration_days'] as num?)?.toInt() ?? 0,
+        joinedAt: row['joined_at'] as String? ?? '',
+        checkInDays: [
+          for (final d in (row['check_in_days'] as List? ?? const []))
+            if (d is String) d,
+        ],
+        circleId: row['circle_id'] as String?,
+      );
+}
+
+/// One circle member's progress in a shared challenge, as read from
+/// `circle_challenge_participations` — the "who's keeping up" roster
+/// shown on the challenge detail screen.
+class CircleChallengeProgress {
+  const CircleChallengeProgress({
+    required this.userId,
+    required this.displayName,
+    required this.challengeId,
+    required this.completedDays,
+    required this.durationDays,
+    required this.checkedInToday,
+  });
+
+  final String userId;
+  final String displayName;
+  final String challengeId;
+  final int completedDays;
+  final int durationDays;
+  final bool checkedInToday;
+
+  double get progress =>
+      durationDays == 0 ? 0 : (completedDays / durationDays).clamp(0, 1);
+
+  /// Maps a server row; [todayKey] is today's yyyy-MM-dd so
+  /// "checked in today" is computed against the caller's clock.
+  factory CircleChallengeProgress.fromServerRow(
+    Map<String, dynamic> row, {
+    required String todayKey,
+  }) {
+    final days = [
+      for (final d in (row['check_in_days'] as List? ?? const []))
+        if (d is String) d,
+    ];
+    return CircleChallengeProgress(
+      userId: row['user_id'] as String? ?? '',
+      displayName: row['display_name'] as String? ?? '',
+      challengeId: row['challenge_id'] as String? ?? '',
+      completedDays: days.toSet().length,
+      durationDays: (row['duration_days'] as num?)?.toInt() ?? 0,
+      checkedInToday: days.contains(todayKey),
+    );
+  }
 }
 
 /// yyyy-MM-dd key for a date — the check-in day format used by the
