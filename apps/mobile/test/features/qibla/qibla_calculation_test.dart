@@ -8,7 +8,6 @@
 // to find the direction from a given point to the Kaaba (21.4225° N,
 // 39.8262° E). This is a well-established mathematical calculation.
 
-import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:adhan/adhan.dart' as adhan;
 
