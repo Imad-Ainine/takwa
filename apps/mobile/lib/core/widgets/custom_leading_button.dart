@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// A premium, reusable leading button for AppBars.
 /// Designed to improve routing and visual consistency.
@@ -87,7 +88,7 @@ class _CustomLeadingButtonState extends State<CustomLeadingButton>
                 ),
               ],
             ),
-            child: Icon(
+            child: Icon3D(
               effectiveIcon,
               size: widget.size * 0.5,
               color: colors.gold,

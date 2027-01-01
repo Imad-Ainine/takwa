@@ -7,6 +7,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 // ══════════════════════════════════════════════════════
 //  AUTH VISUAL SYSTEM — shared shell, surfaces and
@@ -143,7 +144,7 @@ class _AuthBackButton extends StatelessWidget {
                 color: colors.gold.withValues(alpha: 0.28),
               ),
             ),
-            child: Icon(
+            child: Icon3D(
               Icons.arrow_back_rounded,
               color: colors.gold,
               size: 20,
@@ -386,7 +387,7 @@ class AuthBanner extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, color: fg, size: 18),
+              Icon3D(icon, color: fg, size: 18),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: EmojiText(
