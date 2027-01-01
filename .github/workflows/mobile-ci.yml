@@ -63,13 +63,8 @@ jobs:
           SUPABASE_WEB_CLIENT_ID=placeholder-web-client-id
           EOF
 
-      - name: Analyze (TEMP-DIAG)
-        id: analyze
-        run: |
-          set +e
-          flutter analyze --fatal-infos 2>&1 | tee analyze.log
-          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
-          set -e
+      - name: Analyze
+        run: flutter analyze --fatal-infos
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
@@ -81,48 +76,7 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        id: tests
-        run: |
-          set +e
-          flutter test --reporter expanded 2>&1 | tee test.log
-          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
-          set -e
-
-      - name: Post diagnostics to PR (TEMP-DIAG)
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set +e
-          {
-            echo "TEMP-DIAG run ${{ github.run_id }} head ${{ github.sha }}"
-            echo "analyze exit: ${{ steps.analyze.outputs.exit_code }}"
-            echo "test exit: ${{ steps.tests.outputs.exit_code }}"
-            echo '--- analyze log (tail 200) ---'
-            tail -200 analyze.log || true
-            echo '--- test failures (grep) ---'
-            grep -n "\[E\]\|Some tests failed" test.log | tail -80 || true
-            echo '--- test log (tail 80) ---'
-            tail -80 test.log || true
-          } > diag.txt
-          cat diag.txt >> "$GITHUB_STEP_SUMMARY"
-          gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" -F body=@diag.txt
-          echo "gh comment post exit: $?"
-          echo "::error title=TEMP-DIAG exits::analyze=${{ steps.analyze.outputs.exit_code }} test=${{ steps.tests.outputs.exit_code }}"
-          grep "•" analyze.log | head -25 | while IFS= read -r l; do echo "::error title=ANALYZE::$l"; done
-          grep -E "\[E\]|Some tests failed|Test failed|EXCEPTION" test.log | head -25 | while IFS= read -r l; do echo "::error title=TEST::$l"; done
-          tail -3 analyze.log | while IFS= read -r l; do echo "::warning title=ANALYZE-TAIL::$l"; done
-          tail -3 test.log | while IFS= read -r l; do echo "::warning title=TEST-TAIL::$l"; done
-          echo "TEMP-DIAG annotations emitted"
-
-      - name: Gate on analyze (TEMP-DIAG)
-        if: steps.analyze.outputs.exit_code != '0'
-        run: exit 1
-
-      - name: Gate on tests (TEMP-DIAG)
-        if: steps.tests.outputs.exit_code != '0'
-        run: exit 1
+        run: flutter test --reporter expanded
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
