@@ -15,6 +15,8 @@ on:
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write  # TEMP-DIAG
     defaults:
       run:
         working-directory: apps/mobile
@@ -63,8 +65,32 @@ jobs:
           SUPABASE_WEB_CLIENT_ID=placeholder-web-client-id
           EOF
 
-      - name: Analyze
-        run: flutter analyze --fatal-infos
+      # TEMP-DIAG: capture analyze output for PR-comment diagnostics.
+      - name: Analyze (TEMP-DIAG)
+        id: analyze
+        run: |
+          flutter analyze --fatal-infos 2>&1 | tee analyze.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Post analyze output (TEMP-DIAG)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_number: ${{ github.event.pull_request.number }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$PR_number" ]; then echo "not a PR run"; exit 0; fi
+          {
+            echo '### Flutter analyze output (TEMP-DIAG)'
+            echo '```'
+            cat analyze.log
+            echo '```'
+          } > comment.md
+          gh pr comment "$PR_number" --body-file comment.md
+
+      - name: Gate on analyze (TEMP-DIAG)
+        if: steps.analyze.outputs.exit_code != '0'
+        run: exit 1
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
