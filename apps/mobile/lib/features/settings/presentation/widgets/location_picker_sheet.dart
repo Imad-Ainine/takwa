@@ -361,7 +361,7 @@ class _LocationPickerSheetState extends ConsumerState<LocationPickerSheet> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon3D(Icons.close_rounded,
+                      icon: Icon3D(Icons.close_rounded,
                         color: context.colors.textDim,
                       ),
                       style: IconButton.styleFrom(

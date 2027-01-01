@@ -401,7 +401,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
         children: [
           // Next
           _buildCircleButton(
-            icon: const Icon3D(Icons.skip_next, size: 20),
+            icon: Icons.skip_next,
             onPressed: () =>
                 ref.read(qiyamSessionProvider.notifier).nextStage(),
           ),
@@ -443,7 +443,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
 
           // Previous
           _buildCircleButton(
-            icon: const Icon3D(Icons.skip_previous, size: 20),
+            icon: Icons.skip_previous,
             onPressed: () =>
                 ref.read(qiyamSessionProvider.notifier).previousStage(),
           ),
@@ -805,7 +805,7 @@ class _IntroBannerNotificationState extends State<_IntroBannerNotification>
                   ),
                   IconButton(
                     onPressed: _handleDismiss,
-                    icon: const Icon3D(Icons.close,
+                    icon: Icon3D(Icons.close,
                       color: context.colors.background,
                       size: 20,
                     ),

@@ -172,12 +172,12 @@ class _PrayerSelectionSheetState extends State<PrayerSelectionSheet> {
                               ),
                             ),
                             if (isSelected)
-                              const Icon3D(Icons.check_circle_rounded,
+                              Icon3D(Icons.check_circle_rounded,
                                 color: context.colors.gold,
                                 size: 20,
                               )
                             else
-                              const Icon3D(Icons.circle_outlined,
+                              Icon3D(Icons.circle_outlined,
                                 color: context.colors.textDim.withValues(alpha: 0.3),
                                 size: 20,
                               ),

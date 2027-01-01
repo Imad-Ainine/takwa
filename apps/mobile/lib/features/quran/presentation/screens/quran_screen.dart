@@ -144,7 +144,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: style.gold.withValues(alpha: 0.35)),
                 ),
-                child: const Icon3D(
+                child: Icon3D(
                   Icons.menu_book_rounded,
                   color: style.gold,
                   size: 22,

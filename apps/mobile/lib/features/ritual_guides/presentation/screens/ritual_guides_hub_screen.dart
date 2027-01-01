@@ -212,7 +212,7 @@ class _GuideCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon3D(Icons.chevron_right_rounded,
+              Icon3D(Icons.chevron_right_rounded,
                 color: context.colors.goldText,
               ),
             ],

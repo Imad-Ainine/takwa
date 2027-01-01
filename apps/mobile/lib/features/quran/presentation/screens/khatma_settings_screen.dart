@@ -56,7 +56,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            const Icon3D(Icons.format_size_rounded,
+                            Icon3D(Icons.format_size_rounded,
                               color: style.gold,
                               size: 20,
                             ),
@@ -118,7 +118,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            const Icon3D(Icons.palette_rounded,
+                            Icon3D(Icons.palette_rounded,
                               color: style.gold,
                               size: 20,
                             ),
@@ -174,7 +174,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                                   ),
                                   child: Column(
                                     children: [
-                                      const Icon3D(Icons.brightness_medium_rounded,
+                                      Icon3D(Icons.brightness_medium_rounded,
                                         size: 22,
                                         color: {
                                           'night': Colors.white60,

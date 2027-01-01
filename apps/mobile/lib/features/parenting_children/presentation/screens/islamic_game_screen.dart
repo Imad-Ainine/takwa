@@ -335,7 +335,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon3D(Icons.star_rounded,
+                  Icon3D(Icons.star_rounded,
                     color: context.colors.goldText,
                     size: 28,
                   ),
