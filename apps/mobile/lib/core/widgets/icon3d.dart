@@ -54,6 +54,12 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.military_tech: 'assets/icons3d/military_tech.png',
   Icons.verified_rounded: 'assets/icons3d/verified_rounded.png',
   Icons.search_rounded: 'assets/icons3d/search_rounded.png',
+  // Reuse existing artwork where the Material glyph has no dedicated asset.
+  Icons.chevron_left: 'assets/icons3d/chevron_left_rounded.png',
+  Icons.chevron_right: 'assets/icons3d/chevron_right_rounded.png',
+  Icons.check: 'assets/icons3d/check_rounded.png',
+  Icons.search: 'assets/icons3d/search_rounded.png',
+  Icons.calendar_today_rounded: 'assets/icons3d/calendar_today_outlined.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:
