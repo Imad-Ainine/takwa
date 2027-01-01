@@ -13,6 +13,8 @@ import 'package:hijri/hijri_calendar.dart';
 
 import 'package:takwa/features/duas/data/duas_data.dart';
 import 'package:takwa/core/providers/database_providers.dart';
+import 'package:takwa/core/database/app_database.dart';
+import 'package:takwa/features/reminders/domain/reminder_time.dart';
 import 'package:takwa/core/providers/locale_provider.dart';
 import 'package:takwa/core/providers/shared_preferences_provider.dart';
 import 'package:takwa/core/routes/app_routes.dart';
@@ -97,6 +99,16 @@ class NotifIds {
 
   // ملخص الإشعارات
   static const digest = 605;
+
+  /// Custom (user-created) reminders own every notification id at or
+  /// above this base: `customReminderBase + reminder.localId`. The
+  /// rescheduler cancels by scanning pending requests for ids in this
+  /// range, so nothing outside the reminders feature may use ids
+  /// >= 5000. (The highest pre-existing blocks are the adhkar
+  /// one-shots at 4000/4100 plus bounded horizon offsets.)
+  static const customReminderBase = 5000;
+
+  static int customReminder(int localId) => customReminderBase + localId;
 
   // ── تنبيهات الصلاة على مدى عدة أيام ──
   // The five ids above (100–124) are single-day slots: whoever schedules last
@@ -1292,6 +1304,99 @@ class NotificationsService {
     );
   }
 
+  /// Schedules one enabled custom (user-created) reminder from the
+  /// reminders feature. Daily reminders repeat every day at their
+  /// stored time; weekly ones repeat on their stored weekday.
+  static Future<void> scheduleCustomReminder(
+    Reminder reminder, {
+    required AppLocalizations l10n,
+  }) async {
+    final parsed = ReminderTime.parse(reminder.time);
+    final id = NotifIds.customReminder(reminder.id);
+    final body = l10n.customReminderNotificationBody;
+
+    if (parsed.weekday == null) {
+      final now = tz.TZDateTime.now(tz.local);
+      var date = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        parsed.hour,
+        parsed.minute,
+      );
+      if (date.isBefore(now)) {
+        date = date.add(const Duration(days: 1));
+      }
+      await _scheduleCustomReminderAt(
+        id,
+        reminder.title,
+        body,
+        date,
+        DateTimeComponents.time,
+      );
+    } else {
+      await _scheduleWeekly(
+        id: id,
+        title: reminder.title,
+        body: body,
+        day: parsed.weekday!,
+        hour: parsed.hour,
+        minute: parsed.minute,
+      );
+    }
+  }
+
+  static Future<void> _scheduleCustomReminderAt(
+    int id,
+    String title,
+    String body,
+    tz.TZDateTime when,
+    DateTimeComponents match,
+  ) async {
+    await _safeZonedSchedule(
+      id,
+      title,
+      body,
+      when,
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          NotifChannels.reminders.id,
+          NotifChannels.reminders.name,
+          importance: Importance.defaultImportance,
+          styleInformation: BigTextStyleInformation(body),
+        ),
+        iOS: const DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+      matchDateTimeComponents: match,
+    );
+  }
+
+  /// Reprograms every custom-reminder alarm from scratch: cancels all
+  /// pending notifications in the custom-reminder id block, then
+  /// schedules the enabled set. Self-healing by construction — a
+  /// deleted or disabled reminder disappears simply by not being
+  /// re-added, with no per-row cancel bookkeeping at the call sites.
+  static Future<void> rescheduleCustomReminders(
+    List<Reminder> reminders, {
+    required AppLocalizations l10n,
+  }) async {
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.id >= NotifIds.customReminderBase) {
+        await cancel(request.id);
+      }
+    }
+    for (final reminder in reminders) {
+      if (reminder.isEnabled) {
+        await scheduleCustomReminder(reminder, l10n: l10n);
+      }
+    }
+  }
+
   static Future<void> _scheduleWeekly({
     required int id,
     required String title,
@@ -1980,6 +2085,10 @@ class NotificationsManager {
     );
   }
 
+  Future<void> reschedule([    );
+    await rescheduleCustomReminders();
+  }
+
   Future<void> reschedule([
     NotificationCategory category = NotificationCategory.all,
   ]) async {
@@ -2146,6 +2255,19 @@ class NotificationsManager {
     await _scheduleAdhkar(prefs, _currentL10n());
   }
 
+  /// (Re)schedules the user-created custom reminders from the local
+  /// DB. Called from [scheduleAll] and [_rescheduleReminders] at
+  /// startup, from the reminders UI after add/toggle/delete, and from
+  /// SyncManager after a sync pull restores remote reminders.
+  Future<void> rescheduleCustomReminders() async {
+    if (!await NotificationsService.checkPermissions()) return;
+    final reminders = await _ref.read(remindersDaoProvider).getAll();
+    await NotificationsService.rescheduleCustomReminders(
+      reminders,
+      l10n: _currentL10n(),
+    );
+  }
+
   Future<void> _rescheduleReminders() async {
     final ids = [
       NotifIds.eveningMuhasaba,
@@ -2183,6 +2305,11 @@ class NotificationsManager {
       fridayKahfTime: prefs.fridayKahfReminderTime,
       fridaySalawatTime: prefs.fridaySalawatReminderTime,
     );
+  }
+}
+
+// Helper extension    );
+    await rescheduleCustomReminders();
   }
 }
 

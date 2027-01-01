@@ -9,6 +9,7 @@ import 'supabase_config.dart';
 import 'supabase_providers.dart';
 import 'supabase_service.dart';
 import '../providers/favorites_providers.dart';
+import '../notifications/notifications_service.dart';
 import '../../features/settings/data/user_preferences.dart';
 import '../../features/settings/providers/user_preferences_provider.dart';
 
@@ -715,6 +716,10 @@ class SyncManager {
           await dao.upsertFromRemote(remote);
         }
       });
+
+      // Alarms for restored/updated reminders — scheduling is
+      // local-only, and the pull may have changed any row.
+      await _ref.read(notificationsManagerProvider).rescheduleCustomReminders();
     } catch (e) {
       developer.log('Failed to sync reminders: $e', name: 'SyncManager');
     }

@@ -2475,6 +2475,10 @@
   "addReminderTitleRequired": "يرجى إدخال عنوان للتذكير",
   "addReminderTitleHint": "مثال: صلاة الضحى، قراءة ورد يومي...",
   "addReminderTimeLabel": "وقت التذكير",
+  "addReminderRepeatLabel": "التكرار",
+  "addReminderRepeatDaily": "كل يوم",
+  "addReminderRepeatWeekly": "أسبوعيًا",
+  "customReminderNotificationBody": "حان وقت تذكيرك",
   "addReminderIconLabel": "أيقونة التذكير",
   "addReminderSaveError": "حدث خطأ أثناء الحفظ: {error}",
   "@addReminderSaveError": {
@@ -3528,6 +3532,8 @@
     "description": "Home feature-grid label for the Sadaqah tracker"
   },
   "sadaqahTrackerAppBarTitle": "متابعة الصدقات",
+  "sadaqahReminderDefaultTitle": "صدقة أسبوعية",
+  "sadaqahSetReminderButton": "إضافة تذكير أسبوعي",
   "@sadaqahTrackerAppBarTitle": {
     "description": "App bar title of the Sadaqah tracker screen"
   },
