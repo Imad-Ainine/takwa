@@ -930,6 +930,7 @@
     }
   },
   "adhanSoundSectionTitle": "صوت الأذان",
+  "adhanSoundSettingsSubtitle": "اختر صوت الأذان ومستوى الصوت",
   "adhanModeLabel": "وضع الأذان",
   "adhanModeSound": "صوت",
   "adhanModeVibrate": "اهتزاز",
@@ -3690,6 +3691,7 @@
   "accessibilityEnableLabel": "تفعيل ميزات الإمكانية",
   "accessibilityTitle": "الإمكانية",
   "advancedSoundSettingsTitle": "إعدادات الصوت المتقدمة",
+  "advancedSoundSettingsSubtitle": "جودة الصوت وتكامل وضع عدم الإزعاج",
   "contextualRemindersDescription": "مشغلات الذكار القائمة على الموقع",
   "contextualRemindersTitle": "الذكرات السياقية",
   "customSoundsAddComingSoon": "رفع الأصوات المخصصة قادم قريباً",
@@ -3839,6 +3841,7 @@
   "notificationEnabled": "تم تفعيل الإشعارات",
   "notificationStatusError": "تعذّر تحميل حالة الإشعارات",
   "notificationStatusTitle": "حالة الإشعارات",
+  "notificationStatusSubtitle": "عرض الإشعارات المجدولة ومواعيد إطلاقها",
   "otherRemindersTitle": "تذكيرات أخرى",
   "prayerRemindersTitle": "تذكيرات الصلاة",
   "preAdhanNotificationSubtitle": "تذكير قبل وقت الأذان",

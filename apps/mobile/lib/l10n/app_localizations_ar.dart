@@ -1802,6 +1802,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhanSoundSectionTitle => 'صوت الأذان';
+  String get adhanSoundSettingsSubtitle => 'اختر صوت الأذان ومستوى الصوت';
 
   @override
   String get adhanModeLabel => 'وضع الأذان';
@@ -4550,6 +4551,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   /// الترجمة المحلية لعنوان إعدادات الصوت المتقدم.
   String get advancedSoundSettingsTitle => 'إعدادات الصوت المتقدمة';
+  String get advancedSoundSettingsSubtitle => 'جودة الصوت وتكامل وضع عدم الإزعاج';
 
   /// الترجمة المحلية لعنوان جودة الصوت.
   String get soundQualityTitle => 'جودة الصوت';
@@ -6484,6 +6486,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationStatusTitle => 'حالة الإشعارات';
+  String get notificationStatusSubtitle => 'عرض الإشعارات المجدولة ومواعيد إطلاقها';
 
   @override
   String get otherRemindersTitle => 'تذكيرات أخرى';

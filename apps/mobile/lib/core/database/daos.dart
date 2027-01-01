@@ -597,10 +597,9 @@ class DailyRecordDao extends DatabaseAccessor<AppDatabase>
       fastingType: Value(_parseFastingType(data['fasting_type'])),
       sadaqah: Value(_toBool(data['sadaqah'])),
       sadaqahAmount: Value(_toDouble(data['sadaqah_amount'])),
-      // ghadh_basar isn't pulled back here on purpose — it isn't pushed
-      // either (see SyncManager.syncDailyRecord), since the remote table
-      // doesn't have that column yet. Leaving the local value untouched
-      // (Value.absent()) is correct until that migration lands.
+      // Remote column added by 20260908153000_add_ghadh_basar_to_daily_records
+      // (applied live 2027-01-01); pulled here like every other field.
+      ghadhBasar: Value(_toBool(data['ghadh_basar'])),
       netPoints: Value(_toInt(data['net_points'])),
       taqwaPoints: Value(_toInt(data['taqwa_points'])),
       deductedPoints: Value(_toInt(data['deducted_points'])),
@@ -2208,6 +2207,40 @@ class QadaDao extends DatabaseAccessor<AppDatabase> with _$QadaDaoMixin {
 
   Stream<List<QadaCounter>> watchAll() {
     return select(qadaCounters).watch();
+  }
+
+  /// The row for one prayer, or null if it has never been configured.
+  Future<QadaCounter?> getByPrayer(String prayerName) {
+    return (select(qadaCounters)
+          ..where((t) => t.prayerName.equals(prayerName)))
+        .getSingleOrNull();
+  }
+
+  /// Applies a remote `qada_counters` row (snake_case map from Supabase).
+  ///
+  /// `SyncManager._syncQadaCounters` compares `updated_at` first
+  /// (last-write-wins) and only calls this for rows that win; the local
+  /// row is stamped with the *remote* timestamp, mirroring
+  /// `DailyRecordDao.upsertFromRemote`, so the next comparison reflects
+  /// when the data actually last changed, not when it was pulled.
+  Future<void> applyRemote(Map<String, dynamic> row) async {
+    final prayerName = row['prayer_name'] as String?;
+    if (prayerName == null || !prayerNames.contains(prayerName)) return;
+
+    int asInt(dynamic v) =>
+        v is num ? v.toInt() : int.tryParse(v?.toString() ?? '') ?? 0;
+
+    await into(qadaCounters).insertOnConflictUpdate(
+      QadaCountersCompanion(
+        prayerName: Value(prayerName),
+        owedCount: Value(asInt(row['owed_count'])),
+        completedCount: Value(asInt(row['completed_count'])),
+        updatedAt: Value(
+          DateTime.tryParse(row['updated_at']?.toString() ?? '') ??
+              DateTime.now(),
+        ),
+      ),
+    );
   }
 
   Future<void> setOwed(String prayerName, int owed) {
