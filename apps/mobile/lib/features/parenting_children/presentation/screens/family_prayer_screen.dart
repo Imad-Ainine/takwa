@@ -10,6 +10,7 @@ import '../../data/family_prayer_models.dart';
 import '../../services/family_prayer_service.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Family Prayer Tracker: add family members and check off each
 /// person's five daily prayers together, day by day. Completing all
@@ -216,10 +217,9 @@ class _FamilyPrayerScreenState extends State<FamilyPrayerScreen> {
                                 ),
                                 child: Column(
                                   children: [
-                                    Icon(
-                                      Icons.family_restroom_rounded,
+                                    Salah3DIcon(
+                                      'family-visit',
                                       size: 56,
-                                      color: context.colors.goldText,
                                     ),
                                     const SizedBox(height: AppSpacing.md),
                                     Text(

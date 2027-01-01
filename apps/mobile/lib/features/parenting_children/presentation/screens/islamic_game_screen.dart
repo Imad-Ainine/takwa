@@ -10,6 +10,7 @@ import '../../services/kids_game_service.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 enum _GamePhase { select, playing, finished }
 
@@ -315,10 +316,9 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.emoji_events_rounded,
+            Salah3DIcon(
+              'prayer-streak',
               size: 90,
-              color: context.colors.goldText,
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(

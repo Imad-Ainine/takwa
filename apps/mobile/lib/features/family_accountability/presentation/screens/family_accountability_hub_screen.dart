@@ -7,6 +7,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/features/circles/providers/circles_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Family & Accountability hub: the existing Supabase-backed
 /// circles (create/join/leaderboard live in CirclesListScreen) plus
@@ -39,7 +40,7 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           for (final circle in circles)
             ListTile(
-              leading: const Icon(Icons.groups_rounded),
+              leading: const Salah3DIcon('jamaah'),
               title: Text(circle.name),
               subtitle: Text('${circle.memberCount}'),
               onTap: () {

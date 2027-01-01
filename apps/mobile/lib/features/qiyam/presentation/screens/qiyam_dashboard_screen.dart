@@ -15,6 +15,7 @@ import '../../../../core/widgets/takwa_tappable.dart';
 import '../widgets/qiyam_onboarding_overlay.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QiyamDashboardScreen extends ConsumerStatefulWidget {
   const QiyamDashboardScreen({super.key});
@@ -513,9 +514,8 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                           color: context.colors.gold.withValues(alpha: 0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          Icons.auto_stories,
-                          color: context.colors.gold,
+                        child: Salah3DIcon(
+                          'mushaf',
                           size: 24,
                         ),
                       ),

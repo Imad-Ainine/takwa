@@ -6,6 +6,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../services/education_content_service.dart';
 import '../widgets/feature_header.dart';
 import 'fiqh_topic_screen.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Fiqh Encyclopedia: simplified rulings organized by topic, with
 /// search across titles and ruling headings.
@@ -153,9 +154,8 @@ class _FiqhEncyclopediaScreenState extends State<FiqhEncyclopediaScreen> {
                                           color: context.colors.goldDim,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: Icon(
-                                          Icons.school_rounded,
-                                          color: context.colors.goldText,
+                                        child: Salah3DIcon(
+                                          'learning-together',
                                         ),
                                       ),
                                       const SizedBox(width: AppSpacing.md),
