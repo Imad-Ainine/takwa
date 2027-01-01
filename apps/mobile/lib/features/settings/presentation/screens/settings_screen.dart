@@ -24,6 +24,9 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/features/settings/presentation/widgets/settings_widgets.dart';
 import 'dart:async';
 import 'adhan_notifications_settings_screen.dart';
+import 'ramadan_notification_settings_screen.dart';
+import 'smart_notifications_settings_screen.dart';
+import 'notification_status_screen.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -125,6 +128,47 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                   MaterialPageRoute(
                                     builder: (_) =>
                                         const AdhanNotificationSettingsScreen(),
+                                  ),
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ActionSetting(
+                                icon: '🏮',
+                                label: l10n.ramadanNotificationSettingsTitle,
+                                sublabel:
+                                    l10n.ramadanNotificationsInfoSubtitle,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const RamadanNotificationSettingsScreen(),
+                                  ),
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ActionSetting(
+                                icon: '🧠',
+                                label: l10n.smartNotificationsTitle,
+                                sublabel:
+                                    l10n.smartNotificationsSummaryDescription,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const SmartNotificationsSettingsScreen(),
+                                  ),
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ActionSetting(
+                                icon: '📋',
+                                label: l10n.notificationStatusTitle,
+                                sublabel: l10n.notificationStatusSubtitle,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const NotificationStatusScreen(),
                                   ),
                                 ),
                               ),

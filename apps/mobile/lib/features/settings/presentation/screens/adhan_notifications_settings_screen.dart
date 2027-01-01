@@ -18,6 +18,8 @@ import 'package:takwa/core/providers/database_providers.dart';
 import '../widgets/settings_widgets.dart';
 import '../widgets/location_picker_sheet.dart';
 import 'silent_mode_settings_screen.dart';
+import 'adhan_sound_settings_screen.dart';
+import 'advanced_sound_settings_screen.dart';
 import '../widgets/prayer_selection_sheet.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
@@ -461,6 +463,33 @@ class AdhanNotificationSettingsScreen extends ConsumerWidget {
                                     MaterialPageRoute(
                                       builder: (_) =>
                                           const SilentModeSettingsScreen(),
+                                    ),
+                                  ),
+                                ),
+                                const SettingsDivider(),
+                                ActionSetting(
+                                  icon: '🔊',
+                                  label: l10n.adhanSoundSectionTitle,
+                                  sublabel: l10n.adhanSoundSettingsSubtitle,
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const AdhanSoundSettingsScreen(),
+                                    ),
+                                  ),
+                                ),
+                                const SettingsDivider(),
+                                ActionSetting(
+                                  icon: '🎚️',
+                                  label: l10n.advancedSoundSettingsTitle,
+                                  sublabel:
+                                      l10n.advancedSoundSettingsSubtitle,
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const AdvancedSoundSettingsScreen(),
                                     ),
                                   ),
                                 ),

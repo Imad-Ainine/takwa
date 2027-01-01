@@ -1802,6 +1802,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhanSoundSectionTitle => 'صوت الأذان';
+  String get adhanSoundSettingsSubtitle => 'اختر صوت الأذان ومستوى الصوت';
 
   @override
   String get adhanModeLabel => 'وضع الأذان';
@@ -4550,6 +4551,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   /// الترجمة المحلية لعنوان إعدادات الصوت المتقدم.
   String get advancedSoundSettingsTitle => 'إعدادات الصوت المتقدمة';
+  String get advancedSoundSettingsSubtitle => 'جودة الصوت وتكامل وضع عدم الإزعاج';
 
   /// الترجمة المحلية لعنوان جودة الصوت.
   String get soundQualityTitle => 'جودة الصوت';
@@ -6484,6 +6486,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationStatusTitle => 'حالة الإشعارات';
+  String get notificationStatusSubtitle => 'عرض الإشعارات المجدولة ومواعيد إطلاقها';
 
   @override
   String get otherRemindersTitle => 'تذكيرات أخرى';
@@ -6550,4 +6553,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tips => 'نصائح';
+
+  @override
+  String get circleChallengesTitle => 'تحديات الدائرة';
+
+  @override
+  String get circleChallengesSubtitle => 'انضم إلى تحدٍّ مع دائرتك وتابعوا التقدّم معًا';
+
+  @override
+  String get challengeCircleProgressLabel => 'تقدّم الدائرة';
+
+  @override
+  String get challengeCircleProgressEmpty => 'لم ينضم أي عضو في الدائرة إلى هذا التحدي بعد.';
+
+  @override
+  String get drawerNavRitualGuides => 'أدلة العبادات';
+
+  @override
+  String get ritualGuidesTitle => 'أدلة العبادات';
+
+  @override
+  String get ritualGuidesSubtitle => 'الحج والعمرة والوضوء والصلاة والجنازة — خطوة بخطوة';
+
+  @override
+  String get wordByWordTitle => 'القرآن كلمة كلمة';
+
+  @override
+  String get wordByWordSubtitle => 'استكشف سورًا قصيرة كلمة كلمة مع التدبر';
+
+  @override
+  String get wbwAyahsLabel => 'آيات';
+
+  @override
+  String get tadabburLabel => 'تدبر';
+
+  @override
+  String get guideStepsLabel => 'خطوات';
+
+  @override
+  String get guideResetLabel => 'إعادة ضبط';
+
+  @override
+  String get guideDuaLabel => 'الدعاء';
+
+  @override
+  String get guideObligatoryLabel => 'فرض';
+
+  @override
+  String get guideMarkDoneLabel => 'تحديد كمكتمل';
+
+  @override
+  String get guideCompletedLabel => 'تم';
+
+  @override
+  String get ritualGuidesDisclaimer => 'وسيلة تعليمية تعرض الأحكام المشهورة. ولحالتك الخاصة، اتبع توجيهات علمائك المحليين ومنظمي حجك وعمرتك.';
 }

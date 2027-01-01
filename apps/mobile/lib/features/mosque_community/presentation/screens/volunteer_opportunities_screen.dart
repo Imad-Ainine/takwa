@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -14,16 +17,16 @@ import 'package:takwa/core/widgets/salah3d_icon.dart';
 /// Volunteer opportunities across the featured mosques: see where help
 /// is needed and apply (stored locally until mosques can receive
 /// applications through a backend).
-class VolunteerOpportunitiesScreen extends StatefulWidget {
+class VolunteerOpportunitiesScreen extends ConsumerStatefulWidget {
   const VolunteerOpportunitiesScreen({super.key});
 
   @override
-  State<VolunteerOpportunitiesScreen> createState() =>
+  ConsumerState<VolunteerOpportunitiesScreen> createState() =>
       _VolunteerOpportunitiesScreenState();
 }
 
 class _VolunteerOpportunitiesScreenState
-    extends State<VolunteerOpportunitiesScreen> {
+    extends ConsumerState<VolunteerOpportunitiesScreen> {
   final _service = const MosqueCommunityService();
   VolunteerService? _volunteerService;
   Set<String> _applied = const {};
@@ -34,22 +37,37 @@ class _VolunteerOpportunitiesScreenState
     unawaited(_load());
   }
 
+  /// The Supabase service when initialized; null keeps the screen on
+  /// its local-first behavior (guest/offline shells).
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
-    final service = await VolunteerService.create();
+    final service = await VolunteerService.create(
+      supabase: _trySupabaseService(),
+    );
     if (!mounted) return;
     setState(() {
       _volunteerService = service;
       _applied = service.appliedNeedIds();
     });
+    final synced = await service.syncApplications();
+    if (!mounted) return;
+    setState(() => _applied = synced);
   }
 
-  Future<void> _toggle(String needId) async {
+  Future<void> _toggle(String needId, String mosqueId) async {
     final service = _volunteerService;
     if (service == null) return;
     if (_applied.contains(needId)) {
       await service.cancel(needId);
     } else {
-      await service.apply(needId);
+      await service.apply(needId, mosqueId: mosqueId);
     }
     if (!mounted) return;
     setState(() => _applied = service.appliedNeedIds());
@@ -191,7 +209,7 @@ class _VolunteerOpportunitiesScreenState
                                       ),
                                       FilledButton(
                                         onPressed: () =>
-                                            unawaited(_toggle(need.id)),
+                                            unawaited(_toggle(need.id, need.mosqueId)),
                                         style: FilledButton.styleFrom(
                                           backgroundColor:
                                               context.colors.goldDim,

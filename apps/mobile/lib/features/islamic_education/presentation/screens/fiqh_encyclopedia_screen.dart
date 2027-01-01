@@ -154,7 +154,7 @@ class _FiqhEncyclopediaScreenState extends State<FiqhEncyclopediaScreen> {
                                           color: context.colors.goldDim,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: Salah3DIcon(
+                                        child: const Salah3DIcon(
                                           'learning-together',
                                         ),
                                       ),

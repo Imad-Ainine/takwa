@@ -84,6 +84,10 @@ import 'package:takwa/features/family_accountability/presentation/screens/group_
 import 'package:takwa/features/family_accountability/presentation/screens/challenge_detail_screen.dart';
 import 'package:takwa/features/family_accountability/presentation/screens/circle_chat_screen.dart';
 import 'package:takwa/features/parenting_children/presentation/screens/kids_mode_hub_screen.dart';
+import 'package:takwa/features/ritual_guides/presentation/screens/guide_walkthrough_screen.dart';
+import 'package:takwa/features/ritual_guides/presentation/screens/ritual_guides_hub_screen.dart';
+import 'package:takwa/features/ritual_guides/presentation/screens/word_by_word_detail_screen.dart';
+import 'package:takwa/features/ritual_guides/presentation/screens/word_by_word_screen.dart';
 import 'package:takwa/features/parenting_children/presentation/screens/kids_stories_screen.dart';
 import 'package:takwa/features/parenting_children/presentation/screens/story_reader_screen.dart';
 import 'package:takwa/features/parenting_children/presentation/screens/islamic_game_screen.dart';
@@ -194,6 +198,12 @@ class Routes {
   static const String familyPrayer = '/kids/family-prayer';
   static const String islamicGame = '/kids/game';
   static const String namazTeaching = '/kids/namaz';
+
+  // Ritual Guides
+  static const String ritualGuides = '/ritual-guides';
+  static const String guideWalkthrough = '/ritual-guides/guide';
+  static const String wordByWord = '/ritual-guides/word-by-word';
+  static const String wordByWordDetail = '/ritual-guides/word-by-word/detail';
 }
 
 /// Centralized route generation and management.
@@ -635,15 +645,32 @@ class AppRoutes {
           builder: (_) => const FamilyAccountabilityHubScreen(),
         );
       case Routes.groupChallenges:
+        final challengesArgs = settings.arguments as Map<String, String>?;
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => const GroupChallengesScreen(),
+          builder: (_) => GroupChallengesScreen(
+            circleId: challengesArgs?['circleId'],
+            circleName: challengesArgs?['circleName'],
+          ),
         );
       case Routes.challengeDetail:
+        final detailArgs = settings.arguments;
+        final String detailChallengeId;
+        String? detailCircleId;
+        String? detailCircleName;
+        if (detailArgs is Map<String, String>) {
+          detailChallengeId = detailArgs['challengeId'] ?? '';
+          detailCircleId = detailArgs['circleId'];
+          detailCircleName = detailArgs['circleName'];
+        } else {
+          detailChallengeId = detailArgs as String? ?? '';
+        }
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => ChallengeDetailScreen(
-            challengeId: settings.arguments as String? ?? '',
+            challengeId: detailChallengeId,
+            circleId: detailCircleId,
+            circleName: detailCircleName,
           ),
         );
       case Routes.circleChat:
@@ -687,6 +714,30 @@ class AppRoutes {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const NamazTeachingScreen(),
+        );
+      case Routes.ritualGuides:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const RitualGuidesHubScreen(),
+        );
+      case Routes.guideWalkthrough:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => GuideWalkthroughScreen(
+            guideId: settings.arguments as String? ?? '',
+          ),
+        );
+      case Routes.wordByWord:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const WordByWordScreen(),
+        );
+      case Routes.wordByWordDetail:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => WordByWordDetailScreen(
+            surahNumber: settings.arguments as int? ?? 0,
+          ),
         );
       default:
         return MaterialPageRoute(

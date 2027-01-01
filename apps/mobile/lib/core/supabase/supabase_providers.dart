@@ -33,32 +33,8 @@ final userProfileProvider = StreamProvider<Map<String, dynamic>?>((ref) {
       .map((list) => list.isNotEmpty ? list.first : null);
 });
 
-// Remote Data Streams
-final remoteStatsProvider = StreamProvider<Map<String, dynamic>?>((ref) {
-  final uid = ref.watch(currentUserProvider)?.id;
-  if (uid == null) return Stream.value(null);
-
-  return SupabaseConfig.client
-      .from('user_stats')
-      .stream(primaryKey: ['user_id'])
-      .map((list) {
-        final filtered = list.where((m) => m['user_id'] == uid).toList();
-        return filtered.isNotEmpty ? filtered.first : null;
-      });
-});
-
-final remoteTodayRecordProvider = StreamProvider<Map<String, dynamic>?>((ref) {
-  final uid = ref.watch(currentUserProvider)?.id;
-  if (uid == null) return Stream.value(null);
-
-  final today = DateTime.now().toIso8601String().split('T')[0];
-  return SupabaseConfig.client
-      .from('daily_records')
-      .stream(primaryKey: ['id'])
-      .map((list) {
-        final filtered = list
-            .where((m) => m['user_id'] == uid && m['date'] == today)
-            .toList();
-        return filtered.isNotEmpty ? filtered.first : null;
-      });
-});
+// NOTE: two former remote-stream providers were removed in the 2027-01-01
+// audit: `remoteStatsProvider` streamed from a `user_stats` table that has
+// never existed, and `remoteTodayRecordProvider` used primaryKey ['id'] on
+// `daily_records`, whose PK is actually (user_id, date). Neither had any
+// consumers; daily-record sync goes through SyncManager instead.

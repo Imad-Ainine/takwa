@@ -69,7 +69,7 @@ class QiyamBeginnerGuideScreen extends StatelessWidget {
   Widget _buildIntroHeader(BuildContext context, AppLocalizations l10n) {
     return Column(
       children: [
-        Salah3DIcon('qiyam', size: 60),
+        const Salah3DIcon('qiyam', size: 60),
         const SizedBox(height: AppSpacing.lg),
         Text(
           l10n.qiyamGuideIntroTitle,

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 /// A reward badge a child can earn in Kids Mode. Badges are awarded
 /// by KidsRewardsService for finishing stories, scoring perfectly,
 /// completing the Namaz lesson, or praying all five Salah in a day.
