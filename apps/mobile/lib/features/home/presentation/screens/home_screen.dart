@@ -597,7 +597,7 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                 ],
               ),
               child: Center(
-                child: IslamicGlyph(prayerEmoji(next.name), size: 24),
+                child: IslamicGlyph(prayerEmoji(next.name), size: 32),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -661,7 +661,7 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                           ? l10n.homeCountdownHoursMinutes(h, m)
                           : l10n.homeCountdownMinutesOnly(m);
                     }
-                    return Text(
+                    return EmojiText(
                       countdown,
                       style: s.naskh(
                         11,
@@ -865,7 +865,7 @@ class _MihrabPrayerChip extends StatelessWidget {
             AnimatedScale(
               scale: isActive ? 1.2 : 1.0,
               duration: const Duration(milliseconds: 300),
-              child: IslamicGlyph(emoji, size: 22),
+              child: IslamicGlyph(emoji, size: 32),
             ),
             const Spacer(),
             Text(
@@ -1370,7 +1370,7 @@ class _IbadahChipMerged extends ConsumerWidget {
               clipBehavior: Clip.none,
               alignment: Alignment.topRight,
               children: [
-                IslamicGlyph(emoji, size: 24),
+                IslamicGlyph(emoji, size: 36),
                 if (done)
                   Positioned(
                     top: -2,
@@ -1536,7 +1536,7 @@ class _FeatureItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            IslamicGlyph(f.$1, size: 28, badge: f.$2),
+            IslamicGlyph(f.$1, size: 40, badge: f.$2),
             const SizedBox(height: 6),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),

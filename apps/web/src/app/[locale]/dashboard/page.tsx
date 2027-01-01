@@ -111,7 +111,7 @@ export default async function DashboardPage({
 
 						<div className={styles.downloadMeta}>
 							<div className={styles.metaPill}>
-								<span className={styles.metaIcon}>🤖</span>
+								<span className={styles.metaIcon}><Emoji3D value="🤖" /></span>
 								<span>{t('getApp.android')}</span>
 							</div>
 							<div className={styles.metaPill}>

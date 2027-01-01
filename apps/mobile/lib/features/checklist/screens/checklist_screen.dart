@@ -760,7 +760,7 @@ class _PrayerRow extends StatelessWidget {
                         fontWeight: isDone ? FontWeight.w600 : FontWeight.w400,
                       ),
                     ),
-                    Text(
+                    EmojiText(
                       _statusLabel(context),
                       style: context.typography.caption.copyWith(
                         fontSize: 10,

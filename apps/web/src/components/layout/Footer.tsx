@@ -57,6 +57,10 @@ export default function Footer() {
 			<div className='footer-bottom'>
 				<div className='container'>
 					<p>&copy; {currentYear} Takwa App. All rights reserved.</p>
+					<p className='footer-credits'>
+						3D icons:{' '}
+						<a href='https://salahicons.com/3d' target='_blank' rel='noopener noreferrer'>SalahIcons</a> (CC BY 4.0)
+					</p>
 				</div>
 			</div>
 		</footer>

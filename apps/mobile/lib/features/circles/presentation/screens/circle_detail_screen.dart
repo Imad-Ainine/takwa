@@ -467,7 +467,7 @@ class _ReceivedReactions extends ConsumerWidget {
                     IslamicGlyph(phrase?.emoji ?? '💌', size: 18),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
-                      child: Text(
+                      child: EmojiText(
                         phrase != null
                             ? '${sender?.username ?? ''} — ${reactionPhraseLabel(l10n, phrase)}'
                             : sender?.username ?? '',

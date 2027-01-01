@@ -110,7 +110,7 @@ export default function HeroSection({
               <span>{t('chipPrayer')}</span>
             </div>
             <div className="value-chip">
-              <span className="chip-icon">⚖️</span>
+              <span className="chip-icon"><Emoji3D value="⚖️" /></span>
               <span>{t('chipHisab')}</span>
             </div>
             <div className="value-chip">
@@ -118,7 +118,7 @@ export default function HeroSection({
               <span>{t('chipQuran')}</span>
             </div>
             <div className="value-chip">
-              <span className="chip-icon">🛡️</span>
+              <span className="chip-icon"><Emoji3D value="🛡️" /></span>
               <span>{t('chipPrivacy')}</span>
             </div>
           </div>

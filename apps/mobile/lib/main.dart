@@ -77,6 +77,11 @@ void main() async {
       ['SalahIcons 3D'],
       'Icons by SalahIcons.com \u2014 CC BY 4.0. https://salahicons.com/3d',
     );
+    yield const LicenseEntryWithLineBreaks(
+      ['TamCon 3D Icons'],
+      'Icons by TamCon \u2014 CC BY 4.0. https://hancontam.qd.je/\n'
+      'Code MIT. Used for the settings icon.',
+    );
   });
 
   try {

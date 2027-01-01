@@ -17,6 +17,7 @@ import 'package:takwa/features/adhkar/presentation/screens/_user_community_adhka
 import 'package:takwa/core/providers/favorites_providers.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AdhkarScreen extends ConsumerStatefulWidget {
   final int initialCategoryIndex;
@@ -370,7 +371,7 @@ class _CategoryProgressBar extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
+              EmojiText(
                 isDone
                     ? l10n.adhkarProgressComplete
                     : l10n.adhkarProgressCount(

@@ -192,7 +192,7 @@ export default function DownloadSection({
                 className={`platform-switch-btn ${isAndroid ? 'platform-switch-btn-active' : ''}`}
                 onClick={() => { setPlatform('android'); setShowInstallPanel(false); }}
               >
-                <span className="platform-switch-icon" aria-hidden="true">🤖</span>
+                <span className="platform-switch-icon" aria-hidden="true"><Emoji3D value="🤖" /></span>
                 {t('downloadHub.platformTabs.android')}
               </button>
               <button
@@ -417,7 +417,7 @@ export default function DownloadSection({
                   }}
                   disabled={platformItem.key !== 'android' && platformItem.key !== 'ios'}
                 >
-                  <span className="platform-icon">{platformItem.icon}</span>
+                  <span className="platform-icon"><Emoji3D value={platformItem.icon} /></span>
                   <div className="platform-info">
                     <span className="platform-name">{t(platformItem.nameKey)}</span>
                     <span className={`platform-status ${platformItem.active ? 'status-active' : 'status-pending'}`}>
@@ -431,7 +431,7 @@ export default function DownloadSection({
 
             {/* Privacy / Trust Card */}
             <div className="privacy-card">
-              <div className="privacy-icon">🛡️</div>
+              <div className="privacy-icon"><Emoji3D value="🛡️" /></div>
               <div>
                 <h4 className="privacy-title">{t('downloadHub.privacyTitle')}</h4>
                 <p className="privacy-body">
