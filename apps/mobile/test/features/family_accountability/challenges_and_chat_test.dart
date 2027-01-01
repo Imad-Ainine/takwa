@@ -37,7 +37,7 @@ void main() {
         challengeId: 'fajr-on-time-7',
         durationDays: 3,
         joinedAt: '2027-01-01',
-        checkInDays: const ['2027-01-01', '2027-01-02'],
+        checkInDays: ['2027-01-01', '2027-01-02'],
       );
       final decoded = ChallengeParticipation.fromJson(
         jsonDecode(jsonEncode(p.toJson())) as Map<String, dynamic>,
