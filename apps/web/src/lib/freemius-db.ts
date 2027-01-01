@@ -124,33 +124,101 @@ export async function processStoredEvent(eventRow: { id: number; payload: Record
  * ignored and the call answers with the newest-first, unfiltered page.
  * Paging and matching here is therefore mandatory — reading `users[0]`
  * silently grants the entitlement to whoever signed up last.
+ *
+ * The per-request timeout prevents a single slow/malformed response from
+ * blocking webhook processing indefinitely. The page limit (20 × 1000 = 20k
+ * users) covers projects well beyond typical Freemius customer bases.
  */
 const USER_PAGE_SIZE = 1000;
 const MAX_USER_PAGES = 20;
+const USER_LOOKUP_TIMEOUT = 10_000; // 10 seconds per page
 
 export async function findUserIdByEmail(email: string): Promise<string | null> {
   const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return null;
+  if (!url || !serviceKey) {
+    console.warn('[freemius] findUserIdByEmail: missing SUPABASE credentials');
+    return null;
+  }
   const wanted = email.trim().toLowerCase();
+
+  // Timeout wrapper for individual fetch calls
+  const fetchWithTimeout = (page: number): Promise<Response | null> =>
+    new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        console.warn(
+          `[freemius] findUserIdByEmail: page ${page} timed out after ${USER_LOOKUP_TIMEOUT}ms`
+        );
+        resolve(null);
+      }, USER_LOOKUP_TIMEOUT);
+
+      fetch(
+        `${url}/auth/v1/admin/users?page=${page}&per_page=${USER_PAGE_SIZE}`,
+        {
+          headers: {
+            Authorization: `Bearer ${serviceKey}`,
+            apikey: serviceKey,
+          },
+        }
+      )
+        .then((res) => {
+          clearTimeout(timer);
+          resolve(res);
+        })
+        .catch((err) => {
+          clearTimeout(timer);
+          console.error(
+            `[freemius] findUserIdByEmail: fetch failed on page ${page}:`,
+            err.message
+          );
+          resolve(null);
+        });
+    });
+
   try {
     for (let page = 1; page <= MAX_USER_PAGES; page++) {
-      const res = await fetch(
-        `${url}/auth/v1/admin/users?page=${page}&per_page=${USER_PAGE_SIZE}`,
-        { headers: { Authorization: `Bearer ${serviceKey}`, apikey: serviceKey } }
-      );
-      if (!res.ok) return null;
-      const json = (await res.json()) as { users?: Array<{ id?: string; email?: string }> };
+      const res = await fetchWithTimeout(page);
+      if (!res) {
+        // Timeout or network error — log and continue to next page
+        // rather than failing entirely, since the user might be on a
+        // later page.
+        continue;
+      }
+      if (!res.ok) {
+        console.warn(
+          `[freemius] findUserIdByEmail: admin API returned ${res.status} on page ${page}`
+        );
+        return null;
+      }
+      const json = (await res.json()) as {
+        users?: Array<{ id?: string; email?: string }>;
+      };
       const users = json.users ?? [];
       // GoTrue stores emails lowercased and enforces uniqueness, so the
       // first exact match is the only one.
       for (const u of users) {
-        if (u.id && u.email?.trim().toLowerCase() === wanted) return u.id;
+        if (u.id && u.email?.trim().toLowerCase() === wanted) {
+          return u.id;
+        }
       }
       if (users.length < USER_PAGE_SIZE) return null;
+
+      // Warn if we're reaching high page counts — indicates either a very
+      // large user base or an inefficient lookup pattern.
+      if (page === 10) {
+        console.warn(
+          `[freemius] findUserIdByEmail: searching page ${page} for ${email} — ` +
+            'large user base may slow webhook processing'
+        );
+      }
     }
+    // Exhausted all pages without finding the user
+    console.warn(
+      `[freemius] findUserIdByEmail: ${email} not found after ${MAX_USER_PAGES} pages`
+    );
     return null;
-  } catch {
+  } catch (err) {
+    console.error('[freemius] findUserIdByEmail: unexpected error:', err);
     return null;
   }
 }

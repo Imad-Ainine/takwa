@@ -11,6 +11,7 @@
 		"mobile:bootstrap": "dart run melos bootstrap",
 		"mobile:clean": "dart run melos clean",
 		"test": "dart run melos run test",
+		"lint": "lint-staged",
 		"flutter_build_abi": "cd apps/mobile && flutter build apk --release --split-per-abi",
 		"flutter_build_appbundle": "cd apps/mobile && flutter build appbundle --release"
 	},
@@ -19,10 +20,24 @@
 		"@next/swc-linux-x64-musl": "16.3.6",
 		"@parcel/watcher-linux-x64-glibc": "2.5.6",
 		"@parcel/watcher-linux-x64-musl": "2.5.6",
-		"@swc/core-linux-x64-gnu": "1.15.30",
-		"@swc/core-linux-x64-musl": "1.15.30"
+		"@swc/core-linux-x64-gnu": "16.2.4",
+		"@swc/core-linux-x64-musl": "16.2.4"
 	},
 	"dependencies": {
 		"@tailwindcss/postcss": "^4.2.4"
+	},
+	"devDependencies": {
+		"lint-staged": "^15.0.0"
+	},
+	"lint-staged": {
+		"apps/web/src/**/*.{ts,tsx}": [
+			"eslint --fix"
+		],
+		"apps/web/*.{js,mjs,cjs,ts,tsx,json}": [
+			"eslint --fix"
+		],
+		"apps/web/src/**/*.test.{ts,tsx}": [
+			"eslint --fix"
+		]
 	}
 }
