@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sound_mode/sound_mode.dart';
 import 'package:takwa/core/notifications/overlay_background_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
@@ -30,8 +31,6 @@ class SilentModeSettingsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
-      // AppBarWidget instead of a one-off SliverAppBar — consistent with
-      // the rest of the app's app bars (audit item 29).
       appBar: AppBarWidget(
         leading: const CustomLeadingButton(),
         title: l10n.silentModeSettingsTitle,
@@ -69,22 +68,51 @@ class SilentModeSettingsScreen extends ConsumerWidget {
                         children: [
                           SettingsCard(
                             children: [
+                              // Silent Mode Toggle - NOW APPLIES IMMEDIATELY
                               ToggleSetting(
                                 icon: '🔇',
                                 label: l10n.silentModeEnableLabel,
                                 sublabel: l10n.silentModeEnableSublabel,
                                 value: prefs.silentModeEnabled,
-                                onChanged: (v) {
-                                  ref
+                                onChanged: (v) async {
+                                  // Update preference
+                                  await ref
                                       .read(userPreferencesProvider.notifier)
                                       .updatePref('silent_mode_enabled', v);
-                                  // Push live — the background isolate only
-                                  // otherwise picks this up on its next
-                                  // start (see docs/specs/settings-
-                                  // notifications-improvements.md R6).
+                                  // Push to background service
                                   OverlayBackgroundService.updateSettings(
                                     silentModeEnabled: v,
                                   );
+                                  // Apply sound mode immediately
+                                  if (v) {
+                                    try {
+                                      // Check current mode and only change if needed
+                                      final currentMode = await SoundMode.ringerModeStatus;
+                                      if (currentMode != RingerModeStatus.silent) {
+                                        await SoundMode.setSoundMode(RingerModeStatus.silent);
+                                        debugPrint('Silent mode enabled - phone set to silent');
+                                      }
+                                    } catch (e) {
+                                      debugPrint('Failed to set silent mode: $e');
+                                      // Don't show error to user - just log it
+                                    }
+                                  } else {
+                                    try {
+                                      // Restore to previous mode based on user's other settings
+                                      final currentMode = await SoundMode.ringerModeStatus;
+                                      if (currentMode == RingerModeStatus.silent) {
+                                        // If vibration was enabled, set to vibrate, otherwise normal
+                                        if (prefs.silentVibrationEnabled) {
+                                          await SoundMode.setSoundMode(RingerModeStatus.vibrate);
+                                        } else {
+                                          await SoundMode.setSoundMode(RingerModeStatus.normal);
+                                        }
+                                        debugPrint('Silent mode disabled - phone sound restored');
+                                      }
+                                    } catch (e) {
+                                      debugPrint('Failed to restore sound mode: $e');
+                                    }
+                                  }
                                 },
                               ),
                               const SettingsDivider(),
@@ -93,9 +121,22 @@ class SilentModeSettingsScreen extends ConsumerWidget {
                                 label: l10n.silentModeVibrationLabel,
                                 sublabel: l10n.silentModeVibrationSublabel,
                                 value: prefs.silentVibrationEnabled,
-                                onChanged: (v) => ref
-                                    .read(userPreferencesProvider.notifier)
-                                    .updatePref('silent_vibration_enabled', v),
+                                onChanged: (v) async {
+                                  await ref
+                                      .read(userPreferencesProvider.notifier)
+                                      .updatePref('silent_vibration_enabled', v);
+                                  // If silent mode is enabled and we're changing vibration,
+                                  // update the sound mode
+                                  if (prefs.silentModeEnabled) {
+                                    try {
+                                      final newMode = v ? RingerModeStatus.vibrate : RingerModeStatus.silent;
+                                      await SoundMode.setSoundMode(newMode);
+                                      debugPrint('Vibration setting changed - mode updated');
+                                    } catch (e) {
+                                      debugPrint('Failed to update vibration mode: $e');
+                                    }
+                                  }
+                                },
                               ),
                               const SettingsDivider(),
                               SelectSetting(
@@ -153,84 +194,37 @@ class SilentModeSettingsScreen extends ConsumerWidget {
   }
 }
 
-// ─────────────────────────────────────────
-//  SILENT DURATION SELECTOR
-// ─────────────────────────────────────────
 class _SilentDurationSelector extends StatelessWidget {
   final int value;
   final ValueChanged<int> onChanged;
 
-  const _SilentDurationSelector({required this.value, required this.onChanged});
+  const _SilentDurationSelector({
+    required this.value,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            const Text('⏱️', style: TextStyle(fontSize: 16)),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                l10n.silentModeDurationLabel,
-                style: context.typography.bodyMedium.copyWith(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.textPrimary,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
         Text(
-          l10n.silentModeDurationSublabel,
-          style: context.typography.caption.copyWith(
-            fontSize: 12,
-            color: context.colors.textSecondary,
-          ),
+          l10n.silentModeDurationLabel,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
-        const SizedBox(height: AppSpacing.md),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        const SizedBox(height: 8),
+        Row(
           children: _silentDurationOptions.map((mins) {
-            final isSelected = mins == value;
-            return TakwaTappable(
-              onTap: () => onChanged(mins),
-              minTapSize: null,
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.sm,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? context.colors.gold.withValues(alpha: 0.12)
-                      : context.colors.card.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
-                  border: Border.all(
-                    color: isSelected
-                        ? context.colors.gold
-                        : context.colors.border.withValues(alpha: 0.5),
-                    width: isSelected ? 1.5 : 1,
-                  ),
-                ),
-                child: Text(
-                  l10n.silentModeDurationMinutes(mins),
-                  style: context.typography.caption.copyWith(
-                    fontSize: 12,
-                    color: isSelected
-                        ? context.colors.gold
-                        : context.colors.textSecondary,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
-                  ),
-                ),
+            final isSelected = value == mins;
+            return Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text('$mins ${l10n.commonMinutes}'),
+                selected: isSelected,
+                onSelected: (selected) {
+                  if (selected) onChanged(mins);
+                },
               ),
             );
           }).toList(),
