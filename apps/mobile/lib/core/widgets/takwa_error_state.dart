@@ -97,7 +97,7 @@ class TakwaInlineError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final icon = const Icon3D(
+    const icon = Icon3D(
       Icons.error_outline_rounded,
       size: 20,
     );
