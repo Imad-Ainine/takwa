@@ -7232,6 +7232,225 @@ abstract class AppLocalizations {
   /// Localized string for reminder bundling window 30 minutes.
   String get reminderBundlingWindow30Min;
 
+  /// Localized string for advanced sound settings title.
+  String get advancedSoundSettingsTitle;
+
+  /// Localized string for sound quality title.
+  String get soundQualityTitle;
+
+  /// Localized string for sound quality description.
+  String get soundQualityDescription;
+
+  /// Localized string for sound preview title.
+  String get soundPreviewTitle;
+
+  /// Localized string for sound preview description.
+  String get soundPreviewDescription;
+
+  /// Localized string for play preview.
+  String get playPreview;
+
+  /// Localized string for stop preview.
+  String get stopPreview;
+
+  /// Localized string for DND integration title.
+  String get dndIntegrationTitle;
+
+  /// Localized string for DND integration enable label.
+  String get dndIntegrationEnableLabel;
+
+  /// Localized string for DND integration description.
+  String get dndIntegrationDescription;
+
+  /// Localized string for DND bypass notifications label.
+  String get dndBypassNotificationsLabel;
+
+  /// Localized string for DND bypass notifications description.
+  String get dndBypassNotificationsDescription;
+
+  /// Localized string for DND bypass adhan label.
+  String get dndBypassAdhanLabel;
+
+  /// Localized string for DND bypass adhan description.
+  String get dndBypassAdhanDescription;
+
+  /// Localized string for DND mode label.
+  String get dndModeLabel;
+
+  /// Localized string for DND mode description.
+  String get dndModeDescription;
+
+  /// Localized string for DND mode auto.
+  String get dndModeAuto;
+
+  /// Localized string for DND mode allow all.
+  String get dndModeAllowAll;
+
+  /// Localized string for DND mode allow priority.
+  String get dndModeAllowPriority;
+
+  /// Localized string for DND mode allow none.
+  String get dndModeAllowNone;
+
+  /// Localized string for scheduled silence title.
+  String get scheduledSilenceTitle;
+
+  /// Localized string for scheduled silence enable label.
+  String get scheduledSilenceEnableLabel;
+
+  /// Localized string for scheduled silence description.
+  String get scheduledSilenceDescription;
+
+  /// Localized string for scheduled silence vibrate label.
+  String get scheduledSilenceVibrateLabel;
+
+  /// Localized string for scheduled silence vibrate description.
+  String get scheduledSilenceVibrateDescription;
+
+  /// Localized string for scheduled silence duration label.
+  String get scheduledSilenceDurationLabel;
+
+  /// Localized string for scheduled silence duration description.
+  String get scheduledSilenceDurationDescription;
+
+  /// Localized string for scheduled silence duration minutes.
+  String scheduledSilenceDurationMinutes(int minutes);
+
+  /// Localized string for custom sounds title.
+  String get customSoundsTitle;
+
+  /// Localized string for custom sounds enable label.
+  String get customSoundsEnableLabel;
+
+  /// Localized string for custom sounds description.
+  String get customSoundsDescription;
+
+  /// Localized string for custom sounds add label.
+  String get customSoundsAddLabel;
+
+  /// Localized string for custom sounds add description.
+  String get customSoundsAddDescription;
+
+  /// Localized string for custom sounds add coming soon.
+  String get customSoundsAddComingSoon;
+
+  /// Localized string for custom sounds info title.
+  String get customSoundsInfoTitle;
+
+  /// Localized string for custom sounds info subtitle.
+  String get customSoundsInfoSubtitle;
+
+  /// Localized string for custom sounds delete.
+  String get customSoundsDelete;
+
+  /// Localized string for custom sounds file.
+  String customSoundsFile(String filename);
+
+  /// Localized string for sound queue title.
+  String get soundQueueTitle;
+
+  /// Localized string for sound queue enable label.
+  String get soundQueueEnableLabel;
+
+  /// Localized string for sound queue description.
+  String get soundQueueDescription;
+
+  /// Localized string for sound queue empty.
+  String get soundQueueEmpty;
+
+  /// Localized string for sound queue clear.
+  String get soundQueueClear;
+
+  /// Localized string for event sounds title.
+  String get eventSoundsTitle;
+
+  /// Localized string for event sounds description.
+  String get eventSoundsDescription;
+
+  /// Localized string for accessibility title.
+  String get accessibilityTitle;
+
+  /// Localized string for accessibility enable label.
+  String get accessibilityEnableLabel;
+
+  /// Localized string for accessibility description.
+  String get accessibilityDescription;
+
+  /// Localized string for visual notification mode label.
+  String get visualNotificationModeLabel;
+
+  /// Localized string for visual notification mode description.
+  String get visualNotificationModeDescription;
+
+  /// Localized string for visual notification mode none.
+  String get visualNotificationModeNone;
+
+  /// Localized string for visual notification mode flash.
+  String get visualNotificationModeFlash;
+
+  /// Localized string for visual notification mode border.
+  String get visualNotificationModeBorder;
+
+  /// Localized string for visual notification mode combined.
+  String get visualNotificationModeCombined;
+
+  /// Localized string for vibration pattern label.
+  String get vibrationPatternLabel;
+
+  /// Localized string for vibration pattern description.
+  String get vibrationPatternDescription;
+
+  /// Localized string for vibration pattern standard.
+  String get vibrationPatternStandard;
+
+  /// Localized string for vibration pattern long.
+  String get vibrationPatternLong;
+
+  /// Localized string for vibration pattern short.
+  String get vibrationPatternShort;
+
+  /// Localized string for vibration pattern repeated.
+  String get vibrationPatternRepeated;
+
+  /// Localized string for vibration pattern morse.
+  String get vibrationPatternMorse;
+
+  /// Localized string for haptic intensity label.
+  String get hapticIntensityLabel;
+
+  /// Localized string for haptic intensity description.
+  String get hapticIntensityDescription;
+
+  /// Localized string for haptic intensity light.
+  String get hapticIntensityLight;
+
+  /// Localized string for haptic intensity medium.
+  String get hapticIntensityMedium;
+
+  /// Localized string for haptic intensity heavy.
+  String get hapticIntensityHeavy;
+
+  /// Localized string for haptic intensity selection.
+  String get hapticIntensitySelection;
+
+  /// Localized string for show captions label.
+  String get showCaptionsLabel;
+
+  /// Localized string for show captions description.
+  String get showCaptionsDescription;
+
+  /// Localized string for LED flash label.
+  String get ledFlashLabel;
+
+  /// Localized string for LED flash description.
+  String get ledFlashDescription;
+
+  /// Localized string for LED flash enabled.
+  String get ledFlashEnabled;
+
+  /// Localized string for LED flash disabled.
+  String get ledFlashDisabled;
+
   /// No description provided for @silentModeSettingsTitle.
   ///
   /// In ar, this message translates to:
