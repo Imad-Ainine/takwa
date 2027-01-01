@@ -17,6 +17,7 @@ import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Ask a Scholar: verified panel, a validated ask form, the user's own
 /// questions with their status/answers, and a pre-answered FAQ.
@@ -424,7 +425,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                    icon: const Icon3D(Icons.delete_outline_rounded, size: 20),
                     tooltip: l10n.askScholarDelete,
                     onPressed: () => unawaited(_delete(q.id)),
                   ),

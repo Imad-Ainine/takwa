@@ -6,6 +6,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Hub for Islamic Education: Seerah timeline, Islamic history
 /// timeline, Fiqh encyclopedia and Ask a Scholar.
@@ -145,7 +146,7 @@ class _HubTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
+              Icon3D(
                 Icons.arrow_forward_ios_rounded,
                 size: 16,
                 color: colors.goldText,
