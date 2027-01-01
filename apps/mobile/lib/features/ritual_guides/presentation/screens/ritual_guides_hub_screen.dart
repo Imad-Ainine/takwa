@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -211,8 +212,7 @@ class _GuideCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.chevron_right_rounded,
+              const Icon3D(Icons.chevron_right_rounded,
                 color: context.colors.goldText,
               ),
             ],

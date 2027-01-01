@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/features/books/data/books_data.dart';
@@ -364,7 +365,7 @@ class _PrimaryActionButton extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.info_outline_rounded, color: colors.textDim, size: 22),
+            const Icon3D(Icons.info_outline_rounded, size: 24),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: EmojiText(
@@ -425,7 +426,7 @@ class _PrimaryActionButton extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           _ActionBtn(
             label: l10n.booksChapterReadPdfButton,
-            icon: Icons.picture_as_pdf_outlined,
+            icon: const Icon3D(Icons.picture_as_pdf_outlined, size: 20),
             filled: false,
             color: accentColor,
             onTap: () => Navigator.push(
@@ -535,7 +536,7 @@ class _ActionBtn extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Icon(
+              Icon3D(
                 icon,
                 color: filled ? Colors.white : color,
                 size: 24,
@@ -594,12 +595,11 @@ class _ChapterItem extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
+              Icon3D(
                 Directionality.of(context) == TextDirection.rtl
                     ? Icons.chevron_left
                     : Icons.chevron_right,
-                color: colors.textDim,
-                size: 20,
+                size: 22,
               ),
               const Spacer(),
               Expanded(

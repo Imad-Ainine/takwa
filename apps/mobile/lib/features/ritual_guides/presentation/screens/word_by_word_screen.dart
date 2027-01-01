@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -135,8 +136,7 @@ class _SurahCard extends StatelessWidget {
                 ),
               ),
               const Salah3DIcon('word-by-word', size: 40),
-              Icon(
-                Icons.chevron_right_rounded,
+              const Icon3D(Icons.chevron_right_rounded,
                 color: context.colors.goldText,
               ),
             ],
