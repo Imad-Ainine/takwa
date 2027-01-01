@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/database/app_database.dart';
 import 'package:takwa/core/providers/database_providers.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/routes/app_routes.dart';
@@ -54,7 +55,7 @@ class CustomIbadahGroup extends ConsumerWidget {
           Center(
             child: TextButton.icon(
               onPressed: () => _manageCustomIbadah(context),
-              icon: const Icon(Icons.add_circle_outline, size: 20),
+              icon: const Icon3D(Icons.add_circle_outline, size: 22),
               label: EmojiText(
                 l10n.customIbadahAddButton,
                 style: const TextStyle(
@@ -78,7 +79,7 @@ class CustomIbadahGroup extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.xl),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xs),
-          child: Icon(Icons.settings, size: 18, color: context.colors.textDim),
+          child: const Icon3D(Icons.settings, size: 20),
         ),
       ),
       children: [
@@ -367,7 +368,7 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
                   children: [
                     if (!isPos) ...[
                       const SizedBox(width: 2),
-                      Icon(Icons.add, size: 10, color: color),
+                      Icon3D(Icons.add, size: 12, color: color),
                       const SizedBox(width: AppSpacing.xs),
                     ],
                     EmojiText(

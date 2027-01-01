@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 
@@ -234,8 +235,7 @@ class LocationPrayerManager {
             color: ctx.colors.gold.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.location_off_rounded,
+          child: const Icon3D(Icons.location_off_rounded,
             color: ctx.colors.gold,
             size: 28,
           ),
@@ -328,8 +328,7 @@ class LocationPrayerManager {
             color: ctx.colors.danger.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.location_disabled_rounded,
+          child: const Icon3D(Icons.location_disabled_rounded,
             color: ctx.colors.danger,
             size: 28,
           ),
@@ -955,8 +954,7 @@ class _LocationUpdateTileState extends ConsumerState<LocationUpdateTile> {
                 ],
               ),
             ),
-            Icon(
-              Icons.refresh_rounded,
+            const Icon3D(Icons.refresh_rounded,
               size: 18,
               color: context.colors.teal.withValues(alpha: 0.7),
             ),

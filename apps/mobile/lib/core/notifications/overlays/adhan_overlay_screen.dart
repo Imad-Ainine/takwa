@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -512,8 +513,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                         // Close button
                         IconButton(
                           onPressed: _close,
-                          icon: Icon(
-                            Icons.close_rounded,
+                          icon: const Icon3D(Icons.close_rounded,
                             color: textSecondary,
                             size: 24,
                           ),
@@ -575,12 +575,11 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(
+                                  Icon3D(
                                     _silenced
                                         ? Icons.volume_off_rounded
                                         : Icons.volume_up_rounded,
-                                    color: _silenced ? textSecondary : gold,
-                                    size: 17,
+                                    size: 19,
                                   ),
                                   const SizedBox(width: 6),
                                   EmojiText(
@@ -821,7 +820,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                           Expanded(
                             child: PrimaryButton(
                               onTap: () async => _close(),
-                              icon: Icons.close_rounded,
+                              icon: const Icon3D(Icons.close_rounded, size: 20),
                               label: l10n.adhanOverlayCloseButton,
                               isOutline: true,
                               baseColor: isDark ? Colors.white70 : colorScheme.onSurfaceVariant,
@@ -832,7 +831,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                             flex: 2,
                             child: PrimaryButton(
                               onTap: () async => _goToPrayer(),
-                              icon: Icons.mosque_rounded,
+                              icon: const Icon3D(Icons.mosque_rounded, size: 20),
                               label: l10n.adhanOverlayGoToPrayerButton,
                             ),
                           ),

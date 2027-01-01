@@ -158,6 +158,16 @@ final Map<IconData, String> kIcon3dAssets = {
   Icons.person_rounded: 'assets/icons3d/person_rounded.png',
   Icons.mic: 'assets/icons3d/mic.png',
   Icons.mic_rounded: 'assets/icons3d/mic_rounded.png',
+  Icons.mosque_rounded: 'assets/icons3d/mosque_rounded.png',
+  Icons.expand_more_rounded: 'assets/icons3d/expand_more_rounded.png',
+  Icons.done_rounded: 'assets/icons3d/done_rounded.png',
+  Icons.add_circle_outline: 'assets/icons3d/add_circle_outline.png',
+  Icons.location_on_outlined: 'assets/icons3d/location_on_outlined.png',
+  Icons.location_off_rounded: 'assets/icons3d/location_off_rounded.png',
+  Icons.location_disabled_rounded: 'assets/icons3d/location_disabled_rounded.png',
+  Icons.my_location_rounded: 'assets/icons3d/my_location_rounded.png',
+  Icons.map_outlined: 'assets/icons3d/map_outlined.png',
+  Icons.sync_rounded: 'assets/icons3d/sync_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:

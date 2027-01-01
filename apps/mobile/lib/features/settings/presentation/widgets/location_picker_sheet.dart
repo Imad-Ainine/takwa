@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 
@@ -360,8 +361,7 @@ class _LocationPickerSheetState extends ConsumerState<LocationPickerSheet> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(
-                        Icons.close_rounded,
+                      icon: const Icon3D(Icons.close_rounded,
                         color: context.colors.textDim,
                       ),
                       style: IconButton.styleFrom(
@@ -549,8 +549,7 @@ class _AutoDetectCardState extends State<_AutoDetectCard>
                               color: Colors.white,
                             ),
                           )
-                        : const Icon(
-                            Icons.my_location_rounded,
+                        : const Icon3D(Icons.my_location_rounded,
                             color: Colors.white,
                           ),
                   ),
@@ -581,11 +580,10 @@ class _AutoDetectCardState extends State<_AutoDetectCard>
                     ],
                   ),
                 ),
-                Icon(
+                Icon3D(
                   Directionality.of(context) == TextDirection.rtl
                       ? Icons.chevron_left_rounded
                       : Icons.chevron_right_rounded,
-                  color: Colors.white.withValues(alpha: 0.8),
                 ),
               ],
             ),
