@@ -9,6 +9,10 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.arrow_forward_ios_rounded: 'assets/icons3d/arrow_forward_ios_rounded.png',
   Icons.delete_outline_rounded: 'assets/icons3d/delete_outline_rounded.png',
   Icons.info_outline_rounded: 'assets/icons3d/info_outline_rounded.png',
+  Icons.wb_sunny_outlined: 'assets/icons3d/wb_sunny_outlined.png',
+  Icons.check_circle_outline_rounded: 'assets/icons3d/check_circle_outline_rounded.png',
+  Icons.chevron_right_rounded: 'assets/icons3d/chevron_right_rounded.png',
+  Icons.event_busy_rounded: 'assets/icons3d/event_busy_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:

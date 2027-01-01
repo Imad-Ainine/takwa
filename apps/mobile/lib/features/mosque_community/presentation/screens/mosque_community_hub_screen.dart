@@ -6,6 +6,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Mosque Community hub: Finder Plus, the community events calendar
 /// and volunteer opportunities in one place.
@@ -117,7 +118,7 @@ class MosqueCommunityHubScreen extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                Icon(
+                                Icon3D(
                                   Icons.chevron_right_rounded,
                                   color: context.colors.goldText,
                                 ),
