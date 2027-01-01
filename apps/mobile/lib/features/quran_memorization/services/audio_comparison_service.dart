@@ -150,7 +150,7 @@ class AudioComparisonService {
   ) {
     // In production, this would return the actual path to Qari audio files
     // For now, return a placeholder
-    return 'assets/audio/quran/${qariName.toLowerCase().replaceAll('_', '-')}/${surahName}/${startAyah}-${endAyah}.mp3';
+    return 'assets/audio/quran/${qariName.toLowerCase().replaceAll('_', '-')}/$surahName/$startAyah-$endAyah.mp3';
   }
 
   /// Stop Qari audio.

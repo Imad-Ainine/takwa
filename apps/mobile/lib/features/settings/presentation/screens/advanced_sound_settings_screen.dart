@@ -2,6 +2,8 @@
 //
 // Comprehensive sound settings including quality, DND, accessibility, and more.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -16,7 +18,6 @@ import 'package:takwa/core/notifications/sound_queue_service.dart';
 import 'package:takwa/core/notifications/accessibility_service.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
-import 'package:takwa/core/widgets/notification_setting_tile.dart';
 
 /// Advanced sound settings screen with all sound-related options.
 class AdvancedSoundSettingsScreen extends ConsumerStatefulWidget {
@@ -59,8 +60,7 @@ class _AdvancedSoundSettingsScreenState
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.settingsError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildSettings(context, prefs, l10n),
       ),
@@ -101,8 +101,9 @@ class _AdvancedSoundSettingsScreenState
               value: prefs.adhanMode == 'sound',
               onChanged: (value) {
                 if (value) {
-                  AudioFocusManager.initialize(null!); // Would need actual player
-                  AudioFocusManager.requestAudioFocus();
+                  // No player is attached in settings; requesting focus is
+                  // a no-op until a player exists (see AudioFocusManager).
+                  unawaited(AudioFocusManager.requestAudioFocus());
                 }
               },
             ),
@@ -118,17 +119,17 @@ class _AdvancedSoundSettingsScreenState
               icon: '🚫',
               title: l10n.dndIntegrationEnableLabel,
               subtitle: l10n.dndIntegrationDescription,
-              value: DndIntegrationService._enabled,
+              value: DndIntegrationService.enabled,
               onChanged: (value) {
                 DndIntegrationService.setEnabled(value);
               },
             ),
-            if (DndIntegrationService._enabled) ...[
+            if (DndIntegrationService.enabled) ...[
               _SwitchSettingTile(
                 icon: '🔔',
                 title: l10n.dndBypassNotificationsLabel,
                 subtitle: l10n.dndBypassNotificationsDescription,
-                value: DndIntegrationService._bypassDnd,
+                value: DndIntegrationService.bypassDnd,
                 onChanged: (value) {
                   DndIntegrationService.setBypassDnd(value);
                 },
@@ -137,7 +138,7 @@ class _AdvancedSoundSettingsScreenState
                 icon: '🎵',
                 title: l10n.dndBypassAdhanLabel,
                 subtitle: l10n.dndBypassAdhanDescription,
-                value: DndIntegrationService._bypassDndForAdhan,
+                value: DndIntegrationService.bypassDndForAdhan,
                 onChanged: (value) {
                   DndIntegrationService.setBypassDndForAdhan(value);
                 },
@@ -145,7 +146,7 @@ class _AdvancedSoundSettingsScreenState
               _DropdownSettingTile(
                 title: l10n.dndModeLabel,
                 subtitle: l10n.dndModeDescription,
-                value: DndIntegrationService._dndMode.index,
+                value: DndIntegrationService.dndMode.index,
                 options: const [
                   ('Auto', 0),
                   ('Allow All', 1),
@@ -171,17 +172,17 @@ class _AdvancedSoundSettingsScreenState
               icon: '🔕',
               title: l10n.scheduledSilenceEnableLabel,
               subtitle: l10n.scheduledSilenceDescription,
-              value: ScheduledSilenceService._enabled,
+              value: ScheduledSilenceService.enabled,
               onChanged: (value) {
                 ScheduledSilenceService.setEnabled(value);
               },
             ),
-            if (ScheduledSilenceService._enabled) ...[
+            if (ScheduledSilenceService.enabled) ...[
               _SwitchSettingTile(
                 icon: '📳',
                 title: l10n.scheduledSilenceVibrateLabel,
                 subtitle: l10n.scheduledSilenceVibrateDescription,
-                value: ScheduledSilenceService._useVibrate,
+                value: ScheduledSilenceService.useVibrate,
                 onChanged: (value) {
                   ScheduledSilenceService.setUseVibrate(value);
                 },
@@ -189,7 +190,7 @@ class _AdvancedSoundSettingsScreenState
               _DurationSettingTile(
                 title: l10n.scheduledSilenceDurationLabel,
                 subtitle: l10n.scheduledSilenceDurationDescription,
-                value: ScheduledSilenceService._silentDurationMinutes,
+                value: ScheduledSilenceService.silentDurationMinutes,
                 onChanged: (value) {
                   ScheduledSilenceService.setSilentDuration(value);
                 },
@@ -207,14 +208,14 @@ class _AdvancedSoundSettingsScreenState
               icon: '📁',
               title: l10n.customSoundsEnableLabel,
               subtitle: l10n.customSoundsDescription,
-              value: CustomSoundService._customSounds.isNotEmpty,
+              value: CustomSoundService.customSounds.isNotEmpty,
               onChanged: (value) {
                 if (value) {
                   CustomSoundService.initialize();
                 }
               },
             ),
-            if (CustomSoundService._customSounds.isNotEmpty) ...[
+            if (CustomSoundService.customSounds.isNotEmpty) ...[
               _CustomSoundsList(
                 sounds: CustomSoundService.getCustomSounds(),
                 onDelete: (id) {
@@ -265,12 +266,12 @@ class _AdvancedSoundSettingsScreenState
               icon: '📋',
               title: l10n.soundQueueEnableLabel,
               subtitle: l10n.soundQueueDescription,
-              value: SoundQueueService._enabled,
+              value: SoundQueueService.enabled,
               onChanged: (value) {
                 SoundQueueService.setEnabled(value);
               },
             ),
-            if (SoundQueueService._enabled) ...[
+            if (SoundQueueService.enabled) ...[
               _SoundQueueList(
                 queue: SoundQueueService.queue,
                 onClear: () {
@@ -278,7 +279,7 @@ class _AdvancedSoundSettingsScreenState
                 },
               ),
               _EventSoundsConfig(
-                events: SoundQueueService._eventSounds,
+                events: SoundQueueService.eventSounds,
                 onSoundChanged: (eventId, soundAsset) {
                   SoundQueueService.setEventSound(
                     eventId: eventId,
@@ -299,16 +300,16 @@ class _AdvancedSoundSettingsScreenState
               icon: '♿',
               title: l10n.accessibilityEnableLabel,
               subtitle: l10n.accessibilityDescription,
-              value: AccessibilityService._enabled,
+              value: AccessibilityService.isEnabled,
               onChanged: (value) {
                 AccessibilityService.setEnabled(value);
               },
             ),
-            if (AccessibilityService._enabled) ...[
+            if (AccessibilityService.isEnabled) ...[
               _DropdownSettingTile(
                 title: l10n.visualNotificationModeLabel,
                 subtitle: l10n.visualNotificationModeDescription,
-                value: AccessibilityService._visualMode.index,
+                value: AccessibilityService.visualMode.index,
                 options: const [
                   ('None', 0),
                   ('Screen Flash', 1),
@@ -324,7 +325,7 @@ class _AdvancedSoundSettingsScreenState
               _DropdownSettingTile(
                 title: l10n.vibrationPatternLabel,
                 subtitle: l10n.vibrationPatternDescription,
-                value: AccessibilityService._vibrationPattern.index,
+                value: AccessibilityService.vibrationPattern.index,
                 options: const [
                   ('Standard', 0),
                   ('Long', 1),
@@ -341,7 +342,7 @@ class _AdvancedSoundSettingsScreenState
               _DropdownSettingTile(
                 title: l10n.hapticIntensityLabel,
                 subtitle: l10n.hapticIntensityDescription,
-                value: AccessibilityService._hapticIntensity.index,
+                value: AccessibilityService.hapticIntensity.index,
                 options: const [
                   ('Light', 0),
                   ('Medium', 1),
@@ -358,7 +359,7 @@ class _AdvancedSoundSettingsScreenState
                 icon: '🔤',
                 title: l10n.showCaptionsLabel,
                 subtitle: l10n.showCaptionsDescription,
-                value: AccessibilityService._showCaptions,
+                value: AccessibilityService.showCaptions,
                 onChanged: (value) {
                   AccessibilityService.setShowCaptions(value);
                 },
@@ -367,7 +368,7 @@ class _AdvancedSoundSettingsScreenState
                 icon: '💡',
                 title: l10n.ledFlashLabel,
                 subtitle: l10n.ledFlashDescription,
-                value: AccessibilityService._useLedFlash,
+                value: AccessibilityService.useLedFlash,
                 onChanged: (value) {
                   AccessibilityService.setUseLedFlash(value);
                 },
@@ -738,7 +739,7 @@ class _SoundQueueList extends StatelessWidget {
 
 class _EventSoundsConfig extends StatelessWidget {
   final Map<String, SoundConfig> events;
-  final ValueChanged<String, String> onSoundChanged;
+  final void Function(String eventId, String soundAsset) onSoundChanged;
   const _EventSoundsConfig({
     required this.events,
     required this.onSoundChanged,

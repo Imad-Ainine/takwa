@@ -46,8 +46,7 @@ class _SmartNotificationsSettingsScreenState
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.settingsError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildSettings(context, prefs, l10n),
       ),

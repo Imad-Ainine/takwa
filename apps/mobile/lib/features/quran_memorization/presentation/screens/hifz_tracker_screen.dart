@@ -309,7 +309,7 @@ class _SectionsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (sections.isEmpty) {
-      return Center(child: Text('No sections yet. Add one!'));
+      return const Center(child: Text('No sections yet. Add one!'));
     }
 
     return Column(
@@ -475,7 +475,7 @@ class _SectionDetailSheetState extends State<_SectionDetailSheet> {
                   '${widget.section.progress.memorizedPages} / ${widget.section.progress.totalPages} pages',
                 ),
                 const SizedBox(height: 16),
-                Text('Update Progress'),
+                const Text('Update Progress'),
                 const SizedBox(height: 8),
                 Row(
                   children: [

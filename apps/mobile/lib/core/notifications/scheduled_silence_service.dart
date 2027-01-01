@@ -5,8 +5,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sound_mode/sound_mode.dart';
-import 'package:takwa/core/notifications/prayer_times_provider.dart';
-import 'package:takwa_core/takwa_core.dart';
+import 'package:sound_mode/utils/ringer_mode_statuses.dart';
 
 /// Service for automatically silencing the phone during scheduled periods.
 ///
@@ -27,6 +26,15 @@ class ScheduledSilenceService {
 
   /// The current sound mode before prayer (to restore later).
   static RingerModeStatus? _previousMode;
+
+  /// Whether the service is enabled.
+  static bool get enabled => _enabled;
+
+  /// Whether vibrate mode is used during prayers.
+  static bool get useVibrate => _useVibrate;
+
+  /// How long to stay silent after prayer starts (in minutes).
+  static int get silentDurationMinutes => _silentDurationMinutes;
 
   /// Whether we're currently in a scheduled silence period.
   static bool get isSilenced => _isSilenced;
@@ -58,9 +66,9 @@ class ScheduledSilenceService {
     if (enabled) {
       _checkTimer?.cancel();
       _checkTimer = Timer.periodic(const Duration(minutes: 1), (_) {
-        _checkPrayerTime();
+        unawaited(_checkPrayerTime());
       });
-      _checkPrayerTime(); // Initial check
+      unawaited(_checkPrayerTime()); // Initial check
       debugPrint('Scheduled silence enabled');
     } else {
       _checkTimer?.cancel();
@@ -93,31 +101,11 @@ class ScheduledSilenceService {
     if (prayerTimes == null) return;
 
     // Check each prayer
-    _checkPrayerWindow(
-      'Fajr',
-      prayerTimes.fajr,
-      now,
-    );
-    _checkPrayerWindow(
-      'Dhuhr',
-      prayerTimes.dhuhr,
-      now,
-    );
-    _checkPrayerWindow(
-      'Asr',
-      prayerTimes.asr,
-      now,
-    );
-    _checkPrayerWindow(
-      'Maghrib',
-      prayerTimes.maghrib,
-      now,
-    );
-    _checkPrayerWindow(
-      'Isha',
-      prayerTimes.isha,
-      now,
-    );
+    await _checkPrayerWindow('Fajr', prayerTimes.fajr, now);
+    await _checkPrayerWindow('Dhuhr', prayerTimes.dhuhr, now);
+    await _checkPrayerWindow('Asr', prayerTimes.asr, now);
+    await _checkPrayerWindow('Maghrib', prayerTimes.maghrib, now);
+    await _checkPrayerWindow('Isha', prayerTimes.isha, now);
   }
 
   /// Check a specific prayer time window.

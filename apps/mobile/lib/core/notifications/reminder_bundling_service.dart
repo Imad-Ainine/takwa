@@ -5,7 +5,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for bundling related reminders together.
 ///
@@ -57,12 +56,12 @@ class ReminderBundlingService {
     _pendingBundles.remove(id);
     _groups.values.forEach((group) => group.remove(id));
 
-    NotificationsService.instance.showNotification(
+    unawaited(NotificationsService.showNotification(
       id: id,
       title: title,
       body: body,
-      category: NotificationCategory.all,
-    );
+      channel: NotifChannels.reminders,
+    ));
   }
 
   /// Get the window key for grouping.
@@ -94,12 +93,12 @@ class ReminderBundlingService {
     );
 
     // Schedule the bundled notification
-    NotificationsService.instance.showNotification(
+    unawaited(NotificationsService.showNotification(
       id: bundleId,
       title: bundleTitle,
       body: body,
-      category: NotificationCategory.all,
-    );
+      channel: NotifChannels.reminders,
+    ));
 
     debugPrint('Bundled ${group.length} reminders into notification $bundleId');
   }

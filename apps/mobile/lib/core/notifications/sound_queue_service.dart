@@ -3,8 +3,6 @@
 // Manages different sounds for different events (prayers, reminders, etc.)
 
 import 'package:flutter/foundation.dart';
-import 'package:takwa/core/notifications/notifications_service.dart';
-import 'package:takwa_core/takwa_core.dart';
 
 /// Service for managing a queue of sounds for different events.
 ///
@@ -20,6 +18,13 @@ class SoundQueueService {
   /// Whether the queue service is enabled.
   static bool _enabled = true;
 
+  /// Whether the queue service is enabled.
+  static bool get enabled => _enabled;
+
+  /// Configured sounds per event (unmodifiable snapshot).
+  static Map<String, SoundConfig> get eventSounds =>
+      Map.unmodifiable(_eventSounds);
+
   /// Initialize the sound queue service.
   static void initialize() {
     _loadDefaultSounds();
@@ -29,7 +34,7 @@ class SoundQueueService {
   /// Load default sounds for common events.
   static void _loadDefaultSounds() {
     // Prayer sounds
-    _eventSounds['fajr'] = SoundConfig(
+    _eventSounds['fajr'] = const SoundConfig(
       id: 'fajr',
       name: 'Fajr Prayer',
       soundAsset: 'assets/sounds/Adhan-Makkah.mp3',
@@ -37,7 +42,7 @@ class SoundQueueService {
       priority: SoundPriority.high,
     );
 
-    _eventSounds['dhuhr'] = SoundConfig(
+    _eventSounds['dhuhr'] = const SoundConfig(
       id: 'dhuhr',
       name: 'Dhuhr Prayer',
       soundAsset: 'assets/sounds/Adhan-Madinah.mp3',
@@ -45,7 +50,7 @@ class SoundQueueService {
       priority: SoundPriority.high,
     );
 
-    _eventSounds['asr'] = SoundConfig(
+    _eventSounds['asr'] = const SoundConfig(
       id: 'asr',
       name: 'Asr Prayer',
       soundAsset: 'assets/sounds/Adhan-Alaqsa.mp3',
@@ -53,7 +58,7 @@ class SoundQueueService {
       priority: SoundPriority.high,
     );
 
-    _eventSounds['maghrib'] = SoundConfig(
+    _eventSounds['maghrib'] = const SoundConfig(
       id: 'maghrib',
       name: 'Maghrib Prayer',
       soundAsset: 'assets/sounds/Adhan-Egypt.mp3',
@@ -61,7 +66,7 @@ class SoundQueueService {
       priority: SoundPriority.high,
     );
 
-    _eventSounds['isha'] = SoundConfig(
+    _eventSounds['isha'] = const SoundConfig(
       id: 'isha',
       name: 'Isha Prayer',
       soundAsset: 'assets/sounds/Adhan-Makkah.mp3',
@@ -70,7 +75,7 @@ class SoundQueueService {
     );
 
     // Reminder sounds
-    _eventSounds['reminder'] = SoundConfig(
+    _eventSounds['reminder'] = const SoundConfig(
       id: 'reminder',
       name: 'Reminder',
       soundAsset: 'assets/sounds/notification.mp3',
@@ -78,7 +83,7 @@ class SoundQueueService {
       priority: SoundPriority.normal,
     );
 
-    _eventSounds['adhkar'] = SoundConfig(
+    _eventSounds['adhkar'] = const SoundConfig(
       id: 'adhkar',
       name: 'Adhkar Reminder',
       soundAsset: 'assets/sounds/notification.mp3',
@@ -86,7 +91,7 @@ class SoundQueueService {
       priority: SoundPriority.normal,
     );
 
-    _eventSounds['dua'] = SoundConfig(
+    _eventSounds['dua'] = const SoundConfig(
       id: 'dua',
       name: 'Dua Reminder',
       soundAsset: 'assets/sounds/notification.mp3',
@@ -95,7 +100,7 @@ class SoundQueueService {
     );
 
     // Achievement sounds
-    _eventSounds['achievement'] = SoundConfig(
+    _eventSounds['achievement'] = const SoundConfig(
       id: 'achievement',
       name: 'Achievement',
       soundAsset: 'assets/sounds/achievement.mp3',
@@ -104,7 +109,7 @@ class SoundQueueService {
     );
 
     // Special event sounds
-    _eventSounds['ramadan'] = SoundConfig(
+    _eventSounds['ramadan'] = const SoundConfig(
       id: 'ramadan',
       name: 'Ramadan',
       soundAsset: 'assets/sounds/ramadan.mp3',
@@ -112,7 +117,7 @@ class SoundQueueService {
       priority: SoundPriority.high,
     );
 
-    _eventSounds['friday'] = SoundConfig(
+    _eventSounds['friday'] = const SoundConfig(
       id: 'friday',
       name: 'Friday',
       soundAsset: 'assets/sounds/friday.mp3',
@@ -120,7 +125,7 @@ class SoundQueueService {
       priority: SoundPriority.high,
     );
 
-    _eventSounds['wake_up'] = SoundConfig(
+    _eventSounds['wake_up'] = const SoundConfig(
       id: 'wake_up',
       name: 'Wake Up Alarm',
       soundAsset: 'assets/sounds/alarm.mp3',
@@ -167,7 +172,7 @@ class SoundQueueService {
     try {
       // Play the sound using the appropriate player
       // This would integrate with the audio player
-      debugPrint('Playing sound for event: $eventId ($ {config.soundAsset})');
+      debugPrint('Playing sound for event: $eventId (${config.soundAsset})');
       
       // await AudioPlayer.playAsset(config.soundAsset);
     } catch (e) {

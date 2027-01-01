@@ -10,7 +10,6 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_error_state.dart';
-import 'package:takwa/core/widgets/time_picker_button.dart';
 
 /// Screen for configuring Ramadan notification settings.
 class RamadanNotificationSettingsScreen extends ConsumerStatefulWidget {
@@ -43,8 +42,7 @@ class _RamadanNotificationSettingsScreenState
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.settingsError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildSettings(context, prefs, l10n),
       ),

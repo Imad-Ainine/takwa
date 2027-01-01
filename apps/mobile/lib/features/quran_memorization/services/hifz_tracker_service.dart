@@ -33,7 +33,7 @@ class HifzTrackerService {
       startPage: 1,
       endPage: 286,
       type: 'surah',
-      progress: MemorizationProgress(
+      progress: const MemorizationProgress(
         totalPages: 286,
         memorizedPages: 0,
       ),
@@ -46,7 +46,7 @@ class HifzTrackerService {
       startPage: 1,
       endPage: 40,
       type: 'juz',
-      progress: MemorizationProgress(
+      progress: const MemorizationProgress(
         totalPages: 40,
         memorizedPages: 0,
       ),
@@ -59,7 +59,7 @@ class HifzTrackerService {
       startPage: 599,
       endPage: 604,
       type: 'juz',
-      progress: MemorizationProgress(
+      progress: const MemorizationProgress(
         totalPages: 6,
         memorizedPages: 0,
       ),

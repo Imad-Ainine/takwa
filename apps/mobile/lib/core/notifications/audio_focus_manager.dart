@@ -2,14 +2,15 @@
 //
 // Manages audio focus to prevent sound interruptions during adhan playback.
 
-import 'package:just_audio/just_audio.dart';
 import 'package:flutter/material.dart';
-import 'package:takwa/core/notifications/adhan_auto_trigger.dart';
+import 'package:just_audio/just_audio.dart';
 
 /// Service for managing audio focus during adhan playback.
 ///
 /// This service ensures that adhan sounds are not interrupted by
-/// other apps by managing audio focus appropriately.
+/// other apps by managing audio focus appropriately. With just_audio,
+/// activating the player (`setActive(true)`) is what requests audio
+/// focus from the platform, and deactivating releases it again.
 class AudioFocusManager {
   /// The audio player instance.
   static AudioPlayer? _player;
@@ -18,8 +19,11 @@ class AudioFocusManager {
   static bool get hasAudioFocus => _hasAudioFocus;
   static bool _hasAudioFocus = false;
 
-  /// The audio focus mode we're using.
-  static AudioFocusMode _currentFocusMode = AudioFocusMode.normal;
+  /// The audio focus strategy we're using.
+  static AudioFocusStrategy _currentStrategy = AudioFocusStrategy.media;
+
+  /// The audio focus strategy currently in effect.
+  static AudioFocusStrategy get currentStrategy => _currentStrategy;
 
   /// Initialize the audio focus manager with a player.
   static void initialize(AudioPlayer player) {
@@ -29,27 +33,17 @@ class AudioFocusManager {
 
   /// Request audio focus before playing adhan.
   static Future<bool> requestAudioFocus() async {
-    if (_player == null) {
+    final player = _player;
+    if (player == null) {
       debugPrint('No player available for audio focus');
       return false;
     }
 
     try {
-      // Abandon old focus first
-      await _abandonAudioFocus();
-
-      // Request new focus
-      final result = await _player!.requestFocus();
-      
-      if (result) {
-        _hasAudioFocus = true;
-        _currentFocusMode = AudioFocusMode.fullScreen;
-        debugPrint('Audio focus acquired');
-      } else {
-        debugPrint('Failed to acquire audio focus');
-      }
-      
-      return result;
+      await player.setActive(true);
+      _hasAudioFocus = true;
+      debugPrint('Audio focus acquired');
+      return true;
     } catch (e) {
       debugPrint('Error requesting audio focus: $e');
       return false;
@@ -58,10 +52,11 @@ class AudioFocusManager {
 
   /// Abandon audio focus after adhan completes.
   static Future<void> abandonAudioFocus() async {
-    if (_player == null) return;
+    final player = _player;
+    if (player == null) return;
 
     try {
-      await _player!.setActive(false);
+      await player.setActive(false);
       _hasAudioFocus = false;
       debugPrint('Audio focus abandoned');
     } catch (e) {
@@ -69,34 +64,15 @@ class AudioFocusManager {
     }
   }
 
-  /// Handle audio focus loss.
-  static void _onAudioFocusLost() {
-    debugPrint('Audio focus lost - pausing adhan');
-    _hasAudioFocus = false;
-    
-    // Optionally pause the adhan
-    // _player?.pause();
-  }
-
-  /// Handle audio focus gain.
-  static void _onAudioFocusGain() {
-    debugPrint('Audio focus regained - resuming adhan');
-    _hasAudioFocus = true;
-    
-    // Optionally resume the adhan
-    // _player?.play();
-  }
-
   /// Set the audio focus strategy.
+  ///
+  /// just_audio manages the platform audio-focus behaviour itself
+  /// (see `AudioLoadConfiguration.androidAudioFocusGainType`), so the
+  /// strategy is recorded here for callers that want to branch on it
+  /// rather than forwarded to the player as a platform call.
   static Future<void> setFocusStrategy(AudioFocusStrategy strategy) async {
-    if (_player == null) return;
-
-    try {
-      await _player!.setAudioFocusStrategy(strategy);
-      debugPrint('Audio focus strategy set to: $strategy');
-    } catch (e) {
-      debugPrint('Error setting audio focus strategy: $e');
-    }
+    _currentStrategy = strategy;
+    debugPrint('Audio focus strategy set to: $strategy');
   }
 
   /// Check if we have audio focus.

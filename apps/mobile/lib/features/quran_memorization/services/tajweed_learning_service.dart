@@ -35,7 +35,7 @@ class TajweedLearningService {
 أخرى: تخرج الحروف من غير اللسان (من الحلق أو الشفتين)
 الأمام: تخرج الحروف من مقدمة اللسان
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'قَالَ',
             arabic: 'قَالَ',
@@ -62,7 +62,7 @@ class TajweedLearningService {
 غ - similar to ق but voiced
 خ - similar exit but different sound
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'قُرْآن',
             arabic: 'قُرْآن',
@@ -87,7 +87,7 @@ class TajweedLearningService {
 مدة الغنة: clarify بوضوح
 تطبق على: النون الساكنة والتنوين، الميم الساكنة
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'مِنْ',
             arabic: 'مِنْ',
@@ -117,7 +117,7 @@ class TajweedLearningService {
 عند وجود sukun على أي من هذه الحروف، يحدث رجفة صغيرة
  أنواع القلقلة: große, mittlere, kleine
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'قُلْ',
             arabic: 'قُلْ',
@@ -149,7 +149,7 @@ class TajweedLearningService {
 و - تقريبًا من الشفتين
 ف - من كلام الشفتين (السيبان)
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'بِسْمِ',
             arabic: 'بِسْمِ',
@@ -175,7 +175,7 @@ class TajweedLearningService {
 المد الفرجي: 4 أو 6 حركات
 المد اللازم: 6 حركات
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'قَالَ',
             arabic: 'قَالَ',
@@ -205,7 +205,7 @@ class TajweedLearningService {
 حروف الترقيق: الباقي
 الراء لها حالتان: تفخيم وحلقة
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'رَبِّ',
             arabic: 'رَبِّ',
@@ -231,7 +231,7 @@ class TajweedLearningService {
 ترقيق: إذا جاءت بعد حرف فرعي
 الراء أيضا لها حالتان
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'الرَّحْمَنُ',
             arabic: 'الرَّحْمَنُ',
@@ -263,7 +263,7 @@ class TajweedLearningService {
 الرَّحْمَنِ الرَّحِيمِ
 مَالِكِ يَوْمِ الدِّينِ
         '''.trim(),
-        examples: [
+        examples: const [
           TajweedExample(
             text: 'بِسْمِ اللهِ',
             arabic: 'بِسْمِ اللهِ',
@@ -278,7 +278,7 @@ class TajweedLearningService {
 
   /// Load quiz questions.
   static void _loadQuizQuestions() {
-    _quizQuestions = [
+    _quizQuestions = const [
       TajweedQuizQuestion(
         id: 'quiz-1',
         question: 'What are the letters of Qalqalah?',

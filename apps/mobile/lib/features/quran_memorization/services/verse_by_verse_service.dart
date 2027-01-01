@@ -86,7 +86,7 @@ class VerseByVerseService {
       await player.play();
 
       // Stop after the verse plays
-      final duration = await player.getDuration();
+      final duration = player.duration;
       if (duration != null) {
         await player.seek(Duration.zero);
         await player.play();
@@ -105,7 +105,7 @@ class VerseByVerseService {
     String surahName,
     int verseNumber,
   ) {
-    return 'assets/audio/quran/${qariName.toLowerCase().replaceAll('_', '-')}/${surahName}/$verseNumber.mp3';
+    return 'assets/audio/quran/${qariName.toLowerCase().replaceAll('_', '-')}/$surahName/$verseNumber.mp3';
   }
 
   /// Mark the current verse as memorized and move to next.
@@ -193,16 +193,18 @@ class VerseByVerseService {
   static void saveSession() {
     if (_currentState == null) return;
 
+    final state = _currentState!;
+    final sessions = state.sessions ?? [];
     final session = VerseMemorizationSession(
-      id: _currentState!.id,
-      surahName: _currentState!.surahName,
-      surahNumber: _currentState!.surahNumber,
-      startVerse: _currentState!.sessions?.first?.verse ?? _currentState!.currentVerse,
-      endVerse: _currentState!.currentVerse,
-      status: _currentState!.status,
-      startedAt: _currentState!.startedAt,
-      completedAt: _currentState!.completedAt,
-      sessions: _currentState!.sessions!,
+      id: state.id,
+      surahName: state.surahName,
+      surahNumber: state.surahNumber,
+      startVerse: sessions.isNotEmpty ? sessions.first.verse : state.currentVerse,
+      endVerse: state.currentVerse,
+      status: state.status,
+      startedAt: state.startedAt,
+      completedAt: state.completedAt,
+      sessions: sessions,
       notes: _currentState!.notes,
     );
 

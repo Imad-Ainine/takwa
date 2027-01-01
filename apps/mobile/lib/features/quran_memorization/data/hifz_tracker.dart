@@ -68,17 +68,14 @@ class HifzGoal {
 
   /// Calculate daily pages needed to reach goal by target date.
   int calculateDailyPagesNeeded() {
-    if (!dailyTarget || targetEndDate == null) return 0;
-    
+    final endDate = targetEndDate;
+    if (!dailyTarget || endDate == null) return 0;
+
     final now = DateTime.now();
-    if (now.isAfter(targetEndDate)) return targetPages;
+    if (now.isAfter(endDate)) return targetPages;
 
     final today = DateTime(now.year, now.month, now.day);
-    final endDay = DateTime(
-      targetEndDate!.year,
-      targetEndDate.month,
-      targetEndDate.day,
-    );
+    final endDay = DateTime(endDate.year, endDate.month, endDate.day);
     final daysRemaining = endDay.difference(today).inDays;
     if (daysRemaining <= 0) return targetPages;
     

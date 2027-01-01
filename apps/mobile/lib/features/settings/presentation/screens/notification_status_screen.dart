@@ -43,8 +43,7 @@ class _NotificationStatusScreenState extends ConsumerState<NotificationStatusScr
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.notificationStatusError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildNotificationList(context, prefs, l10n),
       ),

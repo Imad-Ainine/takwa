@@ -18,7 +18,6 @@ class TajweedLearningScreen extends StatefulWidget {
 
 class _TajweedLearningScreenState extends State<TajweedLearningScreen> {
   String? _selectedCategory;
-  TajweedRule? _selectedRule;
 
   @override
   void initState() {
@@ -47,7 +46,7 @@ class _TajweedLearningScreenState extends State<TajweedLearningScreen> {
           ),
         ],
       ),
-      body: _isLoading(context)
+      body: _isLoading
           ? const TakwaLoadingIndicator()
           : Row(
               children: [
@@ -59,7 +58,6 @@ class _TajweedLearningScreenState extends State<TajweedLearningScreen> {
                   onCategorySelected: (category) {
                     setState(() {
                       _selectedCategory = category;
-                      _selectedRule = null;
                     });
                   },
                 ),
@@ -188,7 +186,7 @@ class _CategorySidebar extends StatelessWidget {
               selected: isSelected,
               onSelected: (_) => onCategorySelected(category),
               avatar: isSelected
-                  ? Icon(Icons.check, size: 16)
+                  ? const Icon(Icons.check, size: 16)
                   : null,
             ),
           );
@@ -484,7 +482,7 @@ class _QuizSheetState extends State<_QuizSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           AppBar(
-            title: Text('Tajweed Quiz'),
+            title: const Text('Tajweed Quiz'),
             leading: IconButton(
               icon: const Icon(Icons.close),
               onPressed: widget.onClose,

@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:takwa/core/notifications/adhan_auto_trigger.dart';
 import 'package:takwa/core/theme/app_theme.dart';
@@ -101,8 +102,7 @@ class _AdhanSoundSettingsScreenState
         loading: () => const TakwaLoadingIndicator(),
         error: (e, _) => TakwaErrorState(
           message: l10n.settingsError,
-          error: e,
-          retry: () => ref.invalidate(userPreferencesProvider),
+          onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (prefs) => _buildContent(context, prefs, l10n),
       ),
@@ -129,7 +129,7 @@ class _AdhanSoundSettingsScreenState
 
         // Sound Selection
         _SectionTitle(title: 'Select Adhan Sound'),
-        ...ADHAN_SOUNDS.map((sound) {
+        ...adhanSounds.map((sound) {
           final isSelected = prefs.adhanSound == sound;
           return ListTile(
             leading: Container(
@@ -277,7 +277,7 @@ class _SoundPreviewCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  isPlaying ? Icons.music_note : Icons.music_note_off,
+                  isPlaying ? Icons.music_note : Icons.music_off,
                   color: isPlaying ? Colors.green : Colors.grey,
                 ),
                 const SizedBox(width: 12),
@@ -537,7 +537,7 @@ class _TestSoundCard extends StatelessWidget {
 }
 
 // Available adhan sounds
-const List<String> ADHAN_SOUNDS = [
+const List<String> adhanSounds = [
   'Adhan-Makkah.mp3',
   'Adhan-Madinah.mp3',
   'Adhan-Alaqsa.mp3',

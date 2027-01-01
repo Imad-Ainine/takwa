@@ -51,12 +51,12 @@ class _VerseByVerseScreenState extends State<VerseByVerseScreen> {
         ],
       ),
       body: _isMemorizing
-          ? _MemorizationActiveView(context, l10n)
-          : _MemorizationSetupView(context, l10n),
+          ? _buildActiveView(context, l10n)
+          : _buildSetupView(context, l10n),
     );
   }
 
-  Widget _MemorizationSetupView(BuildContext context, AppLocalizations l10n) {
+  Widget _buildSetupView(BuildContext context, AppLocalizations l10n) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -107,7 +107,7 @@ class _VerseByVerseScreenState extends State<VerseByVerseScreen> {
     );
   }
 
-  Widget _MemorizationActiveView(BuildContext context, AppLocalizations l10n) {
+  Widget _buildActiveView(BuildContext context, AppLocalizations l10n) {
     return Column(
       children: [
         // Top bar
@@ -362,7 +362,7 @@ class _StartMemorizationButton extends StatelessWidget {
         children: [
           const Icon(Icons.play_arrow, size: 32),
           const SizedBox(height: 8),
-          Text('Start Memorizing'),
+          const Text('Start Memorizing'),
           const SizedBox(height: 4),
           Text(
             '$surah: Ayah $startAyah - $endAyah',
@@ -440,7 +440,7 @@ class _MemorizationTips extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.lightbulb, color: Colors.amber),
+                const Icon(Icons.lightbulb, color: Colors.amber),
                 const SizedBox(width: 8),
                 Text(
                   'Memorization Tips',

@@ -248,14 +248,14 @@ class _RecordButton extends StatelessWidget {
               height: 80,
               child: FloatingActionButton(
                 heroTag: 'record',
-                child: Icon(
-                  isRecording ? Icons.stop : Icons.mic,
-                  size: 40,
-                ),
                 backgroundColor: isRecording
                     ? Theme.of(context).colorScheme.error
                     : Theme.of(context).colorScheme.primary,
                 onPressed: isRecording ? onStop : onStart,
+                child: Icon(
+                  isRecording ? Icons.stop : Icons.mic,
+                  size: 40,
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -358,7 +358,7 @@ class _TipsList extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.lightbulb, color: Colors.amber),
+                const Icon(Icons.lightbulb, color: Colors.amber),
                 const SizedBox(width: 8),
                 Text(
                   'Tips for Better Memorization',
