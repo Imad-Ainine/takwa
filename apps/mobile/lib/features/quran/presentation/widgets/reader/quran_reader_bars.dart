@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
@@ -158,11 +159,7 @@ class QuranReaderTopBar extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        Icons.arrow_drop_down_rounded,
-                        size: 18,
-                        color: kReaderGold,
-                      ),
+                      const Icon3D(Icons.arrow_drop_down_rounded, size: 20),
                       const SizedBox(width: 2),
                       Text(
                         l10n.quranReaderSurahLabel(
@@ -220,7 +217,7 @@ class _TapIcon extends StatelessWidget {
         child: Stack(
           alignment: Alignment.topRight,
           children: [
-            Icon(icon, color: color, size: 22),
+            Icon3D(icon, size: 24),
             if (badgeColor != null)
               Container(
                 width: 6,
@@ -351,11 +348,7 @@ class QuranReaderBottomBar extends StatelessWidget {
                             isDark ? kReaderGoldLight : kReaderTealHdr,
                           ),
                           const SizedBox(width: 2),
-                          Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            size: 14,
-                            color: textDim,
-                          ),
+                          const Icon3D(Icons.keyboard_arrow_down_rounded, size: 16),
                         ],
                       ),
                     ),
@@ -434,11 +427,7 @@ class QuranReaderBottomBar extends StatelessWidget {
                             textDim,
                           ),
                           const SizedBox(width: 2),
-                          Icon(
-                            Icons.bar_chart_rounded,
-                            size: 13,
-                            color: textDim,
-                          ),
+                          const Icon3D(Icons.bar_chart_rounded, size: 15),
                         ],
                       ),
                     ),
@@ -543,12 +532,11 @@ class QuranReaderBottomBar extends StatelessWidget {
                                 padding: EdgeInsets.all(10),
                                 child: TakwaLoadingIndicator(size: 24),
                               )
-                            : Icon(
+                            : Icon3D(
                                 isThisSurahPlaying
                                     ? Icons.pause_rounded
                                     : Icons.play_arrow_rounded,
-                                color: Colors.white,
-                                size: 22,
+                                size: 24,
                               ),
                       ),
                     ),
@@ -628,11 +616,7 @@ class QuranReaderBottomBar extends StatelessWidget {
                                 ? Colors.white.withValues(alpha: 0.08)
                                 : Colors.black.withValues(alpha: 0.05),
                           ),
-                          child: Icon(
-                            Icons.stop_rounded,
-                            color: textDim,
-                            size: 16,
-                          ),
+                          child: const Icon3D(Icons.stop_rounded, size: 18),
                         ),
                       ),
                   ],
@@ -658,7 +642,7 @@ class QuranReaderBottomBar extends StatelessWidget {
       minTapSize: null,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-        child: Icon(icon, size: 22, color: color),
+        child: Icon3D(icon, size: 24, color: color),
       ),
     ),
   );
@@ -679,7 +663,7 @@ class QuranReaderBottomBar extends StatelessWidget {
       minTapSize: null,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.xs),
-        child: Icon(icon, color: color, size: 20),
+        child: Icon3D(icon, size: 22, color: color),
       ),
     );
     if (tooltip != null) {

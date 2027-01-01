@@ -100,6 +100,15 @@ const Map<IconData, String> kIcon3dAssets = {
   Icons.radio_button_off: 'assets/icons3d/radio_button_off.png',
   Icons.radio_button_unchecked_rounded: 'assets/icons3d/radio_button_unchecked_rounded.png',
   Icons.sort_rounded: 'assets/icons3d/sort_rounded.png',
+  Icons.format_list_bulleted_rounded: 'assets/icons3d/format_list_bulleted_rounded.png',
+  Icons.graphic_eq_rounded: 'assets/icons3d/graphic_eq_rounded.png',
+  Icons.notifications_rounded: 'assets/icons3d/notifications_rounded.png',
+  Icons.palette_rounded: 'assets/icons3d/palette_rounded.png',
+  Icons.stop_rounded: 'assets/icons3d/stop_rounded.png',
+  Icons.tune_rounded: 'assets/icons3d/tune_rounded.png',
+  Icons.visibility_outlined: 'assets/icons3d/visibility_outlined.png',
+  Icons.wb_sunny_rounded: 'assets/icons3d/wb_sunny_rounded.png',
+  Icons.zoom_in_rounded: 'assets/icons3d/zoom_in_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:

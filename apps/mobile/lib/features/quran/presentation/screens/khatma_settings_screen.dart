@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/quran_models.dart';
 import '../../providers/quran_providers.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import '../../utils/quran_helpers.dart';
 import 'package:takwa/core/providers/database_providers.dart';
@@ -55,8 +56,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.format_size_rounded,
+                            const Icon3D(Icons.format_size_rounded,
                               color: style.gold,
                               size: 20,
                             ),
@@ -118,8 +118,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.palette_rounded,
+                            const Icon3D(Icons.palette_rounded,
                               color: style.gold,
                               size: 20,
                             ),
@@ -175,8 +174,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                                   ),
                                   child: Column(
                                     children: [
-                                      Icon(
-                                        Icons.brightness_medium_rounded,
+                                      const Icon3D(Icons.brightness_medium_rounded,
                                         size: 22,
                                         color: {
                                           'night': Colors.white60,
@@ -262,7 +260,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         _tileRow(
                           style,
-                          Icon(Icons.info_outline, color: style.gold, size: 20),
+                          const Icon3D(Icons.info_outline, size: 22),
                           l10n.khatmaVersionLabel,
                           ref.watch(appVersionProvider),
                         ),
