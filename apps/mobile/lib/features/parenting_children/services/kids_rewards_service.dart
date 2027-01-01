@@ -108,7 +108,7 @@ class KidsRewardsService {
   Future<RewardGrant> markStoryFinished(String storyId) async {
     final state = load();
     if (state.finishedStories.contains(storyId)) {
-      return (starsGranted: 0, newBadges: const []);
+      return (starsGranted: 0, newBadges: const <String>[]);
     }
     final finished = {...state.finishedStories, storyId};
     final badges = {...state.badges};
@@ -153,7 +153,7 @@ class KidsRewardsService {
   Future<RewardGrant> recordNamazComplete() async {
     final state = load();
     if (state.namazCompleted) {
-      return (starsGranted: 0, newBadges: const []);
+      return (starsGranted: 0, newBadges: const <String>[]);
     }
     final badges = {...state.badges};
     final newBadges = <String>[];
@@ -174,7 +174,7 @@ class KidsRewardsService {
     final state = load();
     final badges = {...state.badges};
     if (!badges.add('prayer-champion')) {
-      return (starsGranted: 0, newBadges: const []);
+      return (starsGranted: 0, newBadges: const <String>[]);
     }
     await _save(
       state.copyWith(

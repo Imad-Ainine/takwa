@@ -33,7 +33,7 @@ void main() {
 
   group('ChallengeParticipation model', () {
     test('JSON round-trips and completion logic works', () {
-      final p = ChallengeParticipation(
+      const p = ChallengeParticipation(
         challengeId: 'fajr-on-time-7',
         durationDays: 3,
         joinedAt: '2027-01-01',

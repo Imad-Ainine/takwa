@@ -12,7 +12,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const service = MosqueCommunityService();
-  final mosqueIds = [for (final m in kMosqueProfiles) m.id].toSet();
+  final mosqueIds = {for (final m in kMosqueProfiles) m.id};
 
   group('Mosque profiles dataset', () {
     test('ids are unique and >= 8 mosques ship', () {
