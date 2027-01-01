@@ -80,7 +80,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            let log = fs.readFileSync('analyze.log', 'utf8');
+            let log = fs.readFileSync('apps/mobile/analyze.log', 'utf8');
             if (log.length > 60000) log = log.slice(-60000);
             await github.rest.issues.createComment({
               owner: context.repo.owner,
@@ -90,7 +90,7 @@ jobs:
             });
 
       - name: Fail if analyze failed
-        if: steps.analyze.outputs.exit_code != '0'
+        if: always() && steps.analyze.outputs.exit_code != '0'
         run: exit 1
 
       - name: Run tests
