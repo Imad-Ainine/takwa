@@ -319,7 +319,7 @@ class _StatsTopBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              EmojiText(
                 isRamadan
                     ? l10n.statsRamadanReportTitle
                     : l10n.statsScreenTitle,
@@ -504,7 +504,7 @@ class _TaqwaHeroCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   taqwaLevelLabel(l10n, stats.level),
                   style: context.typography.headingMedium.copyWith(
                     color: context.colors.gold,
@@ -742,7 +742,7 @@ class _LevelProgressBar extends StatelessWidget {
                 color: context.colors.textDim,
               ),
             ),
-            Text(
+            EmojiText(
               remaining > 0
                   ? l10n.statsPointsRemaining(remaining)
                   : l10n.statsMaxLevelReached,

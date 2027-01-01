@@ -384,7 +384,7 @@ class _FilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(color: isActive ? style.gold : style.border),
         ),
-        child: Text(
+        child: EmojiText(
           label,
           style: style.naskh(
             12,
@@ -926,7 +926,7 @@ class _ShareToDuaCommunitySheetState
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          Text(
+          EmojiText(
             _shared ? l10n.duasSharedSuccessLabel : l10n.duasShareSheetTitle,
             style: s.amiri(20, color: _shared ? Colors.green : s.gold),
           ),

@@ -464,7 +464,7 @@ class _DayProgressBar extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              EmojiText(
                 _motivate(context, pct),
                 style: context.typography.caption.copyWith(
                   color: context.colors.textDim,
