@@ -9,6 +9,7 @@ import '../../services/quran_search_service.dart';
 import '../widgets/feature_header.dart';
 import '../widgets/verse_card.dart';
 import 'quran_theme_detail_screen.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Qur'an search across three modes — verse text/reference, surah names,
 /// and topics — switched with filter chips above the results.
@@ -140,13 +141,17 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
   ) {
     if (!_corpusReady && _mode == QuranSearchMode.verses) {
       return _CenterMessage(
-        icon: Icons.hourglass_top_rounded,
+        icon: Icon(
+          Icons.hourglass_top_rounded,
+          size: 48,
+          color: context.colors.goldText,
+        ),
         message: l10n.quranSearchLoading,
       );
     }
     if (query.trim().isEmpty) {
       return _CenterMessage(
-        icon: Icons.search_rounded,
+        icon: const Salah3DIcon('search-ayah', size: 48),
         message: l10n.quranSearchEmpty,
       );
     }
@@ -162,7 +167,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     final hits = _search.searchVerses(q);
     if (hits.isEmpty) {
       return _CenterMessage(
-        icon: Icons.search_off_rounded,
+        icon: const Salah3DIcon('search-ayah', size: 48),
         message: l10n.quranSearchNoResults,
       );
     }
@@ -195,7 +200,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     final hits = _search.searchSurahs(q);
     if (hits.isEmpty) {
       return _CenterMessage(
-        icon: Icons.search_off_rounded,
+        icon: const Salah3DIcon('search-ayah', size: 48),
         message: l10n.quranSearchNoResults,
       );
     }
@@ -281,7 +286,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     final hits = _search.searchThemes(q);
     if (hits.isEmpty) {
       return _CenterMessage(
-        icon: Icons.search_off_rounded,
+        icon: const Salah3DIcon('search-ayah', size: 48),
         message: l10n.quranSearchNoResults,
       );
     }
@@ -334,7 +339,7 @@ class _ResultsHeader extends StatelessWidget {
 class _CenterMessage extends StatelessWidget {
   const _CenterMessage({required this.icon, required this.message});
 
-  final IconData icon;
+  final Widget icon;
   final String message;
 
   @override
@@ -345,7 +350,7 @@ class _CenterMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: context.colors.goldText),
+            icon,
             const SizedBox(height: AppSpacing.md),
             Text(
               message,
@@ -417,10 +422,7 @@ class _ThemeTile extends StatelessWidget {
                   color: context.colors.goldDim,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.lightbulb_rounded,
-                  color: context.colors.goldText,
-                ),
+                child: const Salah3DIcon('translation'),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

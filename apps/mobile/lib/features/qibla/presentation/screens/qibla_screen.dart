@@ -11,6 +11,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ─────────────────────────────────────────
 //  QIBLA CALCULATION PROVIDER
@@ -159,7 +160,7 @@ class _QiblaTopBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l10n.qiblaScreenTitle, style: style.amiri(22)),
-                Text(
+                EmojiText(
                   l10n.qiblaScreenSubtitle,
                   style: style.naskh(11, color: style.textSec),
                 ),

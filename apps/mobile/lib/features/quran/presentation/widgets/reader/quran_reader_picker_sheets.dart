@@ -3,6 +3,7 @@ import '../../../data/quran_data.dart';
 import '../../../data/quran_models.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QuranReaderFontSizeSheet extends StatefulWidget {
   final double currentScale;
@@ -815,19 +816,19 @@ class QuranKhatmaStatsSheet extends StatelessWidget {
               _statCard(
                 'الصفحات المقروءة',
                 '$pagesRead صفحة',
-                Icons.menu_book_rounded,
+                'mushaf',
               ),
               const SizedBox(width: 10),
               _statCard(
                 'مدة القراءة',
                 '$elapsedMinutes دقيقة',
-                Icons.timer_outlined,
+                'daily-reading-goal',
               ),
               const SizedBox(width: 10),
               _statCard(
                 'الصفحة الحالية',
                 '$currentPage / 604',
-                Icons.auto_stories_rounded,
+                'quran-shelf',
               ),
             ],
           ),
@@ -859,7 +860,7 @@ class QuranKhatmaStatsSheet extends StatelessWidget {
     );
   }
 
-  Widget _statCard(String title, String value, IconData icon) => Expanded(
+  Widget _statCard(String title, String value, String icon) => Expanded(
     child: Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
       decoration: BoxDecoration(
@@ -869,7 +870,7 @@ class QuranKhatmaStatsSheet extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(icon, color: kReaderGold, size: 22),
+          Salah3DIcon(icon, size: 22),
           const SizedBox(height: 8),
           Text(
             value,

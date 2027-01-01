@@ -23,6 +23,7 @@ import 'package:takwa/features/books/data/books_data.dart';
 import 'package:takwa/features/books/providers/books_reading_provider.dart';
 import 'package:takwa/features/prayer/presentation/screens/prayer_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -374,7 +375,7 @@ class _HomeHeader extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(color: style.gold.withValues(alpha: 0.2)),
                 ),
-                child: Text(g, style: style.naskh(11, color: style.goldLight)),
+                child: EmojiText(g, style: style.naskh(11, color: style.goldLight)),
               ),
               const SizedBox(width: AppSpacing.sm),
               const RamadanToggle(),
@@ -964,7 +965,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   _msg(l10n, pct),
                   // amiri()'s defaults (bold, gold) preserved explicitly —
                   // labelLarge's own defaults differ on both.
@@ -991,7 +992,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
                           color: s.gold.withValues(alpha: 0.2),
                         ),
                       ),
-                      child: Text(
+                      child: EmojiText(
                         _level(l10n, net),
                         style: s.naskh(11, color: s.gold),
                       ),

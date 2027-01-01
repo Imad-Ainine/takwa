@@ -20,6 +20,7 @@ import 'package:takwa/core/widgets/takwa_error_state.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ─────────────────────────────────────────
 //  DRAWER STATE PROVIDER
@@ -554,7 +555,7 @@ class _DrawerHeader extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    EmojiText(
                       AppLocalizations.of(context)!.drawerLevelLabel(
                         taqwaLevelLabel(AppLocalizations.of(context)!, s.level),
                       ),

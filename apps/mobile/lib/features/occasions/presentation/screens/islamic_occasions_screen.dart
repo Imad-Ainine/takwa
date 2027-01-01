@@ -6,6 +6,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/features/occasions/domain/islamic_occasions.dart';
 import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Read-only Islamic occasions + White Days screen. See
 /// docs/specs/islamic-occasions.md. No notification scheduling here — an
@@ -131,7 +132,7 @@ class _FastingChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: context.colors.gold.withValues(alpha: 0.3)),
       ),
-      child: Text(
+      child: EmojiText(
         l10n.occasionsFastingRecommended,
         style: context.typography.caption.copyWith(
           color: context.colors.goldText,

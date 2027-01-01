@@ -10,6 +10,7 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/books/data/books_data.dart';
 import 'package:takwa/features/books/data/pdf_download_service.dart';
@@ -597,7 +598,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
           Row(
             children: [
               // Reading time
-              _InfoChip(icon: Icons.timer_outlined, label: session.timerLabel),
+              _InfoChip(glyph: '⏱', label: session.timerLabel),
               const SizedBox(width: AppSpacing.sm),
 
               // Page slider
@@ -635,7 +636,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 
               // Page counter chip
               _InfoChip(
-                icon: Icons.menu_book_rounded,
+                glyph: '📖',
                 label: total > 0 ? '$page / $total' : '—',
               ),
             ],
@@ -761,10 +762,10 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 // ─────────────────────────────────────────
 
 class _InfoChip extends StatelessWidget {
-  final IconData icon;
+  final String glyph;
   final String label;
 
-  const _InfoChip({required this.icon, required this.label});
+  const _InfoChip({required this.glyph, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -778,7 +779,7 @@ class _InfoChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: Colors.white70, size: 13),
+          IslamicGlyph(glyph, size: 13),
           const SizedBox(width: AppSpacing.xs),
           Text(
             label,

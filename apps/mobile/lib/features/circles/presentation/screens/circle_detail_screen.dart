@@ -17,6 +17,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/circles/domain/circle_models.dart';
 import 'package:takwa/features/circles/providers/circles_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class CircleDetailScreen extends ConsumerStatefulWidget {
   final CircleSummary circle;
@@ -441,7 +442,7 @@ class _ReceivedReactions extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            EmojiText(
               l10n.circleReactionsReceivedTitle,
               style: context.typography.labelLarge,
             ),
@@ -733,7 +734,7 @@ class _MemberTile extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(l10n.circleReactionSentMessage)));
+        ).showSnackBar(SnackBar(content: EmojiText(l10n.circleReactionSentMessage)));
       }
     } catch (e, st) {
       AppLogger.error(

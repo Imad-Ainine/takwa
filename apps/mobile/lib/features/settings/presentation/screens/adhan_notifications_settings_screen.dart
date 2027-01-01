@@ -20,6 +20,7 @@ import '../widgets/location_picker_sheet.dart';
 import 'silent_mode_settings_screen.dart';
 import '../widgets/prayer_selection_sheet.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 Map<String, String> adhanOptions(AppLocalizations l10n) => {
   'Adhan-Makkah.mp3': l10n.adhanSoundMakkah,
@@ -630,7 +631,7 @@ class AdhanNotificationSettingsScreen extends ConsumerWidget {
                                         context,
                                       ).showSnackBar(
                                         SnackBar(
-                                          content: Text(
+                                          content: EmojiText(
                                             granted
                                                 ? l10n.adhanFullScreenIntentGranted
                                                 : l10n.adhanFullScreenIntentDenied,

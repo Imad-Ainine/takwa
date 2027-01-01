@@ -258,8 +258,8 @@ class AuthEmblem extends StatelessWidget {
   AuthEmblem.moon({super.key, this.size = 94, this.glow = true})
     : child = IslamicGlyph('🌙', size: size * 0.47);
 
-  AuthEmblem.icon({super.key, this.size = 94, this.glow = true, required IconData icon})
-    : child = Icon(icon, size: size * 0.47, color: null);
+  AuthEmblem.glyph({super.key, this.size = 94, this.glow = true, required String glyph})
+    : child = IslamicGlyph(glyph, size: size * 0.47);
 
   @override
   Widget build(BuildContext context) {
