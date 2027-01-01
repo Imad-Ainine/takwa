@@ -5,7 +5,9 @@ import 'package:takwa/l10n/app_localizations.dart';
 /// volunteer needs and community reviews. The plain OSM-based finder
 /// in prayer/mosque_repository stays the "find what's near me" tool;
 /// this layer answers "what happens at this mosque, and how do I join
-/// in?" with bundled content plus locally-stored reviews/applications.
+/// in?" with bundled content plus locally-stored reviews/applications
+/// (MosqueReviewsService / VolunteerService, SharedPreferences-backed
+/// and shaped for a future Supabase sync).
 class MosqueProfile {
   const MosqueProfile({
     required this.id,
