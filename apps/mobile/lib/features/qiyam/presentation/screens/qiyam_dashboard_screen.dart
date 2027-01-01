@@ -15,7 +15,6 @@ import '../../../../core/widgets/takwa_tappable.dart';
 import '../widgets/qiyam_onboarding_overlay.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
-import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QiyamDashboardScreen extends ConsumerStatefulWidget {
   const QiyamDashboardScreen({super.key});

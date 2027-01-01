@@ -10,7 +10,6 @@ import '../../services/kids_game_service.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
-import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 enum _GamePhase { select, playing, finished }
 
