@@ -13,7 +13,6 @@ import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/widgets/takwa_error_state.dart';
 import '../../../../core/notifications/notification_digest_service.dart';
 import '../../../../core/notifications/smart_silencing_service.dart';
-import '../../../../core/notifications/reminder_bundling_service.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
 
 /// Screen for configuring smart notification features.
