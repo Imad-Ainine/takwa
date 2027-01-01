@@ -414,11 +414,6 @@ class _RecentSessionsList extends StatelessWidget {
   }
 }
 
-// Form widgets - fixed version
-import 'package:flutter/material.dart';
-import 'package:takwa/l10n/app_localizations.dart';
-import 'package:takwa/features/quran_memorization/data/hifz_tracker.dart';
-
 // _SectionDetailSheet widget - fixed version
 class _SectionDetailSheet extends StatefulWidget {
   final MemorizationSection section;
