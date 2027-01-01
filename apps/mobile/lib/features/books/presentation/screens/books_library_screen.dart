@@ -13,6 +13,7 @@ import 'package:takwa/features/books/data/books_data.dart';
 import 'package:takwa/features/books/presentation/screens/books_chapter_screen.dart';
 import 'package:takwa/features/books/providers/books_reading_provider.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class BooksLibraryScreen extends ConsumerStatefulWidget {
   const BooksLibraryScreen({super.key});
@@ -210,12 +211,12 @@ class _BooksLibraryScreenState extends ConsumerState<BooksLibraryScreen> {
                         color: colors.textSecondary.withValues(alpha: 0.3),
                       ),
                       const SizedBox(height: AppSpacing.xl),
-                      Text(
+                      EmojiText(
                         l10n.booksServerConnectionError,
                         style: typography.headingMedium.copyWith(fontSize: 22),
                       ),
                       const SizedBox(height: AppSpacing.md),
-                      Text(
+                      EmojiText(
                         l10n.booksConnectionErrorHint,
                         style: TextStyle(
                           color: colors.textSecondary,
@@ -244,7 +245,7 @@ class _BooksLibraryScreenState extends ConsumerState<BooksLibraryScreen> {
                           children: [
                             const Icon(Icons.refresh, size: 20),
                             const SizedBox(width: AppSpacing.sm),
-                            Text(
+                            EmojiText(
                               l10n.prayerScreenRetryButton,
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
@@ -364,7 +365,7 @@ class _SortMenu extends StatelessWidget {
         for (final order in BookSortOrder.values)
           PopupMenuItem(
             value: order,
-            child: Text(
+            child: EmojiText(
               switch (order) {
                 BookSortOrder.title => l10n.booksSortByTitle,
                 BookSortOrder.author => l10n.booksSortByAuthor,
@@ -398,7 +399,7 @@ class _ContinueReadingRow extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-          child: Text(
+          child: EmojiText(
             l10n.booksContinueReadingTitle,
             style: typography.labelLarge.copyWith(
               fontFamily: 'Amiri',
@@ -452,7 +453,7 @@ class _ContinueReadingRow extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(
+                              EmojiText(
                                 book.titleAr,
                                 style: typography.labelLarge.copyWith(
                                   fontFamily: 'Amiri',
@@ -476,7 +477,7 @@ class _ContinueReadingRow extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: AppSpacing.xs),
-                              Text(
+                              EmojiText(
                                 '${(entry.fraction * 100).round()}%',
                                 style: typography.caption.copyWith(
                                   color: colors.textSecondary,
@@ -558,7 +559,7 @@ class _NoResults extends StatelessWidget {
           children: [
             const IslamicGlyph('🧐', size: 50),
             const SizedBox(height: AppSpacing.lg),
-            Text(
+            EmojiText(
               filtered ? hint : l10n.booksNoResultsFound,
               style: typography.bodyMedium.copyWith(
                 color: colors.textSecondary,
@@ -572,7 +573,7 @@ class _NoResults extends StatelessWidget {
               TextButton.icon(
                 onPressed: onReset,
                 icon: const Icon(Icons.filter_alt_off_outlined, size: 20),
-                label: Text(
+                label: EmojiText(
                   resetLabel,
                   style: const TextStyle(fontFamily: 'Amiri'),
                 ),
@@ -618,7 +619,7 @@ class _CategorySelector extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
             child: ChoiceChip(
-              label: Text(label),
+              label: EmojiText(label),
               selected: isSelected,
               onSelected: (_) => onSelect(cat),
               backgroundColor: colors.card,
@@ -716,7 +717,7 @@ class _BookCard extends ConsumerWidget {
                               color: c1.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(AppRadius.sm),
                             ),
-                            child: Text(
+                            child: EmojiText(
                               book.categoryLabel,
                               style: typography.caption.copyWith(
                                 color: c1,
@@ -728,7 +729,7 @@ class _BookCard extends ConsumerWidget {
                         ],
                       ),
                       const SizedBox(height: AppSpacing.sm),
-                      Text(
+                      EmojiText(
                         book.titleAr,
                         style: typography.headingMedium.copyWith(
                           fontSize: 18,
@@ -739,7 +740,7 @@ class _BookCard extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       const Spacer(),
-                      Text(
+                      EmojiText(
                         book.authorAr,
                         style: typography.caption.copyWith(
                           color: colors.textSecondary,
@@ -763,7 +764,7 @@ class _BookCard extends ConsumerWidget {
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Text(
+                            EmojiText(
                               '${(fraction * 100).round()}%',
                               style: typography.caption.copyWith(
                                 color: c1,
@@ -956,7 +957,7 @@ class _BookGridCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
+                    EmojiText(
                       book.titleAr,
                       style: typography.labelLarge.copyWith(
                         fontSize: 14,
@@ -968,7 +969,7 @@ class _BookGridCard extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(
+                    EmojiText(
                       book.authorAr,
                       style: typography.caption.copyWith(
                         color: colors.textSecondary,
@@ -988,7 +989,7 @@ class _BookGridCard extends ConsumerWidget {
                         color: colors.goldDim,
                         borderRadius: BorderRadius.circular(AppRadius.xs),
                       ),
-                      child: Text(
+                      child: EmojiText(
                         book.categoryLabel,
                         style: typography.caption.copyWith(
                           color: colors.gold,
@@ -1021,7 +1022,7 @@ class _InfoChip extends StatelessWidget {
     final colors = context.colors;
     return Row(
       children: [
-        Text(
+        EmojiText(
           text,
           style: TextStyle(
             color: colors.textSecondary.withValues(alpha: 0.7),
@@ -1068,7 +1069,7 @@ class _BooksSkeleton extends StatelessWidget {
             children: [
               const TakwaLoadingIndicator(),
               const SizedBox(height: AppSpacing.lg),
-              Text(
+              EmojiText(
                 l10n.booksLoadingMessage,
                 style: TextStyle(
                   color: colors.textSecondary,

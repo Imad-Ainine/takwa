@@ -4,6 +4,7 @@ import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -239,7 +240,7 @@ class _VerseCard extends StatelessWidget {
                 color: context.colors.gold.withValues(alpha: 0.3),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(
+              EmojiText(
                 '❁',
                 style: TextStyle(color: context.colors.gold, fontSize: 14),
               ),
@@ -252,7 +253,7 @@ class _VerseCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          EmojiText(
             verse,
             textAlign: TextAlign.center,
             style: TextStyle(

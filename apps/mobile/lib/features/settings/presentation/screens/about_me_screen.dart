@@ -8,6 +8,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AboutMeScreen extends StatelessWidget {
   const AboutMeScreen({super.key});
@@ -123,7 +124,7 @@ class AboutMeScreen extends StatelessWidget {
 
           const SizedBox(height: AppSpacing.lg),
           // Arabic Name
-          Text(
+          EmojiText(
             l.aboutDevNameArabic,
             style: context.typography.headingLarge.copyWith(
               fontSize: 28,
@@ -132,7 +133,7 @@ class AboutMeScreen extends StatelessWidget {
             ),
           ),
           // Latin Name
-          Text(
+          EmojiText(
             l.aboutDevNameLatin,
             style: context.typography.headingMedium.copyWith(
               fontSize: 18,
@@ -157,13 +158,13 @@ class AboutMeScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
+        EmojiText(
           primary,
           style: context.typography.headingMedium.copyWith(
             color: context.colors.teal,
           ),
         ),
-        Text(
+        EmojiText(
           secondary,
           style: context.typography.caption.copyWith(
             fontSize: 12,
@@ -181,7 +182,7 @@ class AboutMeScreen extends StatelessWidget {
       decoration: context.decorations.card.copyWith(
         color: context.colors.card.withValues(alpha: 0.85),
       ),
-      child: Text(
+      child: EmojiText(
         l.aboutBio,
         style: context.typography.bodyMedium.copyWith(height: 1.8),
         textAlign: TextAlign.justify,
@@ -219,7 +220,7 @@ class AboutMeScreen extends StatelessWidget {
                 borderRadius: AppRadius.chip,
                 border: Border.all(color: context.colors.border),
               ),
-              child: Text(
+              child: EmojiText(
                 skill,
                 style: context.typography.labelMedium.copyWith(
                   color: context.colors.textPrimary,
@@ -329,14 +330,14 @@ class AboutMeScreen extends StatelessWidget {
         children: [
           Container(height: 1, width: 80, color: context.colors.border),
           const SizedBox(height: AppSpacing.xl),
-          Text(
+          EmojiText(
             l.aboutFooterDuaRequest,
             style: context.typography.headingMedium.copyWith(
               color: context.colors.gold,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          EmojiText(
             l.aboutFooterMadeWithLove,
             style: context.typography.caption.copyWith(
               color: context.colors.textDim,
@@ -348,7 +349,7 @@ class AboutMeScreen extends StatelessWidget {
             children: [
               const IslamicGlyph('❤️', size: 12),
               const SizedBox(width: 6),
-              Text(
+              EmojiText(
                 l.aboutFooterCopyright,
                 style: context.typography.caption.copyWith(
                   fontSize: 11,
@@ -364,7 +365,7 @@ class AboutMeScreen extends StatelessWidget {
               context: context,
               applicationName: 'Takwa',
             ),
-            child: Text(
+            child: EmojiText(
               MaterialLocalizations.of(context).viewLicensesButtonLabel,
               style: context.typography.caption.copyWith(
                 fontSize: 11,

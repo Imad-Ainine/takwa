@@ -24,6 +24,7 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/features/settings/presentation/widgets/settings_widgets.dart';
 import 'dart:async';
 import 'adhan_notifications_settings_screen.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -410,7 +411,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     Center(
                       child: Column(
                         children: [
-                          Text(
+                          EmojiText(
                             l10n.settingsBismillah,
                             style: context.typography.quranicVerse.copyWith(
                               fontSize: 14,
@@ -428,14 +429,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
+                                EmojiText(
                                   '${l10n.appName} — v${ref.watch(appVersionProvider)}',
                                   style: context.typography.caption.copyWith(
                                     fontSize: 11,
                                     color: context.colors.textDim,
                                   ),
                                 ),
-                                Text(
+                                EmojiText(
                                   l10n.settingsCheckUpdateHint,
                                   style: context.typography.caption.copyWith(
                                     fontSize: 10,
@@ -482,7 +483,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
               ),
             ),
             const SizedBox(height: 14),
-            Text(
+            EmojiText(
               l10n.settingsTestNotifSheetTitle,
               style: context.typography.headingMedium.copyWith(
                 fontSize: 18,
@@ -538,14 +539,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: context.colors.border),
         ),
-        title: Text(
+        title: EmojiText(
           l10n.settingsLogoutLabel,
           style: context.typography.headingMedium.copyWith(
             fontSize: 18,
             color: context.colors.danger,
           ),
         ),
-        content: Text(
+        content: EmojiText(
           l10n.settingsLogoutConfirm,
           style: context.typography.bodyMedium.copyWith(
             fontSize: 13,
@@ -555,7 +556,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(
+            child: EmojiText(
               l10n.commonCancel,
               style: context.typography.labelMedium.copyWith(
                 fontSize: 13,
@@ -565,7 +566,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(
+            child: EmojiText(
               l10n.settingsLogoutConfirmButton,
               style: context.typography.labelMedium.copyWith(
                 fontSize: 13,

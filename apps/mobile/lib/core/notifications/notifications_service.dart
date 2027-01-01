@@ -862,7 +862,7 @@ class NotificationsService {
 
     await _scheduleDailyAt(
       id: NotifIds.dailyDua,
-      title: '${dua.emoji} ${l10n.notifDuaTodayTitle}',
+      title: l10n.notifDuaTodayTitle,
       body: _truncate(dua.arabic, 150),
       time: time,
       channelId: NotifChannels.duas.id,

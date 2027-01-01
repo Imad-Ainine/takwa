@@ -10,6 +10,7 @@ import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:takwa/features/auth/presentation/widgets/otp_input_field.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   final String? initialEmail;
@@ -227,13 +228,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       children: [
         Center(child: AuthEmblem.glyph(size: 84, glyph: glyph)),
         const SizedBox(height: AppSpacing.xxl),
-        Text(
+        EmojiText(
           title,
           style: typography.displayLarge.copyWith(fontSize: 28),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(
+        EmojiText(
           subtitle,
           style: typography.bodyMedium.copyWith(color: colors.textSecondary),
           textAlign: TextAlign.center,
@@ -301,7 +302,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             },
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          EmojiText(
             l10n.otpAutoVerifyNote,
             style: typography.caption.copyWith(color: colors.textDim),
             textAlign: TextAlign.center,
@@ -321,7 +322,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           ),
           const SizedBox(height: AppSpacing.sm),
           if (_resendCountdown > 0)
-            Text(
+            EmojiText(
               l10n.forgotPasswordResendCountdown(_resendCountdown.toString()),
               style: typography.bodySmall.copyWith(color: colors.textDim),
             )
@@ -330,7 +331,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               onPressed: _loading
                   ? null
                   : () => _sendResetCode(fromResend: true),
-              child: Text(
+              child: EmojiText(
                 l10n.forgotPasswordResendCode,
                 style: typography.labelMedium.copyWith(
                   color: colors.goldText,
@@ -340,7 +341,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             ),
           TextButton(
             onPressed: _loading ? null : _useAnotherEmail,
-            child: Text(
+            child: EmojiText(
               l10n.otpUseAnotherEmail,
               style: typography.labelMedium.copyWith(
                 color: colors.textSecondary,

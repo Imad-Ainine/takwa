@@ -16,6 +16,7 @@ import '../../services/ask_scholar_service.dart';
 import '../widgets/feature_header.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Ask a Scholar: verified panel, a validated ask form, the user's own
 /// questions with their status/answers, and a pre-answered FAQ.
@@ -102,7 +103,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
     if (_questionController.text.trim().length <
         AskScholarService.minQuestionLength) {
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.askScholarTooShort)),
+        SnackBar(content: EmojiText(l10n.askScholarTooShort)),
       );
       return;
     }
@@ -117,7 +118,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
     } on ArgumentError {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.askScholarTooShort)),
+        SnackBar(content: EmojiText(l10n.askScholarTooShort)),
       );
       return;
     } finally {
@@ -127,7 +128,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
     if (!mounted) return;
     _questionController.clear();
     _nameController.clear();
-    messenger.showSnackBar(SnackBar(content: Text(l10n.askScholarSent)));
+    messenger.showSnackBar(SnackBar(content: EmojiText(l10n.askScholarSent)));
     _reload();
     setState(() => _tab = 1);
   }
@@ -170,17 +171,17 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                     spacing: AppSpacing.sm,
                     children: [
                       ChoiceChip(
-                        label: Text(l10n.askScholarTabAsk),
+                        label: EmojiText(l10n.askScholarTabAsk),
                         selected: _tab == 0,
                         onSelected: (_) => setState(() => _tab = 0),
                       ),
                       ChoiceChip(
-                        label: Text(l10n.askScholarTabMine),
+                        label: EmojiText(l10n.askScholarTabMine),
                         selected: _tab == 1,
                         onSelected: (_) => setState(() => _tab = 1),
                       ),
                       ChoiceChip(
-                        label: Text(l10n.askScholarTabFaq),
+                        label: EmojiText(l10n.askScholarTabFaq),
                         selected: _tab == 2,
                         onSelected: (_) => setState(() => _tab = 2),
                       ),
@@ -214,7 +215,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        Text(
+        EmojiText(
           l10n.askScholarPanelTitle,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
             color: context.colors.goldText,
@@ -254,7 +255,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                       children: [
                         CircleAvatar(
                           backgroundColor: context.colors.goldDim,
-                          child: Text(
+                          child: EmojiText(
                             initials,
                             style: TextStyle(
                               color: context.colors.goldText,
@@ -264,7 +265,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: Text(
+                          child: EmojiText(
                             name,
                             style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(fontWeight: FontWeight.bold),
@@ -277,7 +278,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                       ],
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    Text(
+                    EmojiText(
                       isArabic
                           ? scholar.specializationAr
                           : scholar.specializationEn,
@@ -286,7 +287,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(
+                    EmojiText(
                       isArabic
                           ? scholar.affiliationAr
                           : scholar.affiliationEn,
@@ -315,7 +316,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
             for (final c in kScholarQuestionCategories)
               DropdownMenuItem(
                 value: c.id,
-                child: Text(isArabic ? c.titleAr : c.titleEn),
+                child: EmojiText(isArabic ? c.titleAr : c.titleEn),
               ),
           ],
           onChanged: _submitting
@@ -380,7 +381,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                 color: context.colors.goldText,
               ),
               const SizedBox(height: AppSpacing.md),
-              Text(
+              EmojiText(
                 l10n.askScholarEmptyMine,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
@@ -415,7 +416,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       q.question,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
@@ -440,11 +441,11 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                         ? l10n.askScholarAnswered
                         : l10n.askScholarPending,
                   ),
-                  Text(
+                  EmojiText(
                     scholarCategoryTitle(q.categoryId, isArabic),
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
-                  Text(
+                  EmojiText(
                     '${q.createdAt.day}/${q.createdAt.month}/${q.createdAt.year}',
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
@@ -452,7 +453,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
               ),
               if (answered && q.answer != null) ...[
                 const Divider(height: AppSpacing.lg),
-                Text(
+                EmojiText(
                   q.answer!,
                   style: Theme.of(
                     context,
@@ -482,13 +483,13 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
               ),
             ),
             child: ExpansionTile(
-              title: Text(
+              title: EmojiText(
                 isArabic ? item.questionAr : item.questionEn,
                 style: Theme.of(
                   context,
                 ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
-              subtitle: Text(
+              subtitle: EmojiText(
                 scholarCategoryTitle(item.categoryId, isArabic),
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   color: context.colors.goldText,
@@ -504,7 +505,7 @@ class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
                   ),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text(
+                    child: EmojiText(
                       isArabic ? item.answerAr : item.answerEn,
                       style: Theme.of(
                         context,
@@ -542,7 +543,7 @@ class _StatusChip extends StatelessWidget {
         children: [
           IslamicGlyph(glyph, size: 14),
           const SizedBox(width: AppSpacing.xxs),
-          Text(
+          EmojiText(
             label,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: context.colors.goldText,

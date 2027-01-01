@@ -83,7 +83,7 @@ void main() {
       // A variation selector does not change which artwork is used.
       expect(
         resolveIslamicGlyph('☀️')!.source.asset,
-        'assets/salah3d/waking-up-dua.png',
+        'assets/salah3d/dhuhr.png',
       );
     });
 

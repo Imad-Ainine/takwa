@@ -152,7 +152,7 @@ class AdhanNotificationSettingsScreen extends ConsumerWidget {
                       loading: () =>
                           const Center(child: TakwaLoadingIndicator(size: 40)),
                       error: (err, _) => Center(
-                        child: Text(l10n.checklistErrorPrefix(err.toString())),
+                        child: EmojiText(l10n.checklistErrorPrefix(err.toString())),
                       ),
                       data: (prefs) {
                         final permissionGranted = ref
@@ -274,7 +274,7 @@ class AdhanNotificationSettingsScreen extends ConsumerWidget {
                                     14,
                                     4,
                                   ),
-                                  child: Text(
+                                  child: EmojiText(
                                     l10n.settingsAdjustmentsSectionSublabel,
                                     style: context.typography.caption.copyWith(
                                       fontSize: 12,
@@ -598,7 +598,7 @@ class AdhanNotificationSettingsScreen extends ConsumerWidget {
                                         context,
                                       ).showSnackBar(
                                         SnackBar(
-                                          content: Text(
+                                          content: EmojiText(
                                             l10n.bootAutostartRearmedToast,
                                           ),
                                           behavior: SnackBarBehavior.floating,
@@ -832,7 +832,7 @@ class _PrayerOffsetRow extends StatelessWidget {
           IslamicGlyph(icon, size: 18),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Text(
+            child: EmojiText(
               label,
               style: context.typography.bodyMedium.copyWith(
                 fontSize: 15,
@@ -846,7 +846,7 @@ class _PrayerOffsetRow extends StatelessWidget {
           ),
           SizedBox(
             width: 56,
-            child: Text(
+            child: EmojiText(
               l10n.settingsOffsetMinutesShort(signed),
               textAlign: TextAlign.center,
               style: context.typography.bodyMedium.copyWith(
@@ -944,7 +944,7 @@ class _PermissionWarning extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              EmojiText(
                 '⚠️',
                 style: TextStyle(
                   fontSize: 16,
@@ -953,7 +953,7 @@ class _PermissionWarning extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   title,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
@@ -965,7 +965,7 @@ class _PermissionWarning extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             body,
             style: context.typography.caption.copyWith(
               fontSize: 12,
@@ -989,7 +989,7 @@ class _PermissionWarning extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: context.colors.warning),
                 ),
-                child: Text(
+                child: EmojiText(
                   l10n.overlayPermissionGrantButton,
                   style: context.typography.caption.copyWith(
                     fontSize: 12,

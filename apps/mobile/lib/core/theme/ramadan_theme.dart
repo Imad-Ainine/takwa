@@ -16,6 +16,7 @@ import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/widgets/primary_switch.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 export 'package:takwa_ui/takwa_ui.dart';
 
@@ -37,7 +38,7 @@ class RamadanToggle extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(isRamadan ? '🌙' : '☽', style: const TextStyle(fontSize: 16)),
+          EmojiText(isRamadan ? '🌙' : '☽', style: const TextStyle(fontSize: 16)),
           const SizedBox(width: AppSpacing.xs),
           PrimarySwitch(
             value: isRamadan,

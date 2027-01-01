@@ -4,6 +4,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QiyamStoriesScreen extends StatelessWidget {
   const QiyamStoriesScreen({super.key});
@@ -52,7 +53,7 @@ class QiyamStoriesScreen extends StatelessWidget {
         children: [
           const CustomLeadingButton(),
           const SizedBox(width: AppSpacing.md),
-          Text(
+          EmojiText(
             l10n.qiyamStoriesScreenTitle,
             style: context.typography.displayMedium.copyWith(
               fontSize: 22,
@@ -89,7 +90,7 @@ class QiyamStoriesScreen extends StatelessWidget {
                       IslamicGlyph(story.icon, size: 24),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
-                        child: Text(
+                        child: EmojiText(
                           story.title,
                           style: context.typography.bodyLarge.copyWith(
                             fontWeight: FontWeight.bold,
@@ -100,7 +101,7 @@ class QiyamStoriesScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  Text(
+                  EmojiText(
                     story.content,
                     style: context.typography.bodyMedium.copyWith(
                       color: context.colors.textSecondary,
@@ -111,7 +112,7 @@ class QiyamStoriesScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacing.md),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
+                      child: EmojiText(
                         '— ${story.reference}',
                         style: context.typography.caption.copyWith(
                           color: context.colors.textDim,

@@ -10,6 +10,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_refresh_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class UserAdhkarTabView extends ConsumerWidget {
   final AnimationController entryCtrl;
@@ -25,7 +26,7 @@ class UserAdhkarTabView extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: context.colors.gold,
         foregroundColor: context.colors.night,
-        label: Text(
+        label: EmojiText(
           l10n.userAdhkarAddButton,
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
@@ -51,14 +52,14 @@ class UserAdhkarTabView extends ConsumerWidget {
                   children: [
                     const IslamicGlyph('✨', size: 64),
                     const SizedBox(height: AppSpacing.lg),
-                    Text(
+                    EmojiText(
                       l10n.userAdhkarEmptyTitle,
                       style: context.typography.bodySmall.copyWith(
                         color: context.colors.gold,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    Text(
+                    EmojiText(
                       l10n.userAdhkarEmptyBody,
                       style: context.typography.bodyMedium.copyWith(
                         color: context.colors.textSecondary,
@@ -82,7 +83,7 @@ class UserAdhkarTabView extends ConsumerWidget {
         },
         loading: () => const Center(child: TakwaLoadingIndicator()),
         error: (e, s) => Center(
-          child: Text(
+          child: EmojiText(
             l10n.adhkarGenericError(e.toString()),
             style: const TextStyle(color: Colors.redAccent),
           ),
@@ -177,7 +178,7 @@ class _UserAdhkarCardState extends ConsumerState<_UserAdhkarCard>
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       d.textAr,
                       style: context.typography.headingMedium.copyWith(
                         fontSize: 19,
@@ -215,7 +216,7 @@ class _UserAdhkarCardState extends ConsumerState<_UserAdhkarCard>
                         color: context.colors.gold.withValues(alpha: 0.25),
                       ),
                     ),
-                    child: Text(
+                    child: EmojiText(
                       '${d.count}×',
                       style: context.typography.caption.copyWith(
                         color: context.colors.gold,
@@ -235,7 +236,7 @@ class _UserAdhkarCardState extends ConsumerState<_UserAdhkarCard>
                       HapticFeedback.lightImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(l10n.adhkarCopiedSnackbar),
+                          content: EmojiText(l10n.adhkarCopiedSnackbar),
                           duration: const Duration(seconds: 1),
                         ),
                       );
@@ -265,22 +266,22 @@ class _UserAdhkarCardState extends ConsumerState<_UserAdhkarCard>
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(AppRadius.lg),
                           ),
-                          title: Text(
+                          title: EmojiText(
                             l10n.adhkarDeleteConfirmTitle,
                             textAlign: TextAlign.start,
                           ),
-                          content: Text(
+                          content: EmojiText(
                             l10n.adhkarDeleteConfirmBody,
                             textAlign: TextAlign.start,
                           ),
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(ctx, false),
-                              child: Text(l10n.adhkarCancelButton),
+                              child: EmojiText(l10n.adhkarCancelButton),
                             ),
                             TextButton(
                               onPressed: () => Navigator.pop(ctx, true),
-                              child: Text(
+                              child: EmojiText(
                                 l10n.adhkarDeleteTooltip,
                                 style: const TextStyle(color: Colors.redAccent),
                               ),
@@ -329,7 +330,7 @@ class _ShareToCommunitySheetState
         setState(() => _loading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: EmojiText(
               AppLocalizations.of(context)!.adhkarGenericError(e.toString()),
             ),
           ),
@@ -386,7 +387,7 @@ class _ShareToCommunitySheetState
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          EmojiText(
             l10n.adhkarShareToCommunityTitle,
             style: context.typography.headingMedium.copyWith(
               fontSize: 18,
@@ -395,7 +396,7 @@ class _ShareToCommunitySheetState
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
+          EmojiText(
             l10n.adhkarShareToCommunityDesc,
             style: context.typography.caption.copyWith(
               color: context.colors.textSecondary,
@@ -420,7 +421,7 @@ class _ShareToCommunitySheetState
             ),
             child: Column(
               children: [
-                Text(
+                EmojiText(
                   widget.item.textAr,
                   textAlign: TextAlign.center,
                   style: context.typography.headingMedium.copyWith(
@@ -439,7 +440,7 @@ class _ShareToCommunitySheetState
                       color: context.colors.gold,
                     ),
                     const SizedBox(width: AppSpacing.xs),
-                    Text(
+                    EmojiText(
                       l10n.adhkarCountTimesLabel(widget.item.count),
                       style: context.typography.caption.copyWith(
                         color: context.colors.gold,
@@ -463,7 +464,7 @@ class _ShareToCommunitySheetState
                   size: 24,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
+                EmojiText(
                   l10n.adhkarSharedSuccessMessage,
                   style: context.typography.bodyMedium.copyWith(
                     color: context.colors.success,
@@ -525,7 +526,7 @@ class CommunityAdhkarTabView extends ConsumerWidget {
                   children: [
                     const IslamicGlyph('🌍', size: 64),
                     const SizedBox(height: AppSpacing.lg),
-                    Text(
+                    EmojiText(
                       l10n.communityAdhkarEmptyTitle,
                       style: context.typography.bodySmall.copyWith(
                         color: context.colors.gold,
@@ -536,7 +537,7 @@ class CommunityAdhkarTabView extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.xxxl,
                       ),
-                      child: Text(
+                      child: EmojiText(
                         l10n.communityAdhkarEmptyBody,
                         style: context.typography.bodyMedium.copyWith(
                           color: context.colors.textSecondary,
@@ -582,9 +583,9 @@ class CommunityAdhkarTabView extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('⚠️', style: TextStyle(fontSize: 48)),
+            const EmojiText('⚠️', style: TextStyle(fontSize: 48)),
             const SizedBox(height: AppSpacing.md),
-            Text(
+            EmojiText(
               l10n.adhkarGenericError(e.toString()),
               style: const TextStyle(color: Colors.redAccent),
               textAlign: TextAlign.center,
@@ -650,7 +651,7 @@ class _CommunityAdhkarCard extends ConsumerWidget {
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     item.textAr,
                     style: context.typography.headingMedium.copyWith(
                       fontSize: 19,
@@ -688,7 +689,7 @@ class _CommunityAdhkarCard extends ConsumerWidget {
                       color: context.colors.teal.withValues(alpha: 0.25),
                     ),
                   ),
-                  child: Text(
+                  child: EmojiText(
                     '${item.count}×',
                     style: context.typography.caption.copyWith(
                       color: context.colors.teal,
@@ -708,7 +709,7 @@ class _CommunityAdhkarCard extends ConsumerWidget {
                     HapticFeedback.lightImpact();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(l10n.adhkarCopiedSnackbar),
+                        content: EmojiText(l10n.adhkarCopiedSnackbar),
                         duration: const Duration(seconds: 1),
                       ),
                     );
@@ -755,7 +756,7 @@ class _CommunityAdhkarCard extends ConsumerWidget {
                           size: 16,
                         ),
                         const SizedBox(width: AppSpacing.xs),
-                        Text(
+                        EmojiText(
                           '${item.likes}',
                           style: context.typography.caption.copyWith(
                             color: item.likedByMe
@@ -818,7 +819,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: EmojiText(
               AppLocalizations.of(context)!.adhkarGenericError(e.toString()),
             ),
           ),
@@ -861,7 +862,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              EmojiText(
                 l10n.addAdhkarSheetTitle,
                 style: context.typography.bodySmall.copyWith(
                   color: context.colors.gold,
@@ -908,7 +909,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
           // Count picker
           Row(
             children: [
-              Text(
+              EmojiText(
                 l10n.addAdhkarRepeatCountLabel,
                 style: context.typography.bodyMedium,
               ),
@@ -921,7 +922,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
                   color: context.colors.gold,
                 ),
               ),
-              Text(
+              EmojiText(
                 '$_count',
                 style: context.typography.bodyLarge.copyWith(
                   fontWeight: FontWeight.bold,
@@ -967,7 +968,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        EmojiText(
                           l10n.adhkarShareToCommunityTitle,
                           style: context.typography.bodyMedium.copyWith(
                             color: _shareWithCommunity
@@ -976,7 +977,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Text(
+                        EmojiText(
                           l10n.addAdhkarShareToggleDesc,
                           style: context.typography.caption.copyWith(
                             color: context.colors.textSecondary,

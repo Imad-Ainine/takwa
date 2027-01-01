@@ -7,6 +7,7 @@ import 'package:takwa/features/quran/utils/quran_helpers.dart'
     show localizedNumeral;
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QiyamOnboardingOverlay extends ConsumerStatefulWidget {
   const QiyamOnboardingOverlay({super.key});
@@ -112,7 +113,7 @@ class _QiyamOnboardingOverlayState extends ConsumerState<QiyamOnboardingOverlay>
 
   Widget _buildTitle(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Text(
+    return EmojiText(
       l10n.qiyamOnboardingTitle,
       style: context.typography.displayMedium.copyWith(
         color: context.colors.gold,
@@ -125,7 +126,7 @@ class _QiyamOnboardingOverlayState extends ConsumerState<QiyamOnboardingOverlay>
 
   Widget _buildDescription(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Text(
+    return EmojiText(
       l10n.qiyamOnboardingDescription,
       style: context.typography.bodyLarge.copyWith(
         color: Colors.white.withValues(alpha: 0.8),
@@ -178,7 +179,7 @@ class _QiyamOnboardingOverlayState extends ConsumerState<QiyamOnboardingOverlay>
               ),
             ),
             child: Center(
-              child: Text(
+              child: EmojiText(
                 number,
                 style: context.typography.caption.copyWith(
                   color: context.colors.gold,
@@ -188,7 +189,7 @@ class _QiyamOnboardingOverlayState extends ConsumerState<QiyamOnboardingOverlay>
           ),
           const SizedBox(width: AppSpacing.lg),
           Expanded(
-            child: Text(
+            child: EmojiText(
               text,
               style: context.typography.bodyMedium.copyWith(
                 color: Colors.white,
@@ -217,7 +218,7 @@ class _QiyamOnboardingOverlayState extends ConsumerState<QiyamOnboardingOverlay>
           ),
           elevation: 8,
         ),
-        child: Text(
+        child: EmojiText(
           l10n.qiyamOnboardingStartButton,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),

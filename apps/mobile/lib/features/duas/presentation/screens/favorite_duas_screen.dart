@@ -43,14 +43,14 @@ class FavoriteDuasScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            EmojiText(
                               l10n.favoriteDuasScreenTitle,
                               style: context.typography.headingMedium.copyWith(
                                     fontSize: 20,
                                     color: context.colors.gold,
                                   ),
                             ),
-                            Text(
+                            EmojiText(
                               l10n.favoriteDuasCountLabel(favDuas.length),
                               style: context.typography.caption.copyWith(
                                 color: context.colors.textSecondary,
@@ -102,7 +102,7 @@ class _EmptyFavs extends StatelessWidget {
         children: [
           const IslamicGlyph('🤍', size: 52),
           const SizedBox(height: AppSpacing.lg),
-          Text(
+          EmojiText(
             l10n.favoriteDuasEmptyTitle,
             style: context.typography.headingMedium.copyWith(
               color: colors.textPrimary,
@@ -202,7 +202,7 @@ class _FavDuaCardState extends ConsumerState<_FavDuaCard> {
                   IslamicGlyph(widget.dua.emoji, size: 22),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       widget.dua.occasion,
                       style: context.typography.caption.copyWith(
                         color: context.colors.textSecondary,
@@ -263,7 +263,7 @@ class _FavDuaCardState extends ConsumerState<_FavDuaCard> {
                 ],
               ),
               const SizedBox(height: 10),
-              Text(
+              EmojiText(
                 widget.dua.arabic,
                 textAlign: TextAlign.center,
                 style: context.typography.headingMedium.copyWith(
@@ -283,7 +283,7 @@ class _FavDuaCardState extends ConsumerState<_FavDuaCard> {
                     const SizedBox(height: 10),
                     Container(height: 1, color: context.colors.border),
                     const SizedBox(height: 10),
-                    Text(
+                    EmojiText(
                       widget.dua.meaning,
                       textAlign: TextAlign.center,
                       style: context.typography.bodySmall.copyWith(
@@ -307,7 +307,7 @@ class _FavDuaCardState extends ConsumerState<_FavDuaCard> {
                               color: context.colors.gold.withValues(alpha: 0.2),
                             ),
                           ),
-                          child: Text(
+                          child: EmojiText(
                             widget.dua.source,
                             style: context.typography.caption.copyWith(
                               color: context.colors.gold,

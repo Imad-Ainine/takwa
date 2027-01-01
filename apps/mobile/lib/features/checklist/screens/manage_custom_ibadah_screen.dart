@@ -12,6 +12,7 @@ import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/checklist/widgets/custom_ibadah_group.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class ManageCustomIbadahScreen extends ConsumerStatefulWidget {
   const ManageCustomIbadahScreen({super.key});
@@ -52,7 +53,7 @@ class _ManageCustomIbadahScreenState
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         leading: const CustomLeadingButton(),
-        title: Text(l10n.manageIbadahTitle),
+        title: EmojiText(l10n.manageIbadahTitle),
         backgroundColor: Colors.transparent,
         elevation: 0,
         bottom: TabBar(
@@ -112,7 +113,7 @@ class _IbadahList extends ConsumerWidget {
       data: (_) {
         if (filteredItems.isEmpty) {
           return Center(
-            child: Text(
+            child: EmojiText(
               l10n.manageIbadahEmpty,
               style: context.typography.bodyLarge.copyWith(
                 color: context.colors.textDim,
@@ -133,7 +134,7 @@ class _IbadahList extends ConsumerWidget {
       loading: () =>
           Center(child: TakwaLoadingIndicator(color: context.colors.gold)),
       error: (e, st) => Center(
-        child: Text(
+        child: EmojiText(
           l10n.manageIbadahLoadError,
           style: context.typography.bodyMedium.copyWith(
             color: context.colors.danger,
@@ -182,14 +183,14 @@ class _IbadahTile extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   item.nameAr,
                   style: context.typography.headingMedium.copyWith(
                     fontSize: 15,
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
+                EmojiText(
                   isPositive
                       ? l10n.manageIbadahPointsEarned(item.points.toString())
                       : l10n.manageIbadahPointsDeducted(item.points.toString()),
@@ -236,21 +237,21 @@ class _IbadahTile extends ConsumerWidget {
               final confirm = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: Text(l10n.manageIbadahDeleteConfirmTitle),
-                  content: Text(
+                  title: EmojiText(l10n.manageIbadahDeleteConfirmTitle),
+                  content: EmojiText(
                     l10n.manageIbadahDeleteConfirmBody(item.nameAr),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, false),
-                      child: Text(l10n.manageIbadahCancelButton),
+                      child: EmojiText(l10n.manageIbadahCancelButton),
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       style: TextButton.styleFrom(
                         foregroundColor: context.colors.danger,
                       ),
-                      child: Text(l10n.manageIbadahDeleteButton),
+                      child: EmojiText(l10n.manageIbadahDeleteButton),
                     ),
                   ],
                 ),
@@ -264,14 +265,14 @@ class _IbadahTile extends ConsumerWidget {
                       .deleteCustomIbadah(item.id);
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.manageIbadahDeletedSuccess)),
+                      SnackBar(content: EmojiText(l10n.manageIbadahDeletedSuccess)),
                     );
                   }
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
+                        content: EmojiText(
                           l10n.manageIbadahDeleteFailed(e.toString()),
                         ),
                       ),
@@ -317,7 +318,7 @@ class _UpsertCustomIbadahDialogState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      title: Text(
+      title: EmojiText(
         _isEditing
             ? (widget.isPositive
                   ? l10n.manageIbadahEditHabitTitle
@@ -364,7 +365,7 @@ class _UpsertCustomIbadahDialogState
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.manageIbadahCancelButton),
+          child: EmojiText(l10n.manageIbadahCancelButton),
         ),
         PrimaryButton(
           label: _isEditing
@@ -423,7 +424,7 @@ class _UpsertCustomIbadahDialogState
           final l10n = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
+              content: EmojiText(
                 _isEditing
                     ? l10n.manageIbadahUpdatedSuccess
                     : l10n.manageIbadahAddedSuccess,
@@ -436,7 +437,7 @@ class _UpsertCustomIbadahDialogState
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
+              content: EmojiText(
                 AppLocalizations.of(context)!.adhkarGenericError(e.toString()),
               ),
             ),
