@@ -6102,6 +6102,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get circleShareChecklistLabel => 'Today\'s Checklist Done';
 
   @override
+  String get circleShareFastingLabel => 'Fasting';
   String get circleShareQuranLabel => 'Quran Pages';
 
   @override

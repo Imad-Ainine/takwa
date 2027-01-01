@@ -3347,6 +3347,7 @@
   "@circleShareChecklistLabel": {
     "description": "Sharing toggle: whether today's checklist was completed"
   },
+  "circleShareFastingLabel": "الصيام",
   "circleShareQuranLabel": "صفحات القرآن",
   "@circleShareQuranLabel": {
     "description": "Sharing toggle: Quran pages read"

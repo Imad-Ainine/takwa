@@ -327,12 +327,14 @@ class _SharingSettingsCard extends ConsumerWidget {
     final sharePoints = myRow?.sharePoints ?? false;
     final shareChecklist = myRow?.shareChecklistDone ?? false;
     final shareQuran = myRow?.shareQuranPages ?? false;
+    final shareFasting = myRow?.shareFasting ?? false;
 
     Future<void> update({
       bool? streak,
       bool? points,
       bool? checklist,
       bool? quran,
+      bool? fasting,
     }) async {
       try {
         await ref
@@ -343,6 +345,7 @@ class _SharingSettingsCard extends ConsumerWidget {
               sharePoints: points ?? sharePoints,
               shareChecklistDone: checklist ?? shareChecklist,
               shareQuranPages: quran ?? shareQuran,
+              shareFasting: fasting ?? shareFasting,
             );
         ref.invalidate(circleLeaderboardProvider(circleId));
       } catch (e) {
@@ -392,6 +395,12 @@ class _SharingSettingsCard extends ConsumerWidget {
             l10n.circleShareQuranLabel,
             shareQuran,
             (v) => update(quran: v),
+          ),
+          _toggleRow(
+            context,
+            l10n.circleShareFastingLabel,
+            shareFasting,
+            (v) => update(fasting: v),
           ),
         ],
       ),
@@ -681,6 +690,14 @@ class _MemberTile extends ConsumerWidget {
                           ? '✅'
                           : (row.checklistDoneToday! ? '✅' : '⬜'),
                       row.checklistDoneToday == null ? _hidden : '',
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    _stat(
+                      context,
+                      row.fastedToday == null
+                          ? '🌙'
+                          : (row.fastedToday! ? '✅' : '⬜'),
+                      row.fastedToday == null ? _hidden : '',
                     ),
                   ],
                 ),

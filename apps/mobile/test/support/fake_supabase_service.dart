@@ -472,6 +472,7 @@ class FakeSupabaseService implements SupabaseService {
     required bool sharePoints,
     required bool shareChecklistDone,
     required bool shareQuranPages,
+    required bool shareFasting,
   }) async {
     callLog.add('updateCircleSharing:$circleId');
   }
