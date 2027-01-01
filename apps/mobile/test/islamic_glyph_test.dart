@@ -30,7 +30,7 @@ final _noRender = String.fromCharCodes([0x1f3af]); // direct hit
 final _noRender2 = String.fromCharCodes([0x2757]); // exclamation mark
 // These do have renders in assets/emoji3d/.
 final _hasRender = String.fromCharCodes([0x1f33f]); // herb
-final _hiRes = String.fromCharCodes([0x2728]); // sparkles, also shipped at 512
+final _hiRes = String.fromCharCodes([0x1f3f9]); // bow and arrow, shipped at 512 and not remapped
 
 Widget _wrap(Widget child, {Color iconColor = const Color(0xFF123456)}) =>
     MaterialApp(
@@ -70,6 +70,16 @@ void main() {
       final viaEmoji = resolveIslamicGlyph('🕌');
       expect(viaEmoji!.source.kind, IslamicGlyphKind.png);
       expect(viaEmoji.source.emoji, '🕌');
+    });
+
+    test('mapped emoji resolve to SalahIcons and TamCon artwork', () {
+      final mosque = resolveIslamicGlyph('🕌')!.source;
+      expect(mosque.asset, 'assets/salah3d/mosque.png');
+      expect(mosque.followsTextSize, isTrue);
+      final sparkle = resolveIslamicGlyph('✨')!.source;
+      expect(sparkle.asset, 'assets/tamcon3d/star.webp');
+      // A variation selector does not change which artwork is used.
+      expect(resolveIslamicGlyph('☀️')!.source.asset, 'assets/tamcon3d/sun.webp');
     });
 
     test('the catalogue maps every kind it claims to', () {
@@ -257,13 +267,13 @@ void main() {
       await tester.pumpWidget(_wrap(IslamicGlyph(_hiRes, size: 18)));
 
       final image = tester.widget<Image>(find.byType(Image));
-      expect(image.image.toString(), contains('emoji_u2728.png'));
+      expect(image.image.toString(), contains('emoji_u1f3f9.png'));
       expect(image.image.toString(), isNot(contains('512')));
 
       await tester.pumpWidget(_wrap(IslamicGlyph(_hiRes, size: 64)));
       expect(
         tester.widget<Image>(find.byType(Image)).image.toString(),
-        contains('512/emoji_u2728.png'),
+        contains('512/emoji_u1f3f9.png'),
       );
     });
   });
