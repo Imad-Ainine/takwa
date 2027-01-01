@@ -82,7 +82,7 @@ jobs:
           flutter test --reporter expanded 2>&1 | tee /tmp/test.txt
           code=${PIPESTATUS[0]}
           echo "test_exit=$code" >> "$GITHUB_OUTPUT"
-          grep -E "\[E\]|Some tests failed|failed:|EXCEPTION|Test failed" /tmp/test.txt | head -50 | sed 's/^/::error::/'
+          { grep -B16 -E "\[E\]" /tmp/test.txt | head -70; grep -E "Some tests failed" /tmp/test.txt; } | sed 's/^/::error::/'
 
       # TEMP-DIAG: fail the job if tests failed (step above surfaces
       # failing lines as annotations; sandbox cannot fetch job logs).
