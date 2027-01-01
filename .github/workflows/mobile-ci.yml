@@ -90,9 +90,11 @@ jobs:
 
       - name: Post diagnostics to PR (TEMP-DIAG)
         if: github.event_name == 'pull_request'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set +e
           {
             echo "TEMP-DIAG run ${{ github.run_id }} head ${{ github.sha }}"
             echo "analyze exit: ${{ steps.analyze.outputs.exit_code }}"
@@ -104,8 +106,15 @@ jobs:
             echo '--- test log (tail 80) ---'
             tail -80 test.log || true
           } > diag.txt
-          gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" -F body=@diag.txt > /dev/null
-          echo "posted TEMP-DIAG comment"
+          cat diag.txt >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" -F body=@diag.txt
+          echo "gh comment post exit: $?"
+          echo "::error title=TEMP-DIAG exits::analyze=${{ steps.analyze.outputs.exit_code }} test=${{ steps.tests.outputs.exit_code }}"
+          grep "•" analyze.log | head -25 | while IFS= read -r l; do echo "::error title=ANALYZE::$l"; done
+          grep -E "\[E\]|Some tests failed|Test failed|EXCEPTION" test.log | head -25 | while IFS= read -r l; do echo "::error title=TEST::$l"; done
+          tail -3 analyze.log | while IFS= read -r l; do echo "::warning title=ANALYZE-TAIL::$l"; done
+          tail -3 test.log | while IFS= read -r l; do echo "::warning title=TEST-TAIL::$l"; done
+          echo "TEMP-DIAG annotations emitted"
 
       - name: Gate on analyze (TEMP-DIAG)
         if: steps.analyze.outputs.exit_code != '0'
