@@ -1151,9 +1151,9 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                       ),
                     );
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.sm),
-                    child: const Icon3D(Icons.copy_rounded, size: 18),
+                  child: const Padding(
+                    padding: EdgeInsets.all(AppSpacing.sm),
+                    child: Icon3D(Icons.copy_rounded, size: 18),
                   ),
                 ),
               ],
