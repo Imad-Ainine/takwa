@@ -80,9 +80,14 @@ class _RevealOnScrollState extends State<RevealOnScroll> {
       return;
     }
     _delay?.cancel();
-    _delay = Timer(widget.index * AppMotion.stagger.inMilliseconds, () {
-      if (mounted) _controller.forward();
-    });
+    _delay = Timer(
+      Duration(
+        milliseconds: widget.index * AppMotion.stagger.inMilliseconds,
+      ),
+      () {
+        if (mounted) _controller.forward();
+      },
+    );
   }
 
   @override

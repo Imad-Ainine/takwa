@@ -1,8 +1,9 @@
 // Bottom-nav behaviour for the redesigned bar: the five tabs render
 // SalahIcons 3D artwork (Settings keeps its TamCon gear, which has no
 // SalahIcons counterpart), the active tab is marked by a scale-up and a
-// gold label — no cell carries a filled background and there is no
-// sliding pill — and the cells lay out mirrored under Arabic.
+// label in the icon-matched action color (v2.1) — no cell carries a
+// filled background and there is no sliding pill — and the cells lay
+// out mirrored under Arabic.
 //
 // Harness is copied from test/widget_test.dart on purpose — same provider
 // overrides, same phone-sized surface, same bounded pumps instead of
@@ -112,7 +113,7 @@ void main() {
     ),
   );
 
-  // The bar scales the active tab's artwork to 1.12 (see _switchTab's
+  // The bar scales the active tab's artwork to 1.18 (see _switchTab's
   // per-tab animation controllers); inactive tabs sit at 1.0.
   double tabScale(WidgetTester tester, String asset) {
     final transform = tester.widget<Transform>(
@@ -144,13 +145,13 @@ void main() {
     for (final asset in tabAssets) {
       expect(tabImage(asset), findsOneWidget, reason: asset);
     }
-    expect(tabScale(tester, tabAssets[0]), closeTo(1.12, 0.01));
+    expect(tabScale(tester, tabAssets[0]), closeTo(1.18, 0.01));
     expect(tabScale(tester, tabAssets[1]), 1.0);
 
     await teardown(tester);
   });
 
-  testWidgets('the active tab scales up and its label turns gold', (
+  testWidgets('the active tab scales up and its label picks up the action tint', (
     tester,
   ) async {
     await pumpShell(tester);
@@ -159,7 +160,7 @@ void main() {
         Theme.of(tester.element(find.byKey(_capsule)))
             .extension<AppColorsExtension>()!;
 
-    expect(tabLabelStyle(tester, 'Home').color, colors.goldText);
+    expect(tabLabelStyle(tester, 'Home').color, colors.primaryAction);
     expect(tabLabelStyle(tester, 'Home').fontWeight, FontWeight.w700);
     expect(tabLabelStyle(tester, 'Qiyam').color, colors.textDim);
 
@@ -168,11 +169,11 @@ void main() {
 
     expect(
       tabScale(tester, tabAssets[1]),
-      closeTo(1.12, 0.01),
+      closeTo(1.18, 0.01),
       reason: 'Qiyam is now the selected tab',
     );
     expect(tabScale(tester, tabAssets[0]), 1.0);
-    expect(tabLabelStyle(tester, 'Qiyam').color, colors.goldText);
+    expect(tabLabelStyle(tester, 'Qiyam').color, colors.primaryAction);
     expect(tabLabelStyle(tester, 'Home').color, colors.textDim);
 
     await teardown(tester);
@@ -199,27 +200,27 @@ void main() {
     );
 
     // Selection still has to survive without the fill, so the scale-up and
-    // the gold label must both move with the tap.
+    // the action-tinted label must both move with the tap.
     final colors =
         Theme.of(tester.element(find.byKey(_capsule)))
             .extension<AppColorsExtension>()!;
 
     await tester.tap(tabImage(tabAssets[1]));
     await settleBar(tester);
-    expect(tabScale(tester, tabAssets[1]), closeTo(1.12, 0.01));
-    expect(tabLabelStyle(tester, 'Qiyam').color, colors.goldText);
+    expect(tabScale(tester, tabAssets[1]), closeTo(1.18, 0.01));
+    expect(tabLabelStyle(tester, 'Qiyam').color, colors.primaryAction);
 
     await tester.tap(tabImage(tabAssets[2]));
     await settleBar(tester);
     expect(
       tabScale(tester, tabAssets[2]),
-      closeTo(1.12, 0.01),
+      closeTo(1.18, 0.01),
       reason: 'Muhasaba is now the selected tab',
     );
     expect(
       tabLabelStyle(tester, 'Accountability').color,
-      colors.goldText,
-      reason: 'Muhasaba label turns gold',
+      colors.primaryAction,
+      reason: 'Muhasaba label picks up the action tint',
     );
     expect(
       tabLabelStyle(tester, 'Qiyam').color,

@@ -76,7 +76,22 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        #
+        # On failure, the failing test names and their Expected/Actual
+        # details are re-emitted as ::error check annotations, so the
+        # first debug surface is readable from the API without wading
+        # through the full log.
+        run: |
+          set +e
+          flutter test --reporter expanded 2>&1 | tee test-output.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -aE '\[E\]$|Expected:|Actual:|Which:|The following .* was thrown|Some tests failed' \
+              test-output.log | tail -40 | while IFS= read -r line; do
+              printf '::error::%s\n' "${line:0:250}"
+            done
+            exit 1
+          fi
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
@@ -132,4 +147,17 @@ jobs:
           EOF
 
       - name: Build iOS (unsigned)
-        run: flutter build ios --release --no-codesign
+        # On failure, the decisive error lines are re-emitted as ::error
+        # check annotations so they are readable via the API without
+        # downloading the raw log.
+        run: |
+          set +e
+          flutter build ios --release --no-codesign 2>&1 | tee ios-build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -aiE 'error|failure|failed|exception|is not a type|expected' \
+              ios-build.log | grep -av '^ *$' | tail -30 | while IFS= read -r line; do
+              printf '::error::%s\n' "${line:0:250}"
+            done
+            exit 1
+          fi
