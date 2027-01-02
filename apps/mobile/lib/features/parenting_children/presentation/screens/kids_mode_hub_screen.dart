@@ -10,6 +10,8 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/kids_badges.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Kids Mode hub: big friendly tiles for stories, the quiz game,
 /// Namaz teaching and family prayer tracking, plus the child's star
@@ -87,7 +89,7 @@ class _KidsModeHubScreenState extends State<KidsModeHubScreen> {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(
+                                      Icon3D(
                                         Icons.star_rounded,
                                         color: context.colors.goldText,
                                         size: 28,
@@ -132,7 +134,7 @@ class _KidsModeHubScreenState extends State<KidsModeHubScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xl),
                             _KidsTile(
-                              icon: Icons.auto_stories_rounded,
+                              icon: 'mushaf',
                               color: const Color(0xFF2E8B72),
                               title: l10n.kidsStoriesTitle,
                               subtitle: l10n.kidsStoriesSubtitle,
@@ -140,7 +142,7 @@ class _KidsModeHubScreenState extends State<KidsModeHubScreen> {
                             ),
                             const SizedBox(height: AppSpacing.md),
                             _KidsTile(
-                              icon: Icons.sports_esports_rounded,
+                              icon: 'learning-together',
                               color: const Color(0xFF5B5BD6),
                               title: l10n.islamicGameTitle,
                               subtitle: l10n.islamicGameSubtitle,
@@ -148,7 +150,7 @@ class _KidsModeHubScreenState extends State<KidsModeHubScreen> {
                             ),
                             const SizedBox(height: AppSpacing.md),
                             _KidsTile(
-                              icon: Icons.mosque_rounded,
+                              icon: 'mosque',
                               color: const Color(0xFFB0528A),
                               title: l10n.namazTeachingTitle,
                               subtitle: l10n.namazTeachingSubtitle,
@@ -157,7 +159,7 @@ class _KidsModeHubScreenState extends State<KidsModeHubScreen> {
                             ),
                             const SizedBox(height: AppSpacing.md),
                             _KidsTile(
-                              icon: Icons.groups_rounded,
+                              icon: 'jamaah',
                               color: const Color(0xFF3E7C59),
                               title: l10n.familyPrayerTitle,
                               subtitle: l10n.familyPrayerSubtitle,
@@ -208,7 +210,7 @@ class _BadgeChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(badge.icon, size: 22, color: color),
+          Salah3DIcon(badge.icon, size: 22, color: color),
           const SizedBox(width: AppSpacing.sm),
           Text(
             badge.title(isArabic),
@@ -232,7 +234,7 @@ class _KidsTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final String icon;
   final Color color;
   final String title;
   final String subtitle;
@@ -250,7 +252,7 @@ class _KidsTile extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: Row(
             children: [
-              Icon(icon, size: 44, color: Colors.white),
+              Salah3DIcon(icon, size: 44),
               const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(

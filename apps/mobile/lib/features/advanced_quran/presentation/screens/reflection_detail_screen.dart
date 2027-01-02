@@ -8,6 +8,7 @@ import '../../data/quran_corpus.dart';
 import '../../data/quran_reflections.dart';
 import '../widgets/feature_header.dart';
 import '../widgets/verse_card.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// One reflection in full: its verse (Arabic text), the reflection
 /// body, today's small action, and a button into the reader at the verse.
@@ -66,7 +67,7 @@ class ReflectionDetailScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Icon(
+                                Icon3D(
                                   Icons.check_circle_outline_rounded,
                                   size: 20,
                                   color: context.colors.goldText,

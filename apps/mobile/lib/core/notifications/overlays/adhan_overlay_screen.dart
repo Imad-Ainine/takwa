@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -18,6 +19,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/settings/data/user_preferences.dart';
 import 'package:takwa/features/settings/providers/user_preferences_provider.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 // ─── Palette ─────────────────────────────────────────────────────────────────
 
@@ -511,8 +513,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                         // Close button
                         IconButton(
                           onPressed: _close,
-                          icon: Icon(
-                            Icons.close_rounded,
+                          icon: const Icon3D(Icons.close_rounded,
                             color: textSecondary,
                             size: 24,
                           ),
@@ -539,7 +540,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                                 children: [
                                   const IslamicGlyph('🕌', size: 13),
                                   const SizedBox(width: 6),
-                                  Text(
+                                  EmojiText(
                                     widget.prayerName ?? l10n.prayerGenericLabel,
                                     style: TextStyle(
                                       fontFamily: 'Amiri',
@@ -574,15 +575,14 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(
+                                  Icon3D(
                                     _silenced
                                         ? Icons.volume_off_rounded
                                         : Icons.volume_up_rounded,
-                                    color: _silenced ? textSecondary : gold,
-                                    size: 17,
+                                    size: 19,
                                   ),
                                   const SizedBox(width: 6),
-                                  Text(
+                                  EmojiText(
                                     _silenced
                                         ? (Localizations.localeOf(context)
                                                     .languageCode ==
@@ -667,7 +667,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                                 ],
                               ),
                               child: Center(
-                                child: Text(
+                                child: EmojiText(
                                   '☪',
                                   style: TextStyle(
                                     fontSize: 42,
@@ -690,7 +690,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                       parent: _entryCtrl,
                       curve: const Interval(0.1, 0.7),
                     ),
-                    child: Text(
+                    child: EmojiText(
                       '\uFDFD', // ﷽ Bismillah
                       style: TextStyle(
                         fontFamily: 'Amiri',
@@ -735,7 +735,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                                   colorScheme.tertiary,
                                 ],
                         ).createShader(bounds),
-                        child: Text(
+                        child: EmojiText(
                           l10n.adhanOverlayPrayerTimeTitle(
                             widget.prayerName ?? l10n.prayerGenericLabel,
                           ),
@@ -767,7 +767,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                         curve: const Interval(0.4, 1.0),
                       ),
                     ),
-                    child: Text(
+                    child: EmojiText(
                       hijriStr,
                       style: TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -790,7 +790,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 40),
-                      child: Text(
+                      child: EmojiText(
                         _prayerHadith(widget.prayerName ?? ''),
                         style: TextStyle(
                           fontFamily: 'Amiri',
@@ -820,7 +820,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                           Expanded(
                             child: PrimaryButton(
                               onTap: () async => _close(),
-                              icon: Icons.close_rounded,
+                              icon: const Icon3D(Icons.close_rounded, size: 20),
                               label: l10n.adhanOverlayCloseButton,
                               isOutline: true,
                               baseColor: isDark ? Colors.white70 : colorScheme.onSurfaceVariant,
@@ -831,7 +831,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                             flex: 2,
                             child: PrimaryButton(
                               onTap: () async => _goToPrayer(),
-                              icon: Icons.mosque_rounded,
+                              icon: const Icon3D(Icons.mosque_rounded, size: 20),
                               label: l10n.adhanOverlayGoToPrayerButton,
                             ),
                           ),
@@ -880,7 +880,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                               children: [
                                 const IslamicGlyph('🤲', size: 13),
                                 const SizedBox(width: 6),
-                                Text(
+                                EmojiText(
                                   l10n.adhanOverlayDuaSectionLabel,
                                   style: TextStyle(
                                     fontFamily: 'NotoNaskhArabic',
@@ -909,7 +909,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
                             ),
                             const SizedBox(height: 10),
                             // Dua text
-                            Text(
+                            EmojiText(
                               'اللَّهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ',
                               style: TextStyle(
                                 fontFamily: 'Amiri',

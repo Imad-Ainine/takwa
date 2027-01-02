@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
@@ -14,18 +17,31 @@ import '../widgets/feature_header.dart';
 
 /// One group challenge in detail: join, daily check-in and progress
 /// dots toward completion.
-class ChallengeDetailScreen extends StatefulWidget {
-  const ChallengeDetailScreen({super.key, required this.challengeId});
+///
+/// When [circleId] is set, the participation is shared with that
+/// circle (synced via ChallengesService) and a roster of every
+/// member's progress is shown below the personal progress block.
+class ChallengeDetailScreen extends ConsumerStatefulWidget {
+  const ChallengeDetailScreen({
+    super.key,
+    required this.challengeId,
+    this.circleId,
+    this.circleName,
+  });
 
   final String challengeId;
+  final String? circleId;
+  final String? circleName;
 
   @override
-  State<ChallengeDetailScreen> createState() => _ChallengeDetailScreenState();
+  ConsumerState<ChallengeDetailScreen> createState() =>
+      _ChallengeDetailScreenState();
 }
 
-class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
+class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
   ChallengesService? _service;
   ChallengeParticipation? _participation;
+  List<CircleChallengeProgress> _circleProgress = const [];
   bool _busy = false;
 
   ChallengeCatalogItem? get _item {
@@ -41,13 +57,38 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
     unawaited(_load());
   }
 
+  /// The Supabase service when initialized; null keeps the challenge
+  /// purely local (guest/offline shells).
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
-    final service = await ChallengesService.create();
+    final service = await ChallengesService.create(
+      supabase: _trySupabaseService(),
+    );
     if (!mounted) return;
     setState(() {
       _service = service;
       _participation = service.participationFor(widget.challengeId);
     });
+    if (widget.circleId != null) unawaited(_loadProgress());
+  }
+
+  Future<void> _loadProgress() async {
+    final service = _service;
+    final circleId = widget.circleId;
+    if (service == null || circleId == null) return;
+    final progress = await service.fetchCircleProgress(
+      circleId,
+      widget.challengeId,
+    );
+    if (!mounted) return;
+    setState(() => _circleProgress = progress);
   }
 
   Future<void> _join() async {
@@ -55,12 +96,13 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
     final item = _item;
     if (service == null || item == null || _busy) return;
     setState(() => _busy = true);
-    final participation = await service.join(item);
+    final participation = await service.join(item, circleId: widget.circleId);
     if (!mounted) return;
     setState(() {
       _participation = participation;
       _busy = false;
     });
+    await _loadProgress();
   }
 
   Future<void> _leave() async {
@@ -73,6 +115,7 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
       _participation = null;
       _busy = false;
     });
+    await _loadProgress();
   }
 
   Future<void> _checkIn() async {
@@ -85,6 +128,7 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
       _participation = updated;
       _busy = false;
     });
+    await _loadProgress();
   }
 
   @override
@@ -202,11 +246,112 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
                                 child: Text(l10n.challengeLeaveButton),
                               ),
                             ],
+                            if (widget.circleId != null) ...[
+                              const SizedBox(height: AppSpacing.xl),
+                              Text(
+                                l10n.challengeCircleProgressLabel,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(
+                                      color: context.colors.goldText,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                              if (_circleProgress.isEmpty)
+                                Text(
+                                  l10n.challengeCircleProgressEmpty,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                )
+                              else
+                                for (final progress in _circleProgress)
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      bottom: AppSpacing.md,
+                                    ),
+                                    child: _CircleProgressRow(
+                                      progress: progress,
+                                    ),
+                                  ),
+                            ],
                           ],
                         ),
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One circle member's progress row in the shared-challenge roster:
+/// display name, today's check-in state, and progress toward the
+/// challenge's duration.
+class _CircleProgressRow extends StatelessWidget {
+  const _CircleProgressRow({required this.progress});
+
+  final CircleChallengeProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final name = progress.displayName.isNotEmpty
+        ? progress.displayName
+        : (progress.userId.length > 8
+              ? progress.userId.substring(0, 8)
+              : progress.userId);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: context.colors.gold.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  name,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              if (progress.checkedInToday)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: AppSpacing.xxs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.colors.goldDim,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                  ),
+                  child: Text(
+                    l10n.challengeCheckedInLabel,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: context.colors.goldText,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          LinearProgressIndicator(
+            value: progress.progress,
+            backgroundColor: context.colors.goldDim,
+            color: context.colors.goldText,
+            borderRadius: BorderRadius.circular(AppRadius.xs),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            '${progress.completedDays}/${progress.durationDays} ${l10n.challengeDaysLabel}',
+            style: Theme.of(context).textTheme.labelMedium,
           ),
         ],
       ),

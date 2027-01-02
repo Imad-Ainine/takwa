@@ -30,7 +30,9 @@ final _noRender = String.fromCharCodes([0x1f3af]); // direct hit
 final _noRender2 = String.fromCharCodes([0x2757]); // exclamation mark
 // These do have renders in assets/emoji3d/.
 final _hasRender = String.fromCharCodes([0x1f33f]); // herb
-final _hiRes = String.fromCharCodes([0x2728]); // sparkles, also shipped at 512
+final _hiRes = String.fromCharCodes([
+  0x1f3f9,
+]); // bow and arrow: has a 512 emoji3d render, but is remapped to SalahIcons, which is checked first
 
 Widget _wrap(Widget child, {Color iconColor = const Color(0xFF123456)}) =>
     MaterialApp(
@@ -70,6 +72,19 @@ void main() {
       final viaEmoji = resolveIslamicGlyph('🕌');
       expect(viaEmoji!.source.kind, IslamicGlyphKind.png);
       expect(viaEmoji.source.emoji, '🕌');
+    });
+
+    test('mapped emoji resolve to SalahIcons artwork', () {
+      final mosque = resolveIslamicGlyph('🕌')!.source;
+      expect(mosque.asset, 'assets/salah3d/mosque.png');
+      expect(mosque.followsTextSize, isTrue);
+      final sparkle = resolveIslamicGlyph('✨')!.source;
+      expect(sparkle.asset, 'assets/salah3d/geometric-star.png');
+      // A variation selector does not change which artwork is used.
+      expect(
+        resolveIslamicGlyph('☀️')!.source.asset,
+        'assets/salah3d/dhuhr.png',
+      );
     });
 
     test('the catalogue maps every kind it claims to', () {
@@ -251,19 +266,26 @@ void main() {
       expect(image.height, 13);
     });
 
-    testWidgets('a 3D render swaps to its 512 source once the box is large', (
-      tester,
-    ) async {
-      await tester.pumpWidget(_wrap(IslamicGlyph(_hiRes, size: 18)));
+    testWidgets('a hi-res emoji3d glyph remapped to SalahIcons draws that '
+        'artwork at every size', (tester) async {
+      // \u{1F3F9} ships a 512px emoji3d render, but the SalahIcons remap is
+      // checked before the Noto renders, so the glyph draws its SalahIcons
+      // asset and never reaches the emoji3d 512 swap.
+      final source = resolveIslamicGlyph(_hiRes)!.source;
+      expect(source.kind, IslamicGlyphKind.png);
+      expect(source.asset, 'assets/salah3d/sunnah-tracker.png');
+      expect(source.hiResAsset, isEmpty);
 
-      final image = tester.widget<Image>(find.byType(Image));
-      expect(image.image.toString(), contains('emoji_u2728.png'));
-      expect(image.image.toString(), isNot(contains('512')));
+      await tester.pumpWidget(_wrap(IslamicGlyph(_hiRes, size: 18)));
+      expect(
+        tester.widget<Image>(find.byType(Image)).image.toString(),
+        contains('sunnah-tracker.png'),
+      );
 
       await tester.pumpWidget(_wrap(IslamicGlyph(_hiRes, size: 64)));
       expect(
         tester.widget<Image>(find.byType(Image)).image.toString(),
-        contains('512/emoji_u2728.png'),
+        contains('sunnah-tracker.png'),
       );
     });
   });

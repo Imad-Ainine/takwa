@@ -8,6 +8,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/namaz_steps.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Learn Salah step by step: walk through Wudu then the prayer
 /// positions one step at a time, and earn the Salah Star badge at
@@ -137,10 +138,9 @@ class _NamazTeachingScreenState extends State<NamazTeachingScreen> {
                               color: phaseColor,
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(
+                            child: Salah3DIcon(
                               step.icon,
                               size: 76,
-                              color: Colors.white,
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xl),

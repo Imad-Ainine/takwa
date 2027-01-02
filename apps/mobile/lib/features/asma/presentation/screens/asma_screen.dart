@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/asma/data/asma_data.dart';
 
@@ -9,6 +10,7 @@ import '../../../../core/providers/database_providers.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AsmaScreen extends ConsumerStatefulWidget {
   const AsmaScreen({super.key});
@@ -127,11 +129,11 @@ class _AsmaTopBar extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      EmojiText(
                         l10n.asmaScreenTitle,
                         style: s.amiri(22, color: s.gold),
                       ),
-                      Text(
+                      EmojiText(
                         l10n.asmaScreenSubtitle,
                         style: s.naskh(11, color: s.textSec),
                       ),
@@ -156,8 +158,7 @@ class _AsmaTopBar extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: l10n.asmaSearchHint,
                   hintStyle: s.naskh(12, color: s.textSec),
-                  prefixIcon: Icon(
-                    Icons.search_rounded,
+                  prefixIcon: Icon3D(Icons.search_rounded,
                     color: s.textSec,
                     size: 20,
                   ),
@@ -201,7 +202,7 @@ class _AsmaList extends StatelessWidget {
           children: [
             const IslamicGlyph('🔍', size: 36),
             const SizedBox(height: 10),
-            Text(l10n.asmaNoResultsLabel, style: style.amiri(16)),
+            EmojiText(l10n.asmaNoResultsLabel, style: style.amiri(16)),
           ],
         ),
       );
@@ -289,7 +290,7 @@ class _AsmaCard extends StatelessWidget {
                   _NumberBadge(num: item.number, style: s, mini: true),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       item.meaning,
                       style: s.naskh(12, color: s.textSec),
                     ),
@@ -300,7 +301,7 @@ class _AsmaCard extends StatelessWidget {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
+                          content: EmojiText(
                             l10n.favoriteAdhkarCopiedToast,
                             style: const TextStyle(
                               fontFamily: 'NotoNaskhArabic',
@@ -316,7 +317,7 @@ class _AsmaCard extends StatelessWidget {
                         ),
                       );
                     },
-                    child: Icon(Icons.copy_rounded, size: 16, color: s.textSec),
+                    child: const Icon3D(Icons.copy_rounded, size: 18),
                   ),
                 ],
               ),
@@ -324,7 +325,7 @@ class _AsmaCard extends StatelessWidget {
               const SizedBox(height: 10),
 
               // Name
-              Text(
+              EmojiText(
                 item.name,
                 textAlign: TextAlign.center,
                 style: s
@@ -333,7 +334,7 @@ class _AsmaCard extends StatelessWidget {
               ),
 
               // Transliteration
-              Text(
+              EmojiText(
                 item.transliteration,
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -356,7 +357,7 @@ class _AsmaCard extends StatelessWidget {
                     const SizedBox(height: AppSpacing.md),
                     Container(height: 1, color: s.border),
                     const SizedBox(height: AppSpacing.md),
-                    Text(
+                    EmojiText(
                       item.explanation,
                       textAlign: TextAlign.center,
                       style: s
@@ -380,7 +381,7 @@ class _AsmaCard extends StatelessWidget {
                                 color: s.gold.withValues(alpha: 0.2),
                               ),
                             ),
-                            child: Text(
+                            child: EmojiText(
                               '${l10n.asmaDuaLabel}: ${item.dua}',
                               style: s.naskh(
                                 11,
@@ -403,8 +404,7 @@ class _AsmaCard extends StatelessWidget {
                 child: AnimatedRotation(
                   turns: isExpanded ? 0.5 : 0,
                   duration: const Duration(milliseconds: 250),
-                  child: Icon(
-                    Icons.keyboard_arrow_down_rounded,
+                  child: Icon3D(Icons.keyboard_arrow_down_rounded,
                     size: 18,
                     color: s.textSec,
                   ),
@@ -441,7 +441,7 @@ class _NumberBadge extends StatelessWidget {
         ],
       ),
       child: Center(
-        child: Text(
+        child: EmojiText(
           num.toString(),
           style: TextStyle(
             fontFamily: 'Amiri',

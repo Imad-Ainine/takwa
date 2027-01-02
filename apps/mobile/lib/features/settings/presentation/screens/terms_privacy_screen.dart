@@ -4,6 +4,7 @@ import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class TermsPrivacyScreen extends StatelessWidget {
   const TermsPrivacyScreen({super.key});
@@ -87,7 +88,7 @@ class TermsPrivacyScreen extends StatelessWidget {
               shape: BoxShape.circle,
               color: context.colors.gold.withValues(alpha: 0.15),
             ),
-            child: Icon(
+            child: Icon3D(
               Icons.gavel_rounded,
               color: context.colors.gold,
               size: 40,

@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { Icon3D } from '@/components/common/Icon3D';
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -26,9 +26,9 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
     >
       {theme === 'dark' ? (
-        <Sun size={20} style={{ color: 'var(--gold-vibrant)' }} />
+        <Icon3D name="sunrise" style={{ width: 20, height: 20, verticalAlign: 'middle' }} />
       ) : (
-        <Moon size={20} style={{ color: 'var(--text-primary)' }} />
+        <Icon3D name="crescent" style={{ width: 20, height: 20, verticalAlign: 'middle' }} />
       )}
     </button>
   );

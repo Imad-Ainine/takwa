@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 type PlatformKey = 'android' | 'ios';
 
@@ -191,7 +192,7 @@ export default function DownloadSection({
                 className={`platform-switch-btn ${isAndroid ? 'platform-switch-btn-active' : ''}`}
                 onClick={() => { setPlatform('android'); setShowInstallPanel(false); }}
               >
-                <span className="platform-switch-icon" aria-hidden="true">🤖</span>
+                <span className="platform-switch-icon" aria-hidden="true"><Emoji3D value="🤖" /></span>
                 {t('downloadHub.platformTabs.android')}
               </button>
               <button
@@ -201,7 +202,7 @@ export default function DownloadSection({
                 className={`platform-switch-btn ${!isAndroid ? 'platform-switch-btn-active' : ''}`}
                 onClick={() => { setPlatform('ios'); setShowInstallPanel(false); }}
               >
-                <span className="platform-switch-icon" aria-hidden="true">🍎</span>
+                <span className="platform-switch-icon" aria-hidden="true"><Emoji3D value="🍎" /></span>
                 {t('downloadHub.platformTabs.ios')}
               </button>
             </div>
@@ -226,7 +227,7 @@ export default function DownloadSection({
               {/* Meta Information */}
               <div className="dl-info">
                 <div className="dl-platform-badge">
-                  <span className="platform-logo" aria-hidden="true">{isAndroid ? '🤖' : '🍎'}</span>
+                  <span className="platform-logo" aria-hidden="true"><Emoji3D value={isAndroid ? '🤖' : '🍎'} /></span>
                   <div>
                     <span className="platform-badge-name">
                       {isAndroid ? t('downloadHub.badgeAndroid') : showIosInterim ? t('downloadHub.badgeIosInterim') : t('downloadHub.badgeIos')}
@@ -371,7 +372,7 @@ export default function DownloadSection({
 
                 {/* Security Trust Line */}
                 <p className="security-trust-line">
-                  🔒 {t('downloadHub.securityTrust')}
+                  <Emoji3D value="🔒" /> {t('downloadHub.securityTrust')}
                 </p>
               </div>
             </div>
@@ -416,7 +417,7 @@ export default function DownloadSection({
                   }}
                   disabled={platformItem.key !== 'android' && platformItem.key !== 'ios'}
                 >
-                  <span className="platform-icon">{platformItem.icon}</span>
+                  <span className="platform-icon"><Emoji3D value={platformItem.icon} /></span>
                   <div className="platform-info">
                     <span className="platform-name">{t(platformItem.nameKey)}</span>
                     <span className={`platform-status ${platformItem.active ? 'status-active' : 'status-pending'}`}>
@@ -430,7 +431,7 @@ export default function DownloadSection({
 
             {/* Privacy / Trust Card */}
             <div className="privacy-card">
-              <div className="privacy-icon">🛡️</div>
+              <div className="privacy-icon"><Emoji3D value="🛡️" /></div>
               <div>
                 <h4 className="privacy-title">{t('downloadHub.privacyTitle')}</h4>
                 <p className="privacy-body">

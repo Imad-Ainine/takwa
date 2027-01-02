@@ -13,6 +13,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/circle_message.dart';
 import '../../services/circle_chat_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Private chat inside one accountability circle, backed by the
 /// `circle_messages` table (members-only RLS). Guests are gated by
@@ -148,7 +149,7 @@ class _CircleChatScreenState extends ConsumerState<CircleChatScreen> {
                                             child: Column(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Icon(
+                                                Icon3D(
                                                   _loadFailed
                                                       ? Icons.cloud_off_rounded
                                                       : Icons
@@ -296,7 +297,7 @@ class _CircleChatScreenState extends ConsumerState<CircleChatScreen> {
                         const SizedBox(width: AppSpacing.sm),
                         IconButton.filled(
                           onPressed: _sending ? null : _send,
-                          icon: const Icon(Icons.send_rounded),
+                          icon: const Icon3D(Icons.send_rounded),
                           tooltip: l10n.circleChatSendLabel,
                           style: IconButton.styleFrom(
                             backgroundColor: context.colors.goldDim,

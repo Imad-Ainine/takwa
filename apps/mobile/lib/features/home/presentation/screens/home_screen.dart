@@ -23,6 +23,8 @@ import 'package:takwa/features/books/data/books_data.dart';
 import 'package:takwa/features/books/providers/books_reading_provider.dart';
 import 'package:takwa/features/prayer/presentation/screens/prayer_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -172,7 +174,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     // Static — depends on hijriStr/style, not on the
                     // collapsed flag — so it's hoisted out as `child`
                     // rather than rebuilt on every flip.
-                    child: Text(
+                    child: EmojiText(
                       hijriStr,
                       // amiri()'s default weight is bold; bodyMedium's
                       // isn't, so it's passed explicitly to preserve the
@@ -357,8 +359,8 @@ class _HomeHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(hijriStr, style: style.amiri(19)),
-                Text(miladiStr, style: style.naskh(11, color: style.textSec)),
+                EmojiText(hijriStr, style: style.amiri(19)),
+                EmojiText(miladiStr, style: style.naskh(11, color: style.textSec)),
               ],
             ),
           ),
@@ -374,7 +376,7 @@ class _HomeHeader extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(color: style.gold.withValues(alpha: 0.2)),
                 ),
-                child: Text(g, style: style.naskh(11, color: style.goldLight)),
+                child: EmojiText(g, style: style.naskh(11, color: style.goldLight)),
               ),
               const SizedBox(width: AppSpacing.sm),
               const RamadanToggle(),
@@ -471,13 +473,13 @@ class _RamadanBannerState extends State<_RamadanBanner>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  EmojiText(
                     l10n.homeRamadanBannerTitle,
                     // headingMedium's default weight is already bold,
                     // matching amiri()'s — no explicit weight needed.
                     style: s.headingMedium(color: s.goldLight),
                   ),
-                  Text(
+                  EmojiText(
                     l10n.homeRamadanBannerSubtitle(widget.day),
                     style: s.naskh(11, color: s.textSec),
                   ),
@@ -486,13 +488,13 @@ class _RamadanBannerState extends State<_RamadanBanner>
             ),
             Column(
               children: [
-                Text(
+                EmojiText(
                   '${30 - widget.day}',
                   // headingLarge's default weight is already bold,
                   // matching amiri()'s — no explicit weight needed.
                   style: s.headingLarge(color: s.gold),
                 ),
-                Text(
+                EmojiText(
                   l10n.homeRamadanDaysRemaining,
                   style: s.caption(color: s.textSec, bodyFont: true),
                   textAlign: TextAlign.center,
@@ -596,7 +598,7 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                 ],
               ),
               child: Center(
-                child: IslamicGlyph(prayerEmoji(next.name), size: 24),
+                child: IslamicGlyph(prayerEmoji(next.name), size: 32),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -604,17 +606,17 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  EmojiText(
                     l10n.homeNextPrayerLabel,
                     style: s.caption(color: s.textSec, bodyFont: true),
                   ),
-                  Text(
+                  EmojiText(
                     l10n.checklistPrayerSheetTitle(
                       prayerLocalizedName(l10n, next.name),
                     ),
                     style: s.amiri(19),
                   ),
-                  Text(
+                  EmojiText(
                     DateFormat('HH:mm').format(next.time),
                     style: s.caption(color: s.textSec, bodyFont: true),
                   ),
@@ -660,7 +662,7 @@ class _NextPrayerCardMergedState extends State<_NextPrayerCardMerged>
                           ? l10n.homeCountdownHoursMinutes(h, m)
                           : l10n.homeCountdownMinutesOnly(m);
                     }
-                    return Text(
+                    return EmojiText(
                       countdown,
                       style: s.naskh(
                         11,
@@ -701,7 +703,7 @@ class _MosquePrayerSection extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(start: 8, bottom: 8),
           child: Row(
             children: [
-              Text(
+              EmojiText(
                 AppLocalizations.of(context)!.homePrayerTimesTitle,
                 style: style.headingLarge(
                   color: style.gold,
@@ -864,10 +866,10 @@ class _MihrabPrayerChip extends StatelessWidget {
             AnimatedScale(
               scale: isActive ? 1.2 : 1.0,
               duration: const Duration(milliseconds: 300),
-              child: IslamicGlyph(emoji, size: 22),
+              child: IslamicGlyph(emoji, size: 32),
             ),
             const Spacer(),
-            Text(
+            EmojiText(
               name,
               style: style.naskh(
                 11,
@@ -876,7 +878,7 @@ class _MihrabPrayerChip extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            Text(
+            EmojiText(
               timeStr,
               // amiri()'s default weight is bold; labelMedium's isn't, so
               // it's passed explicitly to preserve the original rendering.
@@ -964,14 +966,14 @@ class _TaqwaSectionMerged extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   _msg(l10n, pct),
                   // amiri()'s defaults (bold, gold) preserved explicitly —
                   // labelLarge's own defaults differ on both.
                   style: s.labelLarge(color: s.gold, weight: FontWeight.bold),
                 ),
                 const SizedBox(height: 3),
-                Text(
+                EmojiText(
                   l10n.homeIbadahProgressLabel((pct * 10).round()),
                   style: s.naskh(11, color: s.textSec),
                 ),
@@ -991,7 +993,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
                           color: s.gold.withValues(alpha: 0.2),
                         ),
                       ),
-                      child: Text(
+                      child: EmojiText(
                         _level(l10n, net),
                         style: s.naskh(11, color: s.gold),
                       ),
@@ -1007,7 +1009,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
                           color: s.gold.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
+                        child: Icon3D(
                           Icons.emoji_events_outlined,
                           size: 16,
                           color: s.gold,
@@ -1041,7 +1043,7 @@ class _TaqwaSectionMerged extends ConsumerWidget {
                             children: [
                               const IslamicGlyph('🔥', size: 12),
                               const SizedBox(width: AppSpacing.xs),
-                              Text(
+                              EmojiText(
                                 l10n.homeStreakDaysLabel(n),
                                 style: s.naskh(11, color: s.success),
                               ),
@@ -1124,7 +1126,7 @@ class _RingWidgetState extends State<_RingWidget>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                EmojiText(
                   '${(_anim.value * 100).round()}%',
                   style: widget.style
                       .naskh(
@@ -1134,7 +1136,7 @@ class _RingWidgetState extends State<_RingWidget>
                       )
                       .copyWith(height: 1),
                 ),
-                Text(
+                EmojiText(
                   AppLocalizations.of(context)!.homeRingTodayLabel,
                   style: widget.style.caption(
                     color: widget.style.textSec,
@@ -1252,7 +1254,7 @@ class _QuickIbadahGridMerged extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Text(
+            EmojiText(
               l10n.homeTodayIbadahTitle,
               // amiri()'s defaults (bold, gold) preserved explicitly —
               // labelLarge's own defaults differ on both.
@@ -1273,7 +1275,7 @@ class _QuickIbadahGridMerged extends ConsumerWidget {
               },
               borderRadius: BorderRadius.zero,
               minTapSize: null,
-              child: Text(
+              child: EmojiText(
                 l10n.homeViewAllLabel,
                 style: s.naskh(11, color: s.teal),
               ),
@@ -1369,7 +1371,7 @@ class _IbadahChipMerged extends ConsumerWidget {
               clipBehavior: Clip.none,
               alignment: Alignment.topRight,
               children: [
-                IslamicGlyph(emoji, size: 24),
+                IslamicGlyph(emoji, size: 36),
                 if (done)
                   Positioned(
                     top: -2,
@@ -1383,7 +1385,7 @@ class _IbadahChipMerged extends ConsumerWidget {
                         border: Border.all(color: s.card, width: 1.5),
                       ),
                       child: const Center(
-                        child: Text(
+                        child: EmojiText(
                           '✓',
                           style: TextStyle(
                             fontSize: 8,
@@ -1399,7 +1401,7 @@ class _IbadahChipMerged extends ConsumerWidget {
             const SizedBox(height: 6),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Text(
+              child: EmojiText(
                 label,
                 textAlign: TextAlign.center,
                 maxLines: 1,
@@ -1468,7 +1470,7 @@ class _FeatureRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(
+            EmojiText(
               l10n.homeFeaturesTitle,
               style: s.headingLarge(color: s.gold, weight: FontWeight.bold),
             ),
@@ -1535,11 +1537,11 @@ class _FeatureItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            IslamicGlyph(f.$1, size: 28, badge: f.$2),
+            IslamicGlyph(f.$1, size: 40, badge: f.$2),
             const SizedBox(height: 6),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: Text(
+              child: EmojiText(
                 f.$3,
                 textAlign: TextAlign.center,
                 maxLines: 2,
@@ -1618,7 +1620,7 @@ class _VerseCardMerged extends StatelessWidget {
                 color: s.gold.withValues(alpha: 0.3),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text('❁', style: TextStyle(color: s.gold, fontSize: 17)),
+              EmojiText('❁', style: TextStyle(color: s.gold, fontSize: 17)),
               const SizedBox(width: AppSpacing.sm),
               Container(
                 width: 24,
@@ -1628,7 +1630,7 @@ class _VerseCardMerged extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
+          EmojiText(
             verse.$1,
             textAlign: TextAlign.center,
             style: s
@@ -1640,7 +1642,7 @@ class _VerseCardMerged extends StatelessWidget {
                 .copyWith(height: 2.0),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             isRamadan
                 ? verse.$2
                 : AppLocalizations.of(context)!.homeVerseOfDayLabel(verse.$2),
@@ -1693,7 +1695,7 @@ class _RamadanIftarState extends ConsumerState<_RamadanIftar> {
           padding: const EdgeInsets.only(bottom: 10),
           child: Row(
             children: [
-              Text(
+              EmojiText(
                 l10n.homeRamadanTimesTitle,
                 style: s.labelLarge(color: s.gold, weight: FontWeight.bold),
               ),
@@ -1768,9 +1770,9 @@ class _IftarCard extends StatelessWidget {
       children: [
         IslamicGlyph(icon, size: 24),
         const SizedBox(height: 6),
-        Text(label, style: style.naskh(11, color: style.textSec)),
+        EmojiText(label, style: style.naskh(11, color: style.textSec)),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           countdown,
           style: style.bodyLarge(
             bodyFont: true,
@@ -1815,12 +1817,12 @@ class _DailyDhikrCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  EmojiText(
                     AppLocalizations.of(context)!.homeDailyDhikrLabel,
                     style: s.caption(color: s.textSec, bodyFont: true),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
+                  EmojiText(
                     _dhikrs[idx],
                     style: s
                         .bodyMedium(color: s.text, weight: FontWeight.w400)
@@ -1831,7 +1833,7 @@ class _DailyDhikrCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left_rounded
                   : Icons.chevron_right_rounded,
@@ -1884,7 +1886,7 @@ class _BooksSection extends ConsumerWidget {
           padding: const EdgeInsetsDirectional.only(bottom: 12),
           child: Row(
             children: [
-              Text(
+              EmojiText(
                 AppLocalizations.of(context)!.homeBooksLibraryTitle,
                 style: s.headingLarge(color: s.gold, weight: FontWeight.bold),
               ),
@@ -1900,7 +1902,7 @@ class _BooksSection extends ConsumerWidget {
                 onTap: () => Navigator.pushNamed(context, '/books'),
                 borderRadius: BorderRadius.zero,
                 minTapSize: null,
-                child: Text(
+                child: EmojiText(
                   AppLocalizations.of(context)!.homeViewAllLabel,
                   style: s.naskh(11, color: s.goldLight),
                 ),
@@ -2017,7 +2019,7 @@ class _BookCard extends StatelessWidget {
                           color: Colors.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(AppRadius.sm),
                         ),
-                        child: Text(
+                        child: EmojiText(
                           book.categoryLabel,
                           style: const TextStyle(
                             color: Colors.white,
@@ -2041,7 +2043,7 @@ class _BookCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    EmojiText(
                       book.titleAr,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -2051,7 +2053,7 @@ class _BookCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                    EmojiText(
                       book.authorAr,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -2060,9 +2062,9 @@ class _BookCard extends StatelessWidget {
                     const Spacer(),
                     Row(
                       children: [
-                        Icon(Icons.access_time, size: 10, color: s.gold),
+                        Icon3D(Icons.access_time, size: 10, color: s.gold),
                         const SizedBox(width: AppSpacing.xs),
-                        Text(
+                        EmojiText(
                           AppLocalizations.of(
                             context,
                           )!.homeMinutesLabel(book.estimatedReadingMinutes),

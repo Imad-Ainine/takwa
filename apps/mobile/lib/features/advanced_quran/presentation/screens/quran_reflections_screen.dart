@@ -8,6 +8,7 @@ import '../../data/quran_reflections.dart';
 import '../../services/reflections_service.dart';
 import '../widgets/feature_header.dart';
 import 'reflection_detail_screen.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Daily Reflections: today's reflection as a hero card (picked
 /// deterministically by day of year), with the full archive below.
@@ -138,7 +139,7 @@ class _ReflectionCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(
+                  Icon3D(
                     Icons.wb_sunny_outlined,
                     size: 18,
                     color: context.colors.goldText,

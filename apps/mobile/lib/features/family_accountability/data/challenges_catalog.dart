@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'challenge_models.dart';
 
 /// The bundled group-challenge catalog: short, shared worship goals
@@ -16,7 +14,7 @@ const kChallengesCatalog = <ChallengeCatalogItem>[
     descriptionAr:
         'استيقظ لصلاة الفجر وصلِّها في وقتها 7 صباحات متتالية. اضبط المنبه واكسب يومك.',
     durationDays: 7,
-    icon: Icons.wb_twilight_rounded,
+    icon: 'fajr',
   ),
   ChallengeCatalogItem(
     id: 'five-prayers-14',
@@ -28,7 +26,7 @@ const kChallengesCatalog = <ChallengeCatalogItem>[
     descriptionAr:
         'صَلِّ الصلوات الخمس في أوقاتها لمدة 14 يومًا — دون تأجيل أي صلاة.',
     durationDays: 14,
-    icon: Icons.schedule_rounded,
+    icon: 'five-daily-prayers',
   ),
   ChallengeCatalogItem(
     id: 'morning-adhkar-30',
@@ -40,7 +38,7 @@ const kChallengesCatalog = <ChallengeCatalogItem>[
     descriptionAr:
         'أكمل أذكار الصباح بعد الفجر كل يوم لمدة شهر واشعر بالفرق.',
     durationDays: 30,
-    icon: Icons.wb_sunny_outlined,
+    icon: 'duha-prayer',
   ),
   ChallengeCatalogItem(
     id: 'quran-page-30',
@@ -52,7 +50,7 @@ const kChallengesCatalog = <ChallengeCatalogItem>[
     descriptionAr:
         'اقرأ صفحة واحدة على الأقل من القرآن كل يوم لمدة 30 يومًا — صفحات صغيرة ونور ثابت.',
     durationDays: 30,
-    icon: Icons.menu_book_rounded,
+    icon: 'mushaf',
   ),
   ChallengeCatalogItem(
     id: 'mon-thu-fast',
@@ -63,7 +61,7 @@ const kChallengesCatalog = <ChallengeCatalogItem>[
         'Fast the Sunnah days — Mondays and Thursdays — eight fasts over the next month.',
     descriptionAr: 'صُم أيام السنة — الاثنين والخميس — ثمانية أيام خلال الشهر القادم.',
     durationDays: 8,
-    icon: Icons.dark_mode_rounded,
+    icon: 'qiyam',
   ),
   ChallengeCatalogItem(
     id: 'night-prayer-10',
@@ -74,6 +72,6 @@ const kChallengesCatalog = <ChallengeCatalogItem>[
         'Pray even two rak‘ahs in the last third of the night for 10 nights.',
     descriptionAr: 'صَلِّ ركعتين على الأقل في الثلث الأخير من الليل لمدة 10 ليالٍ.',
     durationDays: 10,
-    icon: Icons.nights_stay_rounded,
+    icon: 'tahajjud',
   ),
 ];

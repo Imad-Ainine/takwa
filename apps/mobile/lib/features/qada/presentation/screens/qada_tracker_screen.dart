@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/database/app_database.dart';
 import 'package:takwa/core/database/daos.dart';
 import 'package:takwa/core/providers/database_providers.dart';
+import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/utils/prayer_display.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
@@ -240,9 +241,14 @@ class _PrayerCounterCard extends ConsumerWidget {
                   isOutline: true,
                   onTap: owed <= 0
                       ? null
-                      : () => ref
-                            .read(qadaDaoProvider)
-                            .markOneCompleted(prayerName),
+                      : () async {
+                          await ref
+                              .read(qadaDaoProvider)
+                              .markOneCompleted(prayerName);
+                          await ref
+                              .read(syncManagerProvider)
+                              .syncQadaCounter(prayerName);
+                        },
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -290,6 +296,7 @@ class _PrayerCounterCard extends ConsumerWidget {
     );
     if (result == null) return;
     await ref.read(qadaDaoProvider).setOwed(prayerName, result);
+    await ref.read(syncManagerProvider).syncQadaCounter(prayerName);
   }
 }
 

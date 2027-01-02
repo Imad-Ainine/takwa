@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 interface HeroSectionProps {
   apkVersion?: string;
@@ -97,7 +98,7 @@ export default function HeroSection({
           {/* iOS note — only shown once a TestFlight/App Store link exists */}
           {iosUrl && (
             <a href="#download" className="hero-ios-note hero-anim-cta">
-              <span aria-hidden="true">🍎</span>
+              <span aria-hidden="true"><Emoji3D value="🍎" /></span>
               <span>{t('heroIosNote')}</span>
             </a>
           )}
@@ -105,19 +106,19 @@ export default function HeroSection({
           {/* Value Props Pills */}
           <div className="hero-chips-wrap hero-anim-chips">
             <div className="value-chip">
-              <span className="chip-icon">🕌</span>
+              <span className="chip-icon"><Emoji3D value="🕌" /></span>
               <span>{t('chipPrayer')}</span>
             </div>
             <div className="value-chip">
-              <span className="chip-icon">⚖️</span>
+              <span className="chip-icon"><Emoji3D value="⚖️" /></span>
               <span>{t('chipHisab')}</span>
             </div>
             <div className="value-chip">
-              <span className="chip-icon">📖</span>
+              <span className="chip-icon"><Emoji3D value="📖" /></span>
               <span>{t('chipQuran')}</span>
             </div>
             <div className="value-chip">
-              <span className="chip-icon">🛡️</span>
+              <span className="chip-icon"><Emoji3D value="🛡️" /></span>
               <span>{t('chipPrivacy')}</span>
             </div>
           </div>
@@ -171,7 +172,7 @@ export default function HeroSection({
 
               {/* Floating Highlight Card 1: Next Prayer */}
               <div className="floating-card-chip card-prayer">
-                <div className="floating-icon">🕋</div>
+                <div className="floating-icon"><Emoji3D value="🕋" /></div>
                 <div className="floating-text">
                   <span className="floating-title">Fajr • 05:12 AM</span>
                   <span className="floating-desc">Adhan Notification Active</span>
@@ -180,7 +181,7 @@ export default function HeroSection({
 
               {/* Floating Highlight Card 2: Hisab Streak */}
               <div className="floating-card-chip card-streak">
-                <div className="floating-icon">✨</div>
+                <div className="floating-icon"><Emoji3D value="✨" /></div>
                 <div className="floating-text">
                   <span className="floating-title">14-Day Streak</span>
                   <span className="floating-desc">Hisab Checklist Complete</span>

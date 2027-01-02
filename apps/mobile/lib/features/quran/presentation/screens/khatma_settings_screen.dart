@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/quran_models.dart';
 import '../../providers/quran_providers.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import '../../utils/quran_helpers.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/providers/app_info_provider.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class KhatmaSettingsScreen extends ConsumerWidget {
   const KhatmaSettingsScreen({super.key});
@@ -54,8 +56,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.format_size_rounded,
+                            const Icon3D(Icons.format_size_rounded,
                               color: style.gold,
                               size: 20,
                             ),
@@ -117,8 +118,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.palette_rounded,
+                            const Icon3D(Icons.palette_rounded,
                               color: style.gold,
                               size: 20,
                             ),
@@ -174,8 +174,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                                   ),
                                   child: Column(
                                     children: [
-                                      Icon(
-                                        Icons.brightness_medium_rounded,
+                                      const Icon3D(Icons.brightness_medium_rounded,
                                         size: 22,
                                         color: {
                                           'night': Colors.white60,
@@ -217,7 +216,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         _tileRow(
                           style,
-                          Icons.today_rounded,
+                          const Salah3DIcon('hijri-calendar', size: 20),
                           l10n.khatmaDailyGoalLabel,
                           l10n.khatmaDailyGoalPages(
                             localizedNumeral(context, 5),
@@ -229,7 +228,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                         ),
                         _tileRow(
                           style,
-                          Icons.notifications_rounded,
+                          const Salah3DIcon('prayer-notification', size: 20),
                           l10n.khatmaDailyReminderLabel,
                           '',
                           trailing: Switch(
@@ -244,7 +243,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                         ),
                         _tileRow(
                           style,
-                          Icons.mic_rounded,
+                          const Salah3DIcon('record-recitation', size: 20),
                           l10n.khatmaReciterLabel,
                           l10n.khatmaReciterDefaultValue,
                         ),
@@ -261,7 +260,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                       children: [
                         _tileRow(
                           style,
-                          Icons.info_outline,
+                          const Icon3D(Icons.info_outline, size: 22),
                           l10n.khatmaVersionLabel,
                           ref.watch(appVersionProvider),
                         ),
@@ -271,7 +270,7 @@ class KhatmaSettingsScreen extends ConsumerWidget {
                         ),
                         _tileRow(
                           style,
-                          Icons.star_outline_rounded,
+                          const Salah3DIcon('geometric-star', size: 20),
                           l10n.khatmaRateAppLabel,
                           '',
                         ),
@@ -313,13 +312,13 @@ class KhatmaSettingsScreen extends ConsumerWidget {
 
   Widget _tileRow(
     AdaptiveStyle style,
-    IconData icon,
+    Widget icon,
     String label,
     String value, {
     Widget? trailing,
   }) => Row(
     children: [
-      Icon(icon, color: style.gold, size: 20),
+      icon,
       const SizedBox(width: AppSpacing.md),
       Text(
         label,

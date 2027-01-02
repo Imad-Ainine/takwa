@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class QiyamWirdScreen extends StatelessWidget {
   const QiyamWirdScreen({super.key});
@@ -58,7 +59,7 @@ class QiyamWirdScreen extends StatelessWidget {
                         context,
                         title: l10n.qiyamWirdReadMulkTitle,
                         subtitle: l10n.qiyamWirdMulkSubtitle,
-                        icon: Icons.menu_book,
+                        icon: 'mushaf',
                         onTap: () {
                           // Navigate to Quran reader for Surah Al-Mulk (67)
                         },
@@ -129,7 +130,7 @@ class QiyamWirdScreen extends StatelessWidget {
     BuildContext context, {
     required String title,
     required String subtitle,
-    required IconData icon,
+    required String icon,
     required VoidCallback onTap,
   }) {
     return InkWell(
@@ -160,7 +161,7 @@ class QiyamWirdScreen extends StatelessWidget {
                         color: context.colors.gold.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(icon, color: context.colors.gold),
+                      child: Salah3DIcon(icon, size: 24),
                     ),
                     const SizedBox(width: AppSpacing.lg),
                     Expanded(

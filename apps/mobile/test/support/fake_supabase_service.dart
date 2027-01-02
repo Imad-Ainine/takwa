@@ -44,6 +44,15 @@ class FakeSupabaseService implements SupabaseService {
   /// exactly the moment the outbox entry must NOT be cleared.
   bool signedOutDuringPush = false;
 
+  /// Remote `qada_counters` rows keyed by prayer_name, mirroring how
+  /// [dailyRecordsByDate] stores daily records. Tests seed this directly
+  /// to simulate another device's counters.
+  final Map<String, Map<String, dynamic>> qadaCountersByPrayer = {};
+
+  /// When true, `upsertQadaCounter` throws (simulated failing backend) so
+  /// the SyncOutbox pending/retry path can be exercised.
+  bool failQadaPushes = false;
+
   void _maybeFailQuranPush() {
     if (failQuranPushes) throw Exception('fake offline');
   }
@@ -85,6 +94,22 @@ class FakeSupabaseService implements SupabaseService {
     if (signedOutDuringPush) throw const NotAuthenticatedException();
     callLog.add('upsertDailyRecord:${record['date']}');
     dailyRecordsByDate[record['date'] as String] = Map.of(record);
+  }
+
+  @override
+  Future<void> upsertQadaCounter(Map<String, dynamic> counter) async {
+    if (failQadaPushes) {
+      throw Exception('fake qada push failure');
+    }
+    callLog.add('upsertQadaCounter:${counter['prayer_name']}');
+    qadaCountersByPrayer[counter['prayer_name'] as String] = Map.of(counter);
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getQadaCounters() async {
+    return qadaCountersByPrayer.values
+        .map((row) => Map<String, dynamic>.of(row))
+        .toList();
   }
 
   @override
@@ -403,6 +428,15 @@ class FakeSupabaseService implements SupabaseService {
   final List<Map<String, dynamic>> circleReactions = [];
   final List<Map<String, dynamic>> circleMessages = [];
 
+  // Ask-a-Scholar / mosque community / circle challenges storage.
+  final List<Map<String, dynamic>> scholars = [];
+  final List<Map<String, dynamic>> scholarQuestions = [];
+  final List<Map<String, dynamic>> mosqueReviews = [];
+  final List<Map<String, dynamic>> volunteerApplications = [];
+  final Map<String, Map<String, dynamic>> circleChallengeParticipations = {};
+
+  static const _fakeUid = 'fake-current-user';
+
   @override
   Future<Map<String, dynamic>> createCircle(String name) async {
     final circle = {
@@ -438,6 +472,7 @@ class FakeSupabaseService implements SupabaseService {
     required bool sharePoints,
     required bool shareChecklistDone,
     required bool shareQuranPages,
+    required bool shareFasting,
   }) async {
     callLog.add('updateCircleSharing:$circleId');
   }
@@ -494,6 +529,150 @@ class FakeSupabaseService implements SupabaseService {
       'body': body,
       'created_at': DateTime.now().toUtc().toIso8601String(),
     });
+  }
+
+  // ─────────────── ASK A SCHOLAR ───────────────
+
+  @override
+  Future<List<Map<String, dynamic>>> getScholars() async =>
+      scholars.where((s) => s['is_active'] != false).toList();
+
+  @override
+  Future<List<Map<String, dynamic>>> getMyScholarQuestions() async =>
+      scholarQuestions.where((q) => q['user_id'] == _fakeUid).toList();
+
+  @override
+  Future<String> submitScholarQuestion({
+    required String question,
+    String? name,
+    required String categoryId,
+  }) async {
+    final id = 'question-${scholarQuestions.length + 1}';
+    scholarQuestions.add({
+      'id': id,
+      'user_id': _fakeUid,
+      'scholar_id': null,
+      'category_id': categoryId,
+      'name': name,
+      'question': question,
+      'status': 'pending',
+      'answer': null,
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    });
+    return id;
+  }
+
+  @override
+  Future<void> deleteScholarQuestion(String questionId) async {
+    scholarQuestions.removeWhere(
+      (q) => q['id'] == questionId && q['user_id'] == _fakeUid,
+    );
+  }
+
+  // ─────────────── MOSQUE COMMUNITY ───────────────
+
+  @override
+  Future<List<Map<String, dynamic>>> getMosqueReviews(
+    String mosqueId,
+  ) async => mosqueReviews
+      .where((r) => r['mosque_id'] == mosqueId)
+      .toList()
+      .reversed
+      .toList();
+
+  @override
+  Future<Map<String, dynamic>> addMosqueReview({
+    required String mosqueId,
+    required String authorName,
+    required int rating,
+    required String textEn,
+    required String textAr,
+  }) async {
+    final row = {
+      'id': 'review-${mosqueReviews.length + 1}',
+      'mosque_id': mosqueId,
+      'user_id': _fakeUid,
+      'author_name': authorName,
+      'rating': rating,
+      'text_en': textEn,
+      'text_ar': textAr,
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    mosqueReviews.add(row);
+    return row;
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getMyVolunteerApplications() async =>
+      volunteerApplications.where((a) => a['user_id'] == _fakeUid).toList();
+
+  @override
+  Future<void> applyToVolunteer({
+    required String needId,
+    required String mosqueId,
+  }) async {
+    final exists = volunteerApplications.any(
+      (a) => a['need_id'] == needId && a['user_id'] == _fakeUid,
+    );
+    if (exists) return;
+    volunteerApplications.add({
+      'id': 'application-${volunteerApplications.length + 1}',
+      'need_id': needId,
+      'mosque_id': mosqueId,
+      'user_id': _fakeUid,
+      'status': 'pending',
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    });
+  }
+
+  @override
+  Future<void> cancelVolunteerApplication(String needId) async {
+    volunteerApplications.removeWhere(
+      (a) => a['need_id'] == needId && a['user_id'] == _fakeUid,
+    );
+  }
+
+  // ─────────────── CIRCLE CHALLENGES ───────────────
+
+  @override
+  Future<void> upsertCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+    required int durationDays,
+    required String joinedAt,
+    required List<String> checkInDays,
+  }) async {
+    final key = '$circleId:$_fakeUid:$challengeId';
+    circleChallengeParticipations[key] = {
+      'circle_id': circleId,
+      'user_id': _fakeUid,
+      'challenge_id': challengeId,
+      'display_name': 'Fake User',
+      'duration_days': durationDays,
+      'joined_at': joinedAt,
+      'check_in_days': checkInDays,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getCircleChallengeParticipations({
+    required String circleId,
+    required String challengeId,
+  }) async => circleChallengeParticipations.values
+      .where(
+        (r) => r['circle_id'] == circleId && r['challenge_id'] == challengeId,
+      )
+      .toList();
+
+  @override
+  Future<void> deleteCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+  }) async {
+    circleChallengeParticipations.remove(
+      '$circleId:$_fakeUid:$challengeId',
+    );
   }
 
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────

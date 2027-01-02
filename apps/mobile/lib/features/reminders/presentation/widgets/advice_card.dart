@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class AdviceCard extends StatelessWidget {
   final String title;
@@ -25,7 +26,7 @@ class AdviceCard extends StatelessWidget {
               color: context.colors.gold.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
-            child: Icon(
+            child: Icon3D(
               Icons.lightbulb_outline_rounded,
               color: context.colors.goldDark,
               size: 24,

@@ -13,6 +13,7 @@ import 'package:takwa/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:takwa/features/auth/presentation/widgets/auth_success_overlay.dart';
 import 'package:takwa/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
@@ -293,7 +294,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                     horizontal: AppSpacing.lg,
                     vertical: AppSpacing.sm,
                   ),
-                  child: Text(
+                  child: EmojiText(
                     l10n.authContinueAsGuest,
                     style: context.typography.labelMedium.copyWith(
                       fontWeight: FontWeight.w600,

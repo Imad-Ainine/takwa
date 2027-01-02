@@ -10,11 +10,13 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/features/books/data/books_data.dart';
 import 'package:takwa/features/books/data/pdf_download_service.dart';
 import 'package:takwa/features/books/providers/pdf_session_provider.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class BookPdfReaderScreen extends ConsumerStatefulWidget {
   final IslamicBook book;
@@ -249,7 +251,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
             children: [
               Icon(Icons.error_outline, size: 64, color: colors.textDim),
               const SizedBox(height: AppSpacing.lg),
-              Text(
+              EmojiText(
                 l10n.bookPdfNoUrlError,
                 style: typography.bodyMedium,
                 textDirection: TextDirection.rtl,
@@ -420,7 +422,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
           children: [
             Center(child: TakwaLoadingIndicator(color: accentColor)),
             const SizedBox(height: AppSpacing.xl),
-            Text(
+            EmojiText(
               _downloadProgress > 0
                   ? l10n.bookPdfDownloadingPercentLabel(pct)
                   : l10n.bookPdfDownloadingLabel,
@@ -462,7 +464,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
               size: 56,
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text(
+            EmojiText(
               l10n.bookPdfLoadFailedTitle,
               style: const TextStyle(
                 color: Colors.white,
@@ -473,7 +475,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
               textDirection: TextDirection.rtl,
             ),
             const SizedBox(height: AppSpacing.sm),
-            Text(
+            EmojiText(
               _error ?? '',
               style: const TextStyle(color: Colors.white38, fontSize: 11),
               textAlign: TextAlign.center,
@@ -495,7 +497,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                 ),
               ),
               icon: const Icon(Icons.refresh_rounded),
-              label: Text(
+              label: EmojiText(
                 l10n.prayerScreenRetryButton,
                 style: const TextStyle(
                   fontFamily: 'Amiri',
@@ -532,7 +534,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
+                EmojiText(
                   widget.book.titleAr,
                   style: const TextStyle(
                     color: Colors.white,
@@ -544,7 +546,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                Text(
+                EmojiText(
                   widget.book.authorAr,
                   style: const TextStyle(
                     color: Colors.white60,
@@ -597,7 +599,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
           Row(
             children: [
               // Reading time
-              _InfoChip(icon: Icons.timer_outlined, label: session.timerLabel),
+              _InfoChip(glyph: '⏱', label: session.timerLabel),
               const SizedBox(width: AppSpacing.sm),
 
               // Page slider
@@ -635,7 +637,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 
               // Page counter chip
               _InfoChip(
-                icon: Icons.menu_book_rounded,
+                glyph: '📖',
                 label: total > 0 ? '$page / $total' : '—',
               ),
             ],
@@ -697,7 +699,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                 Clipboard.setData(ClipboardData(text: _selectedText));
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
+                    content: EmojiText(
                       l10n.bookPdfCopiedToast,
                       textDirection: TextDirection.rtl,
                       style: const TextStyle(fontFamily: 'Amiri'),
@@ -725,7 +727,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
               if (_selectedText.isNotEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
+                    content: EmojiText(
                       l10n.bookPdfHighlightedToast,
                       textDirection: TextDirection.rtl,
                       style: const TextStyle(fontFamily: 'Amiri'),
@@ -761,10 +763,10 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
 // ─────────────────────────────────────────
 
 class _InfoChip extends StatelessWidget {
-  final IconData icon;
+  final String glyph;
   final String label;
 
-  const _InfoChip({required this.icon, required this.label});
+  const _InfoChip({required this.glyph, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -778,9 +780,9 @@ class _InfoChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: Colors.white70, size: 13),
+          IslamicGlyph(glyph, size: 13),
           const SizedBox(width: AppSpacing.xs),
-          Text(
+          EmojiText(
             label,
             style: const TextStyle(
               color: Colors.white,
@@ -832,7 +834,7 @@ class _SelectionActionButton extends StatelessWidget {
               child: Icon(icon, color: accentColor, size: 20),
             ),
             const SizedBox(height: 5),
-            Text(
+            EmojiText(
               label,
               style: TextStyle(
                 color: accentColor,

@@ -17,6 +17,7 @@ import 'package:takwa/core/widgets/takwa_refresh_indicator.dart';
 import 'package:takwa/features/duas/data/duas_data.dart';
 import 'package:takwa/features/duas/presentation/screens/favorite_duas_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// The short chip label for a category. The name comes from l10n and the icon
 /// from `DuaCategoryLabel` in the data file, which is the only emoji source —
@@ -178,11 +179,11 @@ class _DuasTopBar extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      EmojiText(
                         l10n.duasScreenTitle,
                         style: style.amiri(22, color: style.gold),
                       ),
-                      Text(
+                      EmojiText(
                         l10n.duasScreenSubtitle,
                         style: style.naskh(11, color: style.textSec),
                       ),
@@ -226,7 +227,7 @@ class _DuasTopBar extends ConsumerWidget {
                                   color: Colors.red.shade400,
                                   shape: BoxShape.circle,
                                 ),
-                                child: Text(
+                                child: EmojiText(
                                   '$favCount',
                                   style: const TextStyle(
                                     fontSize: 9,
@@ -383,7 +384,7 @@ class _FilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(color: isActive ? style.gold : style.border),
         ),
-        child: Text(
+        child: EmojiText(
           label,
           style: style.naskh(
             12,
@@ -416,7 +417,7 @@ class _DuasList extends ConsumerWidget {
           children: [
             const IslamicGlyph('🔍', size: 36),
             const SizedBox(height: 10),
-            Text(
+            EmojiText(
               AppLocalizations.of(context)!.duasNoResults,
               style: style.amiri(16),
             ),
@@ -510,7 +511,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                   IslamicGlyph(widget.dua.emoji, size: 22),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       widget.dua.occasion,
                       style: s.naskh(12, color: s.textSec),
                     ),
@@ -541,7 +542,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
+                          content: EmojiText(
                             AppLocalizations.of(context)!.duasCopiedLabel,
                             style: const TextStyle(
                               fontFamily: 'NotoNaskhArabic',
@@ -565,7 +566,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
               const SizedBox(height: 10),
 
               // Arabic text
-              Text(
+              EmojiText(
                 widget.dua.arabic,
                 textAlign: TextAlign.center,
                 style: s
@@ -585,7 +586,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                     const SizedBox(height: 10),
                     Container(height: 1, color: s.border),
                     const SizedBox(height: 10),
-                    Text(
+                    EmojiText(
                       widget.dua.meaning,
                       textAlign: TextAlign.center,
                       style: s
@@ -608,7 +609,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                               color: s.gold.withValues(alpha: 0.2),
                             ),
                           ),
-                          child: Text(
+                          child: EmojiText(
                             widget.dua.source,
                             style: s.naskh(
                               11,
@@ -670,7 +671,7 @@ class _UserDuasTabView extends ConsumerWidget {
       body: state.when(
         loading: () => const Center(child: TakwaLoadingIndicator()),
         error: (err, _) => Center(
-          child: Text(
+          child: EmojiText(
             AppLocalizations.of(context)!.duasFetchErrorMessage,
             style: style.naskh(14, color: Colors.red),
           ),
@@ -683,7 +684,7 @@ class _UserDuasTabView extends ConsumerWidget {
                 children: [
                   const IslamicGlyph('🤲', size: 48),
                   const SizedBox(height: AppSpacing.lg),
-                  Text(
+                  EmojiText(
                     AppLocalizations.of(context)!.duasNoUserDuasYet,
                     style: style.amiri(18, color: style.textSec),
                   ),
@@ -739,7 +740,7 @@ class _UserDuaCard extends ConsumerWidget {
                 IslamicGlyph(dua.emoji.isNotEmpty ? dua.emoji : '🤲', size: 20),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     dua.titleAr,
                     style: style.naskh(
                       14,
@@ -762,7 +763,7 @@ class _UserDuaCard extends ConsumerWidget {
                     HapticFeedback.lightImpact();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
+                        content: EmojiText(
                           AppLocalizations.of(context)!.duasCopiedLabel,
                           style: const TextStyle(
                             fontFamily: 'NotoNaskhArabic',
@@ -808,25 +809,25 @@ class _UserDuaCard extends ConsumerWidget {
                     final ok = await showDialog<bool>(
                       context: context,
                       builder: (ctx) => AlertDialog(
-                        title: Text(
+                        title: EmojiText(
                           l10n.duasDeleteDialogTitle,
                           style: style.naskh(16),
                         ),
-                        content: Text(
+                        content: EmojiText(
                           l10n.duasDeleteConfirmMessage,
                           style: style.naskh(13, color: style.textSec),
                         ),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(ctx, false),
-                            child: Text(
+                            child: EmojiText(
                               l10n.commonCancel,
                               style: style.naskh(13, color: style.textSec),
                             ),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(ctx, true),
-                            child: Text(
+                            child: EmojiText(
                               l10n.commonDelete,
                               style: style.naskh(13, color: Colors.redAccent),
                             ),
@@ -847,7 +848,7 @@ class _UserDuaCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
+                EmojiText(
                   dua.textAr,
                   textAlign: TextAlign.center,
                   style: style
@@ -867,7 +868,7 @@ class _UserDuaCard extends ConsumerWidget {
                         color: style.textSec,
                       ),
                       const SizedBox(width: AppSpacing.xs),
-                      Text(
+                      EmojiText(
                         dua.occasion,
                         style: style.naskh(12, color: style.textSec),
                       ),
@@ -925,7 +926,7 @@ class _ShareToDuaCommunitySheetState
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          Text(
+          EmojiText(
             _shared ? l10n.duasSharedSuccessLabel : l10n.duasShareSheetTitle,
             style: s.amiri(20, color: _shared ? Colors.green : s.gold),
           ),
@@ -937,7 +938,7 @@ class _ShareToDuaCommunitySheetState
               borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: s.teal.withValues(alpha: 0.25)),
             ),
-            child: Text(
+            child: EmojiText(
               widget.dua.textAr,
               textAlign: TextAlign.center,
               style: s.amiri(18, color: s.text).copyWith(height: 1.9),
@@ -965,7 +966,7 @@ class _ShareToDuaCommunitySheetState
                           setState(() => _isSharing = false);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
+                              content: EmojiText(
                                 l10n.checklistErrorPrefix(e.toString()),
                               ),
                               backgroundColor: Colors.redAccent,
@@ -980,7 +981,7 @@ class _ShareToDuaCommunitySheetState
               isLoading: _isSharing,
             )
           else
-            Text(
+            EmojiText(
               l10n.duasShareThanksMessage,
               textAlign: TextAlign.center,
               style: s.naskh(13, color: s.textSec),
@@ -1003,7 +1004,7 @@ class _CommunityDuasTabView extends ConsumerWidget {
     return state.when(
       loading: () => Center(child: TakwaLoadingIndicator(color: style.teal)),
       error: (err, _) => Center(
-        child: Text(
+        child: EmojiText(
           l10n.duasCommunityLoadError,
           style: style.naskh(14, color: Colors.red),
         ),
@@ -1024,12 +1025,12 @@ class _CommunityDuasTabView extends ConsumerWidget {
                       children: [
                         const IslamicGlyph('🌍', size: 48),
                         const SizedBox(height: AppSpacing.lg),
-                        Text(
+                        EmojiText(
                           l10n.duasCommunityEmptyTitle,
                           style: style.amiri(18, color: style.textSec),
                         ),
                         const SizedBox(height: AppSpacing.sm),
-                        Text(
+                        EmojiText(
                           l10n.duasPullToRefreshHint,
                           style: style.naskh(12, color: style.textSec),
                         ),
@@ -1126,7 +1127,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                 IslamicGlyph(dua.emoji.isNotEmpty ? dua.emoji : '🌐', size: 20),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(
+                  child: EmojiText(
                     dua.titleAr,
                     style: s.naskh(14, weight: FontWeight.w700, color: s.teal),
                   ),
@@ -1138,7 +1139,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                     HapticFeedback.lightImpact();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
+                        content: EmojiText(
                           AppLocalizations.of(context)!.duasCopiedLabel,
                           style: const TextStyle(
                             fontFamily: 'NotoNaskhArabic',
@@ -1165,7 +1166,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
           // Body
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-            child: Text(
+            child: EmojiText(
               dua.textAr,
               textAlign: TextAlign.center,
               style: s.amiri(19, color: s.text).copyWith(height: 1.9),
@@ -1183,7 +1184,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                     children: [
                       Icon(Icons.schedule_rounded, size: 12, color: s.textSec),
                       const SizedBox(width: AppSpacing.xs),
-                      Text(dua.occasion, style: s.naskh(12, color: s.textSec)),
+                      EmojiText(dua.occasion, style: s.naskh(12, color: s.textSec)),
                     ],
                   ),
                 ],
@@ -1196,7 +1197,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 // Like counter
-                Text(
+                EmojiText(
                   '${dua.likes}',
                   style: s.naskh(
                     13,
@@ -1316,7 +1317,7 @@ class _AddDuaSheetState extends ConsumerState<AddDuaSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(l10n.duasAddSheetTitle, style: s.amiri(22, color: s.gold)),
+              EmojiText(l10n.duasAddSheetTitle, style: s.amiri(22, color: s.gold)),
               IconButton(
                 icon: Icon(Icons.close, color: s.textSec),
                 onPressed: () => Navigator.of(context).pop(),
@@ -1376,7 +1377,7 @@ class _AddDuaSheetState extends ConsumerState<AddDuaSheet> {
           Row(
             children: [
               Expanded(
-                child: Text(
+                child: EmojiText(
                   l10n.duasAddShareToggleLabel,
                   style: s.naskh(12, color: s.text),
                 ),

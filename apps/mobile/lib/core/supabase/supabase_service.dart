@@ -35,6 +35,10 @@ abstract class SupabaseService {
   // ─────────────── DATA ───────────────
   Future<void> upsertDailyRecord(Map<String, dynamic> record);
 
+  Future<void> upsertQadaCounter(Map<String, dynamic> counter);
+
+  Future<List<Map<String, dynamic>>> getQadaCounters();
+
   Future<List<Map<String, dynamic>>> getRecordsRange({
     required DateTime from,
     required DateTime to,
@@ -189,6 +193,7 @@ abstract class SupabaseService {
     required bool sharePoints,
     required bool shareChecklistDone,
     required bool shareQuranPages,
+    required bool shareFasting,
   });
 
   Future<void> leaveCircle(String circleId);
@@ -224,6 +229,90 @@ abstract class SupabaseService {
   Future<void> sendCircleMessage({
     required String circleId,
     required String body,
+  });
+
+  // ─────────────── ASK A SCHOLAR ───────────────
+  // Backed by public.scholars / public.scholar_questions (migration
+  // 20261001120000_add_scholars_and_scholar_questions.sql). Askers read
+  // and delete their own questions; the linked scholar panel reads the
+  // queue and answers (RLS via is_scholar()).
+
+  /// Active panel entries, for the Ask-a-Scholar roster.
+  Future<List<Map<String, dynamic>>> getScholars();
+
+  /// The signed-in user's own questions, newest first — including
+  /// answers once a scholar has replied.
+  Future<List<Map<String, dynamic>>> getMyScholarQuestions();
+
+  /// Asks a question as the signed-in user; returns the server id.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<String> submitScholarQuestion({
+    required String question,
+    String? name,
+    required String categoryId,
+  });
+
+  /// Deletes one of the caller's own questions.
+  Future<void> deleteScholarQuestion(String questionId);
+
+  // ─────────────── MOSQUE COMMUNITY ───────────────
+  // Backed by public.mosque_reviews / public.volunteer_applications
+  // (migration 20261001120500_add_mosque_reviews_volunteers_and_admins.sql).
+  // Reviews are readable by every signed-in user; applications are
+  // the applicant's own (plus mosque admins', server-side).
+
+  /// Reviews for one curated mosque, newest first.
+  Future<List<Map<String, dynamic>>> getMosqueReviews(String mosqueId);
+
+  /// Adds a review as the signed-in user and returns the inserted row
+  /// (server id + created_at). Throws [NotAuthenticatedException]
+  /// when signed out.
+  Future<Map<String, dynamic>> addMosqueReview({
+    required String mosqueId,
+    required String authorName,
+    required int rating,
+    required String textEn,
+    required String textAr,
+  });
+
+  /// The caller's own volunteer applications.
+  Future<List<Map<String, dynamic>>> getMyVolunteerApplications();
+
+  /// Applies as the signed-in user to one volunteer need.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<void> applyToVolunteer({
+    required String needId,
+    required String mosqueId,
+  });
+
+  /// Withdraws the caller's application to [needId].
+  Future<void> cancelVolunteerApplication(String needId);
+
+  // ─────────────── CIRCLE CHALLENGES ───────────────
+  // Backed by public.circle_challenge_participations (migration
+  // 20261001121000_add_circle_challenge_participations.sql). Rows are
+  // visible to circle members only; each member writes only their own.
+
+  /// Upserts the caller's progress row for one circle challenge.
+  /// Throws [NotAuthenticatedException] when signed out.
+  Future<void> upsertCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+    required int durationDays,
+    required String joinedAt,
+    required List<String> checkInDays,
+  });
+
+  /// Every circle member's progress row for one challenge.
+  Future<List<Map<String, dynamic>>> getCircleChallengeParticipations({
+    required String circleId,
+    required String challengeId,
+  });
+
+  /// Removes the caller's progress row (leaving the challenge).
+  Future<void> deleteCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
   });
 
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────
@@ -507,6 +596,34 @@ class SupabaseClientService implements SupabaseService {
         'updated_at': DateTime.now().toIso8601String(),
       }, onConflict: 'user_id,date'),
     );
+  }
+
+  @override
+  Future<void> upsertQadaCounter(Map<String, dynamic> counter) async {
+    final uid = _requireUid;
+
+    // NOTE: unlike upsertDailyRecord, `updated_at` is NOT stamped here —
+    // the caller passes the local row's own mutation timestamp so the
+    // cross-device last-write-wins merge in SyncManager compares mutation
+    // times, not push (or retry) times.
+    await _safeRequest(
+      () => _db.from('qada_counters').upsert(
+        {...counter, 'user_id': uid},
+        onConflict: 'user_id,prayer_name',
+      ),
+    );
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getQadaCounters() async {
+    final uid = _uid;
+    if (uid == null) return [];
+
+    final data = await _db
+        .from('qada_counters')
+        .select()
+        .eq('user_id', uid);
+    return List<Map<String, dynamic>>.from(data);
   }
 
   @override
@@ -1181,6 +1298,7 @@ class SupabaseClientService implements SupabaseService {
     required bool sharePoints,
     required bool shareChecklistDone,
     required bool shareQuranPages,
+    required bool shareFasting,
   }) async {
     await _db.rpc(
       'update_circle_sharing',
@@ -1190,6 +1308,7 @@ class SupabaseClientService implements SupabaseService {
         'p_share_points': sharePoints,
         'p_share_checklist_done': shareChecklistDone,
         'p_share_quran_pages': shareQuranPages,
+        'p_share_fasting': shareFasting,
       },
     );
   }
@@ -1265,6 +1384,188 @@ class SupabaseClientService implements SupabaseService {
       'sender_id': _requireUid,
       'body': body,
     });
+  }
+
+  // ─────────────── ASK A SCHOLAR ───────────────
+
+  @override
+  Future<List<Map<String, dynamic>>> getScholars() async {
+    final data = await _db
+        .from('scholars')
+        .select()
+        .eq('is_active', true)
+        .order('name_en', ascending: true);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getMyScholarQuestions() async {
+    final data = await _db
+        .from('scholar_questions')
+        .select()
+        .eq('user_id', _requireUid)
+        .order('created_at', ascending: false);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  @override
+  Future<String> submitScholarQuestion({
+    required String question,
+    String? name,
+    required String categoryId,
+  }) async {
+    final data = await _db
+        .from('scholar_questions')
+        .insert({
+          'user_id': _requireUid,
+          'question': question,
+          'name': name,
+          'category_id': categoryId,
+        })
+        .select('id')
+        .single();
+    return data['id'] as String;
+  }
+
+  @override
+  Future<void> deleteScholarQuestion(String questionId) async {
+    await _db.from('scholar_questions').delete().eq('id', questionId);
+  }
+
+  // ─────────────── MOSQUE COMMUNITY ───────────────
+
+  @override
+  Future<List<Map<String, dynamic>>> getMosqueReviews(
+    String mosqueId,
+  ) async {
+    final data = await _db
+        .from('mosque_reviews')
+        .select()
+        .eq('mosque_id', mosqueId)
+        .order('created_at', ascending: false)
+        .limit(50);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  @override
+  Future<Map<String, dynamic>> addMosqueReview({
+    required String mosqueId,
+    required String authorName,
+    required int rating,
+    required String textEn,
+    required String textAr,
+  }) async {
+    final data = await _db
+        .from('mosque_reviews')
+        .insert({
+          'mosque_id': mosqueId,
+          'user_id': _requireUid,
+          'author_name': authorName,
+          'rating': rating,
+          'text_en': textEn,
+          'text_ar': textAr,
+        })
+        .select()
+        .single();
+    return Map<String, dynamic>.from(data);
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getMyVolunteerApplications() async {
+    final data = await _db
+        .from('volunteer_applications')
+        .select()
+        .eq('user_id', _requireUid)
+        .order('created_at', ascending: false);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  @override
+  Future<void> applyToVolunteer({
+    required String needId,
+    required String mosqueId,
+  }) async {
+    await _db.from('volunteer_applications').insert({
+      'need_id': needId,
+      'mosque_id': mosqueId,
+      'user_id': _requireUid,
+    });
+  }
+
+  @override
+  Future<void> cancelVolunteerApplication(String needId) async {
+    await _db
+        .from('volunteer_applications')
+        .delete()
+        .eq('need_id', needId)
+        .eq('user_id', _requireUid);
+  }
+
+  // ─────────────── CIRCLE CHALLENGES ───────────────
+
+  @override
+  Future<void> upsertCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+    required int durationDays,
+    required String joinedAt,
+    required List<String> checkInDays,
+  }) async {
+    final uid = _requireUid;
+    // Denormalize the caller's own display name so circle members can
+    // label progress rows without reading anyone else's profile
+    // (profiles RLS is owner-only by design).
+    var displayName = '';
+    try {
+      final profile = await _db
+          .from('profiles')
+          .select('username')
+          .eq('id', uid)
+          .maybeSingle();
+      displayName = profile?['username'] as String? ?? '';
+    } catch (_) {
+      // A missing profile row shouldn't block the check-in.
+    }
+    await _db.from('circle_challenge_participations').upsert(
+      {
+        'circle_id': circleId,
+        'user_id': uid,
+        'challenge_id': challengeId,
+        'display_name': displayName,
+        'duration_days': durationDays,
+        'joined_at': joinedAt,
+        'check_in_days': checkInDays,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      },
+      onConflict: 'circle_id,user_id,challenge_id',
+    );
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getCircleChallengeParticipations({
+    required String circleId,
+    required String challengeId,
+  }) async {
+    final data = await _db
+        .from('circle_challenge_participations')
+        .select()
+        .eq('circle_id', circleId)
+        .eq('challenge_id', challengeId)
+        .order('updated_at', ascending: false);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  @override
+  Future<void> deleteCircleChallengeParticipation({
+    required String circleId,
+    required String challengeId,
+  }) async {
+    await _db
+        .from('circle_challenge_participations')
+        .delete()
+        .eq('circle_id', circleId)
+        .eq('user_id', _requireUid)
+        .eq('challenge_id', challengeId);
   }
 
   // ─────────────── CIRCLE OWNER CONTROLS ───────────────

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../theme/ramadan_theme.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class AuthField extends StatefulWidget {
   final TextEditingController ctrl;
@@ -187,7 +189,7 @@ class _AuthFieldState extends State<AuthField> {
                           ? colors.dangerText
                           : (_focused ? colors.gold : colors.textSecondary),
                     ),
-                    prefixIcon: Icon(
+                    prefixIcon: Icon3D(
                       widget.icon,
                       color: hasError
                           ? colors.dangerText
@@ -201,7 +203,7 @@ class _AuthFieldState extends State<AuthField> {
                             tooltip: _obscure
                                 ? l10n.authShowPasswordTooltip
                                 : l10n.authHidePasswordTooltip,
-                            icon: Icon(
+                            icon: Icon3D(
                               _obscure
                                   ? Icons.visibility_rounded
                                   : Icons.visibility_off_rounded,
@@ -303,7 +305,7 @@ class PasswordStrengthBar extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           l10n.authPasswordStrengthLabel(label),
           style: context.typography.caption.copyWith(color: color),
         ),

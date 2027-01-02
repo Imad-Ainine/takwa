@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/providers/adhkar_providers.dart';
 import 'package:takwa/core/providers/database_providers.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
@@ -223,12 +224,11 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                             color: style.gold.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
+                          child: Icon3D(
                             hasDhikr
                                 ? Icons.auto_awesome_rounded
                                 : Icons.menu_book_rounded,
-                            color: style.gold,
-                            size: 16,
+                            size: 18,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
@@ -258,8 +258,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                                 color: style.textDim.withValues(alpha: 0.1),
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(
-                                Icons.close_rounded,
+                              child: const Icon3D(Icons.close_rounded,
                                 color: style.textSec,
                                 size: 18,
                               ),
@@ -270,7 +269,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                           // in" trailing chevron in the app (settings rows,
                           // home cards, checklist) uses chevron_right, so this
                           // was the one inconsistent one (audit §H5).
-                          Icon(
+                          Icon3D(
                             Directionality.of(context) == TextDirection.rtl
                                 ? Icons.chevron_left_rounded
                                 : Icons.chevron_right_rounded,
@@ -289,8 +288,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                             children: [
                               Opacity(
                                 opacity: 0.15,
-                                child: Icon(
-                                  Icons.format_quote_rounded,
+                                child: const Icon3D(Icons.format_quote_rounded,
                                   color: style.gold,
                                   size: 32,
                                 ),
@@ -310,8 +308,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       if (state.selectedDhikr!.arabic.length > 50)
-                        Icon(
-                          Icons.keyboard_arrow_down_rounded,
+                        const Icon3D(Icons.keyboard_arrow_down_rounded,
                           color: style.gold.withValues(alpha: 0.3),
                           size: 20,
                         ),
@@ -461,12 +458,11 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
+                            Icon3D(
                               state.isListening
                                   ? Icons.mic_rounded
                                   : Icons.fingerprint_rounded,
-                              size: 64 * scale,
-                              color: Colors.white,
+                              size: 68 * scale,
                             ),
                             SizedBox(height: 8 * scale),
                             Text(
@@ -542,7 +538,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
               color: color.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: color, size: 24),
+            child: Icon3D(icon, color: color, size: 26),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(

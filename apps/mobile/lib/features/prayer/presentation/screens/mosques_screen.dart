@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
@@ -19,6 +20,7 @@ import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class MosquesScreen extends ConsumerStatefulWidget {
   const MosquesScreen({super.key});
@@ -199,8 +201,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                                 Routes.mosqueCommunity,
                               ),
                               tooltip: l10n.mosqueCommunityTitle,
-                              icon: Icon(
-                                Icons.mosque_rounded,
+                              icon: Salah3DIcon('mosque',
                                 color: headerFg,
                               ),
                             ),
@@ -226,8 +227,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Icons.location_on_rounded,
+                          const Icon3D(Icons.location_on_rounded,
                             color: headerFg,
                             size: 18,
                           ),
@@ -265,13 +265,11 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          Icon(
-                            Icons.map_outlined,
+                          const Icon3D(Icons.map_outlined,
                             size: 80,
                             color: headerFg.withValues(alpha: 0.24),
                           ),
-                          Icon(
-                            Icons.location_on_rounded,
+                          const Icon3D(Icons.location_on_rounded,
                             size: 48,
                             color: headerFg,
                           ),
@@ -422,8 +420,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
             // Address Row
             Row(
               children: [
-                Icon(
-                  Icons.location_on_outlined,
+                const Icon3D(Icons.location_on_outlined,
                   size: 16,
                   color: style.textSec,
                 ),
@@ -442,7 +439,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
             // Next Prayer Row
             Row(
               children: [
-                Icon(Icons.access_time_rounded, size: 16, color: style.textSec),
+                const Icon3D(Icons.access_time_rounded, size: 18),
                 const SizedBox(width: 6),
                 Text(
                   l10n.mosquesNextPrayerLabel(nextPrayerTime),
@@ -470,8 +467,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
-                            Icons.directions_rounded,
+                          const Icon3D(Icons.directions_rounded,
                             color: Colors.white,
                             size: 18,
                           ),
@@ -508,8 +504,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
-                              Icons.call_outlined,
+                            const Icon3D(Icons.call_outlined,
                               color: style.gold,
                               size: 18,
                             ),
@@ -549,8 +544,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
-                Icons.star_rounded,
+              const Icon3D(Icons.star_rounded,
                 color: Color(0xFFD4AF37),
                 size: 16,
               ),
@@ -564,8 +558,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              const Icon(
-                Icons.star_rounded,
+              const Icon3D(Icons.star_rounded,
                 color: Color(0xFFD4AF37),
                 size: 16,
               ),
@@ -616,8 +609,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.location_off_rounded,
+            const Icon3D(Icons.location_off_rounded,
               size: 48,
               color: style.gold.withValues(alpha: 0.5),
             ),

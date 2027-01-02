@@ -24,6 +24,10 @@ import 'package:takwa/features/settings/providers/user_preferences_provider.dart
 import 'package:takwa/features/settings/presentation/widgets/settings_widgets.dart';
 import 'dart:async';
 import 'adhan_notifications_settings_screen.dart';
+import 'ramadan_notification_settings_screen.dart';
+import 'smart_notifications_settings_screen.dart';
+import 'notification_status_screen.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -124,6 +128,47 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                   MaterialPageRoute(
                                     builder: (_) =>
                                         const AdhanNotificationSettingsScreen(),
+                                  ),
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ActionSetting(
+                                icon: '🏮',
+                                label: l10n.ramadanNotificationSettingsTitle,
+                                sublabel:
+                                    l10n.ramadanNotificationsInfoSubtitle,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const RamadanNotificationSettingsScreen(),
+                                  ),
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ActionSetting(
+                                icon: '🧠',
+                                label: l10n.smartNotificationsTitle,
+                                sublabel:
+                                    l10n.smartNotificationsSummaryDescription,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const SmartNotificationsSettingsScreen(),
+                                  ),
+                                ),
+                              ),
+                              const SettingsDivider(),
+                              ActionSetting(
+                                icon: '📋',
+                                label: l10n.notificationStatusTitle,
+                                sublabel: l10n.notificationStatusSubtitle,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const NotificationStatusScreen(),
                                   ),
                                 ),
                               ),
@@ -410,7 +455,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     Center(
                       child: Column(
                         children: [
-                          Text(
+                          EmojiText(
                             l10n.settingsBismillah,
                             style: context.typography.quranicVerse.copyWith(
                               fontSize: 14,
@@ -428,14 +473,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
+                                EmojiText(
                                   '${l10n.appName} — v${ref.watch(appVersionProvider)}',
                                   style: context.typography.caption.copyWith(
                                     fontSize: 11,
                                     color: context.colors.textDim,
                                   ),
                                 ),
-                                Text(
+                                EmojiText(
                                   l10n.settingsCheckUpdateHint,
                                   style: context.typography.caption.copyWith(
                                     fontSize: 10,
@@ -482,7 +527,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
               ),
             ),
             const SizedBox(height: 14),
-            Text(
+            EmojiText(
               l10n.settingsTestNotifSheetTitle,
               style: context.typography.headingMedium.copyWith(
                 fontSize: 18,
@@ -538,14 +583,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: context.colors.border),
         ),
-        title: Text(
+        title: EmojiText(
           l10n.settingsLogoutLabel,
           style: context.typography.headingMedium.copyWith(
             fontSize: 18,
             color: context.colors.danger,
           ),
         ),
-        content: Text(
+        content: EmojiText(
           l10n.settingsLogoutConfirm,
           style: context.typography.bodyMedium.copyWith(
             fontSize: 13,
@@ -555,7 +600,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(
+            child: EmojiText(
               l10n.commonCancel,
               style: context.typography.labelMedium.copyWith(
                 fontSize: 13,
@@ -565,7 +610,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(
+            child: EmojiText(
               l10n.settingsLogoutConfirmButton,
               style: context.typography.labelMedium.copyWith(
                 fontSize: 13,

@@ -10,6 +10,7 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../../features/settings/providers/user_preferences_provider.dart';
 import '../../features/settings/presentation/widgets/settings_widgets.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Whether the OS "display over other apps" permission is currently
 /// granted. Both the Adhan screen and the adhkar/dua popups depend on it
@@ -172,7 +173,7 @@ class OverlayNotificationSettings extends ConsumerWidget {
                               const IslamicGlyph('📊', size: 18),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: Text(
+                                child: EmojiText(
                                   l10n.overlaySettingDailyCount(
                                     (1440 / prefs.popupIntervalMins).floor(),
                                   ),
@@ -224,10 +225,10 @@ class _OverlayPermissionWarning extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('⚠️', style: TextStyle(fontSize: 16, color: context.colors.warningText)),
+              EmojiText('⚠️', style: TextStyle(fontSize: 16, color: context.colors.warningText)),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   l10n.overlayPermissionWarningTitle,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
@@ -239,7 +240,7 @@ class _OverlayPermissionWarning extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(
+          EmojiText(
             l10n.overlayPermissionWarningBody,
             style: context.typography.caption.copyWith(
               fontSize: 12,
@@ -263,7 +264,7 @@ class _OverlayPermissionWarning extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: context.colors.warning),
                 ),
-                child: Text(
+                child: EmojiText(
                   l10n.overlayPermissionGrantButton,
                   style: context.typography.caption.copyWith(
                     fontSize: 12,
@@ -309,9 +310,9 @@ class _IntervalSelector extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Text('⏱️', style: TextStyle(fontSize: 16)),
+            const EmojiText('⏱️', style: TextStyle(fontSize: 16)),
             const SizedBox(width: AppSpacing.sm),
-            Text(
+            EmojiText(
               l10n.overlaySettingIntervalHeader,
               style: context.typography.bodyMedium.copyWith(
                 fontSize: 15,
@@ -349,7 +350,7 @@ class _IntervalSelector extends StatelessWidget {
                     width: isSelected ? 1.5 : 1,
                   ),
                 ),
-                child: Text(
+                child: EmojiText(
                   opt.label,
                   style: context.typography.caption.copyWith(
                     fontSize: 12,

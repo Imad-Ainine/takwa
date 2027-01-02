@@ -14,6 +14,9 @@ import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../core/supabase/supabase_config.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -122,11 +125,11 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
                 child: Center(
-                  child: Text(avatar, style: const TextStyle(fontSize: 48)),
+                  child: EmojiText(avatar, style: const TextStyle(fontSize: 48)),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(
+              EmojiText(
                 username,
                 style: context.typography.headingLarge.copyWith(
                   fontSize: 24,
@@ -147,7 +150,7 @@ class ProfileScreen extends ConsumerWidget {
                       color: context.colors.gold.withValues(alpha: 0.4),
                     ),
                   ),
-                  child: Text(
+                  child: EmojiText(
                     profile!['gender'] == 'male'
                         ? l10n.profileGenderMale
                         : l10n.profileGenderFemale,
@@ -160,7 +163,7 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: AppSpacing.xs),
-              Text(
+              EmojiText(
                 profile?['email'] ?? '',
                 style: context.typography.caption.copyWith(
                   color: context.colors.textSecondary,
@@ -224,17 +227,17 @@ class ProfileScreen extends ConsumerWidget {
     return Column(
       children: [
         _MenuTile(
-          icon: Icons.emoji_events_outlined,
+          icon: const Salah3DIcon('suhoor-badge', size: 22),
           title: l10n.profileAchievementsMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/achievements'),
         ),
         _MenuTile(
-          icon: Icons.history_rounded,
+          icon: const Salah3DIcon('khatm', size: 22),
           title: l10n.profileAccountingLogMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/checklist'),
         ),
         _MenuTile(
-          icon: Icons.settings_outlined,
+          icon: const Icon3D(Icons.settings_outlined, size: 22),
           title: l10n.profileAccountSettingsMenuTitle,
           onTap: () => Navigator.pushNamed(context, '/account-settings'),
         ),
@@ -250,16 +253,16 @@ class ProfileScreen extends ConsumerWidget {
         final proceed = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: Text(l10n.profileLogoutDialogTitle),
-            content: Text(l10n.profileLogoutDialogConfirm),
+            title: EmojiText(l10n.profileLogoutDialogTitle),
+            content: EmojiText(l10n.profileLogoutDialogConfirm),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(l10n.adhkarCancelButton),
+                child: EmojiText(l10n.adhkarCancelButton),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: Text(l10n.profileLogoutConfirmButton),
+                child: EmojiText(l10n.profileLogoutConfirmButton),
               ),
             ],
           ),
@@ -302,14 +305,14 @@ class _StatCard extends StatelessWidget {
         children: [
           IslamicGlyph(icon, size: 24),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             value,
             style: context.typography.taqwaScore.copyWith(
               color: color,
               fontSize: 22,
             ),
           ),
-          Text(
+          EmojiText(
             label,
             style: context.typography.caption.copyWith(
               color: context.colors.textSecondary,
@@ -322,7 +325,7 @@ class _StatCard extends StatelessWidget {
 }
 
 class _MenuTile extends StatelessWidget {
-  final IconData icon;
+  final Widget icon;
   final String title;
   final VoidCallback onTap;
 
@@ -346,13 +349,9 @@ class _MenuTile extends StatelessWidget {
         child: ListTile(
           onTap: onTap,
           dense: true,
-          leading: Icon(icon, color: context.colors.gold, size: 22),
-          title: Text(title, style: context.typography.labelLarge),
-          trailing: Icon(
-            Icons.arrow_forward_ios_rounded,
-            size: 14,
-            color: context.colors.textDim,
-          ),
+          leading: icon,
+          title: EmojiText(title, style: context.typography.labelLarge),
+          trailing: const Icon3D(Icons.arrow_forward_ios_rounded, size: 16),
         ),
       ),
     );

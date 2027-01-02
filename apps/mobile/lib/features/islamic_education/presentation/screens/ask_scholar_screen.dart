@@ -1,32 +1,43 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/ask_scholar_models.dart';
+import '../../data/scholars.dart';
 import '../../services/ask_scholar_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/islamic_glyph.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Ask a Scholar: verified panel, a validated ask form, the user's own
-/// locally-stored questions with their status, and a pre-answered FAQ.
+/// questions with their status/answers, and a pre-answered FAQ.
 ///
-/// Submissions are local-first (SharedPreferences outbox via
-/// AskScholarService) until the scholar backend integration lands;
-/// answered questions will then arrive with their answer text.
-class AskScholarScreen extends StatefulWidget {
+/// Local-first with server sync (AskScholarService): submissions are
+/// stored on-device first and pushed to `scholar_questions`
+/// best-effort; on open, server questions (with scholar answers) and
+/// the server scholar panel are merged in, falling back to the
+/// bundled panel and local copies whenever the backend is offline.
+class AskScholarScreen extends ConsumerStatefulWidget {
   const AskScholarScreen({super.key});
 
   @override
-  State<AskScholarScreen> createState() => _AskScholarScreenState();
+  ConsumerState<AskScholarScreen> createState() => _AskScholarScreenState();
 }
 
-class _AskScholarScreenState extends State<AskScholarScreen> {
+class _AskScholarScreenState extends ConsumerState<AskScholarScreen> {
   AskScholarService? _service;
   List<ScholarQuestion> _mine = const [];
+  List<Scholar> _scholars = kScholars;
   int _tab = 0; // 0 ask · 1 mine · 2 faq
   String _categoryId = 'prayer';
   bool _submitting = false;
@@ -47,12 +58,34 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
     super.dispose();
   }
 
+  /// The Supabase service when the backend is initialized (it may
+  /// not be in guest/offline shells); null keeps the screen purely
+  /// local, exactly as it behaved before sync existed.
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
-    final service = await AskScholarService.create();
+    final service = await AskScholarService.create(
+      supabase: _trySupabaseService(),
+    );
     if (!mounted) return;
     setState(() {
       _service = service;
       _mine = service.loadQuestions();
+    });
+    // Best-effort refresh: scholar answers + the live panel. Both
+    // calls fall back to local/bundled data on any failure.
+    final synced = await service.syncQuestions();
+    final scholars = await service.fetchScholars();
+    if (!mounted) return;
+    setState(() {
+      _mine = synced;
+      _scholars = scholars;
     });
   }
 
@@ -71,7 +104,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
     if (_questionController.text.trim().length <
         AskScholarService.minQuestionLength) {
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.askScholarTooShort)),
+        SnackBar(content: EmojiText(l10n.askScholarTooShort)),
       );
       return;
     }
@@ -86,7 +119,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
     } on ArgumentError {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.askScholarTooShort)),
+        SnackBar(content: EmojiText(l10n.askScholarTooShort)),
       );
       return;
     } finally {
@@ -96,7 +129,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
     if (!mounted) return;
     _questionController.clear();
     _nameController.clear();
-    messenger.showSnackBar(SnackBar(content: Text(l10n.askScholarSent)));
+    messenger.showSnackBar(SnackBar(content: EmojiText(l10n.askScholarSent)));
     _reload();
     setState(() => _tab = 1);
   }
@@ -139,17 +172,17 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                     spacing: AppSpacing.sm,
                     children: [
                       ChoiceChip(
-                        label: Text(l10n.askScholarTabAsk),
+                        label: EmojiText(l10n.askScholarTabAsk),
                         selected: _tab == 0,
                         onSelected: (_) => setState(() => _tab = 0),
                       ),
                       ChoiceChip(
-                        label: Text(l10n.askScholarTabMine),
+                        label: EmojiText(l10n.askScholarTabMine),
                         selected: _tab == 1,
                         onSelected: (_) => setState(() => _tab = 1),
                       ),
                       ChoiceChip(
-                        label: Text(l10n.askScholarTabFaq),
+                        label: EmojiText(l10n.askScholarTabFaq),
                         selected: _tab == 2,
                         onSelected: (_) => setState(() => _tab = 2),
                       ),
@@ -183,7 +216,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        Text(
+        EmojiText(
           l10n.askScholarPanelTitle,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
             color: context.colors.goldText,
@@ -195,10 +228,10 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
           height: 158,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: service.scholars().length,
+            itemCount: _scholars.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
             itemBuilder: (context, i) {
-              final scholar = service.scholars()[i];
+              final scholar = _scholars[i];
               final name = isArabic ? scholar.nameAr : scholar.nameEn;
               final initials = name
                   .split(' ')
@@ -223,7 +256,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                       children: [
                         CircleAvatar(
                           backgroundColor: context.colors.goldDim,
-                          child: Text(
+                          child: EmojiText(
                             initials,
                             style: TextStyle(
                               color: context.colors.goldText,
@@ -233,7 +266,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: Text(
+                          child: EmojiText(
                             name,
                             style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(fontWeight: FontWeight.bold),
@@ -242,15 +275,11 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                           ),
                         ),
                         if (scholar.verified)
-                          Icon(
-                            Icons.verified_rounded,
-                            size: 18,
-                            color: context.colors.goldText,
-                          ),
+                          const IslamicGlyph('✅', size: 18),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    Text(
+                    EmojiText(
                       isArabic
                           ? scholar.specializationAr
                           : scholar.specializationEn,
@@ -259,7 +288,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(
+                    EmojiText(
                       isArabic
                           ? scholar.affiliationAr
                           : scholar.affiliationEn,
@@ -288,7 +317,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
             for (final c in kScholarQuestionCategories)
               DropdownMenuItem(
                 value: c.id,
-                child: Text(isArabic ? c.titleAr : c.titleEn),
+                child: EmojiText(isArabic ? c.titleAr : c.titleEn),
               ),
           ],
           onChanged: _submitting
@@ -348,13 +377,12 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.record_voice_over_rounded,
+              Salah3DIcon('tajweed',
                 size: 48,
                 color: context.colors.goldText,
               ),
               const SizedBox(height: AppSpacing.md),
-              Text(
+              EmojiText(
                 l10n.askScholarEmptyMine,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
@@ -389,7 +417,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       q.question,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
@@ -397,7 +425,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                    icon: const Icon3D(Icons.delete_outline_rounded, size: 20),
                     tooltip: l10n.askScholarDelete,
                     onPressed: () => unawaited(_delete(q.id)),
                   ),
@@ -409,18 +437,16 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   _StatusChip(
-                    icon: answered
-                        ? Icons.check_circle_rounded
-                        : Icons.hourglass_top_rounded,
+                    glyph: answered ? '✅' : '⏳',
                     label: answered
                         ? l10n.askScholarAnswered
                         : l10n.askScholarPending,
                   ),
-                  Text(
+                  EmojiText(
                     scholarCategoryTitle(q.categoryId, isArabic),
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
-                  Text(
+                  EmojiText(
                     '${q.createdAt.day}/${q.createdAt.month}/${q.createdAt.year}',
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
@@ -428,7 +454,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
               ),
               if (answered && q.answer != null) ...[
                 const Divider(height: AppSpacing.lg),
-                Text(
+                EmojiText(
                   q.answer!,
                   style: Theme.of(
                     context,
@@ -458,13 +484,13 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
               ),
             ),
             child: ExpansionTile(
-              title: Text(
+              title: EmojiText(
                 isArabic ? item.questionAr : item.questionEn,
                 style: Theme.of(
                   context,
                 ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
-              subtitle: Text(
+              subtitle: EmojiText(
                 scholarCategoryTitle(item.categoryId, isArabic),
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   color: context.colors.goldText,
@@ -480,7 +506,7 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
                   ),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text(
+                    child: EmojiText(
                       isArabic ? item.answerAr : item.answerEn,
                       style: Theme.of(
                         context,
@@ -497,9 +523,9 @@ class _AskScholarScreenState extends State<AskScholarScreen> {
 }
 
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.icon, required this.label});
+  const _StatusChip({required this.glyph, required this.label});
 
-  final IconData icon;
+  final String glyph;
   final String label;
 
   @override
@@ -516,9 +542,9 @@ class _StatusChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: context.colors.goldText),
+          IslamicGlyph(glyph, size: 14),
           const SizedBox(width: AppSpacing.xxs),
-          Text(
+          EmojiText(
             label,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: context.colors.goldText,

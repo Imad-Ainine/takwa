@@ -9,6 +9,7 @@ import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import '../widgets/quran_widgets.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 class KhatmaProgressSettingsScreen extends ConsumerWidget {
   const KhatmaProgressSettingsScreen({super.key});
@@ -90,7 +91,7 @@ class KhatmaProgressSettingsScreen extends ConsumerWidget {
         children: [
           _StatsCard(
             style: style,
-            icon: Icons.timer_rounded,
+            icon: 'daily-reading-goal',
             label: l10n.khatmaStatDaysLabel,
             value: localizedNumeral(context, days),
             color: style.gold,
@@ -98,7 +99,7 @@ class KhatmaProgressSettingsScreen extends ConsumerWidget {
           const SizedBox(width: AppSpacing.md),
           _StatsCard(
             style: style,
-            icon: Icons.auto_stories_rounded,
+            icon: 'mushaf',
             label: l10n.khatmaStatPagesReadLabel,
             value: localizedNumeral(context, khatma?.pagesRead ?? 0),
             color: style.teal,
@@ -106,7 +107,7 @@ class KhatmaProgressSettingsScreen extends ConsumerWidget {
           const SizedBox(width: AppSpacing.md),
           _StatsCard(
             style: style,
-            icon: Icons.speed_rounded,
+            icon: 'hifz',
             label: l10n.khatmaStatPagesPerDayLabel,
             value: avgPerDay,
             color: AppPalette.teal600,
@@ -198,7 +199,7 @@ class KhatmaProgressSettingsScreen extends ConsumerWidget {
 
 class _StatsCard extends StatelessWidget {
   final AdaptiveStyle style;
-  final IconData icon;
+  final String icon;
   final String label, value;
   final Color color;
   const _StatsCard({
@@ -220,7 +221,7 @@ class _StatsCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(icon, color: color, size: 22),
+          Salah3DIcon(icon, size: 22),
           const SizedBox(height: AppSpacing.sm),
           Text(
             value,

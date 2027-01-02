@@ -19,6 +19,7 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/ramadan/data/ramadan_duas_data.dart';
 import 'package:takwa/features/ramadan/providers/ramadan_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 /// Ramadan-specific tracker: Suhoor/Iftar countdown, the day's curated dua,
 /// a Qiyam al-layl toggle, today's fasting status (logged from the existing
@@ -74,7 +75,7 @@ class _RamadanTrackerScreenState extends ConsumerState<RamadanTrackerScreen> {
                   child: info.isRamadan
                       ? _buildContent(context, l10n, info)
                       : Center(
-                          child: Text(
+                          child: EmojiText(
                             l10n.ramadanNotRamadanMessage,
                             style: context.typography.bodyLarge,
                           ),
@@ -103,7 +104,7 @@ class _RamadanTrackerScreenState extends ConsumerState<RamadanTrackerScreen> {
           CustomLeadingButton(onPressed: () => Navigator.pop(context)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Text(
+            child: EmojiText(
               l10n.ramadanTrackerAppBarTitle,
               style: context.typography.headingMedium,
             ),
@@ -119,7 +120,7 @@ class _RamadanTrackerScreenState extends ConsumerState<RamadanTrackerScreen> {
                 borderRadius: BorderRadius.circular(AppRadius.lg),
                 border: Border.all(color: context.colors.gold.withValues(alpha: 0.3)),
               ),
-              child: Text(
+              child: EmojiText(
                 l10n.statsRamadanDayOf30(info.dayNumber),
                 style: context.typography.labelMedium.copyWith(
                   color: context.colors.goldText,
@@ -153,7 +154,7 @@ class _RamadanTrackerScreenState extends ConsumerState<RamadanTrackerScreen> {
           const SizedBox(height: AppSpacing.lg),
           _FastingLogCard(l10n: l10n, info: info),
           const SizedBox(height: AppSpacing.xl),
-          Text(
+          EmojiText(
             l10n.ramadanProgressStripTitle,
             style: context.typography.headingMedium,
           ),
@@ -265,7 +266,7 @@ class _CountdownItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
+        EmojiText(
           label,
           textAlign: TextAlign.center,
           style: context.typography.bodyMedium.copyWith(
@@ -275,7 +276,7 @@ class _CountdownItem extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (remaining != null)
-          Text(
+          EmojiText(
             _CountdownCard._formatDuration(remaining!),
             style: context.typography.displayMedium.copyWith(
               fontSize: 26,
@@ -286,7 +287,7 @@ class _CountdownItem extends StatelessWidget {
         else
           const IslamicGlyph('🌙', size: 34),
         const SizedBox(height: AppSpacing.xs),
-        Text(
+        EmojiText(
           clock,
           style: context.typography.caption.copyWith(
             color: context.colors.textDim,
@@ -327,20 +328,20 @@ class _DuaOfDayCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
+          EmojiText(
             l10n.ramadanDuaOfDayTitle,
             style: context.typography.labelLarge.copyWith(
               color: context.colors.gold,
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             dua.arabic,
             textAlign: TextAlign.center,
             style: context.typography.quranicVerse,
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
+          EmojiText(
             dua.source,
             textAlign: TextAlign.center,
             style: context.typography.caption,
@@ -372,12 +373,12 @@ class _QiyamToggleCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   l10n.ramadanIhyaLaylLabel,
                   style: context.typography.labelLarge,
                 ),
                 const SizedBox(height: 2),
-                Text(
+                EmojiText(
                   l10n.ramadanIhyaLaylSublabel,
                   style: context.typography.caption,
                 ),
@@ -432,7 +433,7 @@ class _FastingLogCard extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
+                child: EmojiText(
                   l10n.ramadanFastingStatusTitle,
                   style: context.typography.labelLarge,
                 ),
@@ -441,7 +442,7 @@ class _FastingLogCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
+          EmojiText(
             l10n.ramadanFastingLogHint,
             style: context.typography.caption.copyWith(
               color: context.colors.textSecondary,
@@ -528,7 +529,7 @@ class _FastingChip extends ConsumerWidget {
             ),
           ),
           child: Center(
-            child: Text(
+            child: EmojiText(
               label,
               textAlign: TextAlign.center,
               style: context.typography.caption.copyWith(
@@ -572,7 +573,7 @@ class _FastingChip extends ConsumerWidget {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.checklistSaveError)),
+          SnackBar(content: EmojiText(l10n.checklistSaveError)),
         );
       }
       return;
@@ -582,7 +583,7 @@ class _FastingChip extends ConsumerWidget {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.checklistSyncError)),
+          SnackBar(content: EmojiText(l10n.checklistSyncError)),
         );
       }
     }
@@ -648,7 +649,7 @@ class _ProgressStrip extends ConsumerWidget {
                 ? Border.all(color: context.colors.teal, width: 2)
                 : null,
           ),
-          child: Text(
+          child: EmojiText(
             '${i + 1}',
             style: context.typography.caption.copyWith(
               color: fg,

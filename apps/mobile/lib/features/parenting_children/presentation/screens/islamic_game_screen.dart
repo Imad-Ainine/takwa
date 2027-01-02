@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/quiz_questions.dart';
 import '../../services/kids_game_service.dart';
 import '../../services/kids_rewards_service.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 enum _GamePhase { select, playing, finished }
 
@@ -39,11 +41,11 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
     QuizCategory.salah: Color(0xFF3E7C59),
   };
 
-  static const _categoryIcons = <QuizCategory, IconData>{
-    QuizCategory.prophets: Icons.person_rounded,
-    QuizCategory.quran: Icons.menu_book_rounded,
-    QuizCategory.seerah: Icons.mosque_rounded,
-    QuizCategory.salah: Icons.schedule_rounded,
+  static const _categoryIcons = <QuizCategory, String>{
+    QuizCategory.prophets: 'seerah-study',
+    QuizCategory.quran: 'mushaf',
+    QuizCategory.seerah: 'mosque',
+    QuizCategory.salah: 'prayer-timetable',
   };
 
   int get _scoreSoFar {
@@ -152,10 +154,9 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
                 padding: const EdgeInsets.all(AppSpacing.xl),
                 child: Row(
                   children: [
-                    Icon(
-                      _categoryIcons[category],
+                    Salah3DIcon(
+                      _categoryIcons[category] ?? 'mosque',
                       size: 40,
-                      color: Colors.white,
                     ),
                     const SizedBox(width: AppSpacing.lg),
                     Expanded(
@@ -168,8 +169,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
                             ),
                       ),
                     ),
-                    const Icon(
-                      Icons.play_arrow_rounded,
+                    const Icon3D(Icons.play_arrow_rounded,
                       size: 36,
                       color: Colors.white,
                     ),
@@ -219,8 +219,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.star_rounded,
+                    Icon3D(Icons.star_rounded,
                       size: 20,
                       color: context.colors.goldText,
                     ),
@@ -315,10 +314,9 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.emoji_events_rounded,
+            const Salah3DIcon(
+              'prayer-streak',
               size: 90,
-              color: context.colors.goldText,
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
@@ -337,8 +335,7 @@ class _IslamicGameScreenState extends State<IslamicGameScreen> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.star_rounded,
+                  const Icon3D(Icons.star_rounded,
                     color: context.colors.goldText,
                     size: 28,
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/utils/prayer_display.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
@@ -102,7 +103,7 @@ class _PrayerSelectionSheetState extends State<PrayerSelectionSheet> {
             children: [
               IconButton(
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close),
+                icon: const Icon3D(Icons.close, size: 20),
                 visualDensity: VisualDensity.compact,
               ),
               Text(
@@ -171,14 +172,12 @@ class _PrayerSelectionSheetState extends State<PrayerSelectionSheet> {
                               ),
                             ),
                             if (isSelected)
-                              Icon(
-                                Icons.check_circle_rounded,
+                              const Icon3D(Icons.check_circle_rounded,
                                 color: context.colors.gold,
                                 size: 20,
                               )
                             else
-                              Icon(
-                                Icons.circle_outlined,
+                              const Icon3D(Icons.circle_outlined,
                                 color: context.colors.textDim.withValues(alpha: 0.3),
                                 size: 20,
                               ),

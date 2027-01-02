@@ -5,6 +5,8 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Hub for the Advanced Qur'an tools: Search, by-Topic browsing, daily
 /// Reflections and Numerical Facts — the four entry points also linked
@@ -15,27 +17,27 @@ class AdvancedQuranHubScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tiles = <({IconData icon, String title, String subtitle, String route})>[
+    final tiles = <({Widget icon, String title, String subtitle, String route})>[
       (
-        icon: Icons.search_rounded,
+        icon: const Salah3DIcon('search-ayah', size: 26),
         title: l10n.quranSearchTitle,
         subtitle: l10n.advancedQuranSearchSubtitle,
         route: Routes.quranSearch,
       ),
       (
-        icon: Icons.lightbulb_rounded,
+        icon: const Salah3DIcon('translation', size: 26),
         title: l10n.quranThemesTitle,
         subtitle: l10n.advancedQuranThemesSubtitle,
         route: Routes.quranThemes,
       ),
       (
-        icon: Icons.wb_sunny_outlined,
+        icon: const Salah3DIcon('quran-reflections', size: 26),
         title: l10n.quranReflectionsTitle,
         subtitle: l10n.advancedQuranReflectionsSubtitle,
         route: Routes.quranReflections,
       ),
       (
-        icon: Icons.calculate_outlined,
+        icon: const Salah3DIcon('arabic-numerals', size: 26),
         title: l10n.numericalFactsTitle,
         subtitle: l10n.advancedQuranFactsSubtitle,
         route: Routes.numericalFacts,
@@ -94,7 +96,7 @@ class _HubTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -125,7 +127,7 @@ class _HubTile extends StatelessWidget {
                   color: colors.goldDim,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: colors.goldText, size: 26),
+                child: icon,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -145,7 +147,7 @@ class _HubTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
+              Icon3D(
                 Icons.arrow_forward_ios_rounded,
                 size: 16,
                 color: colors.goldText,

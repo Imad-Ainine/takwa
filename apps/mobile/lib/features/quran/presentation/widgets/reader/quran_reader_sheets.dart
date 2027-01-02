@@ -5,6 +5,8 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../../data/quran_models.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QuranReaderAyahOptionsSheet extends StatelessWidget {
   final int surahNum, ayahNum;
@@ -45,7 +47,7 @@ class QuranReaderAyahOptionsSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Text(
+          EmojiText(
             l10n.quranReaderAyahRefLabel(
               localizedNumeral(context, ayahNum),
               surahName,
@@ -111,15 +113,14 @@ class _OptionRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left
                   : Icons.chevron_right,
-              color: Colors.white24,
-              size: 18,
+              size: 20,
             ),
             const Spacer(),
-            Text(
+            EmojiText(
               label,
               style: const TextStyle(
                 fontFamily: 'NotoNaskhArabic',
@@ -175,7 +176,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(
+          EmojiText(
             l10n.quranReaderSettingsTitle,
             style: const TextStyle(
               fontFamily: 'Amiri',
@@ -189,7 +190,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
           // ── Theme Selection ───────────────────────────
           Align(
             alignment: Alignment.centerRight,
-            child: Text(
+            child: EmojiText(
               l10n.quranReaderBackgroundStyleLabel,
               style: const TextStyle(
                 fontFamily: 'NotoNaskhArabic',
@@ -225,7 +226,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                       ),
                     ),
                     child: Center(
-                      child: Text(
+                      child: EmojiText(
                         labels[t.name] ?? t.name,
                         style: TextStyle(
                           fontFamily: 'Amiri',
@@ -260,7 +261,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                     color: Colors.white10,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text(
+                  child: const EmojiText(
                     'إعادة ضبط',
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -270,7 +271,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              Text(
+              EmojiText(
                 'حجم الخط والصفحة (${(currentScale * 100).round()}%)',
                 style: const TextStyle(
                   fontFamily: 'NotoNaskhArabic',
@@ -321,9 +322,9 @@ class QuranReaderSettingsSheet extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.chevron_left, color: Colors.white38),
+                  const Icon3D(Icons.chevron_left, size: 18),
                   Spacer(),
-                  Text(
+                  EmojiText(
                     'تغيير القارئ الصوتي',
                     style: TextStyle(
                       fontFamily: 'Amiri',
@@ -333,8 +334,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 10),
-                  Icon(
-                    Icons.record_voice_over_outlined,
+                  Salah3DIcon('tajweed',
                     color: kReaderGold,
                     size: 20,
                   ),
@@ -364,7 +364,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
           border: Border.all(color: Colors.white24),
         ),
         child: Center(
-          child: Text(
+          child: EmojiText(
             label,
             style: const TextStyle(
               color: Colors.white,

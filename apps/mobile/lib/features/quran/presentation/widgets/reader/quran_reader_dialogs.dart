@@ -5,6 +5,8 @@ import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class QuranReaderGuideDialog extends StatelessWidget {
   const QuranReaderGuideDialog({super.key});
@@ -38,7 +40,7 @@ class QuranReaderGuideDialog extends StatelessWidget {
                 children: [
                   const IslamicGlyph('📖', size: 20),
                   const SizedBox(width: AppSpacing.sm),
-                  Text(
+                  EmojiText(
                     l10n.quranReaderGuideTitle,
                     style: const TextStyle(
                       fontFamily: 'Amiri',
@@ -106,7 +108,7 @@ class QuranReaderGuideDialog extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
-                    child: Text(
+                    child: EmojiText(
                       l10n.quranReaderGuideGotIt,
                       style: const TextStyle(
                         fontFamily: 'Amiri',
@@ -142,7 +144,7 @@ class _GuideItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
+              EmojiText(
                 text,
                 style: const TextStyle(
                   fontFamily: 'NotoNaskhArabic',
@@ -155,7 +157,7 @@ class _GuideItem extends StatelessWidget {
                 ...subItems!.map(
                   (s) => Padding(
                     padding: const EdgeInsetsDirectional.only(top: 3, end: 8),
-                    child: Text(
+                    child: EmojiText(
                       s,
                       style: const TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -238,13 +240,13 @@ class _PageNavigationDialogState
                   onTap: () => Navigator.pop(context),
                   // Inline with the dialog title via spaceBetween.
                   minTapSize: null,
-                  child: const Icon(
+                  child: const Icon3D(
                     Icons.close,
                     color: Colors.white38,
                     size: 20,
                   ),
                 ),
-                Text(
+                EmojiText(
                   l10n.quranReaderGoToPageTitle,
                   style: const TextStyle(
                     fontFamily: 'Amiri',
@@ -257,7 +259,7 @@ class _PageNavigationDialogState
               ],
             ),
             const SizedBox(height: 14),
-            Text(
+            EmojiText(
               l10n.quranReaderCurrentPageLabel(
                 localizedNumeral(context, widget.currentPage),
               ),
@@ -268,7 +270,7 @@ class _PageNavigationDialogState
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            Text(
+            EmojiText(
               l10n.quranReaderPageInputLabel(
                 l10n.quranReaderPageRangeHint(
                   localizedNumeral(context, widget.totalPages),
@@ -329,7 +331,7 @@ class _PageNavigationDialogState
                         border: Border.all(color: Colors.white12),
                       ),
                       child: Center(
-                        child: Text(
+                        child: EmojiText(
                           l10n.quranReaderCancelButton,
                           style: const TextStyle(
                             fontFamily: 'Amiri',
@@ -362,7 +364,7 @@ class _PageNavigationDialogState
                         ],
                       ),
                       child: Center(
-                        child: Text(
+                        child: EmojiText(
                           l10n.quranReaderGoButton,
                           style: const TextStyle(
                             fontFamily: 'Amiri',

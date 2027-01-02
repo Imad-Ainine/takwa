@@ -2853,6 +2853,12 @@ abstract class AppLocalizations {
   /// **'صوت الأذان'**
   String get adhanSoundSectionTitle;
 
+  /// No description provided for @adhanSoundSettingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر صوت الأذان ومستوى الصوت'**
+  String get adhanSoundSettingsSubtitle;
+
   /// No description provided for @adhanModeLabel.
   ///
   /// In ar, this message translates to:
@@ -7580,6 +7586,12 @@ abstract class AppLocalizations {
   /// Localized string for advanced sound settings title.
   String get advancedSoundSettingsTitle;
 
+  /// No description provided for @advancedSoundSettingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة الصوت وتكامل وضع عدم الإزعاج'**
+  String get advancedSoundSettingsSubtitle;
+
   /// Localized string for sound quality title.
   String get soundQualityTitle;
 
@@ -8131,6 +8143,29 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وقت التذكير'**
   String get addReminderTimeLabel;
+  /// No description provided for @addReminderRepeatLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار'**
+  String get addReminderRepeatLabel;
+
+  /// No description provided for @addReminderRepeatDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم'**
+  String get addReminderRepeatDaily;
+
+  /// No description provided for @addReminderRepeatWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعيًا'**
+  String get addReminderRepeatWeekly;
+
+  /// No description provided for @customReminderNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت تذكيرك'**
+  String get customReminderNotificationBody;
 
   /// No description provided for @addReminderIconLabel.
   ///
@@ -10038,6 +10073,12 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'صفحات القرآن'**
+  /// No description provided for @circleShareFastingLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام'**
+  String get circleShareFastingLabel;
+
   String get circleShareQuranLabel;
 
   /// Section title for the member leaderboard
@@ -10285,6 +10326,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متابعة الصدقات'**
   String get sadaqahTrackerAppBarTitle;
+
+  /// No description provided for @sadaqahReminderDefaultTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدقة أسبوعية'**
+  String get sadaqahReminderDefaultTitle;
+
+  /// No description provided for @sadaqahSetReminderButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تذكير أسبوعي'**
+  String get sadaqahSetReminderButton;
 
   /// Sadaqah total label: this week
   ///
@@ -10642,6 +10695,12 @@ abstract class AppLocalizations {
   /// Localized string for notificationStatusTitle.
   String get notificationStatusTitle;
 
+  /// No description provided for @notificationStatusSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الإشعارات المجدولة ومواعيد إطلاقها'**
+  String get notificationStatusSubtitle;
+
   /// Localized string for otherRemindersTitle.
   String get otherRemindersTitle;
 
@@ -10740,6 +10799,96 @@ abstract class AppLocalizations {
 
   /// Localized string for tips.
   String get tips;
+  /// In en_US, this message translates to:
+  ///
+  /// **'Ritual Guides'**
+  String get drawerNavRitualGuides;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Ritual Guides'**
+  String get ritualGuidesTitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Hajj, Umrah, Wudu, Salah and Janaza — step by step'**
+  String get ritualGuidesSubtitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Word-by-Word Qur\'an'**
+  String get wordByWordTitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Explore short surahs word by word, with reflections'**
+  String get wordByWordSubtitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'ayahs'**
+  String get wbwAyahsLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Tadabbur (Reflection)'**
+  String get tadabburLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'steps'**
+  String get guideStepsLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Reset'**
+  String get guideResetLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Du\'a'**
+  String get guideDuaLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Obligatory (Fard)'**
+  String get guideObligatoryLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Mark as done'**
+  String get guideMarkDoneLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Done'**
+  String get guideCompletedLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'A learning aid presenting the well-known rulings. For your specific situation, follow your local scholar and your Hajj/Umrah organizer\'s guidance.'**
+  String get ritualGuidesDisclaimer;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Circle Challenges'**
+  String get circleChallengesTitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Join a challenge with your circle and keep up together'**
+  String get circleChallengesSubtitle;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'Circle progress'**
+  String get challengeCircleProgressLabel;
+
+  /// In en_US, this message translates to:
+  ///
+  /// **'No circle members have joined this challenge yet.'**
+  String get challengeCircleProgressEmpty;
+
 
   /// Localized string for verseByVerseTitle.
   String get verseByVerseTitle;

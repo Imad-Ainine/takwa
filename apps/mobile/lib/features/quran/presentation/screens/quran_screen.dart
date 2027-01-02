@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
@@ -20,6 +21,7 @@ import 'package:takwa/features/advanced_quran/presentation/screens/quran_search_
 import 'package:takwa/features/advanced_quran/presentation/screens/quran_themes_screen.dart';
 import 'package:takwa/features/advanced_quran/presentation/screens/quran_reflections_screen.dart';
 import 'package:takwa/features/quran_memorization/presentation/screens/quran_memorization_hub_screen.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 // Styles are handled by AdaptiveStyle
 
@@ -142,7 +144,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: style.gold.withValues(alpha: 0.35)),
                 ),
-                child: Icon(
+                child: const Icon3D(
                   Icons.menu_book_rounded,
                   color: style.gold,
                   size: 22,
@@ -171,7 +173,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.calendar_today_rounded, color: style.textDim, size: 14),
+            const Icon3D(Icons.calendar_today_rounded, size: 16),
             const SizedBox(width: AppSpacing.sm),
             Text(
               hijriDateString(),
@@ -201,7 +203,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
               children: [
                 _surahChip(verse['surahName'] as String, style),
                 const Spacer(),
-                _tinyBtn(Icons.share_rounded, () => _shareVerse(verse), style),
+                _tinyBtn(const Icon3D(Icons.share_rounded), () => _shareVerse(verse), style),
                 const SizedBox(width: 6),
                 _tinyBtn(
                   Icons.refresh_rounded,
@@ -236,12 +238,11 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
                   ),
                   // Inline alongside the Spacer()+badge below.
                   minTapSize: null,
-                  child: Icon(
+                  child: Icon3D(
                     Directionality.of(context) == TextDirection.rtl
                         ? Icons.chevron_left
                         : Icons.chevron_right,
-                    color: style.textDim,
-                    size: 22,
+                    size: 24,
                   ),
                 ),
                 const Spacer(),
@@ -289,7 +290,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.auto_awesome, color: style.gold, size: 12),
+        const Icon3D(Icons.auto_awesome, size: 14),
         const SizedBox(width: 5),
         Text(
           name,
@@ -310,7 +311,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
             color: style.text.withValues(alpha: 0.07),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: style.textSec, size: 16),
+          child: Icon3D(icon, size: 18),
         ),
       );
 
@@ -503,7 +504,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
           width: 44,
           height: 44,
           decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-          child: Icon(icon, color: fg, size: 22),
+          child: Icon3D(icon, size: 24),
         ),
       );
 
@@ -511,7 +512,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
     final l10n = AppLocalizations.of(context)!;
     final items = [
       _GridItem(
-        icon: Icons.history_rounded,
+        icon: 'khatm',
         title: l10n.khatmaHistoryTitle,
         subtitle: l10n.quranScreenHistoryGridSubtitle,
         color: style.isRamadan
@@ -520,7 +521,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         onTap: () => _push(const KhatmaHistoryScreen()),
       ),
       _GridItem(
-        icon: Icons.bar_chart_rounded,
+        icon: 'juz-progress',
         title: l10n.khatmaProgressScreenTitle,
         subtitle: l10n.quranScreenProgressGridSubtitle,
         color: style.isRamadan
@@ -547,14 +548,14 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         onTap: () => _push(const AiMemorizeScreen()),
       ),
       _GridItem(
-        icon: Icons.search_rounded,
+        icon: 'search-ayah',
         title: l10n.quranSearchTitle,
         subtitle: l10n.quranScreenSearchGridSubtitle,
         color: style.isRamadan ? style.gold : AppPalette.teal800,
         onTap: () => _push(const QuranSearchScreen()),
       ),
       _GridItem(
-        icon: Icons.lightbulb_rounded,
+        icon: 'translation',
         title: l10n.quranThemesTitle,
         subtitle: l10n.quranScreenThemesGridSubtitle,
         color: style.isRamadan
@@ -563,14 +564,14 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
         onTap: () => _push(const QuranThemesScreen()),
       ),
       _GridItem(
-        icon: Icons.wb_sunny_outlined,
+        icon: 'quran-reflections',
         title: l10n.quranReflectionsTitle,
         subtitle: l10n.quranScreenReflectionsGridSubtitle,
         color: style.isRamadan ? style.goldDark : const Color(0xFF7A5C00),
         onTap: () => _push(const QuranReflectionsScreen()),
       ),
       _GridItem(
-        icon: Icons.auto_stories_rounded,
+        icon: 'hifz',
         title: l10n.quranMemorizationTitle,
         subtitle: l10n.quranScreenMemorizationGridSubtitle,
         color: style.isRamadan
@@ -628,7 +629,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
                         ),
                       ),
                     )
-                  : Icon(item.icon, color: Colors.white, size: 26),
+                  : Salah3DIcon(item.icon ?? 'mosque', size: 26),
             ),
             const SizedBox(height: 10),
             Text(
@@ -700,7 +701,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
 }
 
 class _GridItem {
-  final IconData? icon;
+  final String? icon;
   final String title, subtitle;
   final Color color;
   final VoidCallback onTap;

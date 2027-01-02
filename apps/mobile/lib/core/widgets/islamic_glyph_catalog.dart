@@ -88,6 +88,7 @@ class IslamicGlyphSource {
     String path, {
     String fallbackEmoji = '',
     bool tintable = false,
+    bool followsTextSize = false,
   }) : this._(
          kind: IslamicGlyphKind.png,
          emoji: fallbackEmoji,
@@ -95,6 +96,7 @@ class IslamicGlyphSource {
          asset: path,
          tintable: tintable,
          repeat: true,
+         followsTextSize: followsTextSize,
        );
 
   const IslamicGlyphSource.lottie(
@@ -284,6 +286,139 @@ const Map<String, IslamicGlyphEntry> islamicGlyphCatalog = {
   '۞': _rubElHizb,
 };
 
+/// Emoji that render as SalahIcons 3D artwork in `assets/salah3d/`. Keys are
+/// emoji without U+FE0F. Checked before the Noto renders, so these win. The
+/// settings gear is the one exception. It uses `assets/tamcon3d/settings.webp`
+/// because SalahIcons has no gear.
+const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
+  '🕌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mosque.png', fallbackEmoji: '🕌', followsTextSize: true)),
+  '🕋': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/kaaba.png', fallbackEmoji: '🕋', followsTextSize: true)),
+  '🧭': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/qiblah-compass.png', fallbackEmoji: '🧭', followsTextSize: true)),
+  '📿': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/tasbih.png', fallbackEmoji: '📿', followsTextSize: true)),
+  '🌙': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/crescent.png', fallbackEmoji: '🌙', followsTextSize: true)),
+  '☽': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/crescent.png', fallbackEmoji: '☽', followsTextSize: true)),
+  '☪': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/crescent.png', fallbackEmoji: '☪', followsTextSize: true)),
+  '✅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayed-on-time.png', fallbackEmoji: '✅', followsTextSize: true)),
+  '⏳': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/next-prayer-countdown.png', fallbackEmoji: '⏳', followsTextSize: true)),
+  '👥': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/jamaah.png', fallbackEmoji: '👥', followsTextSize: true)),
+  '📋': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-timetable.png', fallbackEmoji: '📋', followsTextSize: true)),
+  '🤖': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/quran-app.png', fallbackEmoji: '🤖', followsTextSize: true)),
+  '🏪': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/halal-groceries.png', fallbackEmoji: '🏪', followsTextSize: true)),
+  '🌐': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/time-and-direction.png', fallbackEmoji: '🌐', followsTextSize: true)),
+  '🛡': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sutrah.png', fallbackEmoji: '🛡', followsTextSize: true)),
+  '⚖': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/istikhara.png', fallbackEmoji: '⚖', followsTextSize: true)),
+  '⚠': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-notification.png', fallbackEmoji: '⚠', followsTextSize: true)),
+  '📂': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/quran-shelf.png', fallbackEmoji: '📂', followsTextSize: true)),
+  '🔋': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/daily-reading-goal.png', fallbackEmoji: '🔋', followsTextSize: true)),
+  '🪟': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mashrabiya.png', fallbackEmoji: '🪟', followsTextSize: true)),
+  '🌅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sunrise.png', fallbackEmoji: '🌅', followsTextSize: true)),
+  '📖': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mushaf.png', fallbackEmoji: '📖', followsTextSize: true)),
+  '🤲': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dua.png', fallbackEmoji: '🤲', followsTextSize: true)),
+  '✨': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/geometric-star.png', fallbackEmoji: '✨', followsTextSize: true)),
+  '⭐': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/geometric-star.png', fallbackEmoji: '⭐', followsTextSize: true)),
+  '🌟': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/quran-reflections.png', fallbackEmoji: '🌟', followsTextSize: true)),
+  '🔥': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-streak.png', fallbackEmoji: '🔥', followsTextSize: true)),
+  '🏆': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-streak.png', fallbackEmoji: '🏆', followsTextSize: true)),
+  '🏅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/lesson-complete.png', fallbackEmoji: '🏅', followsTextSize: true)),
+  '🔒': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sutrah.png', fallbackEmoji: '🔒', followsTextSize: true)),
+  '🔔': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-notification.png', fallbackEmoji: '🔔', followsTextSize: true)),
+  '📱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/quran-app.png', fallbackEmoji: '📱', followsTextSize: true)),
+  '📲': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/quran-app-star.png', fallbackEmoji: '📲', followsTextSize: true)),
+  '📧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/giving-salam.png', fallbackEmoji: '📧', followsTextSize: true)),
+  '✉': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/giving-salam.png', fallbackEmoji: '✉', followsTextSize: true)),
+  '💬': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/ask-a-scholar.png', fallbackEmoji: '💬', followsTextSize: true)),
+  '💡': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/learning-salah.png', fallbackEmoji: '💡', followsTextSize: true)),
+  '📅': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/hijri-calendar.png', fallbackEmoji: '📅', followsTextSize: true)),
+  '📚': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dua-book.png', fallbackEmoji: '📚', followsTextSize: true)),
+  '⏰': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-alarm.png', fallbackEmoji: '⏰', followsTextSize: true)),
+  '⏱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/iqamah-time.png', fallbackEmoji: '⏱', followsTextSize: true)),
+  '🎵': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/adhan-audio-controls.png', fallbackEmoji: '🎵', followsTextSize: true)),
+  '🎧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/listen-quran.png', fallbackEmoji: '🎧', followsTextSize: true)),
+  '🌿': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/istighfar.png', fallbackEmoji: '🌿', followsTextSize: true)),
+  '🌱': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/new-muslim-guide.png', fallbackEmoji: '🌱', followsTextSize: true)),
+  '🙏': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dua.png', fallbackEmoji: '🙏', followsTextSize: true)),
+  '👨': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/family-visit.png', fallbackEmoji: '👨', followsTextSize: true)),
+  '👩': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/family-visit.png', fallbackEmoji: '👩', followsTextSize: true)),
+  '👧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/family-visit.png', fallbackEmoji: '👧', followsTextSize: true)),
+  '👦': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/family-visit.png', fallbackEmoji: '👦', followsTextSize: true)),
+  '💫': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/geometric-star.png', fallbackEmoji: '💫', followsTextSize: true)),
+  '☀': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dhuhr.png', fallbackEmoji: '☀', followsTextSize: true)),
+  '⚙': IslamicGlyphEntry(IslamicGlyphSource.png('assets/tamcon3d/settings.webp', fallbackEmoji: '⚙', followsTextSize: true)),
+  '🔍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/search-ayah.png', fallbackEmoji: '🔍', followsTextSize: true)),
+  '🌃': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/isha.png', fallbackEmoji: '🌃', followsTextSize: true)),
+  '🌆': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/maghrib.png', fallbackEmoji: '🌆', followsTextSize: true)),
+  '🌇': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/asr.png', fallbackEmoji: '🌇', followsTextSize: true)),
+  '🌤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dhuhr.png', fallbackEmoji: '🌤', followsTextSize: true)),
+  '📍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/location-pin.png', fallbackEmoji: '📍', followsTextSize: true)),
+  '📊': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-tracker.png', fallbackEmoji: '📊', followsTextSize: true)),
+  '💰': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/zakat-calculator.png', fallbackEmoji: '💰', followsTextSize: true)),
+  '💧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sadaqah.png', fallbackEmoji: '💧', followsTextSize: true)),
+  '🔁': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/missed-prayer.png', fallbackEmoji: '🔁', followsTextSize: true)),
+  '👨‍👩‍👧‍👦': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/halaqa.png', fallbackEmoji: '👨‍👩‍👧‍👦', followsTextSize: true)),
+  '🌑': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/evening-adhkar.png', fallbackEmoji: '🌑', followsTextSize: true)),
+  '🛌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sleep-adhkar.png', fallbackEmoji: '🛌', followsTextSize: true)),
+  '🌊': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dua-requests.png', fallbackEmoji: '🌊', followsTextSize: true)),
+  '🌾': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/food-donation.png', fallbackEmoji: '🌾', followsTextSize: true)),
+  '🫀': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/healing-dua.png', fallbackEmoji: '🫀', followsTextSize: true)),
+  '❤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/parents-dua.png', fallbackEmoji: '❤', followsTextSize: true)),
+  '✈': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/travel-dua.png', fallbackEmoji: '✈', followsTextSize: true)),
+  '🌧': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/rain-dua.png', fallbackEmoji: '🌧', followsTextSize: true)),
+  '🏠': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/entering-home-dua.png', fallbackEmoji: '🏠', followsTextSize: true)),
+  '🍽': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/eating-dua.png', fallbackEmoji: '🍽', followsTextSize: true)),
+  '🕊': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sukun.png', fallbackEmoji: '🕊', followsTextSize: true)),
+  '👔': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/new-clothes.png', fallbackEmoji: '👔', followsTextSize: true)),
+  '🌍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/community-meal.png', fallbackEmoji: '🌍', followsTextSize: true)),
+  '🗣': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/pronunciation.png', fallbackEmoji: '🗣', followsTextSize: true)),
+  '📝': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/inkwell.png', fallbackEmoji: '📝', followsTextSize: true)),
+  '❁': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/geometric-star.png', fallbackEmoji: '❁', followsTextSize: true)),
+  '🌌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/last-third-of-night.png', fallbackEmoji: '🌌', followsTextSize: true)),
+  '🚪': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/leaving-home-dua.png', fallbackEmoji: '🚪', followsTextSize: true)),
+  '⚔': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/seerah-study.png', fallbackEmoji: '⚔', followsTextSize: true)),
+  '🤝': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/volunteering.png', fallbackEmoji: '🤝', followsTextSize: true)),
+  '🥘': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/food-donation.png', fallbackEmoji: '🥘', followsTextSize: true)),
+  '👁': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/tajweed.png', fallbackEmoji: '👁', followsTextSize: true)),
+  '🎖': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/lesson-complete.png', fallbackEmoji: '🎖', followsTextSize: true)),
+  '🏮': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/lantern.png', fallbackEmoji: '🏮', followsTextSize: true)),
+  '🤍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/caring-for-parents.png', fallbackEmoji: '🤍', followsTextSize: true)),
+  '📜': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/hadith-book.png', fallbackEmoji: '📜', followsTextSize: true)),
+  '🏹': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sunnah-tracker.png', fallbackEmoji: '🏹', followsTextSize: true)),
+  '💎': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/gold-and-silver.png', fallbackEmoji: '💎', followsTextSize: true)),
+  '🍞': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/food-donation.png', fallbackEmoji: '🍞', followsTextSize: true)),
+  '🏡': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/family-visit.png', fallbackEmoji: '🏡', followsTextSize: true)),
+  '📢': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/mosque-announcements.png', fallbackEmoji: '📢', followsTextSize: true)),
+  '🎨': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/calligraphy-pen.png', fallbackEmoji: '🎨', followsTextSize: true)),
+  '📦': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/donation-box.png', fallbackEmoji: '📦', followsTextSize: true)),
+  '🧳': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/pilgrimage-luggage.png', fallbackEmoji: '🧳', followsTextSize: true)),
+  '🧐': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/word-by-word.png', fallbackEmoji: '🧐', followsTextSize: true)),
+  '👂': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/listening-lesson.png', fallbackEmoji: '👂', followsTextSize: true)),
+  '😠': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sukun.png', fallbackEmoji: '😠', followsTextSize: true)),
+  '💪': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/shukr.png', fallbackEmoji: '💪', followsTextSize: true)),
+  '💌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/giving-salam.png', fallbackEmoji: '💌', followsTextSize: true)),
+  '🙂': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/neighbour-kindness.png', fallbackEmoji: '🙂', followsTextSize: true)),
+  '💤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sleep-adhkar.png', fallbackEmoji: '💤', followsTextSize: true)),
+  '🆘': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/medical-aid.png', fallbackEmoji: '🆘', followsTextSize: true)),
+  '⛓': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/debt-relief.png', fallbackEmoji: '⛓', followsTextSize: true)),
+  '🖤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/caring-for-parents.png', fallbackEmoji: '🖤', followsTextSize: true)),
+  '🛤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/travel-prayer.png', fallbackEmoji: '🛤', followsTextSize: true)),
+  '👑': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/khatm.png', fallbackEmoji: '👑', followsTextSize: true)),
+  '💊': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/medical-aid.png', fallbackEmoji: '💊', followsTextSize: true)),
+  '🩹': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/healing-dua.png', fallbackEmoji: '🩹', followsTextSize: true)),
+  '🩺': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/medical-aid.png', fallbackEmoji: '🩺', followsTextSize: true)),
+  '🏘': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/neighbour-kindness.png', fallbackEmoji: '🏘', followsTextSize: true)),
+  '🌬': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/rain-dua.png', fallbackEmoji: '🌬', followsTextSize: true)),
+  '🌩': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/rain-dua.png', fallbackEmoji: '🌩', followsTextSize: true)),
+  '🚶': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/leaving-home-dua.png', fallbackEmoji: '🚶', followsTextSize: true)),
+  '🎓': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/learning-together.png', fallbackEmoji: '🎓', followsTextSize: true)),
+  '✍': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/writing-practice.png', fallbackEmoji: '✍', followsTextSize: true)),
+  '🥗': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/halal-groceries.png', fallbackEmoji: '🥗', followsTextSize: true)),
+  '🧥': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/new-clothes.png', fallbackEmoji: '🧥', followsTextSize: true)),
+  '👳': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/prayer-cap.png', fallbackEmoji: '👳', followsTextSize: true)),
+  '🧕': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/modest-clothing-women.png', fallbackEmoji: '🧕', followsTextSize: true)),
+  '📌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/bookmark.png', fallbackEmoji: '📌', followsTextSize: true)),
+  '🌄': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sunrise.png', fallbackEmoji: '🌄', followsTextSize: true)),
+  '💛': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/caring-for-parents.png', fallbackEmoji: '💛', followsTextSize: true)),
+};
+
 /// Kinds inferred from an asset path, for icons used in exactly one place
 /// without an entry of their own: `IslamicGlyph('assets/lottie/x.lottie')`.
 const Map<String, IslamicGlyphKind> _pathKinds = {
@@ -301,18 +436,23 @@ const Map<String, IslamicGlyphKind> _pathKinds = {
 ///
 /// Lookup order:
 ///
-/// 1. A shipped Noto 3D render of a **literal emoji** input. Full colour,
-///    cross-platform consistent, and what the feature grids want.
-/// 2. The hand-written catalogue entry — semantic names (`'mosque'`, `'fajr'`,
+/// 1. A SalahIcons or TamCon 3D artwork for a **literal emoji** listed in
+///    [kEmojiIcon3d].
+/// 2. A shipped Noto 3D render of any other literal emoji. Full colour,
+///    cross-platform consistent.
+/// 3. The hand-written catalogue entry — semantic names (`'mosque'`, `'fajr'`,
 ///    prayer aliases, symbols such as `۞`). Tintable line art, right for
 ///    the gold/chrome slots that uses `IslamicGlyph('crescent')` and kin.
-/// 3. An asset path (`'assets/icons/x.svg'` etc.
+/// 4. An asset path (`'assets/icons/x.svg'` etc.
 ///
 /// An emoji string like `'🕌'` therefore resolves to its 3D PNG (matches
 /// Muslim Pro); the same visual can still be reached as tintable line art via the
 /// semantic key `'mosque'` when chrome needs it.
 IslamicGlyphEntry? resolveIslamicGlyph(String glyph) {
   if (!glyph.contains('/')) {
+    final icon3d = kEmojiIcon3d[glyph.replaceAll('\uFE0F', '')];
+    if (icon3d != null) return icon3d;
+
     final emoji3d = _emoji3dEntry(glyph);
     if (emoji3d != null) {
       return emoji3d;

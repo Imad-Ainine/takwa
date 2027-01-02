@@ -10,6 +10,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/features/adhkar/presentation/adhkar_labels.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class FavoriteAdhkarScreen extends ConsumerWidget {
   const FavoriteAdhkarScreen({super.key});
@@ -43,14 +44,14 @@ class FavoriteAdhkarScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            EmojiText(
                               l10n.favoriteAdhkarScreenTitle,
                               style: context.typography.headingMedium.copyWith(
                                 fontSize: 20,
                                 color: context.colors.gold,
                               ),
                             ),
-                            Text(
+                            EmojiText(
                               l10n.favoriteAdhkarCountLabel(favDhikr.length),
                               style: context.typography.caption.copyWith(
                                 color: context.colors.textSecondary,
@@ -101,7 +102,7 @@ class _EmptyFavs extends StatelessWidget {
         children: [
           const IslamicGlyph('🤍', size: 52),
           const SizedBox(height: AppSpacing.lg),
-          Text(
+          EmojiText(
             l10n.favoriteAdhkarEmptyTitle,
             style: context.typography.headingMedium.copyWith(
               color: colors.textPrimary,
@@ -109,7 +110,7 @@ class _EmptyFavs extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
+          EmojiText(
             l10n.favoriteAdhkarEmptySubtitle,
             style: context.typography.caption.copyWith(
               color: colors.textSecondary,
@@ -200,7 +201,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
+                    child: EmojiText(
                       _categoryLabel(l10n, widget.item.category),
                       style: context.typography.caption.copyWith(
                         color: context.colors.textSecondary,
@@ -220,7 +221,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
                         color: context.colors.gold.withValues(alpha: 0.2),
                       ),
                     ),
-                    child: Text(
+                    child: EmojiText(
                       '${widget.item.count}×',
                       style: context.typography.caption.copyWith(
                         color: context.colors.gold,
@@ -261,7 +262,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
                       HapticFeedback.mediumImpact();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(l10n.favoriteAdhkarCopiedToast),
+                          content: EmojiText(l10n.favoriteAdhkarCopiedToast),
                           backgroundColor: context.colors.teal,
                           behavior: SnackBarBehavior.floating,
                           duration: const Duration(seconds: 1),
@@ -283,7 +284,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
               const SizedBox(height: 10),
 
               // Arabic text
-              Text(
+              EmojiText(
                 widget.item.arabic,
                 textAlign: TextAlign.center,
                 style: context.typography.headingMedium.copyWith(
@@ -312,7 +313,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
-                      Text(
+                      EmojiText(
                         widget.item.transliteration!,
                         textAlign: TextAlign.center,
                         style: context.typography.caption.copyWith(
@@ -340,7 +341,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
                             const IslamicGlyph('✨', size: 12),
                             const SizedBox(width: 6),
                             Expanded(
-                              child: Text(
+                              child: EmojiText(
                                 widget.item.fadl!,
                                 style: context.typography.caption.copyWith(
                                   color: context.colors.gold,
@@ -355,7 +356,7 @@ class _FavDhikrCardState extends ConsumerState<_FavDhikrCard> {
                       const SizedBox(height: 6),
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Text(
+                        child: EmojiText(
                           '— ${widget.item.source}',
                           style: context.typography.caption.copyWith(
                             color: context.colors.textDim,

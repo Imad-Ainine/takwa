@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Short success moment shown after sign-in before the app reveals itself.
 /// With [confetti] the celebration is a full-screen exploding ribbon and
@@ -57,7 +58,7 @@ class _AuthSuccessView extends StatelessWidget {
       width: 168,
       height: 168,
       child: reduced
-          ? Icon(Icons.check_circle_rounded, size: 96, color: colors.success)
+          ? Icon3D(Icons.check_circle_rounded, size: 96, color: colors.success)
           : Lottie.asset(
               'assets/lottie/success_animation.json',
               repeat: false,

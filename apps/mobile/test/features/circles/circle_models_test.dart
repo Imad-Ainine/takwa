@@ -49,6 +49,33 @@ void main() {
       expect(r.shareStreak, isTrue);
       expect(r.sharePoints, isFalse);
     });
+
+    test('fasting signal: shared parses, unshared stays null, legacy infers', () {
+      final shared = CircleMemberRow.fromMap({
+        'user_id': 'u1',
+        'fasted_today': true,
+        'share_fasting': true,
+      });
+      expect(shared.fastedToday, isTrue);
+      expect(shared.shareFasting, isTrue);
+
+      final hidden = CircleMemberRow.fromMap({
+        'user_id': 'u2',
+        'fasted_today': null,
+        'share_fasting': false,
+      });
+      expect(hidden.fastedToday, isNull);
+      expect(hidden.shareFasting, isFalse);
+
+      // Rows from before the share_fasting RPC existed: the flag is
+      // inferred from the value being present, like the other signals.
+      final legacy = CircleMemberRow.fromMap({
+        'user_id': 'u3',
+        'fasted_today': false,
+      });
+      expect(legacy.fastedToday, isFalse);
+      expect(legacy.shareFasting, isTrue);
+    });
   });
 
   group('matchesSharedStreak', () {

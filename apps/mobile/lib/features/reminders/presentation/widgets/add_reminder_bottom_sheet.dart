@@ -2,23 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
+import 'package:takwa/core/notifications/notifications_service.dart';
+import 'package:takwa/features/reminders/domain/reminder_time.dart';
 import 'package:takwa/core/database/app_database.dart';
 import 'package:takwa/core/widgets/custom_time_picker.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
-/// Map from human-readable icon key to IconData.
-/// Used to persist and restore icons from the database.
-const Map<String, IconData> kReminderIcons = {
-  'favorite_rounded': Icons.favorite_rounded,
-  'mosque_rounded': Icons.mosque_rounded,
-  'book_rounded': Icons.book_rounded,
-  'water_drop_rounded': Icons.water_drop_rounded,
-  'volunteer_activism_rounded': Icons.volunteer_activism_rounded,
-  'wb_sunny_rounded': Icons.wb_sunny_rounded,
-  'nightlight_round': Icons.nightlight_round,
-  'self_improvement_rounded': Icons.self_improvement_rounded,
+/// Map from the stored icon key to a SalahIcons 3D asset id.
+/// The keys are persisted, so they must not change.
+const Map<String, String> kReminderIcons = {
+  'favorite_rounded': 'dua',
+  'mosque_rounded': 'mosque',
+  'book_rounded': 'mushaf',
+  'water_drop_rounded': 'wudu',
+  'volunteer_activism_rounded': 'sadaqah',
+  'wb_sunny_rounded': 'duha-prayer',
+  'nightlight_round': 'tahajjud',
+  'self_improvement_rounded': 'salah',
 };
 
 class AddReminderBottomSheet extends ConsumerStatefulWidget {
@@ -27,7 +31,21 @@ class AddReminderBottomSheet extends ConsumerStatefulWidget {
   /// occasion's name (see docs/specs/islamic-occasions.md).
   final String? initialTitle;
 
-  const AddReminderBottomSheet({super.key, this.initialTitle});
+  /// Pre-selects a weekly recurrence on this Dart weekday (Mon=1 …
+  /// Sun=7); null (the default) means the reminder repeats every day.
+  /// Used by the Sadaqah tracker's weekly-reminder shortcut.
+  final int? initialWeekday;
+
+  /// Pre-selects the icon by its persisted key (see [kReminderIcons]);
+  /// defaults to the heart icon when null.
+  final String? initialIconKey;
+
+  const AddReminderBottomSheet({
+    super.key,
+    this.initialTitle,
+    this.initialWeekday,
+    this.initialIconKey,
+  });
 
   @override
   ConsumerState<AddReminderBottomSheet> createState() =>
@@ -41,7 +59,15 @@ class _AddReminderBottomSheetState
   );
   final _formKey = GlobalKey<FormState>();
   TimeOfDay _selectedTime = TimeOfDay.now();
-  String _selectedIconKey = 'favorite_rounded';
+  late String _selectedIconKey;
+  int? _selectedWeekday;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIconKey = widget.initialIconKey ?? 'favorite_rounded';
+    _selectedWeekday = widget.initialWeekday;
+  }
 
   @override
   void dispose() {
@@ -63,10 +89,11 @@ class _AddReminderBottomSheetState
     if (!_formKey.currentState!.validate()) return;
 
     final title = _titleController.text.trim();
-    // Store time as padded 24h "HH:mm"
-    final hour = _selectedTime.hour.toString().padLeft(2, '0');
-    final minute = _selectedTime.minute.toString().padLeft(2, '0');
-    final timeStr = '$hour:$minute';
+    final timeStr = ReminderTime(
+      hour: _selectedTime.hour,
+      minute: _selectedTime.minute,
+      weekday: _selectedWeekday,
+    ).format();
 
     try {
       final id = await ref
@@ -83,6 +110,17 @@ class _AddReminderBottomSheetState
         createdAt: DateTime.now(),
       );
       await ref.read(syncManagerProvider).syncReminder(reminder);
+
+      // Program (or reprogram) the actual alarm. Best-effort: the row
+      // above is already saved and synced, and the startup reschedule
+      // applies it on the next launch even if this call fails.
+      try {
+        await ref
+            .read(notificationsManagerProvider)
+            .rescheduleCustomReminders();
+      } catch (e) {
+        debugPrint('Failed to schedule reminder notification: $e');
+      }
 
       if (mounted) Navigator.pop(context);
     } catch (e) {
@@ -138,8 +176,7 @@ class _AddReminderBottomSheetState
                         gradient: context.colors.tealGoldGradient,
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        Icons.notifications_active_rounded,
+                      child: const Icon3D(Icons.notifications_active_rounded,
                         color: Colors.white,
                         size: 22,
                       ),
@@ -174,8 +211,7 @@ class _AddReminderBottomSheetState
                     hintStyle: context.typography.bodyMedium.copyWith(
                       color: context.colors.textDim,
                     ),
-                    prefixIcon: Icon(
-                      Icons.edit_rounded,
+                    prefixIcon: const Icon3D(Icons.edit_rounded,
                       size: 18,
                       color: context.colors.textSecondary,
                     ),
@@ -204,8 +240,7 @@ class _AddReminderBottomSheetState
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.access_time_rounded,
+                        const Icon3D(Icons.access_time_rounded,
                           color: context.colors.gold,
                           size: 20,
                         ),
@@ -217,7 +252,7 @@ class _AddReminderBottomSheetState
                           ),
                         ),
                         const Spacer(),
-                        Icon(
+                        Icon3D(
                           Directionality.of(context) == TextDirection.rtl
                               ? Icons.chevron_left_rounded
                               : Icons.chevron_right_rounded,
@@ -228,6 +263,54 @@ class _AddReminderBottomSheetState
                     ),
                   ),
                 ),
+                const SizedBox(height: AppSpacing.xxl),
+
+                // ── تكرار التذكير ──
+                Text(
+                  l10n.addReminderRepeatLabel,
+                  style: context.typography.labelLarge,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    ChoiceChip(
+                      label: Text(l10n.addReminderRepeatDaily),
+                      selected: _selectedWeekday == null,
+                      onSelected: (_) => setState(() {
+                        _selectedWeekday = null;
+                      }),
+                    ),
+                    ChoiceChip(
+                      label: Text(l10n.addReminderRepeatWeekly),
+                      selected: _selectedWeekday != null,
+                      onSelected: (_) => setState(() {
+                        _selectedWeekday ??= DateTime.now().weekday;
+                      }),
+                    ),
+                  ],
+                ),
+                if (_selectedWeekday != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      for (
+                        var day = DateTime.monday;
+                        day <= DateTime.sunday;
+                        day++
+                      )
+                        ChoiceChip(
+                          label: Text(reminderWeekdayName(l10n, day)),
+                          selected: _selectedWeekday == day,
+                          onSelected: (_) => setState(() {
+                            _selectedWeekday = day;
+                          }),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.xxl),
 
                 // ── اختر الأيقونة ──
@@ -267,13 +350,7 @@ class _AddReminderBottomSheetState
                               : null,
                         ),
                         child: Center(
-                          child: Icon(
-                            entry.value,
-                            color: isSelected
-                                ? Colors.white
-                                : context.colors.textSecondary,
-                            size: 24,
-                          ),
+                          child: Salah3DIcon(entry.value, size: 24),
                         ),
                       ),
                     );

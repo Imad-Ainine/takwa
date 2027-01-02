@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTranslations } from 'next-intl';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 export default function Support() {
   const t = useTranslations('Support');
@@ -16,14 +17,14 @@ export default function Support() {
 
         <div className="support-grid">
           <div className="premium-card support-card">
-            <div className="icon">📧</div>
+            <div className="icon"><Emoji3D value="📧" /></div>
             <h2>{t('cards.email.title')}</h2>
             <p>{t('cards.email.content')}</p>
             <a href="mailto:support@takwa.com" className="support-link gold-text">support@takwa.com</a>
           </div>
 
           <div className="premium-card support-card">
-            <div className="icon">💬</div>
+            <div className="icon"><Emoji3D value="💬" /></div>
             <h2>{t('cards.social.title')}</h2>
             <p>{t('cards.social.content')}</p>
             <div className="social-links">
@@ -34,7 +35,7 @@ export default function Support() {
           </div>
 
           <div className="premium-card support-card">
-            <div className="icon">❓</div>
+            <div className="icon"><Emoji3D value="❓" /></div>
             <h2>{t('cards.faq.title')}</h2>
             <p>{t('cards.faq.content')}</p>
             <button type="button" className="btn-outline" style={{ marginTop: '10px' }}>{t('cards.faq.button')}</button>

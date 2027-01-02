@@ -3,12 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/database/app_database.dart';
 import 'package:takwa/core/providers/database_providers.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 final activePositiveIbadahProvider = StreamProvider(
   (ref) => ref.watch(customIbadahDaoProvider).watchActiveIbadat(true),
@@ -53,8 +55,8 @@ class CustomIbadahGroup extends ConsumerWidget {
           Center(
             child: TextButton.icon(
               onPressed: () => _manageCustomIbadah(context),
-              icon: const Icon(Icons.add_circle_outline, size: 20),
-              label: Text(
+              icon: const Icon3D(Icons.add_circle_outline, size: 22),
+              label: EmojiText(
                 l10n.customIbadahAddButton,
                 style: const TextStyle(
                   fontFamily: 'Tajawal',
@@ -77,14 +79,14 @@ class CustomIbadahGroup extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.xl),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xs),
-          child: Icon(Icons.settings, size: 18, color: context.colors.textDim),
+          child: const Icon3D(Icons.settings, size: 20),
         ),
       ),
       children: [
         if (positiveIbadat.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsetsDirectional.only(bottom: 8.0, start: 4),
-            child: Text(
+            child: EmojiText(
               l10n.customIbadahPositiveHeader,
               style: context.typography.caption.copyWith(
                 fontWeight: FontWeight.bold,
@@ -107,7 +109,7 @@ class CustomIbadahGroup extends ConsumerWidget {
           const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsetsDirectional.only(bottom: 8.0, start: 4),
-            child: Text(
+            child: EmojiText(
               l10n.customIbadahNegativeHeader,
               style: context.typography.caption.copyWith(
                 fontWeight: FontWeight.bold,
@@ -162,7 +164,7 @@ class CustomIbadahGroup extends ConsumerWidget {
               IslamicGlyph(icon, size: 18),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   title,
                   style: context.typography.headingMedium.copyWith(
                     fontSize: 15,
@@ -317,7 +319,7 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
               ),
               child: _committed
                   ? Center(
-                      child: Text(
+                      child: EmojiText(
                         isPos ? '✓' : '✗',
                         style: const TextStyle(
                           color: Colors.white,
@@ -335,7 +337,7 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                EmojiText(
                   widget.ibadah.nameAr,
                   style: context.typography.bodyMedium.copyWith(
                     fontSize: 13,
@@ -366,10 +368,10 @@ class _CustomIbadahRowState extends ConsumerState<_CustomIbadahRow> {
                   children: [
                     if (!isPos) ...[
                       const SizedBox(width: 2),
-                      Icon(Icons.add, size: 10, color: color),
+                      Icon3D(Icons.add, size: 12, color: color),
                       const SizedBox(width: AppSpacing.xs),
                     ],
-                    Text(
+                    EmojiText(
                       '$_count',
                       style: TextStyle(
                         fontFamily: 'Inter',

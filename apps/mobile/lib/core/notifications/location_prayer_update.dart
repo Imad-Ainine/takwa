@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 
@@ -16,6 +17,7 @@ import '../../features/settings/providers/user_preferences_provider.dart';
 import '../../features/settings/presentation/widgets/location_picker_sheet.dart';
 import 'package:takwa/core/providers/locale_provider.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class LocationPrayerManager {
   /// التهيئة الكاملة عند بدء التطبيق
@@ -233,13 +235,12 @@ class LocationPrayerManager {
             color: ctx.colors.gold.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.location_off_rounded,
+          child: const Icon3D(Icons.location_off_rounded,
             color: ctx.colors.gold,
             size: 28,
           ),
         ),
-        title: Text(
+        title: EmojiText(
           isArabic ? 'تفعيل خدمة تحديد الموقع' : 'Enable Location Services',
           textAlign: TextAlign.center,
           style: ctx.typography.headingMedium.copyWith(
@@ -247,7 +248,7 @@ class LocationPrayerManager {
             color: ctx.colors.textPrimary,
           ),
         ),
-        content: Text(
+        content: EmojiText(
           isArabic
               ? 'خدمة تحديد الموقع (GPS) مغلقة على هاتفك. يُرجى تفعيلها ليتمكن تطبيق تقوى من معرفة موقعك بدقة وحساب أوقات الصلاة واتجاه القبلة.'
               : 'GPS is disabled on your device. Please enable it so Takwa can determine your location and calculate accurate prayer times.',
@@ -274,7 +275,7 @@ class LocationPrayerManager {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () => Navigator.pop(ctx, false),
-                  child: Text(
+                  child: EmojiText(
                     l10n?.commonCancel ?? (isArabic ? 'إلغاء' : 'Cancel'),
                   ),
                 ),
@@ -292,7 +293,7 @@ class LocationPrayerManager {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: Text(
+                  child: EmojiText(
                     isArabic ? 'تفعيل الموقع' : 'Enable GPS',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
@@ -327,13 +328,12 @@ class LocationPrayerManager {
             color: ctx.colors.danger.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.location_disabled_rounded,
+          child: const Icon3D(Icons.location_disabled_rounded,
             color: ctx.colors.danger,
             size: 28,
           ),
         ),
-        title: Text(
+        title: EmojiText(
           isArabic ? 'إذن الموقع مطلوب' : 'Location Permission Required',
           textAlign: TextAlign.center,
           style: ctx.typography.headingMedium.copyWith(
@@ -341,7 +341,7 @@ class LocationPrayerManager {
             color: ctx.colors.textPrimary,
           ),
         ),
-        content: Text(
+        content: EmojiText(
           isArabic
               ? 'تم رفض إذن تحديد الموقع لتطبيق تقوى. يُرجى تفعيل الإذن من إعدادات التطبيق لتتمكن من تحديث موقعك ومواقيت الصلاة.'
               : 'Location permission is disabled for Takwa. Please enable it in App Settings to update your location and prayer times.',
@@ -368,7 +368,7 @@ class LocationPrayerManager {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () => Navigator.pop(ctx, false),
-                  child: Text(
+                  child: EmojiText(
                     l10n?.commonCancel ?? (isArabic ? 'إلغاء' : 'Cancel'),
                   ),
                 ),
@@ -386,7 +386,7 @@ class LocationPrayerManager {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: Text(
+                  child: EmojiText(
                     isArabic ? 'فتح الإعدادات' : 'Open Settings',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
@@ -411,7 +411,7 @@ class LocationPrayerManager {
     ScaffoldMessenger.of(context).removeCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
+        content: EmojiText(
           message,
           style: const TextStyle(
             fontFamily: 'NotoNaskhArabic',
@@ -934,7 +934,7 @@ class _LocationUpdateTileState extends ConsumerState<LocationUpdateTile> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  EmojiText(
                     l10n.locationUpdateTileLabel,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
@@ -943,7 +943,7 @@ class _LocationUpdateTileState extends ConsumerState<LocationUpdateTile> {
                     ),
                   ),
                   if (_lastCity != null)
-                    Text(
+                    EmojiText(
                       '$_lastCity${_lastTimezone != null ? " · $_lastTimezone" : ""}',
                       style: TextStyle(
                         fontFamily: 'NotoNaskhArabic',
@@ -954,8 +954,7 @@ class _LocationUpdateTileState extends ConsumerState<LocationUpdateTile> {
                 ],
               ),
             ),
-            Icon(
-              Icons.refresh_rounded,
+            const Icon3D(Icons.refresh_rounded,
               size: 18,
               color: context.colors.teal.withValues(alpha: 0.7),
             ),

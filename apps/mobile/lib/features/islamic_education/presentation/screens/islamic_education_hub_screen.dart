@@ -5,6 +5,8 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Hub for Islamic Education: Seerah timeline, Islamic history
 /// timeline, Fiqh encyclopedia and Ask a Scholar.
@@ -14,27 +16,27 @@ class IslamicEducationHubScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tiles = <({IconData icon, String title, String subtitle, String route})>[
+    final tiles = <({Widget icon, String title, String subtitle, String route})>[
       (
-        icon: Icons.timeline_rounded,
+        icon: const Salah3DIcon('seerah-study', size: 26),
         title: l10n.seerahTimelineTitle,
         subtitle: l10n.seerahTimelineSubtitle,
         route: Routes.seerahTimeline,
       ),
       (
-        icon: Icons.account_balance_rounded,
+        icon: const Salah3DIcon('blue-mosque', size: 26),
         title: l10n.islamicHistoryTitle,
         subtitle: l10n.islamicHistorySubtitle,
         route: Routes.islamicHistory,
       ),
       (
-        icon: Icons.school_rounded,
+        icon: const Salah3DIcon('learning-salah', size: 26),
         title: l10n.fiqhEncyclopediaTitle,
         subtitle: l10n.fiqhEncyclopediaSubtitle,
         route: Routes.fiqhEncyclopedia,
       ),
       (
-        icon: Icons.record_voice_over_rounded,
+        icon: const Salah3DIcon('ask-a-scholar', size: 26),
         title: l10n.askScholarTitle,
         subtitle: l10n.askScholarSubtitle,
         route: Routes.askScholar,
@@ -93,7 +95,7 @@ class _HubTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -124,7 +126,7 @@ class _HubTile extends StatelessWidget {
                   color: colors.goldDim,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: colors.goldText, size: 26),
+                child: icon,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -144,7 +146,7 @@ class _HubTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
+              Icon3D(
                 Icons.arrow_forward_ios_rounded,
                 size: 16,
                 color: colors.goldText,

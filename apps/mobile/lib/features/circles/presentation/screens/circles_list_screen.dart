@@ -12,6 +12,8 @@ import 'package:takwa/features/circles/domain/circle_models.dart';
 import 'package:takwa/features/circles/presentation/screens/circle_detail_screen.dart';
 import 'package:takwa/features/circles/providers/circles_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Entry screen for family/community accountability circles.
 /// See docs/specs/family-community-features.md.
@@ -56,7 +58,7 @@ class CirclesListScreen extends ConsumerWidget {
           CustomLeadingButton(onPressed: () => Navigator.pop(context)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Text(
+            child: EmojiText(
               l10n.circlesAppBarTitle,
               style: context.typography.headingMedium,
             ),
@@ -125,7 +127,7 @@ class CirclesListScreen extends ConsumerWidget {
     final name = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.circlesCreateDialogTitle),
+        title: EmojiText(l10n.circlesCreateDialogTitle),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -134,11 +136,11 @@ class CirclesListScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('—'),
+            child: const EmojiText('—'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: Text(l10n.circlesCreateConfirm),
+            child: EmojiText(l10n.circlesCreateConfirm),
           ),
         ],
       ),
@@ -160,7 +162,7 @@ class CirclesListScreen extends ConsumerWidget {
     final code = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.circlesJoinDialogTitle),
+        title: EmojiText(l10n.circlesJoinDialogTitle),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -170,11 +172,11 @@ class CirclesListScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('—'),
+            child: const EmojiText('—'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: Text(l10n.circlesJoinConfirm),
+            child: EmojiText(l10n.circlesJoinConfirm),
           ),
         ],
       ),
@@ -190,7 +192,7 @@ class CirclesListScreen extends ConsumerWidget {
   void _showError(BuildContext context, AppLocalizations l10n) {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(l10n.circleErrorGeneric)));
+    ).showSnackBar(SnackBar(content: EmojiText(l10n.circleErrorGeneric)));
   }
 }
 
@@ -208,13 +210,13 @@ class _EmptyState extends StatelessWidget {
           children: [
             IslamicGlyph('👨‍👩‍👧‍👦', size: context.typography.displayLarge.fontSize),
             const SizedBox(height: AppSpacing.md),
-            Text(
+            EmojiText(
               l10n.circlesEmptyTitle,
               style: context.typography.headingMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.sm),
-            Text(
+            EmojiText(
               l10n.circlesEmptyBody,
               style: context.typography.bodyMedium.copyWith(
                 color: context.colors.textSecondary,
@@ -264,16 +266,16 @@ class _CircleCard extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(circle.name, style: context.typography.labelLarge),
+                        EmojiText(circle.name, style: context.typography.labelLarge),
                         const SizedBox(height: 4),
-                        Text(
+                        EmojiText(
                           l10n.circlesMemberCount(circle.memberCount),
                           style: context.typography.caption,
                         ),
                       ],
                     ),
                   ),
-                  Icon(
+                  Icon3D(
                     Icons.chevron_right_rounded,
                     color: context.colors.textDim,
                   ),
@@ -309,7 +311,7 @@ class _UnreadBadge extends StatelessWidget {
         border: Border.all(color: context.colors.background, width: 1.5),
       ),
       constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
-      child: Text(
+      child: EmojiText(
         label,
         style: const TextStyle(
           color: Colors.white,

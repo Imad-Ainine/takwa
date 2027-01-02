@@ -1,8 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/supabase/supabase_service.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
@@ -14,20 +18,22 @@ import '../../services/mosque_reviews_service.dart';
 import '../../services/volunteer_service.dart';
 import '../widgets/feature_header.dart';
 import '../widgets/mosque_stars.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 /// Rich profile for one featured mosque: about + donation info,
 /// upcoming events, weekly classes, volunteer needs (apply inline)
 /// and community reviews (seeded + the user's own, addable here).
-class MosqueDetailScreen extends StatefulWidget {
+class MosqueDetailScreen extends ConsumerStatefulWidget {
   const MosqueDetailScreen({super.key, required this.mosqueId});
 
   final String mosqueId;
 
   @override
-  State<MosqueDetailScreen> createState() => _MosqueDetailScreenState();
+  ConsumerState<MosqueDetailScreen> createState() =>
+      _MosqueDetailScreenState();
 }
 
-class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
+class _MosqueDetailScreenState extends ConsumerState<MosqueDetailScreen> {
   final _service = const MosqueCommunityService();
   MosqueReviewsService? _reviewsService;
   VolunteerService? _volunteerService;
@@ -40,9 +46,20 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
     unawaited(_load());
   }
 
+  /// The Supabase service when initialized; null keeps the screen on
+  /// its local-first behavior (guest/offline shells).
+  SupabaseService? _trySupabaseService() {
+    try {
+      return ref.read(supabaseServiceProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
-    final reviews = await MosqueReviewsService.create();
-    final volunteer = await VolunteerService.create();
+    final supabase = _trySupabaseService();
+    final reviews = await MosqueReviewsService.create(supabase: supabase);
+    final volunteer = await VolunteerService.create(supabase: supabase);
     if (!mounted) return;
     setState(() {
       _reviewsService = reviews;
@@ -50,15 +67,31 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
       _applied = volunteer.appliedNeedIds();
       _reviews = reviews.reviewsFor(widget.mosqueId);
     });
+    unawaited(_refreshRemote());
   }
 
-  Future<void> _toggleApply(String needId) async {
+  /// Merges server reviews/applications over the local copies.
+  /// Both service calls fall back to local data on any failure.
+  Future<void> _refreshRemote() async {
+    final reviews = _reviewsService;
+    final volunteer = _volunteerService;
+    if (reviews == null || volunteer == null) return;
+    final fetched = await reviews.fetchReviewsFor(widget.mosqueId);
+    final applied = await volunteer.syncApplications();
+    if (!mounted) return;
+    setState(() {
+      _reviews = fetched;
+      _applied = applied;
+    });
+  }
+
+  Future<void> _toggleApply(String needId, String mosqueId) async {
     final service = _volunteerService;
     if (service == null) return;
     if (_applied.contains(needId)) {
       await service.cancel(needId);
     } else {
-      await service.apply(needId);
+      await service.apply(needId, mosqueId: mosqueId);
     }
     if (!mounted) return;
     setState(() => _applied = service.appliedNeedIds());
@@ -105,6 +138,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
     if (!mounted) return;
     if (added == true) {
       setState(() => _reviews = reviewsService.reviewsFor(widget.mosqueId));
+      unawaited(_refreshRemote());
     }
   }
 
@@ -179,7 +213,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                                   child: OutlinedButton.icon(
                                     onPressed: () =>
                                         unawaited(_openDirections(mosque)),
-                                    icon: const Icon(
+                                    icon: const Icon3D(
                                       Icons.directions_rounded,
                                       size: 18,
                                     ),
@@ -190,7 +224,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                                 Expanded(
                                   child: OutlinedButton.icon(
                                     onPressed: () => unawaited(_callMosque(mosque)),
-                                    icon: const Icon(Icons.call_rounded, size: 18),
+                                    icon: const Icon3D(Icons.call_rounded, size: 20),
                                     label: Text(mosque.phone),
                                   ),
                                 ),
@@ -198,7 +232,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xl),
                             _SectionTitle(
-                              icon: Icons.volunteer_activism_rounded,
+                              icon: 'sadaqah',
                               label: l10n.mosqueDonationInfoLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -222,7 +256,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xl),
                             _SectionTitle(
-                              icon: Icons.event_rounded,
+                              icon: 'mosque-announcements',
                               label: l10n.mosqueUpcomingEventsLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -236,7 +270,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.lg),
                             _SectionTitle(
-                              icon: Icons.menu_book_rounded,
+                              icon: 'mushaf',
                               label: l10n.mosqueWeeklyClassesLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -250,7 +284,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                             ),
                             const SizedBox(height: AppSpacing.lg),
                             _SectionTitle(
-                              icon: Icons.people_rounded,
+                              icon: 'jamaah',
                               label: l10n.mosqueVolunteerNeedsLabel,
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -266,7 +300,7 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                                       n.spotsTotal -
                                       (_applied.contains(n.id) ? 1 : 0),
                                   applied: _applied.contains(n.id),
-                                  onApply: () => unawaited(_toggleApply(n.id)),
+                                  onApply: () => unawaited(_toggleApply(n.id, n.mosqueId)),
                                 ),
                               ),
                             ),
@@ -275,13 +309,13 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
                               children: [
                                 Expanded(
                                   child: _SectionTitle(
-                                    icon: Icons.star_rounded,
+                                    icon: 'geometric-star',
                                     label: l10n.mosqueReviewsLabel,
                                   ),
                                 ),
                                 TextButton.icon(
                                   onPressed: _showAddReview,
-                                  icon: const Icon(Icons.edit_rounded, size: 18),
+                                  icon: const Icon3D(Icons.edit_rounded, size: 20),
                                   label: Text(l10n.addReviewButton),
                                 ),
                               ],
@@ -317,14 +351,14 @@ class _MosqueDetailScreenState extends State<MosqueDetailScreen> {
 class _SectionTitle extends StatelessWidget {
   const _SectionTitle({required this.icon, required this.label});
 
-  final IconData icon;
+  final String icon;
   final String label;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: context.colors.goldText),
+        Salah3DIcon(icon, size: 20),
         const SizedBox(width: AppSpacing.sm),
         Text(
           label,
@@ -424,9 +458,8 @@ class _ClassRow extends StatelessWidget {
               color: context.colors.goldDim,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.school_rounded,
-              color: context.colors.goldText,
+            child: const Salah3DIcon(
+              'learning-together',
               size: 22,
             ),
           ),
@@ -652,7 +685,7 @@ class _AddReviewSheetState extends State<_AddReviewSheet> {
               for (var i = 1; i <= 5; i++)
                 IconButton(
                   onPressed: () => setState(() => _rating = i),
-                  icon: Icon(
+                  icon: Icon3D(
                     i <= _rating ? Icons.star_rounded : Icons.star_border_rounded,
                     color: i <= _rating
                         ? context.colors.goldText

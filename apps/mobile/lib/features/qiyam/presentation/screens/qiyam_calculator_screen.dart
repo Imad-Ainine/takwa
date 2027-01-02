@@ -7,6 +7,8 @@ import '../../../../core/widgets/custom_leading_button.dart';
 import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/notifications/notifications_service.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class QiyamCalculatorScreen extends ConsumerWidget {
   const QiyamCalculatorScreen({super.key});
@@ -70,7 +72,7 @@ class QiyamCalculatorScreen extends ConsumerWidget {
             title: l10n.qiyamCalcMidnightTitle,
             time: midnight,
             subtitle: l10n.qiyamCalcMidnightSubtitle,
-            icon: Icons.brightness_3,
+            icon: 'last-third-of-night',
             color: context.colors.teal,
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -79,7 +81,7 @@ class QiyamCalculatorScreen extends ConsumerWidget {
             title: l10n.qiyamCalcLastThirdTitle,
             time: lastThirdStart,
             subtitle: l10n.qiyamCalcLastThirdSubtitle,
-            icon: Icons.auto_awesome,
+            icon: 'tahajjud',
             color: context.colors.gold,
             isHighlight: true,
           ),
@@ -95,7 +97,7 @@ class QiyamCalculatorScreen extends ConsumerWidget {
     required String title,
     required DateTime time,
     required String subtitle,
-    required IconData icon,
+    required String icon,
     required Color color,
     bool isHighlight = false,
   }) {
@@ -134,7 +136,7 @@ class QiyamCalculatorScreen extends ConsumerWidget {
                       color: color.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(icon, color: color, size: 28),
+                    child: Salah3DIcon(icon, size: 28),
                   ),
                   const SizedBox(width: AppSpacing.lg),
                   Expanded(
@@ -184,7 +186,7 @@ class QiyamCalculatorScreen extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          Icon(Icons.info_outline, color: context.colors.gold),
+          Icon3D(Icons.info_outline, color: context.colors.gold),
           const SizedBox(height: AppSpacing.md),
           Text(
             'عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: "ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا حين يبقى ثلث الليل الآخر يقول: من يدعوني فأستجيب له، من يسألني فأعطيه، من يستغفرني فأغفر له"',

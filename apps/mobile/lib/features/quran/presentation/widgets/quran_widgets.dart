@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:quran_library/quran_library.dart' as ql;
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import '../../utils/quran_helpers.dart';
@@ -56,9 +57,9 @@ class DailyVerseCard extends StatelessWidget {
                 children: [
                   _surahChip(verse['surahName'] as String, style),
                   const Spacer(),
-                  _iconBtn(Icons.share_rounded, onShare, style),
+                  _iconBtn(const Icon3D(Icons.share_rounded), onShare, style),
                   const SizedBox(width: AppSpacing.xs),
-                  _iconBtn(Icons.refresh_rounded, onRefresh, style),
+                  _iconBtn(const Icon3D(Icons.refresh_rounded), onRefresh, style),
                 ],
               ),
             ),
@@ -93,12 +94,11 @@ class DailyVerseCard extends StatelessWidget {
                     // always points "forward" regardless of layout
                     // position — what a drill-in affordance needs whether
                     // it sits leading or trailing in its Row.
-                    child: Icon(
+                    child: Icon3D(
                       Directionality.of(context) == TextDirection.rtl
                           ? Icons.chevron_left
                           : Icons.chevron_right,
-                      color: style.textDim,
-                      size: 22,
+                      size: 24,
                     ),
                   ),
                   const Spacer(),
@@ -122,7 +122,7 @@ class DailyVerseCard extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.auto_awesome, color: style.gold, size: 13),
+        const Icon3D(Icons.auto_awesome, size: 15),
         const SizedBox(width: 5),
         Text(
           name,
@@ -146,7 +146,7 @@ class DailyVerseCard extends StatelessWidget {
             color: style.text.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: style.textSec, size: 17),
+          child: Icon3D(icon, size: 19),
         ),
       );
 
@@ -291,7 +291,7 @@ class KhatmaActionCard extends StatelessWidget {
           width: 44,
           height: 44,
           decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-          child: Icon(icon, color: fg, size: 22),
+          child: Icon3D(icon, size: 24),
         ),
       );
 }
@@ -353,7 +353,7 @@ class FeatureGridItem extends StatelessWidget {
                         ),
                       ),
                     )
-                  : Icon(icon, color: Colors.white, size: 26),
+                  : Icon3D(icon, size: 28),
             ),
             const SizedBox(height: 10),
             Text(
@@ -609,11 +609,11 @@ class QuranJuzCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left
                   : Icons.chevron_right,
-              color: style.textDim,
+              size: 24,
             ),
           ],
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/features/qiyam/domain/models/qiyam_session.dart';
@@ -14,6 +15,8 @@ import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/widgets/takwa_tappable.dart';
 import '../widgets/qiyam_onboarding_overlay.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QiyamDashboardScreen extends ConsumerStatefulWidget {
   const QiyamDashboardScreen({super.key});
@@ -155,7 +158,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
           const DrawerMenuButton(),
           Column(
             children: [
-              Text(
+              EmojiText(
                 l10n.qiyamDashboardTitle,
                 style: context.typography.displayMedium.copyWith(
                   fontSize: 22,
@@ -163,7 +166,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              Text(
+              EmojiText(
                 l10n.qiyamDashboardStageProgress(
                   (session.currentStageIndex + 1).toString(),
                   session.stages.length.toString(),
@@ -178,7 +181,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
           IconButton(
             onPressed: () =>
                 Navigator.pushNamed(context, Routes.qiyamCalculator),
-            icon: Icon(Icons.calculate_outlined, color: context.colors.gold),
+            icon: Salah3DIcon('arabic-numerals', color: context.colors.gold),
           ),
         ],
       ),
@@ -198,7 +201,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             horizontal: AppSpacing.xxl,
             vertical: AppSpacing.sm,
           ),
-          child: Text(
+          child: EmojiText(
             l10n.qiyamDashboardChooseStageDuration,
             style: context.typography.caption.copyWith(
               fontSize: 20,
@@ -260,7 +263,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                             ]
                           : null,
                     ),
-                    child: Text(
+                    child: EmojiText(
                       l10n.qiyamDashboardMinutesLabel(mins),
                       style: context.typography.bodyMedium.copyWith(
                         color: isSelected
@@ -337,7 +340,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
               children: [
                 IslamicGlyph(stage.emoji, size: 40),
                 const SizedBox(height: AppSpacing.sm),
-                Text(
+                EmojiText(
                   _formatDuration(
                     (stage.defaultDuration - session.elapsed).isNegative
                         ? Duration.zero
@@ -349,7 +352,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                     fontWeight: FontWeight.w300,
                   ),
                 ),
-                Text(
+                EmojiText(
                   l10n.qiyamDashboardTimeRemainingLabel,
                   style: context.typography.caption.copyWith(
                     color: context.colors.textDim,
@@ -369,7 +372,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
     final stage = session.currentStage;
     return Column(
       children: [
-        Text(
+        EmojiText(
           qiyamStageTitle(l10n, stage.id),
           style: context.typography.displayMedium.copyWith(
             fontSize: 28,
@@ -378,7 +381,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(
+        EmojiText(
           qiyamStageSubtitle(l10n, stage.id),
           style: context.typography.bodyLarge.copyWith(
             color: context.colors.textSecondary,
@@ -398,7 +401,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
         children: [
           // Next
           _buildCircleButton(
-            icon: Icons.skip_next,
+            icon: const Icon3D(Icons.skip_next, size: 20),
             onPressed: () =>
                 ref.read(qiyamSessionProvider.notifier).nextStage(),
           ),
@@ -430,7 +433,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                   ),
                 ],
               ),
-              child: Icon(
+              child: Icon3D(
                 isRunning ? Icons.pause : Icons.play_arrow_rounded,
                 color: Colors.white,
                 size: 40,
@@ -440,7 +443,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
 
           // Previous
           _buildCircleButton(
-            icon: Icons.skip_previous,
+            icon: const Icon3D(Icons.skip_previous, size: 20),
             onPressed: () =>
                 ref.read(qiyamSessionProvider.notifier).previousStage(),
           ),
@@ -461,7 +464,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
           shape: BoxShape.circle,
           border: Border.all(color: context.colors.border),
         ),
-        child: Icon(icon, color: context.colors.textPrimary),
+        child: Icon3D(icon, color: context.colors.textPrimary),
       ),
     );
   }
@@ -512,9 +515,8 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                           color: context.colors.gold.withValues(alpha: 0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          Icons.auto_stories,
-                          color: context.colors.gold,
+                        child: const Salah3DIcon(
+                          'mushaf',
                           size: 24,
                         ),
                       ),
@@ -523,14 +525,14 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            EmojiText(
                               l10n.qiyamDashboardStoriesTitle,
                               style: context.typography.bodyLarge.copyWith(
                                 color: context.colors.textPrimary,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            Text(
+                            EmojiText(
                               l10n.qiyamDashboardStoriesSubtitle,
                               style: context.typography.caption.copyWith(
                                 color: context.colors.textDim,
@@ -539,11 +541,10 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                           ],
                         ),
                       ),
-                      Icon(
+                      Icon3D(
                         Directionality.of(context) == TextDirection.rtl
                             ? Icons.chevron_left
                             : Icons.chevron_right,
-                        color: context.colors.gold,
                       ),
                     ],
                   ),
@@ -566,7 +567,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             horizontal: AppSpacing.xxl,
             vertical: AppSpacing.sm,
           ),
-          child: Text(
+          child: EmojiText(
             l10n.qiyamDashboardToolsSectionTitle,
             style: context.typography.caption.copyWith(
               color: context.colors.textDim,
@@ -586,21 +587,21 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamWirdTitle,
-              icon: Icons.auto_awesome,
+              icon: 'daily-reading-goal',
               color: context.colors.gold,
               onTap: () => Navigator.pushNamed(context, Routes.qiyamWird),
             ),
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardVirtuesTool,
-              icon: Icons.star_rounded,
+              icon: 'qiyam',
               color: context.colors.teal,
               onTap: () => Navigator.pushNamed(context, Routes.qiyamVirtues),
             ),
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardSleepCalcTool,
-              icon: Icons.bedtime_outlined,
+              icon: 'last-third-of-night',
               color: Colors.indigoAccent,
               onTap: () =>
                   Navigator.pushNamed(context, Routes.qiyamSleepCalculator),
@@ -608,7 +609,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardSunnahTool,
-              icon: Icons.history_edu,
+              icon: 'sunnah-tracker',
               color: Colors.brown[400]!,
               onTap: () =>
                   Navigator.pushNamed(context, Routes.qiyamSunnahGuide),
@@ -616,7 +617,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardBeginnerGuideTool,
-              icon: Icons.lightbulb_outline,
+              icon: 'new-muslim-guide',
               color: context.colors.success,
               onTap: () =>
                   Navigator.pushNamed(context, Routes.qiyamBeginnerGuide),
@@ -624,7 +625,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
             _buildToolCard(
               context,
               title: l10n.qiyamDashboardHourCalcTool,
-              icon: Icons.timer_outlined,
+              icon: 'tahajjud',
               color: context.colors.goldDark,
               onTap: () => Navigator.pushNamed(context, Routes.qiyamCalculator),
             ),
@@ -637,7 +638,7 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
   Widget _buildToolCard(
     BuildContext context, {
     required String title,
-    required IconData icon,
+    required String icon,
     required Color color,
     required VoidCallback onTap,
   }) {
@@ -663,9 +664,9 @@ class _QiyamDashboardScreenState extends ConsumerState<QiyamDashboardScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(icon, color: color, size: 28),
+                    Salah3DIcon(icon, size: 28),
                     const SizedBox(height: AppSpacing.sm),
-                    Text(
+                    EmojiText(
                       title,
                       style: context.typography.labelMedium.copyWith(
                         color: context.colors.textPrimary,
@@ -777,20 +778,20 @@ class _IntroBannerNotificationState extends State<_IntroBannerNotification>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
+                        EmojiText(
                           l10n.qiyamDashboardBannerLabel,
                           style: context.typography.caption.copyWith(
                             color: context.colors.textSecondary,
                           ),
                         ),
-                        Text(
+                        EmojiText(
                           l10n.qiyamDashboardTitle,
                           style: context.typography.headingMedium.copyWith(
                             fontWeight: FontWeight.w800,
                             color: context.colors.background,
                           ),
                         ),
-                        Text(
+                        EmojiText(
                           l10n.qiyamDashboardBannerDesc,
                           style: context.typography.bodyMedium.copyWith(
                             fontWeight: FontWeight.w500,
@@ -804,8 +805,7 @@ class _IntroBannerNotificationState extends State<_IntroBannerNotification>
                   ),
                   IconButton(
                     onPressed: _handleDismiss,
-                    icon: Icon(
-                      Icons.close,
+                    icon: const Icon3D(Icons.close,
                       color: context.colors.background,
                       size: 20,
                     ),

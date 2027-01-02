@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
+import { Emoji3D } from '@/components/common/Icon3D';
 
 const FEATURE_ICONS = [
   {
@@ -108,7 +109,7 @@ export default function FeaturesSection() {
             >
               <div className="feature-icon-wrap">
                 <div className="feature-icon-bg" style={{ background: color, borderColor: border }} />
-                <span className="feature-icon" aria-hidden="true">{icon}</span>
+                <span className="feature-icon" aria-hidden="true"><Emoji3D value={icon} /></span>
               </div>
               <h3 className="feature-title">{t(`features.${key}.title`)}</h3>
               <p className="feature-desc">{t(`features.${key}.description`)}</p>

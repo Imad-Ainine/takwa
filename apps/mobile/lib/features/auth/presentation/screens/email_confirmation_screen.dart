@@ -3,6 +3,8 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class EmailConfirmationScreen extends StatelessWidget {
   final String email;
@@ -22,12 +24,12 @@ class EmailConfirmationScreen extends StatelessWidget {
           child: Column(
             children: [
               Center(
-                child: AuthEmblem.icon(
+                child: AuthEmblem.glyph(
                   size: 96,
-                  icon: Icons.mark_email_read_outlined,
+                  glyph: '📧',
                 ),
               ),              const SizedBox(height: AppSpacing.xxl),
-              Text(
+              EmojiText(
                 l10n.emailConfirmationTitle,
                 style: typography.displayLarge.copyWith(fontSize: 28),
                 textAlign: TextAlign.center,
@@ -47,7 +49,7 @@ class EmailConfirmationScreen extends StatelessWidget {
                     color: colors.gold.withValues(alpha: 0.35),
                   ),
                 ),
-                child: Text(
+                child: EmojiText(
                   email,
                   style: typography.labelLarge.copyWith(
                     fontWeight: FontWeight.w700,
@@ -57,7 +59,7 @@ class EmailConfirmationScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),
-              Text(
+              EmojiText(
                 l10n.emailConfirmationInstructions,
                 style: typography.bodyMedium.copyWith(
                   color: colors.textSecondary,
@@ -68,14 +70,14 @@ class EmailConfirmationScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  Icon3D(
                     Icons.inbox_rounded,
                     size: 14,
                     color: colors.textDim,
                   ),
                   const SizedBox(width: AppSpacing.xs),
                   Flexible(
-                    child: Text(
+                    child: EmojiText(
                       l10n.emailConfirmationSpamHint,
                       style: typography.caption.copyWith(
                         color: colors.textDim,

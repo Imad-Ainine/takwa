@@ -8,6 +8,9 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
+import 'package:takwa/features/reminders/presentation/widgets/add_reminder_bottom_sheet.dart';
 
 /// Totals + history for Sadaqah logged via the daily checklist. See
 /// docs/specs/sadaqah-tracker.md — this is a read-only view over
@@ -26,7 +29,7 @@ class SadaqahTrackerScreen extends ConsumerWidget {
         onPressed: () => _showLogSheet(context, ref, l10n, currency),
         backgroundColor: context.colors.gold,
         foregroundColor: const Color(0xFF241B05),
-        icon: const Icon(Icons.add_rounded),
+        icon: const Icon3D(Icons.add_rounded),
         label: Text(l10n.sadaqahLogButton),
       ),
       body: Stack(
@@ -50,6 +53,25 @@ class SadaqahTrackerScreen extends ConsumerWidget {
                         _CurrencyRow(l10n: l10n),
                         const SizedBox(height: AppSpacing.md),
                         _TotalsRow(l10n: l10n),
+                        const SizedBox(height: AppSpacing.sm),
+                        // Weekly sadaqah reminder shortcut — opens the
+                        // shared reminder sheet pre-filled (Friday,
+                        // sadaqah icon); the user picks the time.
+                        TextButton.icon(
+                          onPressed: () => showModalBottomSheet<void>(
+                            context: context,
+                            isScrollControlled: true,
+                            builder: (_) => AddReminderBottomSheet(
+                              initialTitle: l10n.sadaqahReminderDefaultTitle,
+                              initialWeekday: DateTime.friday,
+                              initialIconKey: 'volunteer_activism_rounded',
+                            ),
+                          ),
+                          icon: const Icon3D(
+                            Icons.notifications_active_outlined,
+                          ),
+                          label: Text(l10n.sadaqahSetReminderButton),
+                        ),
                         const SizedBox(height: AppSpacing.xl),
                         Text(
                           l10n.sadaqahHistoryTitle,
@@ -254,7 +276,7 @@ class _LogSadaqahSheetState extends State<_LogSadaqahSheet> {
               ),
               child: Row(
                 children: [
-                  Icon(
+                  Icon3D(
                     Icons.calendar_today_outlined,
                     size: 18,
                     color: context.colors.textSecondary,
@@ -274,7 +296,7 @@ class _LogSadaqahSheetState extends State<_LogSadaqahSheet> {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  Icon(
+                  Icon3D(
                     Icons.chevron_right_rounded,
                     size: 18,
                     color: context.colors.textSecondary,
@@ -438,8 +460,8 @@ class _CurrencyRow extends ConsumerWidget {
       alignment: AlignmentDirectional.centerEnd,
       child: TextButton.icon(
         onPressed: () => _showCurrencyDialog(context, ref, currency),
-        icon: Icon(
-          Icons.payments_outlined,
+        icon: Salah3DIcon(
+          'donation-box',
           size: 18,
           color: currency.isEmpty
               ? context.colors.textDim

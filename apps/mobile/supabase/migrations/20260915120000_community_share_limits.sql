@@ -18,13 +18,16 @@
 --    Flutter client), so they hold regardless of insert path.
 -- ─────────────────────────────────────────────────────────────
 
+-- NOTE (2027-01-01): text_ar caps raised 2000 → 5000 when this was finally
+-- applied to the live project — two real community duas already on the
+-- server are 3615 chars and would have violated (and blocked) the 2000 cap.
 alter table public.community_adhkar
-  add constraint community_adhkar_text_ar_length check (char_length(text_ar) between 1 and 2000),
+  add constraint community_adhkar_text_ar_length check (char_length(text_ar) between 1 and 5000),
   add constraint community_adhkar_category_hint_length check (category_hint is null or char_length(category_hint) <= 100);
 
 alter table public.community_duas
   add constraint community_duas_title_ar_length check (char_length(title_ar) between 1 and 200),
-  add constraint community_duas_text_ar_length check (char_length(text_ar) between 1 and 2000),
+  add constraint community_duas_text_ar_length check (char_length(text_ar) between 1 and 5000),
   add constraint community_duas_occasion_length check (occasion is null or char_length(occasion) <= 200),
   add constraint community_duas_source_length check (source is null or char_length(source) <= 300),
   add constraint community_duas_emoji_length check (emoji is null or char_length(emoji) <= 16);

@@ -35,12 +35,16 @@ String scholarCategoryTitle(String categoryId, bool isArabic) {
 /// integration replies; 'answered' carries [ScholarQuestion.answer].
 enum ScholarQuestionStatus { pending, answered }
 
-/// A question the user asked a scholar, persisted on-device.
+/// A question the user asked a scholar.
 ///
-/// Local-first by design: until the Supabase questions table lands,
-/// submissions live in SharedPreferences (newest last) so the user can
-/// see, track and delete them. The JSON shape here is the same one the
-/// future sync will send.
+/// Local-first with server sync: submissions land in the on-device
+/// outbox (SharedPreferences, newest last) and are pushed to the
+/// `scholar_questions` table best-effort (AskScholarService); once
+/// pushed, the local id is swapped for the server uuid and the row
+/// becomes the source of truth for status/answer (a scholar replying
+/// updates the server row, which syncs back down on the next open).
+/// `id` is therefore either a local timestamp id (not yet pushed) or
+/// a server uuid.
 class ScholarQuestion {
   final String id;
   final String question;
@@ -50,6 +54,10 @@ class ScholarQuestion {
   final ScholarQuestionStatus status;
   final String? answer;
 
+  /// Slug of the panel scholar who answered (or was assigned), when
+  /// the server row carries one.
+  final String? scholarId;
+
   const ScholarQuestion({
     required this.id,
     required this.question,
@@ -58,19 +66,23 @@ class ScholarQuestion {
     required this.createdAt,
     this.status = ScholarQuestionStatus.pending,
     this.answer,
+    this.scholarId,
   });
 
   ScholarQuestion copyWith({
+    String? id,
     ScholarQuestionStatus? status,
     String? answer,
+    String? scholarId,
   }) => ScholarQuestion(
-    id: id,
+    id: id ?? this.id,
     question: question,
     name: name,
     categoryId: categoryId,
     createdAt: createdAt,
     status: status ?? this.status,
     answer: answer ?? this.answer,
+    scholarId: scholarId ?? this.scholarId,
   );
 
   Map<String, dynamic> toJson() => {
@@ -81,6 +93,7 @@ class ScholarQuestion {
     'createdAt': createdAt.toIso8601String(),
     'status': status.name,
     'answer': answer,
+    'scholarId': scholarId,
   };
 
   factory ScholarQuestion.fromJson(Map<String, dynamic> json) {
@@ -96,8 +109,26 @@ class ScholarQuestion {
           ? ScholarQuestionStatus.answered
           : ScholarQuestionStatus.pending,
       answer: json['answer'] as String?,
+      scholarId: json['scholarId'] as String?,
     );
   }
+
+  /// Maps a `scholar_questions` server row (snake_case columns).
+  factory ScholarQuestion.fromServerRow(Map<String, dynamic> row) =>
+      ScholarQuestion(
+        id: row['id'] as String? ?? '',
+        question: row['question'] as String? ?? '',
+        name: row['name'] as String?,
+        categoryId: row['category_id'] as String? ?? 'other',
+        createdAt:
+            DateTime.tryParse(row['created_at'] as String? ?? '') ??
+            DateTime.now(),
+        status: row['status'] == 'answered'
+            ? ScholarQuestionStatus.answered
+            : ScholarQuestionStatus.pending,
+        answer: row['answer'] as String?,
+        scholarId: row['scholar_id'] as String?,
+      );
 
   static List<ScholarQuestion> decodeList(String? raw) {
     if (raw == null || raw.isEmpty) return const [];

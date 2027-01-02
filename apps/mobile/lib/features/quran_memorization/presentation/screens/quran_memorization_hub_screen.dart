@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/features/advanced_quran/presentation/widgets/feature_header.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Hub for Quran memorization: Hifz Tracker, Audio Comparison, Tajweed
 /// Learning and Verse-by-Verse practice. Linked from the Qur'an screen
@@ -15,27 +17,27 @@ class QuranMemorizationHubScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tiles = <({IconData icon, String title, String subtitle, String route})>[
+    final tiles = <({Widget icon, String title, String subtitle, String route})>[
       (
-        icon: Icons.track_changes_rounded,
+        icon: const Salah3DIcon('hifz', size: 26),
         title: l10n.hifzTrackerTitle,
         subtitle: l10n.quranMemorizationHifzSubtitle,
         route: Routes.hifzTracker,
       ),
       (
-        icon: Icons.mic_none_rounded,
+        icon: const Salah3DIcon('record-recitation', size: 26),
         title: l10n.audioComparisonTitle,
         subtitle: l10n.quranMemorizationAudioSubtitle,
         route: Routes.audioComparison,
       ),
       (
-        icon: Icons.record_voice_over_outlined,
+        icon: const Salah3DIcon('tajweed', size: 26),
         title: l10n.tajweedLearningTitle,
         subtitle: l10n.quranMemorizationTajweedSubtitle,
         route: Routes.tajweedLearning,
       ),
       (
-        icon: Icons.format_list_numbered_rounded,
+        icon: const Salah3DIcon('word-by-word', size: 26),
         title: l10n.verseByVerseTitle,
         subtitle: l10n.quranMemorizationVerseSubtitle,
         route: Routes.verseByVerse,
@@ -94,7 +96,7 @@ class _HubTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -125,7 +127,7 @@ class _HubTile extends StatelessWidget {
                   color: colors.goldDim,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: colors.goldText, size: 26),
+                child: icon,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -145,7 +147,7 @@ class _HubTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
+              Icon3D(
                 Icons.arrow_forward_ios_rounded,
                 size: 16,
                 color: colors.goldText,

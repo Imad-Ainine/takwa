@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import 'package:quran_library/quran_library.dart' as ql;
 import '../../data/muyassar_tafsir_loader.dart';
@@ -337,14 +338,13 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
         content: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            Icon3D(
               next == ReaderTheme.night
                   ? Icons.nightlight_round
                   : (next == ReaderTheme.white
                         ? Icons.wb_sunny_rounded
                         : Icons.menu_book_rounded),
-              color: Colors.white,
-              size: 18,
+              size: 20,
             ),
             const SizedBox(width: 8),
             Text(name, style: const TextStyle(fontFamily: 'Amiri')),
@@ -877,11 +877,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
-                            Icons.zoom_in_rounded,
-                            color: kReaderGold,
-                            size: 16,
-                          ),
+                          const Icon3D(Icons.zoom_in_rounded, size: 18),
                           const SizedBox(width: 6),
                           ValueListenableBuilder(
                             valueListenable: _transformationController,

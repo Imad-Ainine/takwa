@@ -6,6 +6,7 @@ import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/routes/app_routes.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class GuestModeGuard extends ConsumerWidget {
   final Widget child;
@@ -62,7 +63,7 @@ class GuestModeGuard extends ConsumerWidget {
                         width: 2,
                       ),
                     ),
-                    child: Icon(
+                    child: Icon3D(
                       Icons.cloud_off_rounded,
                       color: context.colors.gold,
                       size: 48,

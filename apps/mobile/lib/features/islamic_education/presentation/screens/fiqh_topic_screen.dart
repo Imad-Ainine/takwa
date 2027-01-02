@@ -5,6 +5,7 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../../data/fiqh_topics.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// One fiqh topic in full: introduction, the key rulings as cards, a
 /// "good to know" note, and the educational-use disclaimer.
@@ -78,7 +79,7 @@ class FiqhTopicScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Icon(
+                                Icon3D(
                                   Icons.info_outline_rounded,
                                   size: 20,
                                   color: context.colors.goldText,

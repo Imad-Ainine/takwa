@@ -25,6 +25,18 @@ class Scholar {
     required this.affiliationAr,
     this.verified = true,
   });
+
+  /// Maps a `scholars` server row (snake_case columns).
+  factory Scholar.fromServerRow(Map<String, dynamic> row) => Scholar(
+    id: row['id'] as String? ?? '',
+    nameEn: row['name_en'] as String? ?? '',
+    nameAr: row['name_ar'] as String? ?? '',
+    specializationEn: row['specialization_en'] as String? ?? '',
+    specializationAr: row['specialization_ar'] as String? ?? '',
+    affiliationEn: row['affiliation_en'] as String? ?? '',
+    affiliationAr: row['affiliation_ar'] as String? ?? '',
+    verified: row['verified'] as bool? ?? true,
+  );
 }
 
 const kScholars = <Scholar>[

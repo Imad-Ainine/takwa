@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../data/quran_models.dart';
 import '../../providers/quran_providers.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -43,7 +44,7 @@ class KhatmaProgressScreen extends ConsumerWidget {
         actions: [
           if (khatma != null && khatma.isActive)
             PopupMenuButton<String>(
-              icon: Icon(Icons.more_vert_rounded, color: style.text),
+              icon: const Icon3D(Icons.more_vert_rounded, size: 20),
               color: style.card,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.md),
@@ -61,7 +62,7 @@ class KhatmaProgressScreen extends ConsumerWidget {
                   value: 'finish',
                   child: Row(
                     children: [
-                      Icon(
+                      const Icon3D(
                         Icons.check_circle_outline_rounded,
                         size: 18,
                         color: style.gold,
@@ -78,7 +79,7 @@ class KhatmaProgressScreen extends ConsumerWidget {
                   value: 'cancel',
                   child: Row(
                     children: [
-                      const Icon(
+                      const Icon3D(
                         Icons.cancel_outlined,
                         size: 18,
                         color: Colors.redAccent,
@@ -182,7 +183,7 @@ class KhatmaProgressScreen extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            const Icon3D(
               Icons.menu_book_rounded,
               size: 72,
               color: style.textDim.withValues(alpha: 0.15),

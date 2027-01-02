@@ -6,6 +6,8 @@ import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 // ══════════════════════════════════════════════════════
 //  AUTH VISUAL SYSTEM — shared shell, surfaces and
@@ -142,7 +144,7 @@ class _AuthBackButton extends StatelessWidget {
                 color: colors.gold.withValues(alpha: 0.28),
               ),
             ),
-            child: Icon(
+            child: Icon3D(
               Icons.arrow_back_rounded,
               color: colors.gold,
               size: 20,
@@ -258,8 +260,8 @@ class AuthEmblem extends StatelessWidget {
   AuthEmblem.moon({super.key, this.size = 94, this.glow = true})
     : child = IslamicGlyph('🌙', size: size * 0.47);
 
-  AuthEmblem.icon({super.key, this.size = 94, this.glow = true, required IconData icon})
-    : child = Icon(icon, size: size * 0.47, color: null);
+  AuthEmblem.glyph({super.key, this.size = 94, this.glow = true, required String glyph})
+    : child = IslamicGlyph(glyph, size: size * 0.47);
 
   @override
   Widget build(BuildContext context) {
@@ -318,7 +320,7 @@ class AuthGoldTitle extends StatelessWidget {
     final colors = context.colors;
     return ShaderMask(
       shaderCallback: (bounds) => colors.goldGradient.createShader(bounds),
-      child: Text(
+      child: EmojiText(
         text,
         textAlign: textAlign,
         style: context.typography.displayLarge.copyWith(
@@ -385,10 +387,10 @@ class AuthBanner extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, color: fg, size: 18),
+              Icon3D(icon, color: fg, size: 18),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text(
+                child: EmojiText(
                   message,
                   style: context.typography.bodySmall.copyWith(color: fg),
                 ),

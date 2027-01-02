@@ -7,6 +7,8 @@ import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/features/circles/providers/circles_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 import '../widgets/feature_header.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 /// Family & Accountability hub: the existing Supabase-backed
 /// circles (create/join/leaderboard live in CirclesListScreen) plus
@@ -14,7 +16,21 @@ import '../widgets/feature_header.dart';
 class FamilyAccountabilityHubScreen extends ConsumerWidget {
   const FamilyAccountabilityHubScreen({super.key});
 
-  void _openChatPicker(BuildContext context, WidgetRef ref) {
+  void _openChatPicker(BuildContext context, WidgetRef ref) =>
+      _openCirclePicker(context, ref, (circleId, circleName) {
+        Navigator.pushNamed(context, Routes.circleChat, arguments: {
+          'circleId': circleId,
+          'circleName': circleName,
+        });
+      });
+
+  /// Shared "which circle?" sheet behind the chat and circle-
+  /// challenges hub tiles; [onPicked] receives the chosen circle.
+  void _openCirclePicker(
+    BuildContext context,
+    WidgetRef ref,
+    void Function(String circleId, String circleName) onPicked,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final circles = ref.read(myCirclesProvider).valueOrNull;
     if (circles == null || circles.isEmpty) {
@@ -39,19 +55,12 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           for (final circle in circles)
             ListTile(
-              leading: const Icon(Icons.groups_rounded),
+              leading: const Salah3DIcon('jamaah'),
               title: Text(circle.name),
               subtitle: Text('${circle.memberCount}'),
               onTap: () {
                 Navigator.pop(sheetContext);
-                Navigator.pushNamed(
-                  context,
-                  Routes.circleChat,
-                  arguments: {
-                    'circleId': circle.id,
-                    'circleName': circle.name,
-                  },
-                );
+                onPicked(circle.id, circle.name);
               },
             ),
         ],
@@ -65,25 +74,25 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
 
     final tiles = <_HubTile>[
       _HubTile(
-        icon: Icons.groups_rounded,
+        icon: 'jamaah',
         title: l10n.accountabilityCirclesTitle,
         subtitle: l10n.accountabilityCirclesSubtitle,
         onTap: () => Navigator.pushNamed(context, Routes.circles),
       ),
       _HubTile(
-        icon: Icons.emoji_events_rounded,
+        icon: 'suhoor-badge',
         title: l10n.groupChallengesTitle,
         subtitle: l10n.groupChallengesSubtitle,
         onTap: () => Navigator.pushNamed(context, Routes.groupChallenges),
       ),
       _HubTile(
-        icon: Icons.chat_rounded,
+        icon: 'halaqa',
         title: l10n.circleChatTitle,
         subtitle: l10n.circleChatSubtitle,
         onTap: () => _openChatPicker(context, ref),
       ),
       _HubTile(
-        icon: Icons.leaderboard_rounded,
+        icon: 'prayer-streak',
         title: l10n.accountabilityLeaderboardTitle,
         subtitle: l10n.accountabilityLeaderboardSubtitle,
         onTap: () => Navigator.pushNamed(context, Routes.circles),
@@ -142,11 +151,7 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
                                     color: context.colors.goldDim,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(
-                                    tile.icon,
-                                    color: context.colors.goldText,
-                                    size: 26,
-                                  ),
+                                  child: Salah3DIcon(tile.icon, size: 26),
                                 ),
                                 const SizedBox(width: AppSpacing.md),
                                 Expanded(
@@ -173,7 +178,7 @@ class FamilyAccountabilityHubScreen extends ConsumerWidget {
                                     ],
                                   ),
                                 ),
-                                Icon(
+                                Icon3D(
                                   Icons.chevron_right_rounded,
                                   color: context.colors.goldText,
                                 ),
@@ -202,7 +207,7 @@ class _HubTile {
     required this.onTap,
   });
 
-  final IconData icon;
+  final String icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;

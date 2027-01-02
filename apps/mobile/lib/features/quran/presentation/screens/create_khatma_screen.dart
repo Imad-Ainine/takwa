@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 import 'package:takwa/core/providers/database_providers.dart';
@@ -9,6 +10,7 @@ import '../../data/quran_models.dart';
 import '../../providers/quran_providers.dart';
 import '../../utils/quran_helpers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/salah3d_icon.dart';
 
 // Styles are managed via AdaptiveStyle for consistent theming (including Ramadan mode).
 
@@ -149,7 +151,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
       ),
       child: Center(
         child: done
-            ? const Icon(Icons.check, color: Colors.white, size: 16)
+            ? const Icon3D(Icons.check, size: 18)
             : Text(
                 '${s + 1}',
                 style: style.amiri(
@@ -189,8 +191,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                       },
                       // Inline with the label text via spaceBetween.
                       minTapSize: null,
-                      child: Icon(
-                        Icons.edit_rounded,
+                      child: const Icon3D(Icons.edit_rounded,
                         color: style.gold,
                         size: 18,
                       ),
@@ -255,8 +256,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      Icons.account_tree_rounded,
+                    const Icon3D(Icons.account_tree_rounded,
                       color: style.gold,
                       size: 18,
                     ),
@@ -375,8 +375,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      Icons.calendar_month_rounded,
+                    const Icon3D(Icons.calendar_month_rounded,
                       color: style.gold,
                       size: 18,
                     ),
@@ -395,8 +394,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.calendar_today_rounded,
+                        const Icon3D(Icons.calendar_today_rounded,
                           color: style.gold,
                           size: 18,
                         ),
@@ -431,8 +429,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      Icons.auto_stories_rounded,
+                    Salah3DIcon('mushaf',
                       color: style.gold,
                       size: 18,
                     ),
@@ -455,8 +452,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                       isExpanded: true,
                       dropdownColor: style.card,
                       style: style.naskh(15, color: style.text),
-                      icon: Icon(
-                        Icons.keyboard_arrow_down_rounded,
+                      icon: const Icon3D(Icons.keyboard_arrow_down_rounded,
                         color: style.textDim,
                       ),
                       items: List.generate(
@@ -511,8 +507,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Icon(
-                          Icons.notifications_rounded,
+                        const Icon3D(Icons.notifications_rounded,
                           color: style.gold,
                           size: 18,
                         ),
@@ -543,8 +538,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Icon(
-                          Icons.info_outline_rounded,
+                        const Icon3D(Icons.info_outline_rounded,
                           color: style.danger,
                           size: 16,
                         ),
@@ -608,7 +602,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                     shape: BoxShape.circle,
                     color: style.gold.withValues(alpha: 0.2),
                   ),
-                  child: Icon(Icons.check_rounded, color: style.gold, size: 16),
+                  child: const Icon3D(Icons.check_rounded, size: 18),
                 ),
                 Text(
                   l10n.createKhatmaSummaryTitle,
@@ -651,8 +645,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      Icon(
-                        Icons.account_tree_rounded,
+                      const Icon3D(Icons.account_tree_rounded,
                         color: style.isRamadan ? style.gold : style.teal,
                         size: 16,
                       ),
@@ -727,8 +720,7 @@ class _CreateKhatmaScreenState extends ConsumerState<CreateKhatmaScreen> {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Icon(
-                    Icons.info_outline_rounded,
+                  const Icon3D(Icons.info_outline_rounded,
                     color: style.isRamadan ? style.gold : style.teal,
                     size: 16,
                   ),

@@ -6,10 +6,12 @@ import 'package:takwa/features/achievements/presentation/widgets/achievement_car
 import 'package:takwa/features/achievements/providers/achievements_providers.dart';
 import 'package:takwa/app/animated_drawer.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/emoji_text.dart';
 
 class AchievementsScreen extends ConsumerStatefulWidget {
   const AchievementsScreen({super.key});
@@ -172,11 +174,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen>
                           shape: BoxShape.circle,
                           boxShadow: context.shadows.goldGlow,
                         ),
-                        child: const Icon(
-                          Icons.military_tech,
-                          color: Colors.white,
-                          size: 28,
-                        ),
+                        child: const Icon3D(Icons.military_tech, size: 32),
                       ),
                       const SizedBox(width: AppSpacing.lg),
                       // Progress Info
@@ -391,7 +389,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.verified_rounded, color: colors.success),
+                    const Icon3D(Icons.verified_rounded, size: 20),
                     const SizedBox(width: 10),
                     Text(
                       l10n.achievementsAchievedOnLabel(_formatDate(a.earnedAt)),
@@ -414,7 +412,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen>
                   borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(color: colors.gold.withValues(alpha: 0.2)),
                 ),
-                child: Text(
+                child: EmojiText(
                   l10n.achievementsEncourageMessage,
                   textAlign: TextAlign.center,
                   style: context.typography.labelMedium.copyWith(

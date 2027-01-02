@@ -10,6 +10,7 @@ import '../../../../core/widgets/takwa_loading_indicator.dart';
 import '../../../../core/supabase/supabase_config.dart';
 import '../../../../core/supabase/supabase_providers.dart';
 import 'package:takwa/l10n/app_localizations.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 
 class AccountSettingsScreen extends ConsumerStatefulWidget {
   const AccountSettingsScreen({super.key});
@@ -219,7 +220,7 @@ class _AccountSettingsScreenState extends ConsumerState<AccountSettingsScreen> {
                                 clipBehavior: Clip.antiAlias,
                                 borderRadius: BorderRadius.circular(AppRadius.lg),
                                 child: ListTile(
-                                  leading: Icon(
+                                  leading: Icon3D(
                                     Icons.lock_outline_rounded,
                                     color: context.colors.gold,
                                   ),
@@ -227,7 +228,7 @@ class _AccountSettingsScreenState extends ConsumerState<AccountSettingsScreen> {
                                     l10n.accountSettingsChangePasswordTile,
                                     style: context.typography.labelLarge,
                                   ),
-                                  trailing: Icon(
+                                  trailing: Icon3D(
                                     Icons.arrow_forward_ios_rounded,
                                     size: 14,
                                     color: context.colors.textDim,
