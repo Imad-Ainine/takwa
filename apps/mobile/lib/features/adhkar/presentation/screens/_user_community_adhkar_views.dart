@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/providers/user_content_providers.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
@@ -30,7 +31,7 @@ class UserAdhkarTabView extends ConsumerWidget {
           l10n.userAdhkarAddButton,
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
-        icon: const Icon(Icons.add_rounded),
+        icon: const Icon3D(Icons.add_rounded, size: 20),
         onPressed: () => showModalBottomSheet(
           context: context,
           useSafeArea: true,
@@ -434,8 +435,7 @@ class _ShareToCommunitySheetState
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.repeat_rounded,
+                    const Icon3D(Icons.repeat_rounded,
                       size: 14,
                       color: context.colors.gold,
                     ),
@@ -458,8 +458,7 @@ class _ShareToCommunitySheetState
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.check_circle_rounded,
+                const Icon3D(Icons.check_circle_rounded,
                   color: context.colors.success,
                   size: 24,
                 ),
@@ -746,14 +745,11 @@ class _CommunityAdhkarCard extends ConsumerWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
+                        Icon3D(
                           item.likedByMe
                               ? Icons.favorite_rounded
                               : Icons.favorite_border_rounded,
-                          color: item.likedByMe
-                              ? Colors.redAccent
-                              : context.colors.textDim,
-                          size: 16,
+                          size: 18,
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         EmojiText(
@@ -871,7 +867,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon3D(Icons.close_rounded, size: 20),
                 onPressed: () => Navigator.pop(context),
               ),
             ],
@@ -917,8 +913,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
               IconButton(
                 onPressed: () =>
                     setState(() => _count = _count > 1 ? _count - 1 : 1),
-                icon: Icon(
-                  Icons.remove_circle_outline,
+                icon: const Icon3D(Icons.remove_circle_outline,
                   color: context.colors.gold,
                 ),
               ),
@@ -930,8 +925,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
               ),
               IconButton(
                 onPressed: () => setState(() => _count++),
-                icon: Icon(
-                  Icons.add_circle_outline,
+                icon: const Icon3D(Icons.add_circle_outline,
                   color: context.colors.gold,
                 ),
               ),
@@ -1049,7 +1043,7 @@ class _IconActionButton extends StatelessWidget {
             color: color.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, size: 18, color: color),
+          child: Icon3D(icon, size: 20, color: color),
         ),
       ),
     );
