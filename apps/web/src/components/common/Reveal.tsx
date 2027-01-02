@@ -20,13 +20,18 @@ export function Reveal({ children, index = 0, className }: RevealProps) {
     const node = ref.current;
     if (!node) return;
 
+    // Under prefers-reduced-motion, globals.css forces .reveal fully visible
+    // without the class — no state update needed.
     if (
       typeof window === 'undefined' ||
-      !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      setVisible(true);
       return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      const frame = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
