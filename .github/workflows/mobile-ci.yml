@@ -84,7 +84,18 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        # TEMP-DIAG: echo failing test lines + log tail as ::error::
+        # annotations (job logs unreachable from the agent sandbox).
+        # Remove once green.
+        run: |
+          set +e
+          echo "::error::TEMP-DIAG tests start"
+          flutter test --reporter expanded > /tmp/test.log 2>&1
+          ec=$?
+          echo "::error::TEMP-DIAG exit=$ec"
+          grep "\[E\]" /tmp/test.log | head -25 | while IFS= read -r l; do echo "::error::$l"; done
+          tail -30 /tmp/test.log | while IFS= read -r l; do echo "::error::$l"; done
+          exit $ec
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
