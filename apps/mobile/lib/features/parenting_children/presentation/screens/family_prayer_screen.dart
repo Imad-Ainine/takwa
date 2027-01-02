@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -182,8 +183,7 @@ class _FamilyPrayerScreenState extends State<FamilyPrayerScreen> {
                               children: [
                                 IconButton(
                                   onPressed: () => _shiftDay(-1),
-                                  icon: const Icon(
-                                    Icons.arrow_back_ios_rounded,
+                                  icon: const Icon3D(Icons.arrow_back_ios_rounded,
                                   ),
                                   tooltip: l10n.storyPrevButton,
                                 ),
@@ -202,8 +202,7 @@ class _FamilyPrayerScreenState extends State<FamilyPrayerScreen> {
                                 ),
                                 IconButton(
                                   onPressed: () => _shiftDay(1),
-                                  icon: const Icon(
-                                    Icons.arrow_forward_ios_rounded,
+                                  icon: const Icon3D(Icons.arrow_forward_ios_rounded,
                                   ),
                                   tooltip: l10n.storyNextButton,
                                 ),
@@ -232,7 +231,7 @@ class _FamilyPrayerScreenState extends State<FamilyPrayerScreen> {
                                     const SizedBox(height: AppSpacing.lg),
                                     FilledButton.icon(
                                       onPressed: _addMember,
-                                      icon: const Icon(Icons.person_add_rounded),
+                                      icon: const Icon3D(Icons.person_add_rounded, size: 20),
                                       label: Text(l10n.familyAddMemberButton),
                                     ),
                                   ],
@@ -259,16 +258,14 @@ class _FamilyPrayerScreenState extends State<FamilyPrayerScreen> {
                                     ],
                                     IconButton(
                                       onPressed: _addMember,
-                                      icon: const Icon(
-                                        Icons.person_add_rounded,
+                                      icon: const Icon3D(Icons.person_add_rounded,
                                       ),
                                       tooltip: l10n.familyAddMemberButton,
                                     ),
                                     if (_selectedMemberId != null)
                                       IconButton(
                                         onPressed: _removeSelected,
-                                        icon: const Icon(
-                                          Icons.person_remove_rounded,
+                                        icon: const Icon3D(Icons.person_remove_rounded,
                                         ),
                                         tooltip: l10n.challengeLeaveButton,
                                       ),
@@ -335,14 +332,11 @@ class _PrayerRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
+              Icon3D(
                 checked
                     ? Icons.check_circle_rounded
                     : Icons.radio_button_unchecked_rounded,
-                size: 34,
-                color: checked
-                    ? context.colors.goldText
-                    : Theme.of(context).hintColor,
+                size: 36,
               ),
               const SizedBox(width: AppSpacing.md),
               Text(

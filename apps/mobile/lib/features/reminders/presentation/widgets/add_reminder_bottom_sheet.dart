@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
 import 'package:takwa/core/supabase/sync_manager.dart';
 import 'package:takwa/core/notifications/notifications_service.dart';
@@ -175,8 +176,7 @@ class _AddReminderBottomSheetState
                         gradient: context.colors.tealGoldGradient,
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        Icons.notifications_active_rounded,
+                      child: const Icon3D(Icons.notifications_active_rounded,
                         color: Colors.white,
                         size: 22,
                       ),
@@ -211,8 +211,7 @@ class _AddReminderBottomSheetState
                     hintStyle: context.typography.bodyMedium.copyWith(
                       color: context.colors.textDim,
                     ),
-                    prefixIcon: Icon(
-                      Icons.edit_rounded,
+                    prefixIcon: const Icon3D(Icons.edit_rounded,
                       size: 18,
                       color: context.colors.textSecondary,
                     ),
@@ -241,8 +240,7 @@ class _AddReminderBottomSheetState
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.access_time_rounded,
+                        const Icon3D(Icons.access_time_rounded,
                           color: context.colors.gold,
                           size: 20,
                         ),
@@ -254,7 +252,7 @@ class _AddReminderBottomSheetState
                           ),
                         ),
                         const Spacer(),
-                        Icon(
+                        Icon3D(
                           Directionality.of(context) == TextDirection.rtl
                               ? Icons.chevron_left_rounded
                               : Icons.chevron_right_rounded,
