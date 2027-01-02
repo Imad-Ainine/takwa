@@ -227,7 +227,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon3D(Icons.location_on_rounded,
+                          Icon3D(Icons.location_on_rounded,
                             color: headerFg,
                             size: 18,
                           ),
@@ -265,11 +265,11 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          const Icon3D(Icons.map_outlined,
+                          Icon3D(Icons.map_outlined,
                             size: 80,
                             color: headerFg.withValues(alpha: 0.24),
                           ),
-                          const Icon3D(Icons.location_on_rounded,
+                          Icon3D(Icons.location_on_rounded,
                             size: 48,
                             color: headerFg,
                           ),
@@ -420,7 +420,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
             // Address Row
             Row(
               children: [
-                const Icon3D(Icons.location_on_outlined,
+                Icon3D(Icons.location_on_outlined,
                   size: 16,
                   color: style.textSec,
                 ),
@@ -504,7 +504,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon3D(Icons.call_outlined,
+                            Icon3D(Icons.call_outlined,
                               color: style.gold,
                               size: 18,
                             ),
@@ -609,7 +609,7 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon3D(Icons.location_off_rounded,
+            Icon3D(Icons.location_off_rounded,
               size: 48,
               color: style.gold.withValues(alpha: 0.5),
             ),
