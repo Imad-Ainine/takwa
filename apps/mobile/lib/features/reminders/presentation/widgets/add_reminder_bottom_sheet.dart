@@ -211,7 +211,7 @@ class _AddReminderBottomSheetState
                     hintStyle: context.typography.bodyMedium.copyWith(
                       color: context.colors.textDim,
                     ),
-                    prefixIcon: const Icon3D(Icons.edit_rounded,
+                    prefixIcon: Icon3D(Icons.edit_rounded,
                       size: 18,
                       color: context.colors.textSecondary,
                     ),
@@ -240,7 +240,7 @@ class _AddReminderBottomSheetState
                     ),
                     child: Row(
                       children: [
-                        const Icon3D(Icons.access_time_rounded,
+                        Icon3D(Icons.access_time_rounded,
                           color: context.colors.gold,
                           size: 20,
                         ),

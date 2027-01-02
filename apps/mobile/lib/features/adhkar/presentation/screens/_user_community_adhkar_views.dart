@@ -435,7 +435,7 @@ class _ShareToCommunitySheetState
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon3D(Icons.repeat_rounded,
+                    Icon3D(Icons.repeat_rounded,
                       size: 14,
                       color: context.colors.gold,
                     ),
@@ -458,7 +458,7 @@ class _ShareToCommunitySheetState
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon3D(Icons.check_circle_rounded,
+                Icon3D(Icons.check_circle_rounded,
                   color: context.colors.success,
                   size: 24,
                 ),
@@ -913,7 +913,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
               IconButton(
                 onPressed: () =>
                     setState(() => _count = _count > 1 ? _count - 1 : 1),
-                icon: const Icon3D(Icons.remove_circle_outline,
+                icon: Icon3D(Icons.remove_circle_outline,
                   color: context.colors.gold,
                 ),
               ),
@@ -925,7 +925,7 @@ class _AddAdhkarSheetState extends ConsumerState<AddAdhkarSheet> {
               ),
               IconButton(
                 onPressed: () => setState(() => _count++),
-                icon: const Icon3D(Icons.add_circle_outline,
+                icon: Icon3D(Icons.add_circle_outline,
                   color: context.colors.gold,
                 ),
               ),

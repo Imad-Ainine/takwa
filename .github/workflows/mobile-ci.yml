@@ -70,7 +70,7 @@ jobs:
           set +e
           flutter analyze --fatal-infos > /tmp/analyze_out.txt 2>&1
           ec=$?
-          head -45 /tmp/analyze_out.txt | while IFS= read -r line; do echo "::error::$line"; done
+          grep -E "error •|warning •|info •" /tmp/analyze_out.txt | head -60 | while IFS= read -r line; do echo "::error::$line"; done
           echo "analyze exit code: $ec"
           exit $ec
 
