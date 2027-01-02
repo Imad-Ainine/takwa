@@ -64,7 +64,15 @@ jobs:
           EOF
 
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        # TEMP-DIAG: analyzer output isn't surfacing as annotations;
+        # echo the first chunk of issues as ::error:: lines. REMOVE after.
+        run: |
+          set +e
+          flutter analyze --fatal-infos > /tmp/analyze_out.txt 2>&1
+          ec=$?
+          head -45 /tmp/analyze_out.txt | while IFS= read -r line; do echo "::error::$line"; done
+          echo "analyze exit code: $ec"
+          exit $ec
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
