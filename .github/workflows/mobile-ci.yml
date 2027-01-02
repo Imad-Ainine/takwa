@@ -85,7 +85,15 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        run: flutter test --reporter expanded
+        # TEMP-DIAG: echo failing test lines as ::error:: (REMOVE after).
+        run: |
+          set +e
+          flutter test --reporter expanded > /tmp/test_out.txt 2>&1
+          ec=$?
+          grep -E "\[E\]|Some tests failed|All tests passed" /tmp/test_out.txt | head -40 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -30 /tmp/test_out.txt | while IFS= read -r line; do echo "::error::TAIL $line"; done
+          echo "test exit code: $ec"
+          exit $ec
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
