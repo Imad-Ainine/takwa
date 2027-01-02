@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
@@ -364,8 +365,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(
-                                    Icons.alarm_rounded,
+                                  const Icon3D(Icons.alarm_rounded,
                                     color: palette.accent,
                                     size: 30,
                                   ),
@@ -526,7 +526,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                                 );
                                 _close();
                               },
-                              icon: Icons.snooze_rounded,
+                              icon: const Icon3D(Icons.snooze_rounded, size: 20),
                               label: l10n.wakeUpSnoozeButton,
                               isOutline: true,
                               baseColor: isDark
@@ -538,7 +538,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                           Expanded(
                             child: PrimaryButton(
                               onTap: _close,
-                              icon: Icons.stop_circle_outlined,
+                              icon: const Icon3D(Icons.stop_circle_outlined, size: 20),
                               label: l10n.wakeUpStopAlarmButton,
                             ),
                           ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -198,7 +199,7 @@ class _ProgressHeader extends StatelessWidget {
               if (done > 0)
                 TextButton.icon(
                   onPressed: onReset,
-                  icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                  icon: const Icon3D(Icons.restart_alt_rounded, size: 20),
                   label: Text(l10n.guideResetLabel),
                 ),
             ],
@@ -266,8 +267,7 @@ class _StepCard extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: completed
-                    ? Icon(
-                        Icons.check_rounded,
+                    ? const Icon3D(Icons.check_rounded,
                         size: 20,
                         color: Theme.of(context).colorScheme.surface,
                       )
@@ -371,8 +371,7 @@ class _StepCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.lightbulb_rounded,
+                const Icon3D(Icons.lightbulb_rounded,
                   size: 18,
                   color: context.colors.goldText,
                 ),

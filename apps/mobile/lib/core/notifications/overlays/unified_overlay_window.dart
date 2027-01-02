@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/takwa_tappable.dart';
 
@@ -1006,8 +1007,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
               ),
             ),
             alignment: Alignment.center,
-            child: Icon(
-              Icons.refresh_rounded,
+            child: const Icon3D(Icons.refresh_rounded,
               color: palette.isDark
                   ? _IGold.gold1.withValues(alpha: 0.85)
                   : _IGold.goldDeep,
@@ -1033,8 +1033,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
               ),
             ),
             alignment: Alignment.center,
-            child: Icon(
-              Icons.close_rounded,
+            child: const Icon3D(Icons.close_rounded,
               color: palette.isDark
                   ? _IGold.gold1.withValues(alpha: 0.8)
                   : _IGold.goldDeep,
@@ -1115,8 +1114,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 2, left: 6),
-                        child: Icon(
-                          Icons.translate_rounded,
+                        child: const Icon3D(Icons.translate_rounded,
                           size: 13,
                           color: palette.isDark
                               ? _IGold.teal.withValues(alpha: 0.9)
@@ -1179,7 +1177,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                Icon3D(
                   _copied ? Icons.check_rounded : Icons.copy_rounded,
                   size: 12,
                   color: _copied
@@ -1229,8 +1227,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.auto_stories_rounded,
+                  const Icon3D(Icons.auto_stories_rounded,
                     color: palette.isDark ? _IGold.gold2 : _IGold.goldDeep,
                     size: 11,
                   ),
@@ -1262,8 +1259,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.swipe_rounded,
+            const Icon3D(Icons.swipe_rounded,
               size: 12,
               color: palette.textSecondary.withValues(alpha: 0.7),
             ),

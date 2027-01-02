@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/custom_time_picker.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/primary_switch.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -278,7 +279,7 @@ class ActionSetting extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left_rounded
                   : Icons.chevron_right_rounded,
@@ -356,7 +357,7 @@ class SelectSetting extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            Icon3D(
               Directionality.of(context) == TextDirection.rtl
                   ? Icons.chevron_left_rounded
                   : Icons.chevron_right_rounded,
@@ -402,7 +403,7 @@ class SelectSetting extends StatelessWidget {
               children: [
                 IconButton(
                   onPressed: () => Navigator.pop(ctx),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon3D(Icons.close, size: 20),
                   visualDensity: VisualDensity.compact,
                 ),
                 Text(
@@ -473,8 +474,7 @@ class SelectSetting extends StatelessWidget {
                               if (itemTrailingBuilder != null)
                                 itemTrailingBuilder!(ctx, e.key, isSelected),
                               if (isSelected)
-                                Icon(
-                                  Icons.check_circle_rounded,
+                                const Icon3D(Icons.check_circle_rounded,
                                   color: context.colors.gold,
                                   size: 20,
                                 ),
@@ -649,14 +649,12 @@ class SyncStatusIndicator extends StatelessWidget {
       );
     }
     if (_hasIssue) {
-      return Icon(
-        Icons.sync_problem_rounded,
+      return const Icon3D(Icons.sync_problem_rounded,
         size: 14,
         color: context.colors.warningText,
       );
     }
-    return Icon(
-      Icons.check_circle_outline_rounded,
+    return const Icon3D(Icons.check_circle_outline_rounded,
       size: 14,
       color: context.colors.teal,
     );

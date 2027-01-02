@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:takwa/core/payments/entitlement_providers.dart';
 import 'package:takwa/core/payments/freemius_service.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/payments/premium_entitlement.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
 import 'package:takwa/core/theme/app_theme.dart';
@@ -139,7 +140,7 @@ class SubscriptionScreen extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, color: color, size: 20),
+                Icon3D(icon, size: 22),
                 const SizedBox(width: AppSpacing.sm),
                 Flexible(
                   child: Text(

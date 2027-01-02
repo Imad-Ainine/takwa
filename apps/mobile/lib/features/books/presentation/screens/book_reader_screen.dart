@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:takwa/core/theme/app_theme.dart';
@@ -594,8 +595,7 @@ class _BookReaderScreenState extends ConsumerState<BookReaderScreen>
                     theme: theme,
                     onTap: () => Navigator.pop(context),
                     tooltip: AppLocalizations.of(context)!.commonCancel,
-                    child: Icon(
-                      Icons.close_rounded,
+                    child: const Icon3D(Icons.close_rounded,
                       color: accentColor,
                       size: 22,
                     ),
@@ -772,7 +772,7 @@ class _BookReaderScreenState extends ConsumerState<BookReaderScreen>
                   backgroundColor: accentColor,
                   foregroundColor: Colors.white,
                 ),
-                icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
+                icon: const Icon3D(Icons.picture_as_pdf_outlined, size: 22),
                 label: Text(l10n.booksChapterReadPdfButton),
               ),
             ],
@@ -1068,8 +1068,7 @@ class _TopBar extends StatelessWidget {
                 theme: theme,
                 onTap: onOpenSettings,
                 tooltip: l10n.bookReaderCustomizeTitle,
-                child: Icon(
-                  Icons.settings_outlined,
+                child: const Icon3D(Icons.settings_outlined,
                   color: accentColor,
                   size: 22,
                 ),
@@ -1082,12 +1081,11 @@ class _TopBar extends StatelessWidget {
                   tooltip: isBookmarked(page)
                       ? l10n.bookReaderBookmarkRemoveTooltip
                       : l10n.bookReaderBookmarkAddTooltip,
-                  child: Icon(
+                  child: Icon3D(
                     isBookmarked(page)
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
-                    color: accentColor,
-                    size: 22,
+                    size: 24,
                   ),
                 ),
               ),
@@ -1125,8 +1123,7 @@ class _TopBar extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Icon(
-                              Icons.unfold_more_rounded,
+                            const Icon3D(Icons.unfold_more_rounded,
                               size: 13,
                               color: isDark ? Colors.white38 : Colors.black38,
                             ),
@@ -1142,7 +1139,7 @@ class _TopBar extends StatelessWidget {
                 theme: theme,
                 onTap: onClose,
                 tooltip: l10n.commonCancel,
-                child: Icon(Icons.close_rounded, color: accentColor, size: 22),
+                child: const Icon3D(Icons.close_rounded, size: 24),
               ),
             ],
           ),
@@ -1341,16 +1338,16 @@ class _NavButton extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
-                Icon(
+                Icon3D(
                   icon,
-                  size: 20,
+                  size: 22,
                   color: accentColor.withValues(alpha: enabled ? 1 : 0.35),
                 ),
               ]
             : [
-                Icon(
+                Icon3D(
                   icon,
-                  size: 20,
+                  size: 22,
                   color: accentColor.withValues(alpha: enabled ? 1 : 0.35),
                 ),
                 const SizedBox(width: AppSpacing.xs),
@@ -1634,12 +1631,7 @@ class _ThemeOption extends StatelessWidget {
                       : null,
                 ),
                 child: selected
-                    ? Icon(
-                        Icons.check,
-                        color: color.computeLuminance() < 0.4
-                            ? Colors.white
-                            : accentColor,
-                      )
+                    ? const Icon3D(Icons.check, size: 22)
                     : null,
               ),
               const SizedBox(height: 10),
@@ -1750,7 +1742,7 @@ class _BookmarkTile extends StatelessWidget {
         textDirection: TextDirection.rtl,
       ),
       trailing: IconButton(
-        icon: const Icon(Icons.close_rounded, size: 18),
+        icon: const Icon3D(Icons.close_rounded, size: 20),
         color: colors.textDim,
         onPressed: onRemove,
       ),
@@ -1853,7 +1845,7 @@ class _ChapterJumpSheet extends StatelessWidget {
                       textDirection: TextDirection.rtl,
                     ),
                     trailing: isCurrent
-                        ? Icon(Icons.play_arrow_rounded, color: accentColor)
+                        ? const Icon3D(Icons.play_arrow_rounded)
                         : null,
                   );
                 },
