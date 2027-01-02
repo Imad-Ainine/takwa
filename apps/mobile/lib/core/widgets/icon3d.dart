@@ -218,6 +218,10 @@ final Map<IconData, String> kIcon3dAssets = {
   Icons.takbir: 'assets/icons3d/takbir.png',
   Icons.touch_app: 'assets/icons3d/touch_app.png',
   Icons.translate_rounded: 'assets/icons3d/translate_rounded.png',
+  Icons.undo_rounded: 'assets/icons3d/undo_rounded.png',
+  Icons.unfold_more_rounded: 'assets/icons3d/unfold_more_rounded.png',
+  Icons.view_list_rounded: 'assets/icons3d/view_list_rounded.png',
+  Icons.wifi_off_rounded: 'assets/icons3d/wifi_off_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:

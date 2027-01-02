@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/islamic_glyph.dart';
 import 'package:takwa/core/widgets/takwa_loading_indicator.dart';
@@ -70,7 +71,7 @@ class _BooksLibraryScreenState extends ConsumerState<BooksLibraryScreen> {
           ),
           IconButton(
             onPressed: () => setState(() => _isGridView = !_isGridView),
-            icon: Icon(
+            icon: Icon3D(
               _isGridView ? Icons.view_list_rounded : Icons.grid_view_rounded,
               // Was hardcoded Colors.white — invisible in light mode, where
               // AppBarWidget's showBackground gradient leans light (its own
@@ -205,8 +206,7 @@ class _BooksLibraryScreenState extends ConsumerState<BooksLibraryScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        Icons.wifi_off_rounded,
+                      const Icon3D(Icons.wifi_off_rounded,
                         size: 80,
                         color: colors.textSecondary.withValues(alpha: 0.3),
                       ),
@@ -243,7 +243,7 @@ class _BooksLibraryScreenState extends ConsumerState<BooksLibraryScreen> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.refresh, size: 20),
+                            const Icon3D(Icons.refresh, size: 22),
                             const SizedBox(width: AppSpacing.sm),
                             EmojiText(
                               l10n.prayerScreenRetryButton,
@@ -313,12 +313,12 @@ class _SearchBar extends StatelessWidget {
           hintStyle: TextStyle(
             color: colors.textSecondary.withValues(alpha: 0.5),
           ),
-          prefixIcon: Icon(Icons.search, color: colors.gold),
+          prefixIcon: const Icon3D(Icons.search, size: 20),
           // One tap instead of backspacing every character.
           suffixIcon: controller.text.isEmpty
               ? null
               : IconButton(
-                  icon: const Icon(Icons.close_rounded, size: 20),
+                  icon: const Icon3D(Icons.close_rounded, size: 22),
                   tooltip: clearTooltip,
                   onPressed: onClear,
                 ),
@@ -357,8 +357,7 @@ class _SortMenu extends StatelessWidget {
       onSelected: onSelect,
       tooltip: '${l10n.booksSortMenuLabel}: $label',
       color: context.colors.card,
-      icon: Icon(
-        Icons.sort_rounded,
+      icon: const Icon3D(Icons.sort_rounded,
         color: AppBarWidget.foregroundColorFor(context),
       ),
       itemBuilder: (context) => [
@@ -572,7 +571,7 @@ class _NoResults extends StatelessWidget {
               const SizedBox(height: AppSpacing.xl),
               TextButton.icon(
                 onPressed: onReset,
-                icon: const Icon(Icons.filter_alt_off_outlined, size: 20),
+                icon: const Icon3D(Icons.filter_alt_off_outlined, size: 22),
                 label: EmojiText(
                   resetLabel,
                   style: const TextStyle(fontFamily: 'Amiri'),
@@ -703,8 +702,7 @@ class _BookCard extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Icon(
-                            Icons.arrow_back_ios_new,
+                          const Icon3D(Icons.arrow_back_ios_new,
                             size: 14,
                             color: colors.textSecondary.withValues(alpha: 0.3),
                           ),

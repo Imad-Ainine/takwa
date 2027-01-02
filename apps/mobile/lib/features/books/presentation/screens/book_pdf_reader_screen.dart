@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
@@ -249,7 +250,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.error_outline, size: 64, color: colors.textDim),
+              const Icon3D(Icons.error_outline, size: 68),
               const SizedBox(height: AppSpacing.lg),
               EmojiText(
                 l10n.bookPdfNoUrlError,
@@ -458,8 +459,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.wifi_off_rounded,
+            const Icon3D(Icons.wifi_off_rounded,
               color: Colors.orangeAccent,
               size: 56,
             ),
@@ -496,7 +496,7 @@ class _BookPdfReaderScreenState extends ConsumerState<BookPdfReaderScreen>
                   vertical: AppSpacing.md,
                 ),
               ),
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon3D(Icons.refresh_rounded, size: 20),
               label: EmojiText(
                 l10n.prayerScreenRetryButton,
                 style: const TextStyle(
@@ -831,7 +831,7 @@ class _SelectionActionButton extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: accentColor.withValues(alpha: 0.4)),
               ),
-              child: Icon(icon, color: accentColor, size: 20),
+              child: Icon3D(icon, size: 22),
             ),
             const SizedBox(height: 5),
             EmojiText(
