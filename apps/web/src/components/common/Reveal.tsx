@@ -29,7 +29,7 @@ export function Reveal({ children, index = 0, className }: RevealProps) {
       return;
     }
 
-    if (!('IntersectionObserver' in window)) {
+    if (typeof IntersectionObserver === 'undefined') {
       const frame = window.requestAnimationFrame(() => setVisible(true));
       return () => window.cancelAnimationFrame(frame);
     }
