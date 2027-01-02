@@ -434,6 +434,16 @@ const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
   '👆': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/point-right.png', fallbackEmoji: '👆', followsTextSize: true)),
   '👈': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/point-left.png', fallbackEmoji: '👈', followsTextSize: true)),
   '💾': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/floppy-disk.png', fallbackEmoji: '💾', followsTextSize: true)),
+  '🌓': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/moon-cloud.png', fallbackEmoji: '🌓', followsTextSize: true)),
+  '📁': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/folder.png', fallbackEmoji: '📁', followsTextSize: true)),
+  '📤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/upload.png', fallbackEmoji: '📤', followsTextSize: true)),
+  '📳': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/vibrate-off.png', fallbackEmoji: '📳', followsTextSize: true)),
+  '🔄': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sync-loop.png', fallbackEmoji: '🔄', followsTextSize: true)),
+  '🔇': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/speaker-off.png', fallbackEmoji: '🔇', followsTextSize: true)),
+  '🔈': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/speaker-low.png', fallbackEmoji: '🔈', followsTextSize: true)),
+  '🔊': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/speaker-high.png', fallbackEmoji: '🔊', followsTextSize: true)),
+  '🔕': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/speaker-mute.png', fallbackEmoji: '🔕', followsTextSize: true)),
+  '🔤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/keyboard.png', fallbackEmoji: '🔤', followsTextSize: true)),
 };
 
 /// Kinds inferred from an asset path, for icons used in exactly one place
