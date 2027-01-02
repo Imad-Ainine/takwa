@@ -258,7 +258,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                                 color: style.textDim.withValues(alpha: 0.1),
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon3D(Icons.close_rounded,
+                              child: Icon3D(Icons.close_rounded,
                                 color: style.textSec,
                                 size: 18,
                               ),
@@ -288,7 +288,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                             children: [
                               Opacity(
                                 opacity: 0.15,
-                                child: const Icon3D(Icons.format_quote_rounded,
+                                child: Icon3D(Icons.format_quote_rounded,
                                   color: style.gold,
                                   size: 32,
                                 ),
@@ -308,7 +308,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       if (state.selectedDhikr!.arabic.length > 50)
-                        const Icon3D(Icons.keyboard_arrow_down_rounded,
+                        Icon3D(Icons.keyboard_arrow_down_rounded,
                           color: style.gold.withValues(alpha: 0.3),
                           size: 20,
                         ),

@@ -307,7 +307,7 @@ class _AdhanOverlayScreenState extends ConsumerState<AdhanOverlayScreen>
       return;
     }
 
-    final soundFile = prefs.adhanSound;
+    final soundFile = prefs.soundForPrayer(widget.prayerName);
     final asset = 'assets/sounds/$soundFile';
     final volume = prefs.adhanVolumeLevel;
 

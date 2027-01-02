@@ -1802,6 +1802,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhanSoundSectionTitle => 'صوت الأذان';
+
+  @override
+  String get adhanSoundPerPrayerTitle => 'صوت أذان مختلف لكل صلاة';
+
+  @override
+  String get adhanSoundPerPrayerHint => 'الصلاة بدون صوت مخصص لها تستخدم الصوت الافتراضي أعلاه.';
+
+  @override
+  String get adhanSoundPerPrayerDefault => 'الافتراضي';
   String get adhanSoundSettingsSubtitle => 'اختر صوت الأذان ومستوى الصوت';
 
   @override

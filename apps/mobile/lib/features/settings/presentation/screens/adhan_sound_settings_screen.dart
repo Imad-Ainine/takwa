@@ -3,6 +3,7 @@
 // Allows users to preview and select adhan sounds,
 // configure notification sound behavior, and test sounds.
 
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
@@ -181,6 +182,15 @@ class _AdhanSoundSettingsScreenState
           );
         }),
         const Divider(height: 32),
+
+        // Per-prayer adhan sounds
+        _PrayerSoundCard(
+          prefs: prefs,
+          soundName: _getSoundDisplayName,
+          onStopPreview: _stopPreview,
+          onPlayPreview: _playPreview,
+        ),
+        const SizedBox(height: 16),
 
         // Volume Control
         _SectionTitle(title: l10n.adhanVolumeLabel),
@@ -471,6 +481,136 @@ class _OptionTile extends StatelessWidget {
   }
 }
 
+/// Per-prayer adhan sounds: lets the user give each prayer its own adhan
+/// sound. Prayers left on "Default" fall back to the global sound selected
+/// above; the choice is read at playback time via
+/// `UserPreferences.soundForPrayer` in the adhan overlay.
+class _PrayerSoundCard extends ConsumerWidget {
+  final UserPreferences prefs;
+  final String Function(String soundFile) soundName;
+  final Future<void> Function() onStopPreview;
+  final Future<void> Function(String soundFile) onPlayPreview;
+
+  const _PrayerSoundCard({
+    required this.prefs,
+    required this.soundName,
+    required this.onStopPreview,
+    required this.onPlayPreview,
+  });
+
+  /// PopupMenuItem value meaning "no override — use the global sound".
+  static const _defaultValue = '__default__';
+
+  static const _prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+
+  static const _emojis = {
+    'fajr': '🌅',
+    'dhuhr': '☀️',
+    'asr': '🌤️',
+    'maghrib': '🌇',
+    'isha': '🌙',
+  };
+
+  String _prayerLabel(AppLocalizations l10n, String key) => switch (key) {
+        'fajr' => l10n.prayerFajr,
+        'dhuhr' => l10n.prayerDhuhr,
+        'asr' => l10n.prayerAsr,
+        'maghrib' => l10n.prayerMaghrib,
+        _ => l10n.prayerIsha,
+      };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.adhanSoundPerPrayerTitle,
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.adhanSoundPerPrayerHint,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          for (final prayer in _prayers) _buildPrayerTile(ref, l10n, prayer),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPrayerTile(WidgetRef ref, AppLocalizations l10n, String prayer) {
+    final override = prefs.prayerAdhanSounds[prayer];
+    final subtitle = override == null
+        ? '${l10n.adhanSoundPerPrayerDefault} (${soundName(prefs.adhanSound)})'
+        : soundName(override);
+    return ListTile(
+      leading: Text(
+        _emojis[prayer] ?? '',
+        style: const TextStyle(fontSize: 22),
+      ),
+      title: Text(_prayerLabel(l10n, prayer)),
+      subtitle: Text(subtitle),
+      trailing: PopupMenuButton<String>(
+        icon: const Icon3D(Icons.more_vert_rounded, size: 22),
+        onSelected: (value) async {
+          await onStopPreview();
+          final updated = prefs.withPrayerSound(
+            prayer,
+            value == _defaultValue ? null : value,
+          );
+          // The settings store is stringly-typed (updatePref stringifies
+          // values), so the override map travels as a JSON string.
+          await ref.read(userPreferencesProvider.notifier).updatePref(
+                'adhan_sounds_by_prayer',
+                jsonEncode(updated.prayerAdhanSounds),
+              );
+          if (value != _defaultValue) {
+            await onPlayPreview(value);
+          }
+        },
+        itemBuilder: (_) => [
+          PopupMenuItem(
+            value: _defaultValue,
+            child: _menuRow(l10n.adhanSoundPerPrayerDefault, override == null),
+          ),
+          for (final sound in adhanSounds)
+            PopupMenuItem(
+              value: sound,
+              child: _menuRow(soundName(sound), override == sound),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _menuRow(String label, bool selected) {
+    return Row(
+      children: [
+        SizedBox(
+          width: 24,
+          child: selected ? const Icon3D(Icons.check, size: 18) : null,
+        ),
+        Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+      ],
+    );
+  }
+}
+
 class _TestSoundCard extends StatelessWidget {
   final VoidCallback onTestNotification;
   final VoidCallback onTestAdhan;
@@ -542,14 +682,14 @@ const List<String> adhanSounds = [
   'Adhan-Madinah.mp3',
   'Adhan-Alaqsa.mp3',
   'Adhan-Egypt.mp3',
-  'Adhan-AbdulBasit.mp3',
-  'Adhan-Minshawi.mp3',
-  'Adhan-Naghshbandi.mp3',
-  'Adhan-Saber.mp3',
-  'Adhan-AlHussaini.mp3',
-  'Adhan-BakirBash.mp3',
-  'Adhan-Hafez.mp3',
-  'Adhan-HafizMurad.mp3',
-  'Adhan-SharifDoman.mp3',
-  'Adhan-YusufIslam.mp3',
+  'Abdul-Basit.mp3',
+  'Minshawi.mp3',
+  'Naghshbandi.mp3',
+  'Saber.mp3',
+  'Al-Hussaini.mp3',
+  'Bakir-Bash.mp3',
+  'Hafez.mp3',
+  'Hafiz-Murad.mp3',
+  'Sharif-Doman.mp3',
+  'Yusuf-Islam.mp3',
 ];
