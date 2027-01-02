@@ -417,6 +417,13 @@ const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
   '📌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/bookmark.png', fallbackEmoji: '📌', followsTextSize: true)),
   '🌄': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/sunrise.png', fallbackEmoji: '🌄', followsTextSize: true)),
   '💛': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/caring-for-parents.png', fallbackEmoji: '💛', followsTextSize: true)),
+  '✓': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/check-mark.png', fallbackEmoji: '✓', followsTextSize: true)),
+  '✗': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/cross-mark.png', fallbackEmoji: '✗', followsTextSize: true)),
+  '❌': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/x-circle.png', fallbackEmoji: '❌', followsTextSize: true)),
+  '➕': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/plus-button.png', fallbackEmoji: '➕', followsTextSize: true)),
+  '→': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/arrow-right.png', fallbackEmoji: '→', followsTextSize: true)),
+  '←': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/arrow-left.png', fallbackEmoji: '←', followsTextSize: true)),
+  '↩': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/arrow-back-curve.png', fallbackEmoji: '↩️', followsTextSize: true)),
 };
 
 /// Kinds inferred from an asset path, for icons used in exactly one place
