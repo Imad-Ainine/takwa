@@ -5,6 +5,7 @@ import 'package:takwa/core/payments/payment_router.dart';
 import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/theme/app_theme.dart';
 import 'package:takwa/core/widgets/app_bar_widget.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/custom_pattern_background.dart';
 import 'package:takwa/core/widgets/custom_leading_button.dart';
 import 'package:takwa/core/widgets/primary_button.dart';
@@ -95,7 +96,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                             'assets/images/edahabia.png',
                             fit: BoxFit.contain,
                             errorBuilder: (context, error, stackTrace) =>
-                                const Icon(Icons.credit_card, size: 24),
+                                const Icon3D(Icons.credit_card, size: 26),
                           ),
                         ),
                         const SizedBox(height: AppSpacing.lg),
@@ -108,7 +109,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                             'assets/images/visa_mastercard.webp',
                             fit: BoxFit.contain,
                             errorBuilder: (context, error, stackTrace) =>
-                                const Icon(Icons.credit_card, size: 24),
+                                const Icon3D(Icons.credit_card, size: 26),
                           ),
                         ),
                       ],
@@ -268,8 +269,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                   color: context.colors.gold.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.favorite_rounded,
+                child: const Icon3D(Icons.favorite_rounded,
                   color: context.colors.gold,
                   size: 20,
                 ),
@@ -325,8 +325,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.public_rounded,
+            const Icon3D(Icons.public_rounded,
               size: 18,
               color: context.colors.textDim,
             ),
@@ -345,8 +344,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            Icon(
-              Icons.keyboard_arrow_down_rounded,
+            const Icon3D(Icons.keyboard_arrow_down_rounded,
               size: 20,
               color: context.colors.gold,
             ),
@@ -390,7 +388,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                 ),
                 title: Text(label),
                 trailing: (_regionOverride ?? '') == value
-                    ? Icon(Icons.check_rounded, color: context.colors.gold)
+                    ? const Icon3D(Icons.check_rounded)
                     : null,
                 onTap: () => Navigator.pop(sheetContext, value),
               ),
@@ -489,8 +487,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                 horizontal: AppSpacing.xl,
                 vertical: AppSpacing.sm,
               ),
-              leading: Icon(
-                Icons.credit_card_rounded,
+              leading: const Icon3D(Icons.credit_card_rounded,
                 color: context.colors.gold,
               ),
               title: Text(l10n.paymentMethodEdahabiaOnly),
@@ -501,8 +498,7 @@ class _PaymentMethodsScreenState extends ConsumerState<PaymentMethodsScreen> {
                 horizontal: AppSpacing.xl,
                 vertical: AppSpacing.sm,
               ),
-              leading: Icon(
-                Icons.account_balance_rounded,
+              leading: const Icon3D(Icons.account_balance_rounded,
                 color: context.colors.gold,
               ),
               title: Text(l10n.paymentChargilyCibTitle),
