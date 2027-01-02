@@ -474,7 +474,7 @@ class SelectSetting extends StatelessWidget {
                               if (itemTrailingBuilder != null)
                                 itemTrailingBuilder!(ctx, e.key, isSelected),
                               if (isSelected)
-                                const Icon3D(Icons.check_circle_rounded,
+                                Icon3D(Icons.check_circle_rounded,
                                   color: context.colors.gold,
                                   size: 20,
                                 ),
@@ -649,12 +649,12 @@ class SyncStatusIndicator extends StatelessWidget {
       );
     }
     if (_hasIssue) {
-      return const Icon3D(Icons.sync_problem_rounded,
+      return Icon3D(Icons.sync_problem_rounded,
         size: 14,
         color: context.colors.warningText,
       );
     }
-    return const Icon3D(Icons.check_circle_outline_rounded,
+    return Icon3D(Icons.check_circle_outline_rounded,
       size: 14,
       color: context.colors.teal,
     );
