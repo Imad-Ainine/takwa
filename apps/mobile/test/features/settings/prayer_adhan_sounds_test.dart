@@ -4,15 +4,15 @@ import 'package:takwa/features/settings/data/user_preferences.dart';
 void main() {
   group('UserPreferences.soundForPrayer', () {
     test('falls back to the global sound when no override exists', () {
-      final prefs = UserPreferences();
+      const prefs = UserPreferences();
       expect(prefs.soundForPrayer('fajr'), 'Adhan-Makkah.mp3');
       expect(prefs.soundForPrayer(null), 'Adhan-Makkah.mp3');
       expect(prefs.soundForPrayer('sunrise'), 'Adhan-Makkah.mp3');
     });
 
     test('returns the per-prayer override when set', () {
-      final prefs = UserPreferences(
-        prayerAdhanSounds: const {'fajr': 'Minshawi.mp3'},
+      const prefs = UserPreferences(
+        prayerAdhanSounds: {'fajr': 'Minshawi.mp3'},
       );
       expect(prefs.soundForPrayer('Fajr'), 'Minshawi.mp3');
       expect(prefs.soundForPrayer('فجر'), 'Minshawi.mp3');
@@ -20,8 +20,8 @@ void main() {
     });
 
     test('jumuah reuses the dhuhr override', () {
-      final prefs = UserPreferences(
-        prayerAdhanSounds: const {'dhuhr': 'Hafez.mp3'},
+      const prefs = UserPreferences(
+        prayerAdhanSounds: {'dhuhr': 'Hafez.mp3'},
       );
       expect(prefs.soundForPrayer('Jumuah'), 'Hafez.mp3');
       expect(prefs.soundForPrayer('جمعة'), 'Hafez.mp3');
@@ -30,9 +30,9 @@ void main() {
 
   group('UserPreferences.withPrayerSound', () {
     test('sets and clears overrides without mutating the original', () {
-      final base = UserPreferences();
+      const base = UserPreferences();
       final withFajr = base.withPrayerSound('fajr', 'Saber.mp3');
-      expect(withFajr.prayerAdhanSounds, {'fajr': 'Saber.mp3'});
+      expect(withFajr.prayerAdhanSounds, const {'fajr': 'Saber.mp3'});
       expect(base.prayerAdhanSounds, isEmpty);
 
       final cleared = withFajr.withPrayerSound('fajr', null);
@@ -42,11 +42,11 @@ void main() {
 
   group('UserPreferences prayer sounds persistence', () {
     test('round-trips through toMap/fromMap', () {
-      final prefs = UserPreferences(
-        prayerAdhanSounds: const {'maghrib': 'Al-Hussaini.mp3'},
+      const prefs = UserPreferences(
+        prayerAdhanSounds: {'maghrib': 'Al-Hussaini.mp3'},
       );
       final restored = UserPreferences.fromMap(prefs.toMap());
-      expect(restored.prayerAdhanSounds, {'maghrib': 'Al-Hussaini.mp3'});
+      expect(restored.prayerAdhanSounds, const {'maghrib': 'Al-Hussaini.mp3'});
     });
 
     test('fromMap parses the JSON string the settings store writes', () {

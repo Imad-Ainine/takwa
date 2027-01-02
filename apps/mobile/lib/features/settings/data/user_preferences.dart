@@ -432,16 +432,17 @@ class UserPreferences {
   /// stringly-typed, so the value normally arrives as a JSON string; a
   /// raw map is also accepted (e.g. straight from [toMap] in tests).
   static Map<String, String> _parsePrayerSounds(dynamic raw) {
-    dynamic decoded = raw;
-    if (raw is String) {
-      try {
-        decoded = jsonDecode(raw);
-      } catch (_) {
-        return const {};
-      }
-    }
+    final decoded = raw is String ? _decodeJsonOrNull(raw) : raw;
     if (decoded is! Map) return const {};
     return decoded.map((k, v) => MapEntry(k.toString(), v.toString()));
+  }
+
+  static dynamic _decodeJsonOrNull(String raw) {
+    try {
+      return jsonDecode(raw);
+    } catch (_) {
+      return null;
+    }
   }
 
   factory UserPreferences.fromMap(Map<String, dynamic> map) {
