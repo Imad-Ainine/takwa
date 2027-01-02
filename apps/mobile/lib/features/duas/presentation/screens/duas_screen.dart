@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/theme/ramadan_theme.dart';
 
 import 'package:takwa/core/providers/database_providers.dart';
@@ -261,8 +262,7 @@ class _DuasTopBar extends ConsumerWidget {
                 decoration: InputDecoration(
                   hintText: l10n.duasSearchHint,
                   hintStyle: style.naskh(12, color: style.textSec),
-                  prefixIcon: Icon(
-                    Icons.search_rounded,
+                  prefixIcon: const Icon3D(Icons.search_rounded,
                     color: style.textSec,
                     size: 20,
                   ),
@@ -525,7 +525,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                     },
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 200),
-                      child: Icon(
+                      child: Icon3D(
                         isFav
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
@@ -558,7 +558,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                         ),
                       );
                     },
-                    child: Icon(Icons.copy_rounded, size: 16, color: s.textSec),
+                    child: const Icon3D(Icons.copy_rounded, size: 18),
                   ),
                 ],
               ),
@@ -630,8 +630,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                 child: AnimatedRotation(
                   turns: _expanded ? 0.5 : 0,
                   duration: const Duration(milliseconds: 250),
-                  child: Icon(
-                    Icons.keyboard_arrow_down_rounded,
+                  child: const Icon3D(Icons.keyboard_arrow_down_rounded,
                     size: 18,
                     color: s.textSec,
                   ),
@@ -666,7 +665,7 @@ class _UserDuasTabView extends ConsumerWidget {
           );
         },
         backgroundColor: style.gold,
-        child: Icon(Icons.add, color: style.bg),
+        child: const Icon3D(Icons.add, size: 20),
       ),
       body: state.when(
         loading: () => const Center(child: TakwaLoadingIndicator()),
@@ -753,8 +752,7 @@ class _UserDuaCard extends ConsumerWidget {
                 IconButton(
                   iconSize: 18,
                   tooltip: AppLocalizations.of(context)!.duasCopyTooltip,
-                  icon: Icon(
-                    Icons.copy_rounded,
+                  icon: const Icon3D(Icons.copy_rounded,
                     color: style.textSec,
                     size: 18,
                   ),
@@ -786,7 +784,7 @@ class _UserDuaCard extends ConsumerWidget {
                   tooltip: AppLocalizations.of(
                     context,
                   )!.duasShareWithCommunityLabel,
-                  icon: Icon(Icons.public_rounded, color: style.teal, size: 20),
+                  icon: const Icon3D(Icons.public_rounded, size: 22),
                   onPressed: () => showModalBottomSheet(
                     context: context,
                     useSafeArea: true,
@@ -799,8 +797,7 @@ class _UserDuaCard extends ConsumerWidget {
                 // Delete
                 IconButton(
                   iconSize: 18,
-                  icon: const Icon(
-                    Icons.delete_outline,
+                  icon: const Icon3D(Icons.delete_outline,
                     color: Colors.redAccent,
                     size: 20,
                   ),
@@ -862,8 +859,7 @@ class _UserDuaCard extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        Icons.schedule_rounded,
+                      const Icon3D(Icons.schedule_rounded,
                         size: 12,
                         color: style.textSec,
                       ),
@@ -1157,7 +1153,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                   },
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.sm),
-                    child: Icon(Icons.copy_rounded, size: 16, color: s.textSec),
+                    child: const Icon3D(Icons.copy_rounded, size: 18),
                   ),
                 ),
               ],
@@ -1182,7 +1178,7 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.schedule_rounded, size: 12, color: s.textSec),
+                      const Icon3D(Icons.schedule_rounded, size: 14),
                       const SizedBox(width: AppSpacing.xs),
                       EmojiText(dua.occasion, style: s.naskh(12, color: s.textSec)),
                     ],
@@ -1319,7 +1315,7 @@ class _AddDuaSheetState extends ConsumerState<AddDuaSheet> {
             children: [
               EmojiText(l10n.duasAddSheetTitle, style: s.amiri(22, color: s.gold)),
               IconButton(
-                icon: Icon(Icons.close, color: s.textSec),
+                icon: const Icon3D(Icons.close, size: 20),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
