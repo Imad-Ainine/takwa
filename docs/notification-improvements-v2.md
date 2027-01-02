@@ -44,7 +44,7 @@
 - [ ] **Sound Preview**: Already implemented - users can preview sounds
 - [ ] **Volume Control**: Already implemented - users can adjust adhan volume
 - [ ] **Notification Sound Customization**: Allow custom notification sounds
-- [ ] **Sound Scheduling**: Different sounds for different prayer times
+- [x] **Sound Scheduling**: Different sounds for different prayer times
 
 ### 2. Silent Mode Enhancements
 - [x] **Immediate Silent Mode**: Now applies immediately when toggled

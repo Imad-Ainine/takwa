@@ -930,6 +930,9 @@
     }
   },
   "adhanSoundSectionTitle": "صوت الأذان",
+  "adhanSoundPerPrayerTitle": "صوت أذان مختلف لكل صلاة",
+  "adhanSoundPerPrayerHint": "الصلاة بدون صوت مخصص لها تستخدم الصوت الافتراضي أعلاه.",
+  "adhanSoundPerPrayerDefault": "الافتراضي",
   "adhanSoundSettingsSubtitle": "اختر صوت الأذان ومستوى الصوت",
   "adhanModeLabel": "وضع الأذان",
   "adhanModeSound": "صوت",

@@ -2853,6 +2853,24 @@ abstract class AppLocalizations {
   /// **'صوت الأذان'**
   String get adhanSoundSectionTitle;
 
+  /// No description provided for @adhanSoundPerPrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوت أذان مختلف لكل صلاة'**
+  String get adhanSoundPerPrayerTitle;
+
+  /// No description provided for @adhanSoundPerPrayerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة بدون صوت مخصص لها تستخدم الصوت الافتراضي أعلاه.'**
+  String get adhanSoundPerPrayerHint;
+
+  /// No description provided for @adhanSoundPerPrayerDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'الافتراضي'**
+  String get adhanSoundPerPrayerDefault;
+
   /// No description provided for @adhanSoundSettingsSubtitle.
   ///
   /// In ar, this message translates to:

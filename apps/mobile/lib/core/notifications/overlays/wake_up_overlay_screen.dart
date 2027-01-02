@@ -163,7 +163,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
     } catch (_) {}
 
     // Use preferred adhan/alarm sound, then fallback to existing assets
-    final soundFile = prefs?.adhanSound;
+    final soundFile = prefs?.soundForPrayer('fajr');
     final candidates = <String>[
       if (soundFile != null && soundFile.isNotEmpty) 'assets/sounds/$soundFile',
       'assets/sounds/Adhan-Makkah.mp3',

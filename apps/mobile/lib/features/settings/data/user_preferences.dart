@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 
 class UserPreferences {
@@ -44,6 +45,12 @@ class UserPreferences {
   final bool ramadanMode;
   final String themeMode; // "system", "light", "dark"
   final String adhanSound;
+
+  /// Per-prayer adhan sound overrides (prayer key -> asset filename).
+  /// Prayers absent here use [adhanSound]. Persisted as a JSON string
+  /// under 'adhan_sounds_by_prayer' (the settings store is
+  /// stringly-typed).
+  final Map<String, String> prayerAdhanSounds;
 
   // ── Overlay / in-screen settings ──
   final bool overlayEnabled;
@@ -133,6 +140,7 @@ class UserPreferences {
     this.ramadanMode = false,
     this.themeMode = 'system',
     this.adhanSound = 'Adhan-Makkah.mp3',
+    this.prayerAdhanSounds = const {},
     this.overlayEnabled = true,
     this.adhanScreenEnabled = true,
     this.popupIntervalMins = 24,
@@ -166,6 +174,48 @@ class UserPreferences {
     this.bundleWindowMinutes = 10,
   });
 
+  /// The adhan sound to play for [prayer] — a prayer name in any case or
+  /// language the overlay passes ('Fajr', 'فجر', ...) — falling back to
+  /// the global [adhanSound] when no per-prayer override is set.
+  String soundForPrayer(String? prayer) {
+    final key = _prayerSoundKey(prayer);
+    if (key != null) {
+      final override = prayerAdhanSounds[key];
+      if (override != null && override.isNotEmpty) return override;
+    }
+    return adhanSound;
+  }
+
+  /// Normalizes a prayer label to its storage key, or null when it does
+  /// not name one of the five daily prayers. Jumu'ah reuses Dhuhr's slot.
+  static String? _prayerSoundKey(String? prayer) {
+    if (prayer == null) return null;
+    final p = prayer.toLowerCase();
+    if (p.contains('fajr') || p.contains('فجر')) return 'fajr';
+    if (p.contains('dhuhr') ||
+        p.contains('ظهر') ||
+        p.contains('jumu') ||
+        p.contains('جمعة')) {
+      return 'dhuhr';
+    }
+    if (p.contains('asr') || p.contains('عصر')) return 'asr';
+    if (p.contains('maghrib') || p.contains('مغرب')) return 'maghrib';
+    if (p.contains('isha') || p.contains('عشاء')) return 'isha';
+    return null;
+  }
+
+  /// Returns a copy with the per-prayer override for [key] set to [sound]
+  /// (removed when [sound] is null/empty — i.e. "use the default").
+  UserPreferences withPrayerSound(String key, String? sound) {
+    final next = Map<String, String>.from(prayerAdhanSounds);
+    if (sound == null || sound.isEmpty) {
+      next.remove(key);
+    } else {
+      next[key] = sound;
+    }
+    return copyWith(prayerAdhanSounds: next);
+  }
+
   UserPreferences copyWith({
     String? madhab,
     String? calcMethod,
@@ -196,6 +246,7 @@ class UserPreferences {
     bool? ramadanMode,
     String? themeMode,
     String? adhanSound,
+    Map<String, String>? prayerAdhanSounds,
     bool? overlayEnabled,
     bool? adhanScreenEnabled,
     int? popupIntervalMins,
@@ -264,6 +315,7 @@ class UserPreferences {
       ramadanMode: ramadanMode ?? this.ramadanMode,
       themeMode: themeMode ?? this.themeMode,
       adhanSound: adhanSound ?? this.adhanSound,
+      prayerAdhanSounds: prayerAdhanSounds ?? this.prayerAdhanSounds,
       overlayEnabled: overlayEnabled ?? this.overlayEnabled,
       adhanScreenEnabled: adhanScreenEnabled ?? this.adhanScreenEnabled,
       popupIntervalMins: popupIntervalMins ?? this.popupIntervalMins,
@@ -341,6 +393,7 @@ class UserPreferences {
       'ramadan_mode': ramadanMode,
       'theme_mode': themeMode,
       'adhan_sound': adhanSound,
+      'adhan_sounds_by_prayer': jsonEncode(prayerAdhanSounds),
       'overlay_popups_enabled': overlayEnabled,
       'adhan_screen_enabled': adhanScreenEnabled,
       'popup_interval_minutes': popupIntervalMins,
@@ -373,6 +426,22 @@ class UserPreferences {
       'reminder_bundling_enabled': reminderBundlingEnabled,
       'bundle_window_minutes': bundleWindowMinutes,
     };
+  }
+
+  /// Parses the persisted per-prayer adhan sounds. The settings store is
+  /// stringly-typed, so the value normally arrives as a JSON string; a
+  /// raw map is also accepted (e.g. straight from [toMap] in tests).
+  static Map<String, String> _parsePrayerSounds(dynamic raw) {
+    dynamic decoded = raw;
+    if (raw is String) {
+      try {
+        decoded = jsonDecode(raw);
+      } catch (_) {
+        return const {};
+      }
+    }
+    if (decoded is! Map) return const {};
+    return decoded.map((k, v) => MapEntry(k.toString(), v.toString()));
   }
 
   factory UserPreferences.fromMap(Map<String, dynamic> map) {
@@ -513,6 +582,9 @@ class UserPreferences {
       ramadanMode: parseBool(map['ramadan_mode'] ?? map['ramadanMode']),
       themeMode: map['theme_mode'] ?? map['themeMode'] ?? 'system',
       adhanSound: map['adhan_sound'] ?? map['adhanSound'] ?? 'Adhan-Makkah.mp3',
+      prayerAdhanSounds: _parsePrayerSounds(
+        map['adhan_sounds_by_prayer'] ?? map['adhanSoundsByPrayer'],
+      ),
       overlayEnabled: parseBool(
         map['overlay_popups_enabled'] ?? map['overlayEnabled'],
         defaultVal: true,

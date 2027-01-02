@@ -1832,6 +1832,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adhanSoundSectionTitle => 'Adhan Sound';
+
+  @override
+  String get adhanSoundPerPrayerTitle => 'Different adhan sound per prayer';
+
+  @override
+  String get adhanSoundPerPrayerHint => 'Prayers without their own sound use the default sound above.';
+
+  @override
+  String get adhanSoundPerPrayerDefault => 'Default';
   String get adhanSoundSettingsSubtitle => 'Choose the adhan voice and volume';
 
   @override
