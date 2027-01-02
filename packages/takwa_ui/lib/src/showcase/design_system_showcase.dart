@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_palettes.dart';
 import '../theme/app_typography.dart';
 import '../theme/context_extensions.dart';
+import '../widgets/display/icon_well.dart';
 import '../widgets/display/taqwa_badge.dart';
 
 /// Interactive style guide for the Takwa Design System, in the spirit of
@@ -58,6 +59,8 @@ class DesignSystemShowcase extends StatelessWidget {
                 _RampRow(name: 'Red', ramp: AppPalette.red),
                 _RampRow(name: 'Yellow', ramp: AppPalette.yellow),
                 _RampRow(name: 'Blue', ramp: AppPalette.blue),
+                _RampRow(name: 'Sage · icon', ramp: AppPalette.sage),
+                _RampRow(name: 'Sand · icon', ramp: AppPalette.sand),
               ],
             ),
           ),
@@ -242,6 +245,61 @@ class DesignSystemShowcase extends StatelessWidget {
             caption:
                 'Responsive bands — context.breakpoint / isCompact / isExpanded',
             child: _BreakpointTable(),
+          ),
+          _Section(
+            title: 'IconWell',
+            caption:
+                'Icon container sampled from the 3D renders — tints, sizes, press',
+            child: Wrap(
+              spacing: AppSpacing.md,
+              runSpacing: AppSpacing.md,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (final tint in IconWellTint.values)
+                  IconWell(
+                    tint: tint,
+                    size: IconWellSize.s56,
+                    icon: Icon(
+                      switch (tint) {
+                        IconWellTint.sage => Icons.spa_outlined,
+                        IconWellTint.sand => Icons.auto_stories_outlined,
+                        IconWellTint.mint => Icons.favorite_border,
+                        IconWellTint.ivory => Icons.explore_outlined,
+                      },
+                      size: 28,
+                    ),
+                  ),
+                for (final size in IconWellSize.values)
+                  IconWell(
+                    tint: IconWellTint.sage,
+                    size: size,
+                    icon: const Icon(Icons.spa_outlined, size: 28),
+                  ),
+              ],
+            ),
+          ),
+          _Section(
+            title: 'Icon surfaces',
+            caption: 'The icon-matched action pair and ambient mesh',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _StateRow(
+                  name: 'primaryAction (sage/forest)',
+                  rest: colors.primaryAction,
+                  hover: colors.primaryAction,
+                  pressed: colors.primaryAction,
+                  disabled: colors.primaryAction,
+                ),
+                _StateRow(
+                  name: 'accentWarm (sand/bronze)',
+                  rest: colors.accentWarm,
+                  hover: colors.accentWarm,
+                  pressed: colors.accentWarm,
+                  disabled: colors.accentWarm,
+                ),
+              ],
+            ),
           ),
           _Section(
             title: 'Component',
@@ -753,6 +811,15 @@ class _MotionTable extends StatelessWidget {
       ),
       ('standard', 'Curves.easeOutCubic · default entrance'),
       ('emphasized', 'Curves.easeInOutCubic · morph and expand'),
+      ('reveal', '${AppMotion.reveal.inMilliseconds}ms · scroll fade + 24px rise'),
+      ('stagger', '${AppMotion.stagger.inMilliseconds}ms · sibling step'),
+      ('pageExit', '${AppMotion.pageExit.inMilliseconds}ms · fade-through exit'),
+      (
+        'pageEnter',
+        '${AppMotion.pageEnter.inMilliseconds}ms · fade-through enter',
+      ),
+      ('navSlide', '${AppMotion.navSlide.inMilliseconds}ms · pill, tactile'),
+      ('tactile', 'Curves.easeOutBack · taps and lifts'),
     ];
 
     return Column(

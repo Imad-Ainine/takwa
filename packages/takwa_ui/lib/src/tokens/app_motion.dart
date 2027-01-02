@@ -16,6 +16,32 @@ abstract final class AppMotion {
 
   /// Emphasized ease-in-out curve for midpoint morphing or expanding.
   static const Curve emphasized = Curves.easeInOutCubic;
+
+  // ── Scroll-reveal & navigation choreography (v2.1) ────────────────────
+  // The vocabulary behind RevealOnScroll, the fade-through page
+  // transitions and NavPillScaffold. Mirrored in the web's CSS custom
+  // properties (apps/web/src/app/globals.css) and the proposal prototype.
+
+  /// Scroll-reveal entrance: fade + 24px rise.
+  static const Duration reveal = Duration(milliseconds: 480);
+
+  /// Stagger step between siblings in a revealed list/grid.
+  static const Duration stagger = Duration(milliseconds: 60);
+
+  /// Outgoing page of a fade-through transition.
+  static const Duration pageExit = Duration(milliseconds: 180);
+
+  /// Incoming page of a fade-through transition.
+  static const Duration pageEnter = Duration(milliseconds: 420);
+
+  /// Small delay before the entering page starts, so the exit reads first.
+  static const Duration pageEnterDelay = Duration(milliseconds: 80);
+
+  /// Nav pill / tab indicator slide.
+  static const Duration navSlide = Duration(milliseconds: 280);
+
+  /// Tactile overshoot curve for taps, pills and icon lifts.
+  static const Curve tactile = Curves.easeOutBack;
 }
 
 /// Helper returning whether the user prefers reduced motion.

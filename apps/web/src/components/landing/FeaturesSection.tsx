@@ -3,56 +3,19 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { Emoji3D } from '@/components/common/Icon3D';
+import { IconWell } from '@/components/common/IconWell';
 
+// v2.1 IconWell tints sampled from the SalahIcons 3D renders. Surface colors
+// come from CSS custom properties so dark and light themes switch together.
 const FEATURE_ICONS = [
-  {
-    key: 'prayerTimes',
-    icon: '🕌',
-    color: 'rgba(229, 185, 88, 0.15)',
-    border: 'rgba(229, 185, 88, 0.3)',
-  },
-  {
-    key: 'quran',
-    icon: '📖',
-    color: 'rgba(16, 185, 129, 0.15)',
-    border: 'rgba(16, 185, 129, 0.3)',
-  },
-  {
-    key: 'qibla',
-    icon: '🧭',
-    color: 'rgba(58, 175, 169, 0.15)',
-    border: 'rgba(58, 175, 169, 0.3)',
-  },
-  {
-    key: 'checklist',
-    icon: '⚖️',
-    color: 'rgba(229, 185, 88, 0.12)',
-    border: 'rgba(229, 185, 88, 0.25)',
-  },
-  {
-    key: 'azkar',
-    icon: '📿',
-    color: 'rgba(16, 185, 129, 0.12)',
-    border: 'rgba(16, 185, 129, 0.25)',
-  },
-  {
-    key: 'asma',
-    icon: '✨',
-    color: 'rgba(245, 223, 168, 0.12)',
-    border: 'rgba(245, 223, 168, 0.3)',
-  },
-  {
-    key: 'ramadan',
-    icon: '🌙',
-    color: 'rgba(58, 175, 169, 0.12)',
-    border: 'rgba(58, 175, 169, 0.28)',
-  },
-  {
-    key: 'notifications',
-    icon: '🛡️',
-    color: 'rgba(16, 185, 129, 0.1)',
-    border: 'rgba(16, 185, 129, 0.22)',
-  },
+  { key: 'prayerTimes', icon: '🕌', tint: 'sage' },
+  { key: 'quran', icon: '📖', tint: 'sand' },
+  { key: 'qibla', icon: '🧭', tint: 'ivory' },
+  { key: 'checklist', icon: '⚖️', tint: 'ivory' },
+  { key: 'azkar', icon: '📿', tint: 'mint' },
+  { key: 'asma', icon: '✨', tint: 'sand' },
+  { key: 'ramadan', icon: '🌙', tint: 'sage' },
+  { key: 'notifications', icon: '🛡️', tint: 'mint' },
 ] as const;
 
 export default function FeaturesSection() {
@@ -95,21 +58,22 @@ export default function FeaturesSection() {
 
         {/* Features Grid */}
         <div className="features-grid">
-          {FEATURE_ICONS.map(({ key, icon, color, border }, i) => (
+          {FEATURE_ICONS.map(({ key, icon, tint }, i) => (
             <div
               key={key}
               className="mihrab-card feature-card"
               style={
                 {
-                  '--feature-color': color,
-                  '--feature-border': border,
+                  '--feature-color': `var(--glow-${tint})`,
+                  '--feature-border': `var(--well-border-${tint})`,
                   '--card-delay': `${i * 0.06}s`,
                 } as React.CSSProperties
               }
             >
               <div className="feature-icon-wrap">
-                <div className="feature-icon-bg" style={{ background: color, borderColor: border }} />
-                <span className="feature-icon" aria-hidden="true"><Emoji3D value={icon} /></span>
+                <IconWell tint={tint} size={56}>
+                  <span className="feature-icon" aria-hidden="true"><Emoji3D value={icon} /></span>
+                </IconWell>
               </div>
               <h3 className="feature-title">{t(`features.${key}.title`)}</h3>
               <p className="feature-desc">{t(`features.${key}.description`)}</p>

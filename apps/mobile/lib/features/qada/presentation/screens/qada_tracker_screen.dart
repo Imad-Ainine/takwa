@@ -61,12 +61,15 @@ class QadaTrackerScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(
                           horizontal: AppSpacing.lg,
                         ),
-                        children: QadaDao.prayerNames
+                        children: QadaDao.prayerNames.indexed
                             .map(
-                              (name) => _PrayerCounterCard(
-                                prayerName: name,
-                                counter: byPrayer[name],
-                                l10n: l10n,
+                              (entry) => RevealOnScroll(
+                                index: entry.$1,
+                                child: _PrayerCounterCard(
+                                  prayerName: entry.$2,
+                                  counter: byPrayer[entry.$2],
+                                  l10n: l10n,
+                                ),
                               ),
                             )
                             .toList(),

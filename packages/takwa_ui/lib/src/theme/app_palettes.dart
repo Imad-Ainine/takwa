@@ -191,4 +191,84 @@ abstract final class AppPalette {
     blue800,
     blue900,
   ];
+
+  // ── Icon-derived ramp ────────────────────────────────────────────────
+  // Sampled pixel-by-pixel from the SalahIcons 3D renders that ship in the
+  // app (apps/web/public/icons/3d/salah, apps/mobile/assets/salah3d):
+  // ~60% ivory bodies, saturated greens at 120–160° (sage → forest), warm
+  // 20–40° sand accents, softened black ink. Everything above (neutral, the
+  // legacy gold/teal brand, status families) stays for backward
+  // compatibility; these ramps are what the icon containers and the
+  // reskinned surfaces are built from. See docs/design-proposal.
+
+  /// Icon body white — the lightest surface in the light theme.
+  static const Color ivory = Color(0xFFF8F6F0);
+
+  /// Warm off-white ground of the porcelain light theme.
+  static const Color porcelain = Color(0xFFF6F4EE);
+
+  /// Light green fill lifted from the renders' soft accents.
+  static const Color mint = Color(0xFFC5E5CC);
+
+  /// Deep green — primary action in the light theme.
+  static const Color forest = Color(0xFF2F5D47);
+
+  /// Darkest green — pressed/end of the light gold gradient.
+  static const Color forestDeep = Color(0xFF1E3D2F);
+
+  /// Deep sand — accent text in the light theme.
+  static const Color bronze = Color(0xFF8A6E3F);
+
+  /// Softened black — light-theme body text and well borders.
+  static const Color ink = Color(0xFF101B15);
+
+  // ── Sage (icon greens) ──
+  static const Color sage50 = Color(0xFFF3F8F4);
+  static const Color sage100 = Color(0xFFE3EFE7);
+  static const Color sage200 = Color(0xFFC7DFCE);
+  static const Color sage300 = Color(0xFFA8CDB4);
+  static const Color sage400 = Color(0xFF8FB79C);
+  static const Color sage500 = Color(0xFF89AF95);
+  static const Color sage600 = Color(0xFF6E9479);
+  static const Color sage700 = Color(0xFF587A62);
+  static const Color sage800 = Color(0xFF3F5C48);
+  static const Color sage900 = Color(0xFF2A4032);
+
+  // ── Sand (icon warm accents) ──
+  static const Color sand50 = Color(0xFFFCF7EF);
+  static const Color sand100 = Color(0xFFF8EDDC);
+  static const Color sand200 = Color(0xFFF1DFC6);
+  static const Color sand300 = Color(0xFFEACBAA);
+  static const Color sand400 = Color(0xFFE8C79A);
+  static const Color sand500 = Color(0xFFDDB47F);
+  static const Color sand600 = Color(0xFFC79A63);
+  static const Color sand700 = Color(0xFFA87E4C);
+  static const Color sand800 = Color(0xFF8A6E3F);
+  static const Color sand900 = Color(0xFF5C4A2C);
+
+  // ── Full ramps, ordered 50 → 900 ──
+  static const List<Color> sage = [
+    sage50,
+    sage100,
+    sage200,
+    sage300,
+    sage400,
+    sage500,
+    sage600,
+    sage700,
+    sage800,
+    sage900,
+  ];
+  static const List<Color> sand = [
+    sand50,
+    sand100,
+    sand200,
+    sand300,
+    sand400,
+    sand500,
+    sand600,
+    sand700,
+    sand800,
+    sand900,
+  ];
 }
