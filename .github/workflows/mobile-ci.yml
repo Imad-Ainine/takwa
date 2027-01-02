@@ -64,16 +64,7 @@ jobs:
           EOF
 
       - name: Analyze
-        # TEMP-DIAG: analyzer output isn't surfacing as annotations;
-        # echo the first chunk of issues as ::error:: lines. REMOVE after.
-        run: |
-          set +e
-          flutter analyze --fatal-infos > /tmp/analyze_out.txt 2>&1
-          ec=$?
-          grep -E "^[[:space:]]*(error|warning|info)[[:space:]]" /tmp/analyze_out.txt | head -80 | while IFS= read -r line; do echo "::error::$line"; done
-          tail -6 /tmp/analyze_out.txt | while IFS= read -r line; do echo "::error::TAIL $line"; done
-          echo "analyze exit code: $ec"
-          exit $ec
+        run: flutter analyze --fatal-infos
 
       - name: Run tests
         # --reporter expanded prints one line per test unconditionally.
@@ -85,15 +76,7 @@ jobs:
         # though every test in them genuinely ran and passed). Expanded
         # output costs nothing here and means a CI log is never missing
         # data a human might need to debug a failure.
-        # TEMP-DIAG: echo failing test lines as ::error:: (REMOVE after).
-        run: |
-          set +e
-          flutter test --reporter expanded > /tmp/test_out.txt 2>&1
-          ec=$?
-          grep -E "\[E\]|Some tests failed|All tests passed" /tmp/test_out.txt | head -40 | while IFS= read -r line; do echo "::error::$line"; done
-          tail -30 /tmp/test_out.txt | while IFS= read -r line; do echo "::error::TAIL $line"; done
-          echo "test exit code: $ec"
-          exit $ec
+        run: flutter test --reporter expanded
 
   # Builds the iOS app on every push/PR that touches mobile code, the same
   # way analyze-and-test guards Android. This is deliberately unsigned
