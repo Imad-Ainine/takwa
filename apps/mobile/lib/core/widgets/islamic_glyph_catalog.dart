@@ -464,6 +464,10 @@ const Map<String, IslamicGlyphEntry> kEmojiIcon3d = {
   '🎚': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/slider-vertical.png', fallbackEmoji: '🎚️', followsTextSize: true)),
   '🏘': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/house-group.png', fallbackEmoji: '🏘️', followsTextSize: true)),
   '👁': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/eye.png', fallbackEmoji: '👁️', followsTextSize: true)),
+  '🕊': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/dove.png', fallbackEmoji: '🕊️', followsTextSize: true)),
+  '🗣': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/speech-bubble.png', fallbackEmoji: '🗣️', followsTextSize: true)),
+  '🛡': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/shield.png', fallbackEmoji: '🛡️', followsTextSize: true)),
+  '🛤': IslamicGlyphEntry(IslamicGlyphSource.png('assets/salah3d/railway-track.png', fallbackEmoji: '🛤️', followsTextSize: true)),
 };
 
 /// Kinds inferred from an asset path, for icons used in exactly one place
