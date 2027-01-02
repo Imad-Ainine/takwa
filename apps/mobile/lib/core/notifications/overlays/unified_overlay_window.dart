@@ -1007,7 +1007,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
               ),
             ),
             alignment: Alignment.center,
-            child: const Icon3D(Icons.refresh_rounded,
+            child: Icon3D(Icons.refresh_rounded,
               color: palette.isDark
                   ? _IGold.gold1.withValues(alpha: 0.85)
                   : _IGold.goldDeep,
@@ -1033,7 +1033,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
               ),
             ),
             alignment: Alignment.center,
-            child: const Icon3D(Icons.close_rounded,
+            child: Icon3D(Icons.close_rounded,
               color: palette.isDark
                   ? _IGold.gold1.withValues(alpha: 0.8)
                   : _IGold.goldDeep,
@@ -1114,7 +1114,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 2, left: 6),
-                        child: const Icon3D(Icons.translate_rounded,
+                        child: Icon3D(Icons.translate_rounded,
                           size: 13,
                           color: palette.isDark
                               ? _IGold.teal.withValues(alpha: 0.9)
@@ -1227,7 +1227,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon3D(Icons.auto_stories_rounded,
+                  Icon3D(Icons.auto_stories_rounded,
                     color: palette.isDark ? _IGold.gold2 : _IGold.goldDeep,
                     size: 11,
                   ),
@@ -1259,7 +1259,7 @@ class _UnifiedOverlayWindowState extends State<UnifiedOverlayWindow>
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon3D(Icons.swipe_rounded,
+            Icon3D(Icons.swipe_rounded,
               size: 12,
               color: palette.textSecondary.withValues(alpha: 0.7),
             ),

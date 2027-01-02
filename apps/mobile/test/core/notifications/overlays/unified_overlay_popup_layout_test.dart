@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:takwa/core/notifications/overlays/unified_overlay_window.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/l10n/app_localizations.dart';
 
 const _logicalWidth = 400.0;
@@ -20,7 +21,9 @@ ScrollPosition _popupPosition(WidgetTester tester) =>
     tester.state<ScrollableState>(find.byType(Scrollable).first).position;
 
 Future<void> _nextItem(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.refresh_rounded));
+  await tester.tap(
+    find.byWidgetPredicate((w) => w is Icon3D && w.icon == Icons.refresh_rounded),
+  );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 800));
   await tester.pump(const Duration(milliseconds: 800));
@@ -69,7 +72,15 @@ void main() {
       // The copy button is the last row of the card: if it is on screen, so
       // is everything above it.
       expect(
-        tester.getRect(find.byIcon(Icons.copy_rounded)).bottom,
+        tester
+          .getRect(
+            find.byWidgetPredicate(
+              (w) =>
+                  (w is Icon3D && w.icon == Icons.copy_rounded) ||
+                  (w is Icon && w.icon == Icons.copy_rounded),
+            ),
+          )
+          .bottom,
         lessThanOrEqualTo(_surfaceHeight),
       );
     }

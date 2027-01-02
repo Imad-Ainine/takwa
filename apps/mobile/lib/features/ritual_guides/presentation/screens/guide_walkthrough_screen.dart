@@ -267,7 +267,7 @@ class _StepCard extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: completed
-                    ? const Icon3D(Icons.check_rounded,
+                    ? Icon3D(Icons.check_rounded,
                         size: 20,
                         color: Theme.of(context).colorScheme.surface,
                       )
@@ -371,7 +371,7 @@ class _StepCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon3D(Icons.lightbulb_rounded,
+                Icon3D(Icons.lightbulb_rounded,
                   size: 18,
                   color: context.colors.goldText,
                 ),

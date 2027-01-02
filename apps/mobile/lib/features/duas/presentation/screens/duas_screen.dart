@@ -262,7 +262,7 @@ class _DuasTopBar extends ConsumerWidget {
                 decoration: InputDecoration(
                   hintText: l10n.duasSearchHint,
                   hintStyle: style.naskh(12, color: style.textSec),
-                  prefixIcon: const Icon3D(Icons.search_rounded,
+                  prefixIcon: Icon3D(Icons.search_rounded,
                     color: style.textSec,
                     size: 20,
                   ),
@@ -630,7 +630,7 @@ class _DuaCardState extends ConsumerState<_DuaCard> {
                 child: AnimatedRotation(
                   turns: _expanded ? 0.5 : 0,
                   duration: const Duration(milliseconds: 250),
-                  child: const Icon3D(Icons.keyboard_arrow_down_rounded,
+                  child: Icon3D(Icons.keyboard_arrow_down_rounded,
                     size: 18,
                     color: s.textSec,
                   ),
@@ -752,7 +752,7 @@ class _UserDuaCard extends ConsumerWidget {
                 IconButton(
                   iconSize: 18,
                   tooltip: AppLocalizations.of(context)!.duasCopyTooltip,
-                  icon: const Icon3D(Icons.copy_rounded,
+                  icon: Icon3D(Icons.copy_rounded,
                     color: style.textSec,
                     size: 18,
                   ),
@@ -859,7 +859,7 @@ class _UserDuaCard extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon3D(Icons.schedule_rounded,
+                      Icon3D(Icons.schedule_rounded,
                         size: 12,
                         color: style.textSec,
                       ),
@@ -1151,9 +1151,9 @@ class _CommunityDuaCardState extends ConsumerState<_CommunityDuaCard>
                       ),
                     );
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.sm),
-                    child: const Icon3D(Icons.copy_rounded, size: 18),
+                  child: const Padding(
+                    padding: EdgeInsets.all(AppSpacing.sm),
+                    child: Icon3D(Icons.copy_rounded, size: 18),
                   ),
                 ),
               ],

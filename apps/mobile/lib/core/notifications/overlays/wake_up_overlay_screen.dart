@@ -365,7 +365,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Icon3D(Icons.alarm_rounded,
+                                  Icon3D(Icons.alarm_rounded,
                                     color: palette.accent,
                                     size: 30,
                                   ),
@@ -526,7 +526,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                                 );
                                 _close();
                               },
-                              icon: const Icon3D(Icons.snooze_rounded, size: 20),
+                              icon: Icons.snooze_rounded,
                               label: l10n.wakeUpSnoozeButton,
                               isOutline: true,
                               baseColor: isDark
@@ -538,7 +538,7 @@ class _WakeUpOverlayScreenState extends ConsumerState<WakeUpOverlayScreen>
                           Expanded(
                             child: PrimaryButton(
                               onTap: _close,
-                              icon: const Icon3D(Icons.stop_circle_outlined, size: 20),
+                              icon: Icons.stop_circle_outlined,
                               label: l10n.wakeUpStopAlarmButton,
                             ),
                           ),

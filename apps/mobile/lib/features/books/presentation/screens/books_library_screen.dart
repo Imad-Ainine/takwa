@@ -206,7 +206,7 @@ class _BooksLibraryScreenState extends ConsumerState<BooksLibraryScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon3D(Icons.wifi_off_rounded,
+                      Icon3D(Icons.wifi_off_rounded,
                         size: 80,
                         color: colors.textSecondary.withValues(alpha: 0.3),
                       ),
@@ -357,7 +357,7 @@ class _SortMenu extends StatelessWidget {
       onSelected: onSelect,
       tooltip: '${l10n.booksSortMenuLabel}: $label',
       color: context.colors.card,
-      icon: const Icon3D(Icons.sort_rounded,
+      icon: Icon3D(Icons.sort_rounded,
         color: AppBarWidget.foregroundColorFor(context),
       ),
       itemBuilder: (context) => [
@@ -702,7 +702,7 @@ class _BookCard extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Icon3D(Icons.arrow_back_ios_new,
+                          Icon3D(Icons.arrow_back_ios_new,
                             size: 14,
                             color: colors.textSecondary.withValues(alpha: 0.3),
                           ),

@@ -212,7 +212,6 @@ final Map<IconData, String> kIcon3dAssets = {
   Icons.stop_circle_rounded: 'assets/icons3d/stop_circle_rounded.png',
   Icons.swipe_rounded: 'assets/icons3d/swipe_rounded.png',
   Icons.sync_problem_rounded: 'assets/icons3d/sync_problem_rounded.png',
-  Icons.takbir: 'assets/icons3d/takbir.png',
   Icons.touch_app: 'assets/icons3d/touch_app.png',
   Icons.translate_rounded: 'assets/icons3d/translate_rounded.png',
   Icons.undo_rounded: 'assets/icons3d/undo_rounded.png',
