@@ -104,7 +104,7 @@ class TakwaInlineError extends StatelessWidget {
 
     final content = SizedBox(
       height: height,
-      child: Center(child: icon),
+      child: const Center(child: icon),
     );
 
     if (onRetry == null) {

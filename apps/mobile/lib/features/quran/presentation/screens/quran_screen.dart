@@ -144,7 +144,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: style.gold.withValues(alpha: 0.35)),
                 ),
-                child: const Icon3D(
+                child: Icon3D(
                   Icons.menu_book_rounded,
                   color: style.gold,
                   size: 22,
@@ -203,7 +203,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
               children: [
                 _surahChip(verse['surahName'] as String, style),
                 const Spacer(),
-                _tinyBtn(const Icon3D(Icons.share_rounded), () => _shareVerse(verse), style),
+                _tinyBtn(Icons.share_rounded, () => _shareVerse(verse), style),
                 const SizedBox(width: 6),
                 _tinyBtn(
                   Icons.refresh_rounded,

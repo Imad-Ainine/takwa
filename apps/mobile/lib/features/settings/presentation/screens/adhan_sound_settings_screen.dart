@@ -499,7 +499,7 @@ class _TestSoundCard extends StatelessWidget {
                   color: theme.colorScheme.primary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
-                  child: const Icon3D(Icons.notifications, size: 22),
+                  child: Icon3D(Icons.notifications, size: 22),
                 ),
               ),
               title: const Text('Test Notification Sound'),
@@ -519,7 +519,7 @@ class _TestSoundCard extends StatelessWidget {
                   color: theme.colorScheme.tertiary.withValues(alpha: 0.2),
                 ),
                 child: const Center(
-                  child: const Icon3D(Icons.music_note, size: 22),
+                  child: Icon3D(Icons.music_note, size: 22),
                 ),
               ),
               title: const Text('Test Adhan Sound'),

@@ -62,7 +62,7 @@ class KhatmaProgressScreen extends ConsumerWidget {
                   value: 'finish',
                   child: Row(
                     children: [
-                      const Icon3D(
+                      Icon3D(
                         Icons.check_circle_outline_rounded,
                         size: 18,
                         color: style.gold,
@@ -183,7 +183,7 @@ class KhatmaProgressScreen extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon3D(
+            Icon3D(
               Icons.menu_book_rounded,
               size: 72,
               color: style.textDim.withValues(alpha: 0.15),

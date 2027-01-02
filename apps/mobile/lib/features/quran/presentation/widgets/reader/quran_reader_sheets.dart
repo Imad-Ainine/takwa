@@ -6,6 +6,7 @@ import '../../../data/quran_models.dart';
 import '../../../utils/quran_helpers.dart';
 import 'quran_reader_colors.dart';
 import 'package:takwa/core/widgets/salah3d_icon.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/core/widgets/emoji_text.dart';
 
 class QuranReaderAyahOptionsSheet extends StatelessWidget {
@@ -322,7 +323,7 @@ class QuranReaderSettingsSheet extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  const Icon3D(Icons.chevron_left, size: 18),
+                  Icon3D(Icons.chevron_left, size: 18),
                   Spacer(),
                   EmojiText(
                     'تغيير القارئ الصوتي',

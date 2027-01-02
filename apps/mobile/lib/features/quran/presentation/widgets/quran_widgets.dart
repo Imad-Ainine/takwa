@@ -57,9 +57,9 @@ class DailyVerseCard extends StatelessWidget {
                 children: [
                   _surahChip(verse['surahName'] as String, style),
                   const Spacer(),
-                  _iconBtn(const Icon3D(Icons.share_rounded), onShare, style),
+                  _iconBtn(Icons.share_rounded, onShare, style),
                   const SizedBox(width: AppSpacing.xs),
-                  _iconBtn(const Icon3D(Icons.refresh_rounded), onRefresh, style),
+                  _iconBtn(Icons.refresh_rounded, onRefresh, style),
                 ],
               ),
             ),

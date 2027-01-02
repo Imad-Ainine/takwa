@@ -136,7 +136,7 @@ class _SurahCard extends StatelessWidget {
                 ),
               ),
               const Salah3DIcon('word-by-word', size: 40),
-              const Icon3D(Icons.chevron_right_rounded,
+              Icon3D(Icons.chevron_right_rounded,
                 color: context.colors.goldText,
               ),
             ],

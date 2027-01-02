@@ -77,9 +77,9 @@ class CustomIbadahGroup extends ConsumerWidget {
       trailingWidget: InkWell(
         onTap: () => _manageCustomIbadah(context),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xs),
-          child: const Icon3D(Icons.settings, size: 20),
+        child: const Padding(
+          padding: EdgeInsets.all(AppSpacing.xs),
+          child: Icon3D(Icons.settings, size: 20),
         ),
       ),
       children: [

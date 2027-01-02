@@ -448,7 +448,7 @@ class _DrawerHeader extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
-                                const Icon3D(Icons.arrow_forward_ios_rounded,
+                                Icon3D(Icons.arrow_forward_ios_rounded,
                                   // Was 8px, under audit §M5's 12dp
                                   // decorative floor — sub-legible next to
                                   // an 11px label.
@@ -935,7 +935,7 @@ class _NavRowState extends State<_NavRow> with SingleTickerProviderStateMixin {
                 ),
 
                 if (widget.isActive)
-                  const Icon3D(Icons.circle, size: 8, color: context.colors.gold),
+                  Icon3D(Icons.circle, size: 8, color: context.colors.gold),
               ],
             ),
           ),
@@ -1049,7 +1049,7 @@ class DrawerMenuButton extends ConsumerWidget {
                   child: AnimatedSwitcher(
                     duration: AppMotion.fast,
                     child: isOpen
-                        ? const Icon3D(Icons.close_rounded,
+                        ? Icon3D(Icons.close_rounded,
                             key: const ValueKey('close'),
                             size: 18,
                             color: colors.gold,
