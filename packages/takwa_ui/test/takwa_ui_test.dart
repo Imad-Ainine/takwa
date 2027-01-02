@@ -120,6 +120,8 @@ void main() {
       'red': AppPalette.red,
       'yellow': AppPalette.yellow,
       'blue': AppPalette.blue,
+      'sage': AppPalette.sage,
+      'sand': AppPalette.sand,
     };
 
     test('every ramp has ten steps ordered 50 to 900', () {
@@ -143,12 +145,26 @@ void main() {
       },
     );
 
-    test('step 500 anchors each ramp to its brand color', () {
+    test('step 500 anchors each legacy ramp to its brand color', () {
       expect(AppPalette.gold500, const Color(0xFFC8A96E));
       expect(AppPalette.teal500, const Color(0xFF3AAFA9));
       expect(AppPalette.green500, const Color(0xFF4CAF7D));
       expect(AppPalette.red500, const Color(0xFFE07070));
       expect(AppPalette.yellow500, const Color(0xFFE0A044));
+    });
+
+    test('v2.1 icon-derived anchors match the 3D SalahIcons', () {
+      expect(AppPalette.ivory, const Color(0xFFF8F6F0));
+      expect(AppPalette.porcelain, const Color(0xFFF6F4EE));
+      expect(AppPalette.mint, const Color(0xFFC5E5CC));
+      expect(AppPalette.sage500, const Color(0xFF89AF95));
+      expect(AppPalette.sage300, const Color(0xFFA8CDB4));
+      expect(AppPalette.forest, const Color(0xFF2F5D47));
+      expect(AppPalette.forestDeep, const Color(0xFF1E3D2F));
+      expect(AppPalette.sand300, const Color(0xFFEACBAA));
+      expect(AppPalette.sand400, const Color(0xFFE8C79A));
+      expect(AppPalette.bronze, const Color(0xFF8A6E3F));
+      expect(AppPalette.ink, const Color(0xFF101B15));
     });
   });
 
@@ -179,6 +195,22 @@ void main() {
             reason: '${theme.key}.${entry.key}',
           );
         }
+      });
+
+      test('${theme.key}: icon-matched action pairs clear 4.5:1', () {
+        expect(
+          contrastRatio(
+            theme.value.onPrimaryAction,
+            theme.value.primaryAction,
+          ),
+          greaterThanOrEqualTo(4.5),
+          reason: '${theme.key}.onPrimaryAction',
+        );
+        expect(
+          contrastRatio(theme.value.onAccentWarm, theme.value.accentWarm),
+          greaterThanOrEqualTo(4.5),
+          reason: '${theme.key}.onAccentWarm',
+        );
       });
 
       test(
@@ -323,6 +355,8 @@ void main() {
         'Motion',
         'Elevation',
         'Breakpoints',
+        'IconWell',
+        'Icon surfaces',
       ]) {
         expect(find.text(section), findsOneWidget, reason: '$section rendered');
       }
@@ -361,6 +395,119 @@ void main() {
           position.viewportDimension + position.minScrollExtent,
         ),
       );
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('v2.1 motion tokens and widgets', () {
+    test('AppMotion exposes the reveal / page / nav vocabulary', () {
+      expect(AppMotion.reveal, const Duration(milliseconds: 480));
+      expect(AppMotion.stagger, const Duration(milliseconds: 60));
+      expect(AppMotion.pageExit, const Duration(milliseconds: 180));
+      expect(AppMotion.pageEnter, const Duration(milliseconds: 420));
+      expect(AppMotion.pageEnterDelay, const Duration(milliseconds: 80));
+      expect(AppMotion.navSlide, const Duration(milliseconds: 280));
+      expect(AppMotion.tactile, Curves.easeOutBack);
+    });
+
+    testWidgets('IconWell renders every tint and size and responds to taps', (
+      tester,
+    ) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark(),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  for (final tint in IconWellTint.values)
+                    for (final size in IconWellSize.values)
+                      IconWell(
+                        tint: tint,
+                        size: size,
+                        icon: const Icon(Icons.spa_outlined),
+                      ),
+                  IconWell(
+                    tint: IconWellTint.mint,
+                    semanticLabel: 'Prayer',
+                    icon: const Icon(Icons.spa_outlined),
+                    onTap: () => taps++,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(IconWell), findsNWidgets(
+        IconWellTint.values.length * IconWellSize.values.length + 1,
+      ));
+      final semanticsHandle = tester.ensureSemantics();
+      addTearDown(semanticsHandle.dispose);
+      expect(
+        find.bySemanticsLabel('Prayer', skipOffstage: false),
+        findsOneWidget,
+      );
+      await tester.tap(find.byType(IconWell).last);
+      await tester.pumpAndSettle();
+      expect(taps, 1);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('RevealOnScroll settles fully visible', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark(),
+          home: const Scaffold(
+            body: SizedBox(
+              height: 400,
+              child: SingleChildScrollView(
+                child: RevealOnScroll(index: 1, child: Text('Revealed')),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle(const Duration(seconds: 2));
+
+      expect(find.text('Revealed'), findsOneWidget);
+      final opacity = tester.widget<Opacity>(
+        find.ancestor(
+          of: find.text('Revealed'),
+          matching: find.byType(Opacity),
+        ),
+      );
+      expect(opacity.opacity, 1.0);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('NavPillScaffold reports the tapped tab', (tester) async {
+      final tapped = <int>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark(),
+          home: Scaffold(
+            body: NavPillScaffold(
+              currentIndex: 0,
+              onTap: tapped.add,
+              body: const SizedBox(),
+              items: const [
+                NavPillItem(icon: Icon(Icons.home), label: 'Home'),
+                NavPillItem(icon: Icon(Icons.book), label: 'Quran'),
+                NavPillItem(icon: Icon(Icons.explore), label: 'Qibla'),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Home'), findsOneWidget);
+      await tester.tap(find.text('Qibla'));
+      expect(tapped, [2]);
       expect(tester.takeException(), isNull);
     });
   });

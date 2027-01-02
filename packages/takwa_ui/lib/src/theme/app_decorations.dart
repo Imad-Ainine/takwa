@@ -9,10 +9,28 @@ class AppShadowsExtension extends ThemeExtension<AppShadowsExtension> {
   final List<BoxShadow> goldGlow;
   final List<BoxShadow> tealGlow;
 
+  /// Ambient glows for the icon-derived [IconWell] tints (v2.1).
+  final List<BoxShadow> iconWellGlowSage;
+  final List<BoxShadow> iconWellGlowSand;
+  final List<BoxShadow> iconWellGlowMint;
+  final List<BoxShadow> iconWellGlowIvory;
+
   const AppShadowsExtension({
     required this.card,
     required this.goldGlow,
     required this.tealGlow,
+    this.iconWellGlowSage = const [
+      BoxShadow(color: Color(0x6689AF95), blurRadius: 18, spreadRadius: -6, offset: Offset(0, 6)),
+    ],
+    this.iconWellGlowSand = const [
+      BoxShadow(color: Color(0x66E8C79A), blurRadius: 18, spreadRadius: -6, offset: Offset(0, 6)),
+    ],
+    this.iconWellGlowMint = const [
+      BoxShadow(color: Color(0x51C5E5CC), blurRadius: 18, spreadRadius: -6, offset: Offset(0, 6)),
+    ],
+    this.iconWellGlowIvory = const [
+      BoxShadow(color: Color(0x3DF8F6F0), blurRadius: 18, spreadRadius: -6, offset: Offset(0, 6)),
+    ],
   });
 
   @override
@@ -20,10 +38,18 @@ class AppShadowsExtension extends ThemeExtension<AppShadowsExtension> {
     List<BoxShadow>? card,
     List<BoxShadow>? goldGlow,
     List<BoxShadow>? tealGlow,
+    List<BoxShadow>? iconWellGlowSage,
+    List<BoxShadow>? iconWellGlowSand,
+    List<BoxShadow>? iconWellGlowMint,
+    List<BoxShadow>? iconWellGlowIvory,
   }) => AppShadowsExtension(
     card: card ?? this.card,
     goldGlow: goldGlow ?? this.goldGlow,
     tealGlow: tealGlow ?? this.tealGlow,
+    iconWellGlowSage: iconWellGlowSage ?? this.iconWellGlowSage,
+    iconWellGlowSand: iconWellGlowSand ?? this.iconWellGlowSand,
+    iconWellGlowMint: iconWellGlowMint ?? this.iconWellGlowMint,
+    iconWellGlowIvory: iconWellGlowIvory ?? this.iconWellGlowIvory,
   );
 
   @override
@@ -36,6 +62,26 @@ class AppShadowsExtension extends ThemeExtension<AppShadowsExtension> {
       card: _lerpShadowList(card, other.card, t),
       goldGlow: _lerpShadowList(goldGlow, other.goldGlow, t),
       tealGlow: _lerpShadowList(tealGlow, other.tealGlow, t),
+      iconWellGlowSage: _lerpShadowList(
+        iconWellGlowSage,
+        other.iconWellGlowSage,
+        t,
+      ),
+      iconWellGlowSand: _lerpShadowList(
+        iconWellGlowSand,
+        other.iconWellGlowSand,
+        t,
+      ),
+      iconWellGlowMint: _lerpShadowList(
+        iconWellGlowMint,
+        other.iconWellGlowMint,
+        t,
+      ),
+      iconWellGlowIvory: _lerpShadowList(
+        iconWellGlowIvory,
+        other.iconWellGlowIvory,
+        t,
+      ),
     );
   }
 
@@ -71,6 +117,38 @@ class AppShadowsExtension extends ThemeExtension<AppShadowsExtension> {
         BoxShadow(
           color: colors.teal.withValues(alpha: isLight ? 0.1 : 0.2),
           blurRadius: 16,
+        ),
+      ],
+      iconWellGlowSage: [
+        BoxShadow(
+          color: colors.iconSage.withValues(alpha: isLight ? 0.30 : 0.40),
+          blurRadius: 18,
+          spreadRadius: -6,
+          offset: const Offset(0, 6),
+        ),
+      ],
+      iconWellGlowSand: [
+        BoxShadow(
+          color: colors.iconSandSoft.withValues(alpha: isLight ? 0.28 : 0.38),
+          blurRadius: 18,
+          spreadRadius: -6,
+          offset: const Offset(0, 6),
+        ),
+      ],
+      iconWellGlowMint: [
+        BoxShadow(
+          color: colors.iconMint.withValues(alpha: isLight ? 0.22 : 0.32),
+          blurRadius: 18,
+          spreadRadius: -6,
+          offset: const Offset(0, 6),
+        ),
+      ],
+      iconWellGlowIvory: [
+        BoxShadow(
+          color: colors.iconIvory.withValues(alpha: isLight ? 0.16 : 0.22),
+          blurRadius: 18,
+          spreadRadius: -6,
+          offset: const Offset(0, 6),
         ),
       ],
     );

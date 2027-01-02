@@ -57,7 +57,10 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+    // v2.1 scroll-reveal stagger: the last of the 16 feature tiles starts
+    // its reveal 15 × 60ms in and runs for another 480ms, so the tile the
+    // test taps needs >1.4s of virtual time to reach full opacity.
+    await tester.pump(const Duration(seconds: 2));
   }
 
   testWidgets('the home feature grid reaches the tracker year-round', (

@@ -371,18 +371,129 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     );
   }
 
-  // --- Dark Colors ---
+  // ── Icon-derived roles (v2.1) ─────────────────────────────────────────
+  // The SalahIcons 3D renders carry the brand: ivory bodies, sage/mint/
+  // forest greens, warm sand accents. These getters derive the icon-container
+  // tints and the icon-matched action pair from the ambient theme, so every
+  // surface built from them stays in the icons' own palette. Derived (rather
+  // than stored) so existing constructions — including RamadanTheme — keep
+  // compiling unchanged. See AppPalette's icon-derived ramp.
+
+  /// Whether the ambient theme is light (drives tint alpha strength).
+  bool get isLight => background.computeLuminance() > 0.5;
+
+  /// Icon-body white.
+  Color get iconIvory => AppPalette.ivory;
+
+  /// Light green accent from the renders.
+  Color get iconMint => AppPalette.mint;
+
+  /// Dominant icon green.
+  Color get iconSage => AppPalette.sage500;
+
+  /// Softer icon green — primary action in the dark theme.
+  Color get iconSageSoft => AppPalette.sage300;
+
+  /// Warm icon accent.
+  Color get iconSand => AppPalette.sand300;
+
+  /// Deep sand — accent in the dark theme.
+  Color get iconSandSoft => AppPalette.sand400;
+
+  /// Deep icon green — primary action in the light theme.
+  Color get iconForest => AppPalette.forest;
+
+  /// Deep sand — accent text in the light theme.
+  Color get iconBronze => AppPalette.bronze;
+
+  /// Softened black from the renders' fine detail.
+  Color get iconInk => AppPalette.ink;
+
+  /// Primary action fill: sage on dark, forest on light.
+  Color get primaryAction => isLight ? AppPalette.forest : AppPalette.sage300;
+
+  /// Foreground on [primaryAction].
+  Color get onPrimaryAction =>
+      isLight ? AppPalette.ivory : AppPalette.ink;
+
+  /// Warm accent: bronze on light, sand on dark.
+  Color get accentWarm => isLight ? AppPalette.bronze : AppPalette.sand400;
+
+  /// Foreground on [accentWarm] (white clears 4.79:1 on bronze in light;
+  /// deep ink clears 11.5:1 on sand in dark).
+  Color get onAccentWarm => isLight ? Colors.white : const Color(0xFF2A1F0E);
+
+  /// Sage IconWell tint.
+  LinearGradient get iconWellSage => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      iconSage.withValues(alpha: isLight ? 0.28 : 0.24),
+      iconSage.withValues(alpha: isLight ? 0.12 : 0.09),
+    ],
+  );
+
+  /// Sand IconWell tint.
+  LinearGradient get iconWellSand => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      iconSand.withValues(alpha: isLight ? 0.40 : 0.22),
+      iconSand.withValues(alpha: isLight ? 0.16 : 0.08),
+    ],
+  );
+
+  /// Mint IconWell tint.
+  LinearGradient get iconWellMint => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      iconMint.withValues(alpha: isLight ? 0.50 : 0.20),
+      iconMint.withValues(alpha: isLight ? 0.20 : 0.07),
+    ],
+  );
+
+  /// Ivory IconWell tint.
+  LinearGradient get iconWellIvory => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      iconIvory.withValues(alpha: isLight ? 0.90 : 0.16),
+      iconIvory.withValues(alpha: isLight ? 0.50 : 0.05),
+    ],
+  );
+
+  Color get iconWellBorderSage =>
+      iconSage.withValues(alpha: isLight ? 0.42 : 0.40);
+  Color get iconWellBorderSand =>
+      iconSand.withValues(alpha: isLight ? 0.42 : 0.40);
+  Color get iconWellBorderMint =>
+      iconMint.withValues(alpha: isLight ? 0.30 : 0.38);
+  Color get iconWellBorderIvory =>
+      iconIvory.withValues(alpha: isLight ? 0.22 : 0.30);
+
+  /// Ambient mesh wash built from the icon hues (page backgrounds).
+  LinearGradient get meshGradient => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      iconSage.withValues(alpha: isLight ? 0.20 : 0.14),
+      iconSand.withValues(alpha: isLight ? 0.12 : 0.08),
+    ],
+  );
+
+  // --- Dark Colors (forest-night, sampled from the icon greens) ---
   static const dark = AppColorsExtension(
-    background: Color(0xFF04011E),
-    deep: Color(0xFF111827),
-    card: Color(0xFF1A2332),
-    card2: Color(0xFF1E2D40),
-    border: Color(0xFF2A3A50),
-    night: Color(0xFF0D1117),
-    gold: AppPalette.gold500,
-    goldLight: AppPalette.gold300,
-    goldDark: Color(0xFFB8920E),
-    goldDim: Color(0x26C8A96E), // 15% opacity
+    background: Color(0xFF0A120E),
+    deep: Color(0xFF0D1712),
+    card: Color(0xFF14221B),
+    card2: Color(0xFF1B2C22),
+    border: Color(0xFF2C4034),
+    night: Color(0xFF070D0A),
+    gold: Color(0xFFD9BE92), // sand-gold, matches the renders' warm accents
+    goldLight: Color(0xFFF0E0BC),
+    goldDark: Color(0xFFB08D55),
+    goldDim: Color(0x24D9BE92), // 14% opacity
     teal: AppPalette.teal500,
     tealDim: Color(0x1F3AAFA9), // 12%
     success: AppPalette.green500,
@@ -392,74 +503,74 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     warning: AppPalette.yellow500,
     info: Color(0xFF6FA7F2),
     infoDim: Color(0x1F6FA7F2),
-    infoText: Color(0xFF8FBAFF), // 8.0:1 on card
-    goldText: Color(0xFFC8A96E),
-    tealText: Color(0xFF3AAFA9),
+    infoText: Color(0xFF8FBAFF), // 8.4:1 on card
+    goldText: Color(0xFFD9BE92), // 9.2:1 on card
+    tealText: Color(0xFF4FB3A4), // 6.5:1 on card
     successText: Color(0xFF4CAF7D),
     warningText: Color(0xFFE0A044),
     dangerText: Color(0xFFE07070),
-    textPrimary: Color(0xFFE8EDF3),
-    textSecondary: Color(0xFF8FA3BB),
-    textDim: Color(0xFF8299B2),
-    onGold: Color(0xFF241B05), // 7.6:1 on gold
+    textPrimary: Color(0xFFF2F5F1),
+    textSecondary: Color(0xFF9DB3A6),
+    textDim: Color(0xFF647A6D),
+    onGold: Color(0xFF241B05), // 9.5:1 on gold
     onTeal: Color(0xFF06201F), // 6.4:1 on teal
     onSuccess: Color(0xFF0B2E1D), // 5.4:1 on success
     onDanger: Color(0xFF330B08), // 5.6:1 on danger
     onWarning: Color(0xFF38260A), // 6.4:1 on warning
     onInfo: Color(0xFF0A1E3C), // 6.7:1 on info
-    primaryHover: Color(0xFFD6BA85),
-    primaryPressed: Color(0xFFB8985A),
-    primaryDisabled: Color(0xFF2A3550),
-    onPrimaryDisabled: Color(0xFF5C6F8A),
-    secondaryHover: Color(0xFF54C2BD),
+    primaryHover: Color(0xFFE5D3AC),
+    primaryPressed: Color(0xFFC7A871),
+    primaryDisabled: Color(0xFF1A2620),
+    onPrimaryDisabled: Color(0xFF5E7267),
+    secondaryHover: Color(0xFF5CC0B2),
     secondaryPressed: Color(0xFF2F948F),
-    surfaceSubdued: Color(0xFF0C1424),
-    surfaceHovered: Color(0xFF22304A),
-    surfacePressed: Color(0xFF1B2940),
-    surfaceInverse: Color(0xFFF3F4F6),
-    onSurfaceInverse: Color(0xFF111827),
-    borderSubdued: Color(0xFF1F2C40),
-    borderHover: Color(0xFF3A4E6B),
-    borderStrong: Color(0xFF4A5F7E),
+    surfaceSubdued: Color(0xFF0C1410),
+    surfaceHovered: Color(0xFF1E2F26),
+    surfacePressed: Color(0xFF16241C),
+    surfaceInverse: Color(0xFFF2F5F1),
+    onSurfaceInverse: Color(0xFF101B15),
+    borderSubdued: Color(0xFF1C2B22),
+    borderHover: Color(0xFF3A5244),
+    borderStrong: Color(0xFF4E6A58),
     focusRing: Color(0xFFE4C98A),
     overlay: Color(0xB3000000), // 70% black
-    disabledBackground: Color(0xFF1C2434),
-    disabledContent: Color(0xFF56677F),
+    disabledBackground: Color(0xFF1A2620),
+    disabledContent: Color(0xFF5E7267),
     backgroundGradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: [Color(0xFF04011E), Color(0xFF111827), Color(0xFF04011E)],
+      colors: [Color(0xFF0A120E), Color(0xFF0D1712), Color(0xFF0A120E)],
       stops: [0.0, 0.55, 1.0],
     ),
     cardGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0x20C8A96E), Color(0x0D3AAFA9)],
+      colors: [Color(0x1AA8CDB4), Color(0x0A89AF95)],
     ),
     goldGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFFE4C98A), Color(0xFFC8A96E), Color(0xFFB8920E)],
+      colors: [Color(0xFFF0E0BC), Color(0xFFD9BE92), Color(0xFFB08D55)],
     ),
     tealGoldGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFF3AAFA9), Color(0xFFC8A96E)],
+      colors: [Color(0xFF89AF95), Color(0xFFEACBAA)],
     ),
   );
 
-  // --- Light Colors ---
+  // --- Light Colors (porcelain, the icon bodies' own white) ---
   static const light = AppColorsExtension(
-    background: Color(0xFFF9FAFB),
-    deep: Color(0xFFF3F4F6),
+    background: AppPalette.porcelain,
+    deep: Color(0xFFEFEBE0),
     card: Color(0xFFFFFFFF),
-    card2: Color(0xFFF3F4F6),
-    border: Color(0xFFE2E8F0),
-    night: Color(0xFFF9FAFB),
-    gold: AppPalette.gold500,
-    goldLight: AppPalette.gold300,
-    goldDark: Color(0xFFB8920E),
-    goldDim: Color(0x1FC8A96E), // 12% opacity
+    card2: Color(0xFFF1EEE6),
+    border: Color(0xFFDFE5DD),
+    night: AppPalette.porcelain,
+    gold: AppPalette.forest, // primary action = the icons' deep green
+    goldLight: Color(0xFF3E7357),
+    goldDark: AppPalette.forestDeep,
+    goldDim: Color(0x1A2F5D47), // 10% opacity
     teal: AppPalette.teal500,
     tealDim: Color(0x1F3AAFA9),
     success: AppPalette.green500,
@@ -475,54 +586,54 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     successText: Color(0xFF197045), // 6.10:1
     warningText: Color(0xFF7A5210), // 6.90:1
     dangerText: Color(0xFFA81E17), // 7.33:1
-    textPrimary: Color(0xFF111827),
-    textSecondary: Color(0xFF4B5563),
-    textDim: Color(0xFF6B7280),
-    onGold: Color(0xFF241B05), // 7.6:1 on gold
+    textPrimary: Color(0xFF14241C),
+    textSecondary: Color(0xFF4A5D52),
+    textDim: Color(0xFF7A8A80),
+    onGold: Color(0xFFF8F6F0), // 7.0:1 on forest
     onTeal: Color(0xFF06201F), // 6.4:1 on teal
     onSuccess: Color(0xFF0B2E1D), // 5.4:1 on success
     onDanger: Color(0xFF330B08), // 5.6:1 on danger
     onWarning: Color(0xFF38260A), // 6.4:1 on warning
     onInfo: Color(0xFFFFFFFF), // 5.2:1 on blue600
-    primaryHover: Color(0xFFBE9F67),
-    primaryPressed: AppPalette.gold600,
-    primaryDisabled: AppPalette.neutral200,
-    onPrimaryDisabled: AppPalette.neutral400,
+    primaryHover: Color(0xFF3E7357),
+    primaryPressed: Color(0xFF24513A),
+    primaryDisabled: Color(0xFFE4E7E0),
+    onPrimaryDisabled: Color(0xFF9CA8A0),
     secondaryHover: AppPalette.teal600,
     secondaryPressed: AppPalette.teal700,
-    surfaceSubdued: Color(0xFFF7F8FA),
-    surfaceHovered: Color(0xFFF3F5F8),
-    surfacePressed: Color(0xFFEBEFF3),
-    surfaceInverse: Color(0xFF111827),
-    onSurfaceInverse: Color(0xFFF9FAFB),
-    borderSubdued: Color(0xFFEDF0F4),
-    borderHover: AppPalette.neutral300,
-    borderStrong: AppPalette.neutral400,
+    surfaceSubdued: Color(0xFFF7F5EF),
+    surfaceHovered: Color(0xFFEFF0E9),
+    surfacePressed: Color(0xFFE7EAE2),
+    surfaceInverse: Color(0xFF14241C),
+    onSurfaceInverse: Color(0xFFF6F4EE),
+    borderSubdued: Color(0xFFE6EAE3),
+    borderHover: Color(0xFFCBD6CC),
+    borderStrong: Color(0xFF9DB3A4),
     focusRing: AppPalette
-        .gold700, // 4.8:1 on #FFFFFF — clears WCAG 2.2 non-text minimum
-    overlay: Color(0x80000000), // 50% black
-    disabledBackground: Color(0xFFF3F4F6),
-    disabledContent: Color(0xFF9CA3AF),
+        .bronze, // 4.8:1 on #FFFFFF — clears WCAG 2.2 non-text minimum
+    overlay: Color(0x66101B15), // 40% ink
+    disabledBackground: Color(0xFFEFEBE0),
+    disabledContent: Color(0xFF9CA8A0),
     backgroundGradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: [Color(0xFFF9FAFB), Color(0xFFF3F4F6)],
+      colors: [AppPalette.porcelain, Color(0xFFEFEBE0)],
       stops: [0.0, 1.0],
     ),
     cardGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0x10C8A96E), Color(0x0A3AAFA9)],
+      colors: [Color(0x0F2F5D47), Color(0x0A8A6E3F)],
     ),
     goldGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFFE4C98A), Color(0xFFC8A96E), Color(0xFFB8920E)],
+      colors: [Color(0xFFA88454), Color(0xFF8A6E3F), Color(0xFF5C4A2C)],
     ),
     tealGoldGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [Color(0xFF3AAFA9), Color(0xFFC8A96E)],
+      colors: [Color(0xFF89AF95), Color(0xFFEACBAA)],
     ),
   );
 }

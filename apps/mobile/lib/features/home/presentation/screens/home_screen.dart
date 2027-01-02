@@ -1291,13 +1291,17 @@ class _QuickIbadahGridMerged extends ConsumerWidget {
           crossAxisSpacing: 10,
           childAspectRatio: 1.15,
           children: items
+              .indexed
               .map(
-                (item) => _IbadahChipMerged(
-                  emoji: item.$1,
-                  id: item.$2,
-                  label: item.$3,
-                  done: item.$4,
-                  style: s,
+                (entry) => RevealOnScroll(
+                  index: entry.$1,
+                  child: _IbadahChipMerged(
+                    emoji: entry.$2.$1,
+                    id: entry.$2.$2,
+                    label: entry.$2.$3,
+                    done: entry.$2.$4,
+                    style: s,
+                  ),
                 ),
               )
               .toList(),
@@ -1490,7 +1494,13 @@ class _FeatureRow extends StatelessWidget {
           childAspectRatio: 0.8,
           children: _features(
             l10n,
-          ).map((f) => _FeatureItem(f: f, style: s)).toList(),
+          ).indexed.map((entry) {
+            final (index, feature) = entry;
+            return RevealOnScroll(
+              index: index,
+              child: _FeatureItem(f: feature, style: s),
+            );
+          }).toList(),
         ),
       ],
     );

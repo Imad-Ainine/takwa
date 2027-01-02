@@ -2,7 +2,7 @@
 .page {
 	min-height: calc(100vh - 140px);
 	padding: 48px 24px 80px;
-	background: radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.06) 0%, transparent 55%);
+	background: radial-gradient(circle at 50% 0%, rgba(232, 199, 154, 0.06) 0%, transparent 55%);
 }
 
 /* ─── Two-panel layout ────────────────────────────────────────────── */
@@ -86,7 +86,7 @@
 	background: linear-gradient(
 		100deg,
 		var(--card) 30%,
-		rgba(200, 169, 110, 0.1) 50%,
+		rgba(232, 199, 154, 0.1) 50%,
 		var(--card) 70%
 	);
 	background-size: 200% 100%;
@@ -111,13 +111,13 @@
 	width: 72px;
 	height: 72px;
 	border-radius: 50%;
-	background: radial-gradient(circle, rgba(229, 185, 88, 0.2) 0%, transparent 70%);
-	border: 2px solid rgba(229, 185, 88, 0.4);
+	background: radial-gradient(circle, rgba(232, 199, 154, 0.2) 0%, transparent 70%);
+	border: 2px solid rgba(232, 199, 154, 0.4);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	margin: 0 auto 16px;
-	box-shadow: 0 0 24px rgba(229, 185, 88, 0.18);
+	box-shadow: 0 0 24px rgba(232, 199, 154, 0.18);
 }
 
 .avatarEmoji {
@@ -195,7 +195,7 @@
 .downloadGlow {
 	position: absolute;
 	inset: 0;
-	background: radial-gradient(ellipse at 50% -10%, rgba(229, 185, 88, 0.1) 0%, transparent 65%);
+	background: radial-gradient(ellipse at 50% -10%, rgba(232, 199, 154, 0.1) 0%, transparent 65%);
 	pointer-events: none;
 }
 
@@ -222,7 +222,7 @@
 	padding: 3px 10px;
 	border-radius: var(--radius-pill);
 	background: var(--gold-gradient);
-	color: #04011e;
+	color: #0a120e;
 	margin-bottom: 7px;
 }
 
@@ -277,19 +277,19 @@
 	font-size: 0.92rem;
 	font-weight: 700;
 	text-decoration: none;
-	color: #04011e;
+	color: #0a120e;
 	background: var(--gold-gradient);
 	background-size: 200% 100%;
 	border: none;
 	cursor: pointer;
 	transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
-	box-shadow: 0 4px 20px rgba(229, 185, 88, 0.3);
+	box-shadow: 0 4px 20px rgba(232, 199, 154, 0.3);
 }
 
 .downloadBtn:hover {
 	background-position: 100% 0;
 	transform: translateY(-2px);
-	box-shadow: 0 8px 28px rgba(229, 185, 88, 0.48);
+	box-shadow: 0 8px 28px rgba(232, 199, 154, 0.48);
 }
 
 .downloadBtn:active {
@@ -361,8 +361,8 @@
 }
 
 .prayerBadgeDone {
-	background: rgba(16, 185, 129, 0.1);
-	border-color: rgba(16, 185, 129, 0.35);
+	background: rgba(137, 175, 149, 0.1);
+	border-color: rgba(137, 175, 149, 0.35);
 }
 
 .prayerName {
@@ -434,8 +434,8 @@
 }
 
 .prayerCountDone {
-	background: rgba(16, 185, 129, 0.12);
-	border-color: rgba(16, 185, 129, 0.35);
+	background: rgba(137, 175, 149, 0.12);
+	border-color: rgba(137, 175, 149, 0.35);
 	color: var(--success);
 }
 
@@ -503,8 +503,8 @@
 	padding: 12px 16px;
 	border-radius: var(--radius-sm);
 	margin: 0;
-	background: rgba(229, 185, 88, 0.06);
-	border: 1px solid rgba(229, 185, 88, 0.16);
+	background: rgba(232, 199, 154, 0.06);
+	border: 1px solid rgba(232, 199, 154, 0.16);
 }
 
 .sha1Row {

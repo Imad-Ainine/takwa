@@ -68,10 +68,7 @@ class _MainShellState extends ConsumerState<MainShell>
 
     _tabAnims = List.generate(
       5,
-      (i) => AnimationController(
-        vsync: this,
-        duration: const Duration(milliseconds: 300),
-      ),
+      (i) => AnimationController(vsync: this, duration: AppMotion.navSlide),
     );
 
     // تفعيل التبويب الأول
@@ -125,11 +122,16 @@ class _MainShellState extends ConsumerState<MainShell>
       ref.read(currentTabProvider.notifier).state = idx;
     }
 
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    for (final a in _tabAnims) {
+      a.duration = reduced ? Duration.zero : AppMotion.navSlide;
+    }
+
     if (_pageCtrl.hasClients && _pageCtrl.page?.round() != idx) {
       _pageCtrl.animateToPage(
         idx,
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeInOutCubic,
+        duration: reduced ? Duration.zero : AppMotion.pageEnter,
+        curve: AppMotion.emphasized,
       );
     }
   }
@@ -208,10 +210,7 @@ class _MainShellState extends ConsumerState<MainShell>
       }
       _tabAnims = List.generate(
         tabCount,
-        (i) => AnimationController(
-          vsync: this,
-          duration: const Duration(milliseconds: 300),
-        ),
+        (i) => AnimationController(vsync: this, duration: AppMotion.navSlide),
       );
       // Ensure current index is still valid
       final currentIdx = ref.read(currentTabProvider);
@@ -285,6 +284,7 @@ class _BottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final reduced = MediaQuery.disableAnimationsOf(context);
     final radius = BorderRadius.circular(AppRadius.xxl);
 
     return SafeArea(
@@ -327,13 +327,11 @@ class _BottomNav extends StatelessWidget {
                     children: List.generate(tabs.length, (i) {
                       final tab = tabs[i];
                       final isActive = currentIndex == i;
-                      // goldText is the token built for gold sitting on a
-                      // surface rather than a surface sitting on gold: 7.18:1
-                      // on the dark bar, 7.28:1 on the light one. `gold`
-                      // itself only reaches 2.24:1 in light mode, so it stays
-                      // an accent fill and never a foreground.
+                      // v2.1: the active tab takes the icon-matched action
+                      // color (sage on the forest-night bar, forest on the
+                      // porcelain one) — 9.5:1 and 7.6:1 respectively.
                       final foreground = isActive
-                          ? colors.goldText
+                          ? colors.primaryAction
                           : colors.textDim;
                       return Expanded(
                         // One coherent "button, label, selected" stop for
@@ -356,12 +354,18 @@ class _BottomNav extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Transform.scale(
-                                      scale: isActive ? 1.0 + 0.12 * t : 1.0,
+                                      scale: reduced
+                                          ? 1.0
+                                          : isActive
+                                              ? 1.0 + 0.18 * t
+                                              : 1.0,
                                       child: IslamicGlyph(tab.glyph, size: 30),
                                     ),
                                     const SizedBox(height: AppSpacing.xxs),
                                     AnimatedDefaultTextStyle(
-                                      duration: AppMotion.fast,
+                                      duration: reduced
+                                          ? Duration.zero
+                                          : AppMotion.fast,
                                       style: context.typography.caption
                                           .copyWith(
                                             // 11 is Material's smallest

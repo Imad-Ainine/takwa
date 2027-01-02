@@ -6,6 +6,7 @@ import '../tokens/app_spacing.dart';
 import 'app_colors.dart';
 import 'app_decorations.dart';
 import 'app_typography.dart';
+import 'fade_through_transitions.dart';
 
 /// Central theme factory for the Takwa Design System.
 abstract final class AppTheme {
@@ -115,7 +116,10 @@ abstract final class AppTheme {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          // Fade-through (v2.1): the outgoing page yields before the
+          // incoming one rises. iOS keeps Cupertino so the swipe-back
+          // gesture survives; it is reduced-motion aware on its own.
+          TargetPlatform.android: FadeThroughPageTransitionsBuilder(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
         },
       ),

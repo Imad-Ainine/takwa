@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takwa Design System 2.1 — Icon-Derived Palette, Light &amp; Dark</title>
+<style>
+/* ============================================================
+   TAKWA DESIGN SYSTEM 2.1 — PROTOTYPE
+   Palette extracted from the SalahIcons 3D renders:
+   ivory body · sage/mint/forest greens · warm sand accents.
+   One token set, two themes (dark forest-night / light porcelain).
+   ============================================================ */
+
+/* ── Icon-derived ramps (constant across themes) ── */
+:root {
+  --ivory:        #F8F6F0;
+  --porcelain:    #F6F4EE;
+  --mint:         #C5E5CC;
+  --sage:         #89AF95;
+  --sage-soft:    #A8CDB4;
+  --forest:       #2F5D47;
+  --forest-deep:  #1E3D2F;
+  --sand:         #EACBAA;
+  --sand-soft:    #E8C79A;
+  --bronze:       #8A6E3F;
+  --ink:          #101B15;
+
+  /* motion */
+  --m-fast: 180ms; --m-base: 280ms; --m-slow: 420ms; --m-reveal: 480ms;
+  --c-standard: cubic-bezier(0.33, 1, 0.68, 1);
+  --c-emphasized: cubic-bezier(0.65, 0, 0.35, 1);
+  --c-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --r-sm: 10px; --r-md: 16px; --r-lg: 20px; --r-xl: 28px;
+  --maxw: 1120px;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ── Dark theme (default): forest-night ── */
+:root, :root[data-theme="dark"] {
+  --bg: #0A120E;
+  --bg-2: #0D1712;
+  --card: rgba(19, 32, 25, 0.74);
+  --card-solid: #122019;
+  --card-border: rgba(168, 205, 180, 0.22);
+  --card-border-glow: rgba(168, 205, 180, 0.48);
+  --text: #F2F5F1;
+  --text-2: #9DB3A6;
+  --text-3: #647A6D;
+
+  --primary: var(--sage-soft);
+  --on-primary: #0B1512;
+  --primary-dim: rgba(168, 205, 180, 0.14);
+  --accent: var(--sand-soft);
+  --on-accent: #2A1F0E;
+  --accent-dim: rgba(232, 199, 154, 0.12);
+
+  --well-sage:   linear-gradient(145deg, rgba(168,205,180,0.24), rgba(137,175,149,0.09));
+  --well-sand:   linear-gradient(145deg, rgba(232,199,154,0.22), rgba(234,203,170,0.08));
+  --well-mint:   linear-gradient(145deg, rgba(197,229,204,0.2),  rgba(197,229,204,0.07));
+  --well-ivory:  linear-gradient(145deg, rgba(248,246,240,0.16), rgba(248,246,240,0.05));
+  --well-border-sage: rgba(168,205,180,0.42);
+  --well-border-sand: rgba(232,199,154,0.4);
+  --well-border-mint: rgba(197,229,204,0.38);
+  --well-border-ivory: rgba(248,246,240,0.3);
+  --well-glow-sage: 0 6px 18px -6px rgba(137,175,149,0.4);
+  --well-glow-sand: 0 6px 18px -6px rgba(232,199,154,0.38);
+  --well-glow-mint: 0 6px 18px -6px rgba(197,229,204,0.32);
+  --well-glow-ivory: 0 6px 18px -6px rgba(248,246,240,0.22);
+  --glow-sage: rgba(137,175,149,0.45);
+  --glow-sand: rgba(232,199,154,0.40);
+
+  --mesh:
+    radial-gradient(at 8% 0%, rgba(137,175,149,0.16) 0, transparent 52%),
+    radial-gradient(at 96% 22%, rgba(234,203,170,0.1) 0, transparent 50%),
+    radial-gradient(at 50% 88%, rgba(197,229,204,0.07) 0, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+  --mesh-dots: rgba(168, 205, 180, 0.05);
+
+  --grad-brand: linear-gradient(120deg, #F6E9D2 0%, var(--sand-soft) 45%, var(--bronze) 100%);
+  --grad-btn: linear-gradient(135deg, #DCEBE1 0%, var(--sage-soft) 55%, #7FA98C 100%);
+  --grad-btn-accent: linear-gradient(135deg, #F6E3C2 0%, var(--sand-soft) 55%, #C09A63 100%);
+  --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.65), 0 0 0 1px rgba(168,205,180,0.13);
+  --shadow-lift: 0 24px 48px -12px rgba(0,0,0,0.7), 0 0 24px rgba(168,205,180,0.16);
+  --nav-bg: rgba(10, 18, 14, 0.74);
+  --hairline: rgba(168, 205, 180, 0.14);
+  --icon-drop: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+/* ── Light theme: porcelain ── */
+:root[data-theme="light"] {
+  --bg: var(--porcelain);
+  --bg-2: #EFEBE0;
+  --card: rgba(255, 255, 255, 0.86);
+  --card-solid: #FFFFFF;
+  --card-border: rgba(47, 93, 71, 0.16);
+  --card-border-glow: rgba(47, 93, 71, 0.38);
+  --text: #14241C;
+  --text-2: #4A5D52;
+  --text-3: #7A8A80;
+
+  --primary: var(--forest);
+  --on-primary: #F8F6F0;
+  --primary-dim: rgba(47, 93, 71, 0.1);
+  --accent: var(--bronze);
+  --on-accent: #FDF6EA;
+  --accent-dim: rgba(138, 110, 63, 0.1);
+
+  --well-sage:   linear-gradient(145deg, rgba(137,175,149,0.28), rgba(137,175,149,0.12));
+  --well-sand:   linear-gradient(145deg, rgba(234,203,170,0.4), rgba(234,203,170,0.16));
+  --well-mint:   linear-gradient(145deg, rgba(197,229,204,0.5), rgba(197,229,204,0.2));
+  --well-ivory:  linear-gradient(145deg, rgba(248,246,240,0.9), rgba(248,246,240,0.5));
+  --well-border-sage: rgba(47, 93, 71, 0.4);
+  --well-border-sand: rgba(138, 110, 63, 0.42);
+  --well-border-mint: rgba(47, 93, 71, 0.3);
+  --well-border-ivory: rgba(47, 93, 71, 0.22);
+  --well-glow-sage: 0 6px 18px -6px rgba(47,93,71,0.3);
+  --well-glow-sand: 0 6px 18px -6px rgba(138,110,63,0.28);
+  --well-glow-mint: 0 6px 18px -6px rgba(47,93,71,0.22);
+  --well-glow-ivory: 0 6px 18px -6px rgba(47,93,71,0.16);
+  --glow-sage: rgba(47,93,71,0.30);
+  --glow-sand: rgba(138,110,63,0.28);
+
+  --mesh:
+    radial-gradient(at 8% 0%, rgba(137,175,149,0.22) 0, transparent 52%),
+    radial-gradient(at 96% 22%, rgba(234,203,170,0.2) 0, transparent 50%),
+    radial-gradient(at 50% 88%, rgba(47,93,71,0.08) 0, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+  --mesh-dots: rgba(47, 93, 71, 0.05);
+
+  --grad-brand: linear-gradient(120deg, var(--forest-deep) 0%, var(--forest) 50%, var(--bronze) 100%);
+  --grad-btn: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+  --grad-btn-accent: linear-gradient(135deg, #A88454 0%, var(--bronze) 100%);
+  --shadow-card: 0 10px 30px -12px rgba(30, 61, 47, 0.25), 0 0 0 1px rgba(47,93,71,0.1);
+  --shadow-lift: 0 24px 48px -14px rgba(30, 61, 47, 0.32), 0 0 24px rgba(137,175,149,0.25);
+  --nav-bg: rgba(246, 244, 238, 0.8);
+  --hairline: rgba(47, 93, 71, 0.14);
+  --icon-drop: drop-shadow(0 3px 6px rgba(30, 61, 47, 0.25));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html[data-motion="reduced"] { scroll-behavior: auto; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); line-height: 1.6; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--m-base) var(--c-standard), color var(--m-base) var(--c-standard);
+}
+::selection { background: var(--accent-dim); }
+img { user-select: none; }
+
+.mesh { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--mesh); transition: background var(--m-base); }
+.mesh::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(var(--mesh-dots) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  backdrop-filter: blur(14px); background: var(--nav-bg);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-inner { max-width: var(--maxw); margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 8px 14px; border-radius: 999px;
+  transition: color var(--m-fast) var(--c-standard), background var(--m-fast) var(--c-standard);
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); background: var(--accent-dim); }
+.nav-btns { display: flex; gap: 8px; }
+.icon-btn {
+  display: inline-flex; align-items: center; gap: 7px; font: 600 12px var(--font);
+  color: var(--text-2); border: 1px solid var(--card-border); border-radius: 999px;
+  padding: 7px 13px; cursor: pointer; background: transparent;
+  transition: color var(--m-fast), background var(--m-fast), border-color var(--m-fast);
+}
+.icon-btn:hover { color: var(--accent); border-color: var(--card-border-glow); }
+.icon-btn svg { width: 14px; height: 14px; }
+.icon-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage-soft); box-shadow: 0 0 8px var(--sage-soft); transition: all var(--m-fast); }
+.icon-btn.reduced .dot { background: var(--text-3); box-shadow: none; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--sand-soft), var(--sage-soft));
+  box-shadow: 0 0 12px var(--accent-dim); transition: width 80ms linear; }
+
+/* ---------- IconWell ---------- */
+.well {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-md); position: relative; flex: none;
+  transition: transform var(--m-fast) var(--c-spring), box-shadow var(--m-base) var(--c-standard);
+}
+.well img { width: 62%; height: 62%; object-fit: contain; filter: var(--icon-drop); }
+.well.sage   { background: var(--well-sage);   border: 1px solid var(--well-border-sage);   box-shadow: 0 0 20px var(--glow-sage); }
+.well.sand   { background: var(--well-sand);   border: 1px solid var(--well-border-sand);   box-shadow: var(--well-glow-sand); }
+.well.mint   { background: var(--well-mint);   border: 1px solid var(--well-border-mint);   box-shadow: var(--well-glow-mint); }
+.well.ivory  { background: var(--well-ivory);  border: 1px solid var(--well-border-ivory);  box-shadow: var(--well-glow-ivory); }
+.well.plain  { background: var(--primary-dim); border: 1px dashed var(--card-border-glow); box-shadow: none; }
+.well.s34 { width: 34px; height: 34px; } .well.s40 { width: 40px; height: 40px; }
+.well.s48 { width: 48px; height: 48px; } .well.s56 { width: 56px; height: 56px; }
+.well.s64 { width: 64px; height: 64px; } .well.s72 { width: 72px; height: 72px; }
+.well-btn { cursor: pointer; }
+.well-btn:hover { transform: translateY(-3px) scale(1.05); }
+.well-btn:active { transform: scale(0.94); }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+section { padding: 92px 0 36px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-dim);
+  border: 1px solid var(--card-border-glow); border-radius: 999px; padding: 6px 14px;
+}
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.02em; margin: 18px 0 16px; font-weight: 800; }
+.grad { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.01em; margin-bottom: 10px; font-weight: 800; }
+h3 { font-size: 17px; font-weight: 700; }
+p.lead { color: var(--text-2); font-size: 17px; max-width: 660px; }
+.sec-head { margin-bottom: 34px; }
+.sec-head p { color: var(--text-2); margin-top: 8px; max-width: 660px; }
+code { color: var(--accent); font-size: 0.92em; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 168px 0 76px; min-height: 90vh; display: flex; align-items: center; }
+.hero-inner { position: relative; z-index: 2; max-width: 680px; }
+.hero p.lead { font-size: 19px; }
+.cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-weight: 700; font-size: 15px; padding: 13px 24px; border-radius: 999px;
+  transition: transform var(--m-fast) var(--c-spring), box-shadow var(--m-base) var(--c-standard), background var(--m-fast);
+  cursor: pointer; border: none; font-family: var(--font);
+}
+.btn-primary { color: var(--on-primary); background: var(--grad-btn); box-shadow: 0 8px 24px -6px var(--glow-sage), inset 0 1px 0 rgba(255,255,255,0.5); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-accent { color: var(--on-accent); background: var(--grad-btn-accent); box-shadow: 0 8px 24px -6px var(--glow-sand); }
+.btn-accent:hover { transform: translateY(-2px); }
+.btn-ghost { color: var(--accent); background: var(--accent-dim); border: 1px solid var(--card-border-glow); }
+.btn-ghost:hover { transform: translateY(-2px); background: var(--primary-dim); }
+.hero-stats { display: flex; gap: 32px; margin-top: 42px; flex-wrap: wrap; }
+.stat b { display: block; font-size: 25px; font-weight: 800; color: var(--accent); }
+.stat span { font-size: 12.5px; color: var(--text-3); letter-spacing: 0.04em; text-transform: uppercase; }
+
+.orbit { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.orbit .well { position: absolute; animation: floaty 7s ease-in-out infinite; }
+.orbit .w1 { top: 12%; right: 20%; animation-delay: 0s; }
+.orbit .w2 { top: 30%; right: 7%; animation-delay: -1.4s; }
+.orbit .w3 { top: 55%; right: 25%; animation-delay: -2.6s; }
+.orbit .w4 { top: 72%; right: 9%; animation-delay: -3.8s; }
+.orbit .w5 { top: 16%; right: 38%; animation-delay: -5s; }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-16px) rotate(2deg); } }
+
+/* harmony strip: the palette as one gradient */
+.harmony { height: 14px; border-radius: 999px; margin-top: 26px; max-width: 520px;
+  background: linear-gradient(90deg, var(--ivory), var(--mint), var(--sage), var(--forest), var(--sand), var(--bronze));
+  box-shadow: var(--shadow-card); }
+
+/* ---------- Cards ---------- */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--r-lg); padding: 26px; box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+  transition: transform var(--m-base) var(--c-standard), box-shadow var(--m-base) var(--c-standard), border-color var(--m-base);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: var(--card-border-glow); }
+.card .well { margin-bottom: 16px; }
+.card p { color: var(--text-2); font-size: 14.5px; margin-top: 6px; }
+.card .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(24px);
+  transition: opacity var(--m-reveal) var(--c-standard), transform var(--m-reveal) var(--c-standard);
+  transition-delay: calc(var(--i, 0) * 60ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Palette section ---------- */
+.extracted { display: flex; gap: 14px; flex-wrap: wrap; margin: 22px 0 8px; }
+.swatch { display: flex; flex-direction: column; gap: 8px; width: 118px; }
+.swatch .chipc { height: 64px; border-radius: var(--r-md); border: 1px solid var(--card-border); box-shadow: var(--shadow-card); }
+.swatch b { font-size: 13px; }
+.swatch code { font-size: 11.5px; color: var(--text-3); }
+.swatch span { font-size: 11.5px; color: var(--text-3); }
+.theme-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+.theme-card { border-radius: var(--r-lg); padding: 24px; border: 1px solid var(--card-border); box-shadow: var(--shadow-card); }
+.theme-card.dark  { background: linear-gradient(160deg, #0A120E, #0D1712); color: #F2F5F1; }
+.theme-card.light { background: linear-gradient(160deg, #FFFFFF, #F6F4EE); color: #14241C; }
+.theme-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.theme-card .mini { display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; }
+.theme-card .mrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.theme-card .sw { width: 18px; height: 18px; border-radius: 6px; display: inline-block; border: 1px solid rgba(128,128,128,0.35); }
+.theme-card code { font-size: 11px; opacity: 0.8; }
+.theme-note { font-size: 13px; color: var(--text-3); margin-top: 14px; }
+.vs-strip { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin-top: 26px; }
+.vs-badge { display: flex; align-items: center; justify-content: center; }
+.vs-badge span { font-size: 11px; font-weight: 800; color: var(--on-primary); background: var(--grad-btn); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--glow-sage); }
+.old-pal, .new-pal { border-radius: var(--r-md); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.old-pal { background: rgba(128,128,128,0.06); border: 1px dashed var(--card-border-glow); }
+.new-pal { background: var(--card); border: 1px solid var(--card-border-glow); box-shadow: var(--shadow-card); }
+.pal-row { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--text-2); flex-wrap: wrap; }
+.pal-row .sw { width: 22px; height: 22px; }
+
+/* ---------- Icon section ---------- */
+.compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; margin-top: 8px; }
+.vs { display: flex; align-items: center; justify-content: center; }
+.vs span { font-size: 12px; font-weight: 800; color: var(--on-primary); background: var(--grad-btn); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--glow-sage); }
+.before, .after { border-radius: var(--r-lg); padding: 24px; }
+.before { background: var(--primary-dim); border: 1px dashed var(--card-border-glow); }
+.after { background: var(--card); border: 1px solid var(--card-border-glow); box-shadow: var(--shadow-card); }
+.emoji-row { display: flex; gap: 18px; font-size: 34px; flex-wrap: wrap; margin-top: 14px; opacity: 0.85; }
+.chip-col { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.chip { display: flex; align-items: center; gap: 12px; }
+.chip .lbl { font-size: 14px; color: var(--text-2); min-width: 92px; font-weight: 600; }
+.chip .sub { font-size: 12px; color: var(--text-3); }
+.anatomy { display: flex; gap: 22px; align-items: center; margin-top: 24px; flex-wrap: wrap; }
+.layer { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
+.layer .sw { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--card-border); }
+.sizes { display: flex; align-items: flex-end; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+.size-cell { text-align: center; }
+.size-cell small { display: block; margin-top: 8px; color: var(--text-3); font-size: 11.5px; }
+.tint-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.tint { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); }
+
+/* ---------- Motion ---------- */
+.curves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.curve-stage { position: relative; height: 110px; margin: 16px 0 10px; border-radius: var(--r-md); background: var(--primary-dim); border: 1px solid var(--card-border); overflow: hidden; }
+.curve-track { position: absolute; left: 24px; right: 24px; top: 50%; height: 2px; background: var(--card-border-glow); transform: translateY(-50%); }
+.curve-dot { position: absolute; top: 50%; left: 24px; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #F6E9D2, var(--sand-soft) 60%, var(--bronze));
+  box-shadow: 0 0 14px var(--glow-sand); }
+.curve-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-3); }
+.curve-meta button {
+  font: 600 12px var(--font); color: var(--accent); background: var(--accent-dim);
+  border: 1px solid var(--card-border-glow); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+  transition: background var(--m-fast);
+}
+.curve-meta button:hover { background: var(--primary-dim); }
+.spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.spec { background: var(--primary-dim); border: 1px solid var(--card-border); border-radius: var(--r-md); padding: 16px 18px; }
+.spec b { color: var(--accent); font-size: 14px; display: block; margin-bottom: 4px; }
+.spec code { font-size: 12.5px; }
+
+/* ---------- Phone demo ---------- */
+.demo-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+.phone {
+  width: 340px; max-width: 100%; margin: 0 auto; border-radius: 40px; padding: 12px;
+  background: linear-gradient(160deg, var(--card-solid), var(--bg-2));
+  border: 1px solid var(--card-border-glow);
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.55), 0 0 60px var(--accent-dim);
+}
+.phone-screen { border-radius: 30px; overflow: hidden; background: var(--bg-2); height: 640px; display: flex; flex-direction: column; position: relative; }
+.statusbar { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 11px; color: var(--text-2); background: var(--nav-bg); }
+.page-viewport { flex: 1; position: relative; overflow: hidden; }
+.page {
+  position: absolute; inset: 0; padding: 18px 16px 86px; overflow-y: auto;
+  opacity: 0; transform: translateY(16px) scale(0.985); pointer-events: none;
+  transition: opacity var(--m-slow) var(--c-standard) 80ms, transform var(--m-slow) var(--c-standard) 80ms;
+  scrollbar-width: none;
+}
+.page::-webkit-scrollbar { display: none; }
+.page.leaving { opacity: 0; transform: translateY(-10px) scale(0.97);
+  transition: opacity var(--m-fast) var(--c-emphasized), transform var(--m-fast) var(--c-emphasized); }
+.page.current { opacity: 1; transform: none; pointer-events: auto; }
+.page h4 { font-size: 19px; font-weight: 800; margin-bottom: 2px; }
+.page .page-sub { font-size: 12px; color: var(--text-3); margin-bottom: 14px; }
+.bottom-nav {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; height: 62px;
+  background: var(--card); border: 1px solid var(--card-border-glow);
+  border-radius: 22px; display: flex; align-items: center; padding: 0 8px; gap: 4px;
+  backdrop-filter: blur(8px); z-index: 5;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 10.5px; font-weight: 600; color: var(--text-3); cursor: pointer;
+  padding: 8px 0; border-radius: 16px; border: none; background: none; font-family: var(--font);
+  transition: color var(--m-fast) var(--c-standard);
+}
+.nav-item img { width: 24px; height: 24px; object-fit: contain; transition: transform var(--m-base) var(--c-spring); filter: var(--icon-drop); }
+.nav-item.active { color: var(--accent); }
+.nav-item.active img { transform: translateY(-2px) scale(1.18); }
+.nav-pill {
+  position: absolute; top: 6px; height: 50px; border-radius: 16px;
+  background: var(--accent-dim);
+  border: 1px solid var(--card-border-glow);
+  transition: left var(--m-base) var(--c-spring), width var(--m-base) var(--c-spring);
+  pointer-events: none;
+}
+.bottom-nav .nav-item { position: relative; z-index: 1; }
+
+.prayer-hero { border-radius: var(--r-md); padding: 20px; margin-bottom: 14px;
+  background: linear-gradient(140deg, var(--accent-dim), transparent);
+  border: 1px solid var(--card-border-glow);
+  box-shadow: var(--shadow-card);
+}
+.prayer-hero .next-lbl { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.prayer-hero .next-name { font-size: 26px; font-weight: 800; margin: 2px 0; }
+.prayer-hero .count { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.prayer-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: var(--r-sm); margin-bottom: 6px; background: var(--primary-dim); border: 1px solid transparent; }
+.prayer-row.next { background: var(--accent-dim); border-color: var(--card-border-glow); }
+.prayer-row .t { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; }
+.prayer-row .n { font-size: 13.5px; font-weight: 600; }
+.ring-wrap { display: flex; flex-direction: column; align-items: center; padding: 12px 0 4px; }
+.ring { width: 190px; height: 190px; position: relative; }
+.ring svg { transform: rotate(-90deg); }
+.ring .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring .count-big { font-size: 42px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ring .count-lbl { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em; }
+.dhikr-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-sm); background: var(--primary-dim); margin-bottom: 8px; }
+.dhikr-row .ar { font-size: 16px; }
+.dhikr-row .c { margin-left: auto; font-size: 12px; color: var(--accent); font-weight: 700; }
+.surah-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-sm); background: var(--primary-dim); margin-bottom: 8px; }
+.surah-row .num { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-dim); border: 1px solid var(--card-border-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.surah-row .nm { font-weight: 700; font-size: 14px; }
+.surah-row .mt { font-size: 11.5px; color: var(--text-3); }
+.surah-row .ays { margin-left: auto; font-size: 12px; color: var(--text-2); }
+.compass { width: 230px; height: 230px; margin: 14px auto; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 50% 35%, var(--primary-dim), var(--card-solid) 70%);
+  border: 1px solid var(--card-border-glow);
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.35), 0 0 40px var(--accent-dim);
+}
+.compass .dial { position: absolute; inset: 14px; border-radius: 50%; border: 1px dashed var(--card-border-glow); }
+.compass .needle { position: absolute; left: 50%; top: 50%; width: 4px; height: 96px; margin: -96px 0 0 -2px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--sand-soft), transparent);
+  transform-origin: 50% 100%; transform: rotate(38deg);
+  transition: transform 1.2s var(--c-spring);
+}
+.compass .kaaba { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; }
+.compass .kaaba img { width: 100%; height: 100%; object-fit: contain; filter: var(--icon-drop); }
+.compass-lbl { text-align: center; font-size: 12.5px; color: var(--text-2); }
+.compass-lbl b { color: var(--accent); }
+.demo-copy .btn { margin-top: 16px; }
+.log-line { margin-top: 16px; font-size: 12px; color: var(--text-3);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--primary-dim); border: 1px solid var(--card-border);
+  border-radius: var(--r-sm); padding: 10px 14px; min-height: 38px;
+}
+.log-line b { color: var(--accent); }
+
+/* ---------- Tokens ---------- */
+.tokens { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.token-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--shadow-card); backdrop-filter: blur(8px); }
+.token-card h3 { margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.token-card h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--glow-sand); }
+.trow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--hairline); font-size: 13px; }
+.trow:last-child { border-bottom: none; }
+.trow code { font-size: 12px; }
+.trow .val { color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
+.sw { width: 18px; height: 18px; border-radius: 6px; display: inline-block; vertical-align: -4px; margin-right: 8px; border: 1px solid var(--card-border); }
+
+footer { border-top: 1px solid var(--hairline); margin-top: 80px; padding: 44px 0 60px; color: var(--text-3); font-size: 13.5px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.pill-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--card-border-glow); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; }
+.pill-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 var(--accent-dim);} 50% { box-shadow: 0 0 0 7px transparent;} }
+
+/* ---------- Reduced motion ---------- */
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+}
+html[data-motion="reduced"] .reveal { opacity: 1; transform: none; }
+html[data-motion="reduced"] .orbit .well { animation: none; }
+
+@media (max-width: 900px) {
+  .grid3, .curves, .theme-cards { grid-template-columns: 1fr; }
+  .grid2, .tokens, .spec-list, .demo-grid { grid-template-columns: 1fr; }
+  .compare, .vs-strip { grid-template-columns: 1fr; }
+  .vs, .vs-badge { transform: rotate(90deg); height: 40px; }
+  .nav-links { display: none; }
+  .orbit { opacity: 0.35; }
+  .hero { min-height: auto; }
+}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#overview">
+      <span class="well sage s34"><img src="assets/crescent.webp" alt=""></span>
+      Takwa <span style="color:var(--accent)">DS 2.1</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#palette">Palette</a>
+      <a href="#icons">Icons</a>
+      <a href="#motion">Motion</a>
+      <a href="#demo">App demo</a>
+      <a href="#tokens">Tokens</a>
+    </nav>
+    <div class="nav-btns">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light / dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <button class="icon-btn" id="motionToggle" aria-pressed="false" aria-label="Toggle reduced motion">
+        <span class="dot"></span><span id="motionLabel">Motion on</span>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="overview">
+  <div class="orbit" id="orbit" aria-hidden="true">
+    <span class="well sage s72 w1"><img src="assets/mosque.webp" alt=""></span>
+    <span class="well mint s64 w2"><img src="assets/mushaf.webp" alt=""></span>
+    <span class="well sand s64 w3"><img src="assets/tasbih.webp" alt=""></span>
+    <span class="well ivory s56 w4"><img src="assets/qiblah-compass.webp" alt=""></span>
+    <span class="well sage s56 w5"><img src="assets/kaaba.webp" alt=""></span>
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow reveal" style="--i:0">Design proposal v2.1 · palette extracted from your 3D icons</span>
+      <h1 class="reveal" style="--i:1">Colors pulled from the icons.<br><span class="grad">One palette, both themes.</span></h1>
+      <p class="lead reveal" style="--i:2">
+        I sampled the SalahIcons 3D renders pixel-by-pixel: ivory bodies, sage &amp; forest greens,
+        warm sand accents. Those exact colors now drive the whole system — in a
+        <b style="color:var(--accent)">forest-night dark</b> and a <b style="color:var(--accent)">porcelain light</b> theme,
+        so the icons never clash with their background again. Flip the theme toggle above and watch every surface stay in harmony.
+      </p>
+      <div class="cta-row reveal" style="--i:3">
+        <a class="btn btn-primary" href="#demo">▶&nbsp; Try the animated app demo</a>
+        <a class="btn btn-ghost" href="#palette">See the extracted palette</a>
+      </div>
+      <div class="harmony reveal" style="--i:4" title="ivory → mint → sage → forest · sand → bronze"></div>
+      <div class="hero-stats reveal" style="--i:5">
+        <div class="stat"><b>6</b><span>icon-derived colors</span></div>
+        <div class="stat"><b>2</b><span>full themes</span></div>
+        <div class="stat"><b>AA</b><span>contrast in both</span></div>
+        <div class="stat"><b>60ms</b><span>reveal stagger</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PALETTE ============ -->
+<section id="palette">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Step 1 · the source of truth</span>
+      <h2 class="reveal" style="--i:1">From icon pixels to tokens.</h2>
+      <p class="reveal" style="--i:2">Quantizing all 13 renders shows a consistent family: ~60% ivory/white bodies, saturated greens at 120–160° (sage → forest), warm 20–40° sand in the detail accents, and soft black ink. The palette below is those measurements, tuned for WCAG AA in both themes.</p>
+    </div>
+
+    <div class="extracted reveal" style="--i:0">
+      <div class="swatch"><span class="chipc" style="background:#F8F6F0"></span><b>Ivory</b><code>#F8F6F0</code><span>icon body · light bg</span></div>
+      <div class="swatch"><span class="chipc" style="background:#C5E5CC"></span><b>Mint</b><code>#C5E5CC</code><span>light green accent</span></div>
+      <div class="swatch"><span class="chipc" style="background:#89AF95"></span><b>Sage</b><code>#89AF95</code><span>dominant green</span></div>
+      <div class="swatch"><span class="chipc" style="background:#2F5D47"></span><b>Forest</b><code>#2F5D47</code><span>deep green · primary</span></div>
+      <div class="swatch"><span class="chipc" style="background:#EACBAA"></span><b>Sand</b><code>#EACBAA</code><span>warm accent</span></div>
+      <div class="swatch"><span class="chipc" style="background:#8A6E3F"></span><b>Bronze</b><code>#8A6E3F</code><span>sand deep · text accent</span></div>
+    </div>
+
+    <div class="theme-cards">
+      <div class="theme-card dark reveal" style="--i:1">
+        <h3>🌙 Forest-night · dark</h3>
+        <div class="mini">
+          <div class="mrow"><span><span class="sw" style="background:#0A120E"></span> background</span><code>#0A120E</code></div>
+          <div class="mrow"><span><span class="sw" style="background:rgba(19,32,25,.9)"></span> card · glass</span><code>rgba(19,32,25,.74)</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#F2F5F1"></span> text</span><code>#F2F5F1</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#A8CDB4"></span> primary · sage</span><code>#A8CDB4</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#E8C79A"></span> accent · sand</span><code>#E8C79A</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#89AF95"></span> icon green</span><code>#89AF95</code></div>
+        </div>
+      </div>
+      <div class="theme-card light reveal" style="--i:2">
+        <h3>☀️ Porcelain · light</h3>
+        <div class="mini">
+          <div class="mrow"><span><span class="sw" style="background:#F6F4EE"></span> background</span><code>#F6F4EE</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#FFFFFF"></span> card</span><code>#FFFFFF</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#14241C"></span> text · ink</span><code>#14241C</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#2F5D47"></span> primary · forest</span><code>#2F5D47</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#8A6E3F"></span> accent · bronze</span><code>#8A6E3F</code></div>
+          <div class="mrow"><span><span class="sw" style="background:#89AF95"></span> icon green</span><code>#89AF95</code></div>
+        </div>
+      </div>
+    </div>
+    <p class="theme-note reveal" style="--i:3">Contrast verified with WCAG math: dark text/bg 17.3:1 · dark primary on card 9.5:1 · ink on sage buttons 10.7:1 · light text/bg 14.7:1 · forest on white 7.6:1 · bronze on white 4.8:1.</p>
+
+    <div class="vs-strip">
+      <div class="old-pal reveal" style="--i:0">
+        <span class="tag" style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)">Old · midnight + metal gold</span>
+        <div class="pal-row"><span class="sw" style="background:#04011E"></span><span class="sw" style="background:#C8A96E"></span><span class="sw" style="background:#3AAFA9"></span><span class="sw" style="background:#E4C98A"></span><span>cyan-teal fights the icons’ sage; gold reads metallic vs their matte sand</span></div>
+      </div>
+      <div class="vs-badge reveal" style="--i:1"><span>→</span></div>
+      <div class="new-pal reveal" style="--i:2">
+        <span class="tag" style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">New · icon-derived</span>
+        <div class="pal-row"><span class="sw" style="background:#0A120E"></span><span class="sw" style="background:#89AF95"></span><span class="sw" style="background:#EACBAA"></span><span class="sw" style="background:#2F5D47"></span><span>greens and sand lifted from the renders — icons sit inside their own palette</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICONS ============ -->
+<section id="icons">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Step 2 · framing</span>
+      <h2 class="reveal" style="--i:1">The <span class="grad">IconWell</span>, tinted with icon colors.</h2>
+      <p class="reveal" style="--i:2">Each well uses a tint sampled from the icons themselves — sage, sand, mint, ivory — so a 3D render always rests on a surface that already belongs to its own color family.</p>
+    </div>
+
+    <div class="compare">
+      <div class="before reveal" style="--i:0">
+        <span class="tag" style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)">Before · raw emoji / loose images</span>
+        <div class="emoji-row"><span>🕌</span><span>📖</span><span>📿</span><span>🧭</span><span>🌙</span><span>🕋</span></div>
+        <p style="margin-top:14px;font-size:13px;color:var(--text-3)">No surface, no glow, no state — the renders’ whites and greens have no home.</p>
+      </div>
+      <div class="vs reveal" style="--i:1"><span>→</span></div>
+      <div class="after reveal" style="--i:2">
+        <span class="tag" style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">After · IconWell + 3D icon</span>
+        <div class="chip-col">
+          <div class="chip"><span class="well sage s56"><img src="assets/mosque.webp" alt=""></span><div><div class="lbl">Prayer</div><div class="sub">sage well · next-prayer glow</div></div></div>
+          <div class="chip"><span class="well sand s56"><img src="assets/mushaf.webp" alt=""></span><div><div class="lbl">Quran</div><div class="sub">sand well · recitation</div></div></div>
+          <div class="chip"><span class="well mint s56"><img src="assets/tasbih.webp" alt=""></span><div><div class="lbl">Dhikr</div><div class="sub">mint well · counter</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="--i:3; margin-top:22px">
+      <h3>Anatomy — every layer is a token</h3>
+      <div class="anatomy">
+        <div class="layer"><span class="sw" style="background:var(--well-sage)"></span> tint gradient (from icon hues)</div>
+        <div class="layer"><span class="sw" style="background:transparent;border-color:var(--well-border-sage)"></span> 1px border · 40%</div>
+        <div class="layer"><span class="sw" style="background:var(--glow-sage)"></span> ambient glow shadow</div>
+        <div class="layer"><span class="sw" style="background:var(--card-solid)"></span> radius 16–20px</div>
+        <div class="layer"><span class="sw" style="background:var(--grad-btn)"></span> press: scale .94 · 180ms</div>
+      </div>
+      <div class="tint-row">
+        <div class="tint"><span class="well sage s56"><img src="assets/mosque.webp" alt=""></span>sage</div>
+        <div class="tint"><span class="well sand s56"><img src="assets/giving-salam.webp" alt=""></span>sand</div>
+        <div class="tint"><span class="well mint s56"><img src="assets/prayer-streak.webp" alt=""></span>mint</div>
+        <div class="tint"><span class="well ivory s56"><img src="assets/geometric-star.webp" alt=""></span>ivory</div>
+      </div>
+      <div class="sizes">
+        <div class="size-cell"><span class="well sage s40"><img src="assets/crescent.webp" alt=""></span><small>40 · list row</small></div>
+        <div class="size-cell"><span class="well mint s48"><img src="assets/prayer-streak.webp" alt=""></span><small>48 · chip</small></div>
+        <div class="size-cell"><span class="well sand s56"><img src="assets/tasbih.webp" alt=""></span><small>56 · card</small></div>
+        <div class="size-cell"><span class="well ivory s64"><img src="assets/sunrise.webp" alt=""></span><small>64 · feature</small></div>
+        <div class="size-cell"><span class="well sage s72"><img src="assets/kaaba.webp" alt=""></span><small>72 · hero</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOTION ============ -->
+<section id="motion">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Step 3 · choreography</span>
+      <h2 class="reveal" style="--i:1">Motion with a <span class="grad">shared vocabulary</span>.</h2>
+      <p class="reveal" style="--i:2">Three curves, four durations, one stagger step — scroll reveals and page transitions become tokens, not one-offs. Hover or replay each curve:</p>
+    </div>
+
+    <div class="curves">
+      <div class="card curve-card reveal" style="--i:0">
+        <h3>Standard <span style="color:var(--text-3);font-weight:500">· entrances</span></h3>
+        <div class="curve-stage"><div class="curve-track"></div><div class="curve-dot" data-ease="outCubic"></div></div>
+        <div class="curve-meta"><span>easeOutCubic · 480ms</span><button data-replay="outCubic">Replay</button></div>
+      </div>
+      <div class="card curve-card reveal" style="--i:1">
+        <h3>Emphasized <span style="color:var(--text-3);font-weight:500">· page moves</span></h3>
+        <div class="curve-stage"><div class="curve-track"></div><div class="curve-dot" data-ease="inOutCubic"></div></div>
+        <div class="curve-meta"><span>easeInOutCubic · 420ms</span><button data-replay="inOutCubic">Replay</button></div>
+      </div>
+      <div class="card curve-card reveal" style="--i:2">
+        <h3>Tactile <span style="color:var(--text-3);font-weight:500">· taps &amp; nav</span></h3>
+        <div class="curve-stage"><div class="curve-track"></div><div class="curve-dot" data-ease="outBack"></div></div>
+        <div class="curve-meta"><span>easeOutBack · 280ms</span><button data-replay="outBack">Replay</button></div>
+      </div>
+    </div>
+
+    <div class="spec-list">
+      <div class="spec reveal" style="--i:0">
+        <b>Scroll reveal — “fade + rise”</b>
+        opacity 0→1 · translateY 24px→0 · 480ms standard<br>
+        <code>stagger = index × 60ms · collapses under reduced motion</code>
+      </div>
+      <div class="spec reveal" style="--i:1">
+        <b>Page transition — “fade-through”</b>
+        exit 180ms emphasized → enter 420ms standard (+80ms delay)<br>
+        <code>nav pill slides 280ms tactile · icons lift &amp; glow</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP DEMO ============ -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Step 4 · live demo</span>
+      <h2 class="reveal" style="--i:1">Navigate the app. <span class="grad">Feel the transitions.</span></h2>
+      <p class="reveal" style="--i:2">A miniature Takwa shell in the current theme. Tap the tabs — and flip the theme toggle to see the whole shell, icons included, stay in palette. <b style="color:var(--accent)">Try it in light mode.</b></p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="reveal" style="--i:0">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="statusbar"><span>9:41</span><span> Takwa · تَقْوَى </span><span>100%</span></div>
+            <div class="page-viewport" id="viewport">
+
+              <div class="page current" data-page="prayer">
+                <h4>Prayer Times</h4>
+                <div class="page-sub">’Aïn Benian, Algiers · 12 Jumada I 1448</div>
+                <div class="prayer-hero">
+                  <div class="next-lbl">Next prayer</div>
+                  <div class="next-name">Asr <span style="font-size:14px;color:var(--text-2);font-weight:600">العصر</span></div>
+                  <div class="count">02:14:36 remaining</div>
+                </div>
+                <div class="prayer-row"><span class="well sand s40"><img src="assets/sunrise.webp" alt=""></span><span class="n">Fajr · الفجر</span><span class="t">05:42</span></div>
+                <div class="prayer-row"><span class="well sage s40"><img src="assets/time-and-direction.webp" alt=""></span><span class="n">Dhuhr · الظهر</span><span class="t">12:48</span></div>
+                <div class="prayer-row next"><span class="well mint s40"><img src="assets/mosque.webp" alt=""></span><span class="n">Asr · العصر</span><span class="t">15:52</span></div>
+                <div class="prayer-row"><span class="well ivory s40"><img src="assets/crescent.webp" alt=""></span><span class="n">Maghrib · المغرب</span><span class="t">18:24</span></div>
+                <div class="prayer-row"><span class="well sage s40"><img src="assets/geometric-star.webp" alt=""></span><span class="n">Isha · العشاء</span><span class="t">19:47</span></div>
+              </div>
+
+              <div class="page" data-page="tasbih">
+                <h4>Dhikr &amp; Tasbih</h4>
+                <div class="page-sub">Tap the counter · goal 33×3</div>
+                <div class="ring-wrap">
+                  <div class="ring">
+                    <svg width="190" height="190">
+                      <circle cx="95" cy="95" r="84" fill="none" style="stroke:var(--card-border)" stroke-width="10"/>
+                      <circle cx="95" cy="95" r="84" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="158.3"/>
+                      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8C79A"/><stop offset="1" stop-color="#89AF95"/></linearGradient></defs>
+                    </svg>
+                    <div class="center"><div class="count-big" id="tasbihCount">33</div><div class="count-lbl">SubḥānAllāh</div></div>
+                  </div>
+                </div>
+                <div class="dhikr-row"><span class="well mint s40"><img src="assets/tasbih.webp" alt=""></span><div><div class="ar">سُبْحَانَ الله</div><div style="font-size:11px;color:var(--text-3)">Glory be to Allah</div></div><span class="c">33 / 33</span></div>
+                <div class="dhikr-row"><span class="well sand s40"><img src="assets/geometric-star.webp" alt=""></span><div><div class="ar">الْحَمْدُ لِلَّه</div><div style="font-size:11px;color:var(--text-3)">All praise is due to Allah</div></div><span class="c">12 / 33</span></div>
+                <div class="dhikr-row"><span class="well sage s40"><img src="assets/crescent.webp" alt=""></span><div><div class="ar">اللَّهُ أَكْبَر</div><div style="font-size:11px;color:var(--text-3)">Allah is the Greatest</div></div><span class="c">0 / 33</span></div>
+              </div>
+
+              <div class="page" data-page="quran">
+                <h4>Quran</h4>
+                <div class="page-sub">Continue where you left off</div>
+                <div class="prayer-hero">
+                  <div class="next-lbl">Continue reading</div>
+                  <div class="next-name">Al-Kahf <span style="font-size:14px;color:var(--text-2);font-weight:600">الكهف</span></div>
+                  <div class="count">Ayah 42 · page 297</div>
+                </div>
+                <div class="surah-row"><span class="num">18</span><div><div class="nm">Al-Kahf</div><div class="mt">Meccan · 110 ayahs</div></div><span class="ays">297</span></div>
+                <div class="surah-row"><span class="num">55</span><div><div class="nm">Ar-Rahman</div><div class="mt">Medinan · 78 ayahs</div></div><span class="ays">120</span></div>
+                <div class="surah-row"><span class="num">67</span><div><div class="nm">Al-Mulk</div><div class="mt">Meccan · 30 ayahs</div></div><span class="ays">47</span></div>
+                <div class="surah-row"><span class="num">112</span><div><div class="nm">Al-Ikhlas</div><div class="mt">Meccan · 4 ayahs</div></div><span class="ays">19</span></div>
+              </div>
+
+              <div class="page" data-page="qibla">
+                <h4>Qibla Compass</h4>
+                <div class="page-sub">Pointing to the Kaaba, Makkah</div>
+                <div class="compass">
+                  <div class="dial"></div>
+                  <div class="needle" id="needle"></div>
+                  <div class="kaaba"><img src="assets/kaaba.webp" alt=""></div>
+                </div>
+                <div class="compass-lbl">Direction: <b>232°</b> NW · <b>5 912 km</b></div>
+                <div class="dhikr-row" style="margin-top:14px"><span class="well ivory s40"><img src="assets/qiblah-compass.webp" alt=""></span><div><div style="font-size:14px;font-weight:700">Calibrating…</div><div style="font-size:11px;color:var(--text-3)">Move your phone in a figure-8</div></div></div>
+              </div>
+
+            </div>
+
+            <nav class="bottom-nav" id="bottomNav" aria-label="Demo navigation">
+              <div class="nav-pill" id="navPill"></div>
+              <button class="nav-item active" data-target="prayer"><img src="assets/mosque.webp" alt=""><span>Prayer</span></button>
+              <button class="nav-item" data-target="tasbih"><img src="assets/tasbih.webp" alt=""><span>Dhikr</span></button>
+              <button class="nav-item" data-target="quran"><img src="assets/mushaf.webp" alt=""><span>Quran</span></button>
+              <button class="nav-item" data-target="qibla"><img src="assets/qiblah-compass.webp" alt=""><span>Qibla</span></button>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-copy">
+        <div class="card reveal" style="--i:1">
+          <span class="tag">What you are seeing</span>
+          <ul style="margin:14px 0 0 18px; color:var(--text-2); font-size:14.5px; display:grid; gap:10px">
+            <li><b style="color:var(--accent)">Tabs</b> — 3D icons on tinted wells; the active icon lifts, scales 1.18 and glows (280ms tactile).</li>
+            <li><b style="color:var(--accent)">Pages</b> — fade-through: exit up &amp; shrink (180ms), enter rising (420ms, +80ms). No hard cuts.</li>
+            <li><b style="color:var(--accent)">Nav pill</b> — slides on a spring curve, so the shell feels physically connected.</li>
+            <li><b style="color:var(--accent)">Theme</b> — every surface, well and glow re-tokens together; icons never leave their palette.</li>
+          </ul>
+        </div>
+        <a class="btn btn-accent reveal" style="--i:2" href="#tokens">See the tokens behind this →</a>
+        <div class="log-line reveal" style="--i:3" id="logLine">nav · <b>prayer</b> — exit 180ms emphasized → enter 420ms standard · pill 280ms tactile</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOKENS ============ -->
+<section id="tokens">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">The spec</span>
+      <h2 class="reveal" style="--i:1">Tokens to add to <span class="grad">takwa_ui</span> — both themes.</h2>
+      <p class="reveal" style="--i:2">Icon-derived ramp + per-theme semantic mapping. Pure additions — existing roles keep working.</p>
+    </div>
+
+    <div class="tokens">
+      <div class="token-card reveal" style="--i:0">
+        <h3>Icon-derived ramp (new <code>AppPalette</code>)</h3>
+        <div class="trow"><code>ivory / porcelain</code><span class="val"><span class="sw" style="background:#F8F6F0"></span>#F8F6F0 · #F6F4EE</span></div>
+        <div class="trow"><code>mint</code><span class="val"><span class="sw" style="background:#C5E5CC"></span>#C5E5CC</span></div>
+        <div class="trow"><code>sage · sageSoft</code><span class="val"><span class="sw" style="background:#89AF95"></span>#89AF95 · #A8CDB4</span></div>
+        <div class="trow"><code>forest · forestDeep</code><span class="val"><span class="sw" style="background:#2F5D47"></span>#2F5D47 · #1E3D2F</span></div>
+        <div class="trow"><code>sand · sandSoft</code><span class="val"><span class="sw" style="background:#EACBAA"></span>#EACBAA · #E8C79A</span></div>
+        <div class="trow"><code>bronze · ink</code><span class="val"><span class="sw" style="background:#8A6E3F"></span>#8A6E3F · #101B15</span></div>
+      </div>
+
+      <div class="token-card reveal" style="--i:1">
+        <h3>Semantic mapping</h3>
+        <div class="trow"><code>dark.bg</code><span class="val">#0A120E</span></div>
+        <div class="trow"><code>dark.card</code><span class="val">rgba(19,32,25,.74)</span></div>
+        <div class="trow"><code>dark.text / primary / accent</code><span class="val">#F2F5F1 · #A8CDB4 · #E8C79A</span></div>
+        <div class="trow"><code>light.bg</code><span class="val">#F6F4EE</span></div>
+        <div class="trow"><code>light.card</code><span class="val">#FFFFFF</span></div>
+        <div class="trow"><code>light.text / primary / accent</code><span class="val">#14241C · #2F5D47 · #8A6E3F</span></div>
+      </div>
+
+      <div class="token-card reveal" style="--i:2">
+        <h3>IconWell</h3>
+        <div class="trow"><code>sizes</code><span class="val">40 · 48 · 56 · 64 · 72</span></div>
+        <div class="trow"><code>radius</code><span class="val">md 16 · xl 20</span></div>
+        <div class="trow"><code>tints</code><span class="val">sage · sand · mint · ivory</span></div>
+        <div class="trow"><code>border</code><span class="val">1px tint @ 40%</span></div>
+        <div class="trow"><code>glow</code><span class="val">0 6px 18px −6px tint 40%</span></div>
+        <div class="trow"><code>press</code><span class="val">scale .94 · 180ms tactile</span></div>
+      </div>
+
+      <div class="token-card reveal" style="--i:3">
+        <h3>Motion · widgets</h3>
+        <div class="trow"><code>reveal / stagger</code><span class="val">480ms · 60ms × i</span></div>
+        <div class="trow"><code>pageExit / pageEnter</code><span class="val">180ms · 420ms (+80ms)</span></div>
+        <div class="trow"><code>navSlide</code><span class="val">280ms tactile</span></div>
+        <div class="trow"><code>IconWell</code><span class="val">takwa_ui · display</span></div>
+        <div class="trow"><code>RevealOnScroll</code><span class="val">fade + rise + stagger</span></div>
+        <div class="trow"><code>NavPillScaffold</code><span class="val">shared-axis bottom nav</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="pill-status"><span class="dot"></span> Proposal v2.1 · awaiting your go-ahead before implementation</span>
+    <span>Palette measured from SalahIcons 3D (CC BY 4.0) · WCAG AA in both themes · reduced-motion safe</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+
+  /* ---------- Theme (persisted, OS-aware) ---------- */
+  const themeLabel = document.getElementById("themeLabel");
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    themeLabel.textContent = t === "dark" ? "Dark" : "Light";
+    try { localStorage.setItem("takwa-theme", t); } catch {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("takwa-theme"); } catch {}
+  if (saved !== "light" && saved !== "dark") {
+    saved = (matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  }
+  applyTheme(saved);
+  document.getElementById("themeToggle").addEventListener("click", () =>
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+  /* ---------- Reduced motion ---------- */
+  const motionToggle = document.getElementById("motionToggle");
+  const motionLabel = document.getElementById("motionLabel");
+  function setMotion(mode) {
+    const reduced = mode === "reduced";
+    root.dataset.motion = reduced ? "reduced" : "full";
+    motionToggle.classList.toggle("reduced", reduced);
+    motionToggle.setAttribute("aria-pressed", String(reduced));
+    motionLabel.textContent = reduced ? "Motion off" : "Motion on";
+  }
+  motionToggle.addEventListener("click", () =>
+    setMotion(root.dataset.motion === "full" ? "reduced" : "full"));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) setMotion("reduced");
+
+  /* ---------- Progress + nav highlight ---------- */
+  const progress = document.getElementById("progress");
+  const links = Array.from(document.querySelectorAll("#navLinks a"));
+  const sections = links.map(a => document.querySelector(a.getAttribute("href")));
+  function onScroll() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    let active = 0;
+    sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= 160) active = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === active));
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* ---------- Hero parallax ---------- */
+  const orbit = document.getElementById("orbit");
+  const floats = orbit.querySelectorAll(".well");
+  let raf = null;
+  orbit.parentElement.addEventListener("pointermove", (e) => {
+    if (root.dataset.motion === "reduced") return;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      const r = orbit.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      floats.forEach((f, i) => { f.style.translate = `${dx * (10 + i * 6)}px ${dy * (10 + i * 6)}px`; });
+      raf = null;
+    });
+  });
+
+  /* ---------- Curve visualizers ---------- */
+  const easings = {
+    outCubic:   (t) => 1 - Math.pow(1 - t, 3),
+    inOutCubic: (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+    outBack:    (t) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+  };
+  function playCurve(dot) {
+    if (root.dataset.motion === "reduced") return;
+    const ease = easings[dot.dataset.ease];
+    const stage = dot.parentElement;
+    const x0 = 24, x1 = stage.clientWidth - 24;
+    const dur = dot.dataset.ease === "outBack" ? 280 : dot.dataset.ease === "inOutCubic" ? 420 : 480;
+    const t0 = performance.now();
+    (function frame(now) {
+      const t = Math.min((now - t0) / dur, 1);
+      dot.style.left = (x0 + (x1 - x0) * Math.max(0, ease(t))) + "px";
+      if (t < 1) requestAnimationFrame(frame);
+    })(t0);
+  }
+  document.querySelectorAll(".curve-dot").forEach(d => {
+    d.addEventListener("pointerenter", () => playCurve(d));
+    setTimeout(() => playCurve(d), 600);
+  });
+  document.querySelectorAll("[data-replay]").forEach(b =>
+    b.addEventListener("click", () => playCurve(document.querySelector(`.curve-dot[data-ease="${b.dataset.replay}"]`))));
+
+  /* ---------- App shell ---------- */
+  const nav = document.getElementById("bottomNav");
+  const pill = document.getElementById("navPill");
+  const items = Array.from(nav.querySelectorAll(".nav-item"));
+  const pages = Array.from(document.querySelectorAll(".page"));
+  const logLine = document.getElementById("logLine");
+  let current = "prayer";
+  function movePill(btn) {
+    const navBox = nav.getBoundingClientRect();
+    const b = btn.getBoundingClientRect();
+    pill.style.left = (b.left - navBox.left) + "px";
+    pill.style.width = b.width + "px";
+  }
+  function go(name) {
+    if (name === current) return;
+    const from = pages.find(p => p.dataset.page === current);
+    const to = pages.find(p => p.dataset.page === name);
+    const btn = items.find(i => i.dataset.target === name);
+    items.forEach(i => i.classList.toggle("active", i === btn));
+    movePill(btn);
+    from.classList.add("leaving");
+    from.classList.remove("current");
+    void from.offsetWidth;
+    setTimeout(() => {
+      from.classList.remove("leaving");
+      to.classList.add("current");
+    }, root.dataset.motion === "reduced" ? 0 : 120);
+    current = name;
+    logLine.innerHTML = `nav · <b>${name}</b> — exit <b>180ms emphasized</b> → enter <b>420ms standard</b> (+80ms) · pill <b>280ms tactile</b>`;
+  }
+  items.forEach(i => i.addEventListener("click", () => go(i.dataset.target)));
+  addEventListener("load", () => movePill(items[0]));
+  requestAnimationFrame(() => movePill(items[0]));
+  addEventListener("resize", () => movePill(items.find(i => i.classList.contains("active")) || items[0]));
+
+  /* ---------- Playful extras ---------- */
+  const countEl = document.getElementById("tasbihCount");
+  let count = 33;
+  setInterval(() => {
+    if (root.dataset.motion === "reduced") return;
+    if (!document.querySelector('.page[data-page="tasbih"]').classList.contains("current")) return;
+    count = count >= 99 ? 33 : count + 1;
+    countEl.textContent = count;
+  }, 1400);
+  const needle = document.getElementById("needle");
+  setInterval(() => {
+    if (root.dataset.motion === "reduced") return;
+    needle.style.transform = `rotate(${38 + Math.sin(Date.now() / 2600) * 14}deg)`;
+  }, 90);
+})();
+</script>
+</body>
+</html>
