@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import '../../../../core/widgets/custom_pattern_background.dart';
 import '../../../../core/widgets/custom_leading_button.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -184,7 +185,7 @@ class QiyamWirdScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Icon(
+                    Icon3D(
                       Directionality.of(context) == TextDirection.rtl
                           ? Icons.chevron_left
                           : Icons.chevron_right,
@@ -324,7 +325,7 @@ class _WirdCardWidgetState extends State<WirdCardWidget> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
+                        Icon3D(
                           isCompleted ? Icons.check_circle : Icons.touch_app,
                           size: 20,
                         ),

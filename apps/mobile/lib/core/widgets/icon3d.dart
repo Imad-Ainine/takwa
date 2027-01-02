@@ -206,6 +206,20 @@ final Map<IconData, String> kIcon3dAssets = {
   Icons.quiz: 'assets/icons3d/quiz.png',
   Icons.remove_circle_outline: 'assets/icons3d/remove_circle_outline.png',
   Icons.repeat_rounded: 'assets/icons3d/repeat_rounded.png',
+  Icons.restart_alt_rounded: 'assets/icons3d/restart_alt_rounded.png',
+  Icons.schedule_rounded: 'assets/icons3d/schedule_rounded.png',
+  Icons.snooze_rounded: 'assets/icons3d/snooze_rounded.png',
+  Icons.stop_circle_outlined: 'assets/icons3d/stop_circle_outlined.png',
+  Icons.stop_circle_rounded: 'assets/icons3d/stop_circle_rounded.png',
+  Icons.swipe_rounded: 'assets/icons3d/swipe_rounded.png',
+  Icons.sync_problem_rounded: 'assets/icons3d/sync_problem_rounded.png',
+  Icons.takbir: 'assets/icons3d/takbir.png',
+  Icons.touch_app: 'assets/icons3d/touch_app.png',
+  Icons.translate_rounded: 'assets/icons3d/translate_rounded.png',
+  Icons.undo_rounded: 'assets/icons3d/undo_rounded.png',
+  Icons.unfold_more_rounded: 'assets/icons3d/unfold_more_rounded.png',
+  Icons.view_list_rounded: 'assets/icons3d/view_list_rounded.png',
+  Icons.wifi_off_rounded: 'assets/icons3d/wifi_off_rounded.png',
 };
 
 /// A 3D icon for a Material [IconData]. Drop-in for [Icon] at call sites:
