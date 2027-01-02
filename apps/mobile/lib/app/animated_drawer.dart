@@ -448,7 +448,7 @@ class _DrawerHeader extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
-                                const Icon3D(Icons.arrow_forward_ios_rounded,
+                                Icon3D(Icons.arrow_forward_ios_rounded,
                                   // Was 8px, under audit §M5's 12dp
                                   // decorative floor — sub-legible next to
                                   // an 11px label.
