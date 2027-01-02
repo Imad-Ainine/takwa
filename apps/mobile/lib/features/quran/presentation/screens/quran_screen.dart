@@ -203,7 +203,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen>
               children: [
                 _surahChip(verse['surahName'] as String, style),
                 const Spacer(),
-                _tinyBtn(const Icon3D(Icons.share_rounded), () => _shareVerse(verse), style),
+                _tinyBtn(Icons.share_rounded, () => _shareVerse(verse), style),
                 const SizedBox(width: 6),
                 _tinyBtn(
                   Icons.refresh_rounded,

@@ -204,7 +204,7 @@ class _FontSizeSheetState extends State<QuranReaderFontSizeSheet> {
             ),
             child: const Row(
               children: [
-                const Icon3D(Icons.info_outline_rounded, size: 20),
+                Icon3D(Icons.info_outline_rounded, size: 20),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -740,7 +740,7 @@ class QuranDownloadSheet extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon3D(Icons.download_rounded, size: 22),
+                    Icon3D(Icons.download_rounded, size: 22),
                     SizedBox(width: 8),
                     Text(
                       'تحميل السورة للاستماع دون إنترنت',
