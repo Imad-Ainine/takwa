@@ -60,6 +60,7 @@ import 'dart:async';
 
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -776,7 +777,13 @@ void main() {
         _soundModeCalls.clear();
 
         // Tap the close button — triggers _close() → _applyAutoSilent()
-        await tester.tap(find.byIcon(Icons.close_rounded).first);
+        await tester.tap(
+          find
+              .byWidgetPredicate(
+                (w) => w is Icon3D && w.icon == Icons.close_rounded,
+              )
+              .first,
+        );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
@@ -847,7 +854,13 @@ void main() {
 
         _soundModeCalls.clear();
 
-        await tester.tap(find.byIcon(Icons.close_rounded).first);
+        await tester.tap(
+          find
+              .byWidgetPredicate(
+                (w) => w is Icon3D && w.icon == Icons.close_rounded,
+              )
+              .first,
+        );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
@@ -915,7 +928,13 @@ void main() {
 
         _soundModeCalls.clear();
 
-        await tester.tap(find.byIcon(Icons.close_rounded).first);
+        await tester.tap(
+          find
+              .byWidgetPredicate(
+                (w) => w is Icon3D && w.icon == Icons.close_rounded,
+              )
+              .first,
+        );
         await tester.pump();
 
         // Advance time by 0 minutes + small buffer for the Future.delayed
