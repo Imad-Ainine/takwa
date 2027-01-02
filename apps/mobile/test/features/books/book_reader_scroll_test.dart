@@ -18,6 +18,7 @@ import 'package:takwa/core/providers/database_providers.dart';
 import 'package:takwa/core/providers/shared_preferences_provider.dart';
 import 'package:takwa/core/supabase/supabase_config.dart';
 import 'package:takwa/core/theme/app_theme.dart';
+import 'package:takwa/core/widgets/icon3d.dart';
 import 'package:takwa/features/books/data/books_data.dart';
 import 'package:takwa/features/books/presentation/screens/book_reader_screen.dart';
 import 'package:takwa/l10n/app_localizations.dart';
@@ -25,8 +26,12 @@ import 'package:takwa/l10n/app_localizations.dart';
 import '../../support/fake_supabase_service.dart';
 
 /// Page-turn chrome in RTL: the left chevron advances.
-Finder _next() => find.byIcon(Icons.chevron_left);
-Finder _prev() => find.byIcon(Icons.chevron_right);
+Finder _next() => find.byWidgetPredicate(
+      (w) => w is Icon3D && w.icon == Icons.chevron_left,
+    );
+Finder _prev() => find.byWidgetPredicate(
+      (w) => w is Icon3D && w.icon == Icons.chevron_right,
+    );
 
 double _offset(WidgetTester tester) => tester
     .state<ScrollableState>(find.byType(Scrollable).first)
@@ -54,7 +59,11 @@ const _bottomBarControl = Icons.chevron_left;
 /// Where a bar's control actually paints. The slide moves the paint, so a
 /// hidden bar reports a centre outside the 800×600 test window.
 double _controlTop(WidgetTester tester, IconData control) =>
-    tester.getTopLeft(find.byIcon(control)).dy;
+    tester
+        .getTopLeft(
+          find.byWidgetPredicate((w) => w is Icon3D && w.icon == control),
+        )
+        .dy;
 
 /// Whether a bar currently takes taps.
 bool _chromeIgnoring(WidgetTester tester, Key key) =>

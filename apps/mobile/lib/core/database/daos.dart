@@ -1449,6 +1449,7 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
 
       // ── Adhan sound ─────────────────────────────────────────────
       'adhan_sound': 'adhan_sound',
+      'adhan_sounds_by_prayer': 'adhan_sounds_by_prayer',
 
       // ── Adhan mode & volume ─────────────────────────────────────
       // FIX: these were completely missing from the mapping
